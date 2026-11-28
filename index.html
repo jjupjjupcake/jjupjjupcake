@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FCE4EC">
 <meta name="format-detection" content="telephone=no">
-<title>쩝쩝박사케이크 | 예상 견적과 주문서, 자주 묻는 질문</title>
-<meta name="description" content="대구 달서구 두류동 쩝쩝박사케이크. 픽업 날짜와 케이크 조건을 고르면 예상 시작 금액이 바로 나오고, 주문서를 복사해 카카오톡 채널로 보낼 수 있어요. 자주 묻는 질문을 한 곳에 모았습니다.">
+<title>쩝쩝박사케이크 | 예상 견적, 주문서, 디자인 미리보기</title>
+<meta name="description" content="대구 달서구 두류동 쩝쩝박사케이크. 픽업 날짜와 케이크 조건을 고르면 예상 시작 금액이 바로 나오고, 문구 추천과 디자인 미리보기 이미지로 상담 전에 모양을 확인할 수 있어요. 주문서를 복사해 카카오톡 채널로 보내면 됩니다.">
 <style>
 /* ---------- 기본 ---------- */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
@@ -326,6 +326,95 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
   padding:7px 14px;font-size:12px;font-weight:800;color:#7A4B54;text-decoration:none;
 }
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);}
+
+/* ---------- 주문 흐름 ---------- */
+.flow{
+  list-style:none;display:flex;gap:4px;margin:0 0 12px;padding:0;
+}
+.flow li{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;
+  background:#fff;border:1px solid var(--pink-line);border-radius:12px;
+  padding:9px 3px 8px;font-size:10.5px;font-weight:800;color:#8C6469;
+  text-align:center;line-height:1.25;letter-spacing:-.02em;
+}
+.flow li b{
+  display:flex;align-items:center;justify-content:center;
+  width:20px;height:20px;border-radius:50%;background:var(--pink);color:var(--red);
+  font-size:11px;font-weight:900;
+}
+.flow li.on{background:var(--pink);border-color:var(--pink-deep);color:var(--red);}
+.flow li.on b{background:var(--red);color:#fff;}
+
+/* ---------- 예약 안내 상자 ---------- */
+.notice{
+  margin:0 0 14px;padding:13px 14px;border-radius:14px;
+  background:#FFF6DE;border:1px solid #F2DFA6;color:#6E5210;
+  font-size:12.5px;line-height:1.62;font-weight:600;
+}
+.notice strong{display:block;font-size:12px;color:#8A6512;font-weight:900;margin-bottom:4px;letter-spacing:.01em;}
+
+/* ---------- 작은 라벨 ---------- */
+.minilabel{
+  font-size:11.5px;font-weight:800;color:var(--muted);margin:2px 0 6px;letter-spacing:.01em;
+}
+.minilabel + .chips{margin-bottom:12px;}
+.minilabel + .chips .chip{padding:7px 12px;font-size:13px;}
+
+/* ---------- 문구 추천 ---------- */
+.rec-tabs{display:flex;gap:6px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+.rec-tabs::-webkit-scrollbar{display:none;}
+.rec-tabs .chip{flex:0 0 auto;font-size:12.5px;padding:8px 13px;}
+.rec-list{display:flex;flex-wrap:wrap;gap:7px;}
+.rec-btn{
+  display:inline-flex;align-items:center;min-height:42px;max-width:100%;
+  background:#fff;border:1px solid var(--pink-line);border-radius:11px;
+  color:#5D4449;font-size:13px;font-weight:700;padding:9px 13px;
+  cursor:pointer;line-height:1.35;text-align:left;
+}
+.rec-btn:active{background:var(--pink);border-color:var(--pink-deep);color:var(--red);}
+.rec-btn .rc{margin-left:6px;font-size:10.5px;color:var(--muted);font-weight:800;}
+
+/* ---------- 미리보기 캔버스 ---------- */
+.canvas-wrap{
+  background:linear-gradient(160deg,#FFF7F9 0%,#FDEFF4 100%);
+  border:1px solid var(--pink-line);border-radius:16px;
+  padding:8px;margin:4px 0 8px;
+}
+.canvas-wrap canvas{display:block;width:100%;height:auto;border-radius:12px;background:#FFFDFA;}
+.canvas-cap{
+  margin:0 0 18px;font-size:12px;color:var(--muted);font-weight:800;text-align:center;line-height:1.5;
+}
+
+/* ---------- 색 고르기 ---------- */
+.swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 6px;justify-items:center;}
+.swatch{
+  position:relative;width:56px;height:56px;border-radius:50%;
+  border:2px solid #fff;box-shadow:0 0 0 1px var(--pink-line),0 4px 10px rgba(198,40,40,.10);
+  cursor:pointer;padding:0;
+}
+.swatch span{
+  position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);
+  font-size:10.5px;font-weight:800;color:var(--muted);white-space:nowrap;
+}
+.swatch[aria-pressed="true"]{box-shadow:0 0 0 2.5px var(--red),0 4px 12px rgba(198,40,40,.22);}
+.swatch[aria-pressed="true"] span{color:var(--red);}
+.swatches{margin-bottom:24px;}
+#sizeChips .chip{flex:1 1 calc(33.333% - 8px);min-width:0;}
+
+/* ---------- 저장한 이미지 ---------- */
+.saved-img{margin-top:12px;padding:10px;border-radius:14px;background:#FFF2F5;border:1px solid var(--pink-line);}
+.saved-img[hidden]{display:none;}
+.saved-img img{display:block;width:100%;height:auto;border-radius:10px;background:#fff;}
+
+/* ---------- 초 구매 ---------- */
+.candle-box{
+  background:#FFF7F9;border:1px solid var(--pink-line);border-radius:14px;padding:13px 14px;
+}
+.candle-box p{margin:0 0 9px;font-size:12.5px;color:#7A4B54;line-height:1.62;font-weight:600;}
+.candle-box p:last-of-type{margin-bottom:11px;}
+.candle-box b{color:var(--red);font-weight:900;}
+.candle-box .btn{min-height:46px;font-size:13.5px;}
+
 </style>
 </head>
 <body>
@@ -339,7 +428,7 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
         <p class="sub">대구 달서구 두류동, 주문제작 수제 케이크</p>
       </div>
     </div>
-    <div class="ribbon">최소 이틀 전 예약 / 24시간 무인 픽업</div>
+    <div class="ribbon">기본 최소 이틀 전 예약 / 24시간 무인 픽업</div>
     <div class="hero-tags">
       <span>100% 동물성 생크림</span>
       <span>카카오톡 채널 상담</span>
@@ -364,9 +453,21 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
         <p class="panel-sub">픽업 날짜와 케이크 조건을 고르면 예상 시작 금액이 바로 나와요. 마지막에 주문서를 복사해서 카카오톡 채널로 보내주세요.</p>
       </div>
 
+      <ol class="flow" aria-label="주문 진행 순서">
+        <li class="on"><b>1</b><span>주문서 작성</span></li>
+        <li><b>2</b><span>상담</span></li>
+        <li><b>3</b><span>입금 후 연락</span></li>
+        <li><b>4</b><span>예약완료</span></li>
+      </ol>
+
+      <div class="notice">
+        <strong>예약 안내</strong>
+        1:1 상담 후 주문서 전달완료 시 금액 및 결제 방법 안내드립니다. 입금 후 입금자명 확인 + 예약완료 카톡을 받으셔야 예약 완료입니다.
+      </div>
+
       <div class="mini-preview">
         <span class="mp-l">지금 고른 조건의 예상 금액</span>
-        <span class="mp-r" id="miniAmount">65,000원부터</span>
+        <span class="mp-r" id="miniAmount">55,000원부터</span>
       </div>
 
       <div class="card">
@@ -402,7 +503,7 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
             <button type="button" class="chip" data-kind="cls" aria-pressed="false">와인잔 클래스</button>
             <button type="button" class="chip" data-kind="out" aria-pressed="false">기관 출강</button>
           </div>
-          <p class="hint" id="kindNote">보내주신 사진을 식용으로 인쇄해 판 위에 올려요. 1호 50,000원부터예요.</p>
+          <p class="hint" id="kindNote">보내주신 사진을 식용으로 인쇄해 판 위에 올려요. 1호 55,000원부터이고 미니 사이즈도 가능해요.</p>
         </div>
 
         <div class="field" id="sizeField">
@@ -411,8 +512,10 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
             <button type="button" class="chip" data-size="mini" aria-pressed="false">미니<span class="cs">12cm</span></button>
             <button type="button" class="chip" data-size="s1" aria-pressed="true">1호<span class="cs">16cm</span></button>
             <button type="button" class="chip" data-size="s2" aria-pressed="false">2호<span class="cs">19cm</span></button>
+            <button type="button" class="chip" data-size="s3" aria-pressed="false">3호<span class="cs">21cm</span></button>
+            <button type="button" class="chip" data-size="tier2" aria-pressed="false">2단<span class="cs">상담</span></button>
           </div>
-          <p class="hint" id="sizeHint">미니는 제작하고 있지만 들어가는 디자인이 적어서, 사진을 보내주시면 가능 여부와 금액을 함께 안내드려요.</p>
+          <p class="hint" id="sizeHint">1호는 16cm, 2호는 19cm, 3호는 21cm예요. 2단은 상담으로 진행해요.</p>
         </div>
 
         <div class="field" id="strawField">
@@ -420,10 +523,31 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
           <button type="button" class="switch-row" id="strawRow" role="switch" aria-checked="false">
             <span>
               <strong>생딸기로 변경할게요</strong>
-              <span class="sub">겨울 시즌에는 모든 케이크를 생딸기로 바꿀 수 있어요. 변경 금액은 상담에서 함께 안내드려요.</span>
+              <span class="sub">모든 사이즈 동일하게 10,000원이 추가돼요. 같은 금액이라 큰 사이즈로 주문하시면 딸기가 더 많이 들어가요.</span>
             </span>
             <span class="switch" id="strawSwitch" aria-checked="false"></span>
           </button>
+        </div>
+
+        <div class="field" id="tasteField">
+          <div class="label"><span class="num">6</span>케이크 맛 <span class="opt">(선택)</span></div>
+          <div class="minilabel">시트</div>
+          <div class="chips" id="sheetChips">
+            <button type="button" class="chip" data-sheet="바닐라" aria-pressed="true">바닐라</button>
+            <button type="button" class="chip" data-sheet="초코" aria-pressed="false">초코</button>
+          </div>
+          <div class="minilabel">필링</div>
+          <div class="chips" id="fillChips">
+            <button type="button" class="chip" data-fill="기본 생크림" aria-pressed="true">기본 생크림</button>
+            <button type="button" class="chip" data-fill="오레오" aria-pressed="false">오레오</button>
+            <button type="button" class="chip" data-fill="딸기" aria-pressed="false">딸기</button>
+            <button type="button" class="chip" data-fill="블루베리" aria-pressed="false">블루베리</button>
+            <button type="button" class="chip" data-fill="라즈베리" aria-pressed="false">라즈베리</button>
+            <button type="button" class="chip" data-fill="유자" aria-pressed="false">유자</button>
+            <button type="button" class="chip" data-fill="흑임자" aria-pressed="false">흑임자</button>
+            <button type="button" class="chip" data-fill="얼그레이" aria-pressed="false">얼그레이</button>
+          </div>
+          <p class="hint">맛에 따라 추가금이 있는 경우가 있어요. 고르신 맛은 주문서에 함께 담기고 금액은 상담에서 확인해요.</p>
         </div>
       </div>
 
@@ -434,19 +558,27 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
         </div>
 
         <div class="field" id="msgField">
-          <div class="label"><span class="num">6</span>케이크 문구 <span class="opt">(선택)</span></div>
-          <input type="text" class="input" id="msgInput" placeholder="예: 생일 축하해" maxlength="60" aria-label="케이크 문구">
-          <p class="hint" id="msgHint"><b>0 / 17자</b> 한 줄 17자(하트 포함)까지 예쁘게 들어가요. 넘으면 판을 한 단계 키워 19자나 두 줄로 제작해요.</p>
+          <div class="label"><span class="num">7</span>케이크 문구 <span class="opt">(선택)</span></div>
+          <input type="text" class="input" id="msgInput" placeholder="예: 생일 축하해 ♥" aria-label="케이크 문구">
+          <p class="hint" id="msgHint"><b>0 / 17자</b> 한 줄 17자(하트 포함)까지 예쁘게 들어가요.</p>
+          <p class="hint" id="msgRule">단순 하트 기호(♥)만 글자로 셀 수 있고, 그 밖의 그림은 넣을 수 없어요. 바닥판도 레터링(글씨)과 하트만 가능하고 바닥판 그림은 불가합니다.</p>
+        </div>
+
+        <div class="field" id="recField">
+          <div class="label">문구 추천 <span class="opt">(눌러서 넣기)</span></div>
+          <div class="rec-tabs" id="recTabs"></div>
+          <div class="rec-list" id="recList"></div>
+          <p class="hint">매장 글자수 규칙 안에 들어가는 문구만 모았어요. 눌러서 넣은 뒤 자유롭게 고쳐 쓰셔도 돼요.</p>
         </div>
 
         <div class="field">
-          <div class="label"><span class="num">7</span>추가 요청사항 <span class="opt">(선택)</span></div>
+          <div class="label"><span class="num">8</span>추가 요청사항 <span class="opt">(선택)</span></div>
           <textarea class="input" id="extraInput" placeholder="예: 초코 시트로 해주세요 / 사진 2장 중 첫 번째 사진 / 테두리 핑크로 / 초는 5번으로" aria-label="추가 요청사항"></textarea>
-          <p class="hint">디자인 사진은 주문서를 보낸 뒤 카카오톡 채널 대화창에 함께 보내주세요.</p>
+          <p class="hint">디자인 사진은 주문서를 보낸 뒤 카카오톡 채널 대화창에 함께 보내주세요. 바닥판 그림은 그릴 수 없어요.</p>
         </div>
 
         <div class="field" id="peopleField" hidden>
-          <div class="label"><span class="num">8</span>인원</div>
+          <div class="label"><span class="num">9</span>인원</div>
           <input type="number" class="input" id="peopleInput" value="1" min="1" max="12" aria-label="인원">
           <p class="hint" id="peopleHint">와인잔 클래스는 1인 35,000원이에요.</p>
         </div>
@@ -461,16 +593,81 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
         </div>
       </div>
 
+      <div class="card" id="candleCard">
+        <div class="card-head">
+          <h3 class="card-title">초 구매</h3>
+          <span class="step">3단계</span>
+        </div>
+
+        <div class="candle-box">
+          <p><b>무인매장이라 현장 구매가 어려워요.</b> 아래 링크에서 초를 고르신 뒤 번호를 알려주시고 결제해 주시면 함께 챙겨드려요.</p>
+          <p><b>당일 구매는 불가하고, 최소 하루 전까지 연락해 주셔야 해요.</b></p>
+          <a class="btn btn-outline" href="https://m.blog.naver.com/jjupjjupcake/223084634593" target="_blank" rel="noopener">초 목록 보러 가기 (네이버 블로그)</a>
+        </div>
+
+        <div class="field" style="margin-top:16px">
+          <div class="label">초 번호 <span class="opt">(선택)</span></div>
+          <div class="chips" id="candleChips">
+            <button type="button" class="chip" data-candle="none" aria-pressed="true">구매 안 함</button>
+            <button type="button" class="chip" data-candle="use" aria-pressed="false">초 구매할게요</button>
+          </div>
+          <input type="text" class="input" id="candleInput" placeholder="예: 5번, 12번" aria-label="초 번호" disabled>
+          <p class="hint" id="candleHint">초를 구매하시려면 블로그에서 고른 초 번호를 적어 주세요.</p>
+        </div>
+      </div>
+
+      <div class="card" id="previewCard">
+        <div class="card-head">
+          <h3 class="card-title">케이크 디자인 미리보기</h3>
+          <span class="step">4단계</span>
+        </div>
+        <p class="hint" style="margin-top:0">고른 사이즈와 색, 문구가 그대로 그려져요. 이미지로 저장해서 주문서와 함께 보내주시면 상담에서 이 그림을 기준으로 디자인을 잡아요.</p>
+
+        <div class="canvas-wrap">
+          <canvas id="cakeCanvas" width="700" height="700" aria-label="케이크 디자인 미리보기"></canvas>
+        </div>
+        <p class="canvas-cap" id="canvasCap">1호 16cm, 화이트</p>
+
+        <div class="field">
+          <div class="label">케이크 색</div>
+          <div class="swatches" id="colorSwatches">
+            <button type="button" class="swatch" data-color="white" aria-pressed="true" aria-label="화이트" style="background:#FFFCF7"><span>화이트</span></button>
+            <button type="button" class="swatch" data-color="pink" aria-pressed="false" aria-label="연핑크" style="background:#FBD3DE"><span>연핑크</span></button>
+            <button type="button" class="swatch" data-color="cream" aria-pressed="false" aria-label="크림옐로우" style="background:#FFEFC4"><span>크림옐로우</span></button>
+            <button type="button" class="swatch" data-color="sky" aria-pressed="false" aria-label="하늘" style="background:#D6E9FA"><span>하늘</span></button>
+            <button type="button" class="swatch" data-color="lilac" aria-pressed="false" aria-label="연보라" style="background:#E6DBF7"><span>연보라</span></button>
+            <button type="button" class="swatch" data-color="red" aria-pressed="false" aria-label="레드 포인트" style="background:#C62828"><span>레드</span></button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="label">연출</div>
+          <div class="chips" id="decoChips">
+            <button type="button" class="chip" data-deco="border" aria-pressed="true">테두리</button>
+            <button type="button" class="chip" data-deco="ribbon" aria-pressed="false">리본</button>
+            <button type="button" class="chip" data-deco="straw" aria-pressed="false">딸기</button>
+            <button type="button" class="chip" data-deco="flame" aria-pressed="false">불꽃</button>
+          </div>
+          <p class="hint">불꽃 연출은 불꽃 포토케이크를 고르면 자동으로 켜져요. 실제 디자인은 상담에서 사진을 보고 함께 정해요.</p>
+        </div>
+
+        <button type="button" class="btn btn-primary" id="saveBtn">미리보기 이미지 저장하기</button>
+        <p class="btn-note" id="saveNote">저장이 안 되면 아래 이미지를 길게 눌러 사진에 저장해 주세요.</p>
+        <div class="saved-img" id="savedImgWrap" hidden>
+          <img id="savedImg" alt="저장한 케이크 미리보기 이미지">
+        </div>
+      </div>
+
       <div class="card" id="estimateCard">
         <div class="card-head">
           <h3 class="card-title">예상 금액과 주문서</h3>
-          <span class="step">3단계</span>
+          <span class="step">5단계</span>
         </div>
 
         <div class="amount-box">
           <div class="amount-label">예상 시작 금액</div>
           <div class="amount-line">
-            <span class="amount" id="amountValue">65,000</span>
+            <span class="amount" id="amountValue">55,000</span>
             <span class="amount-unit" id="amountUnit">원부터</span>
           </div>
           <p class="amount-note" id="amountNote">디자인과 옵션에 따라 금액이 달라져요. 정확한 금액은 카카오톡 채널 상담에서 확정돼요.</p>
@@ -479,7 +676,7 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
 
         <div class="cta-hint" style="margin-top:14px">
           <span aria-hidden="true">📋</span>
-          <span>아래 버튼을 누르면 주문서가 복사돼요. 카카오톡 채널 대화창에 붙여넣고 디자인 사진을 함께 보내주세요.</span>
+          <span>아래 버튼을 누르면 주문서가 복사돼요. 카카오톡 채널 대화창에 붙여넣고 디자인 사진과 미리보기 이미지를 함께 보내주세요.</span>
         </div>
 
         <button type="button" class="btn btn-primary" id="copyBtn">주문서 복사하기</button>
@@ -493,7 +690,7 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
 
         <p class="btn-note">
           예상 금액은 시작 금액이에요. 사진과 디자인을 확인한 뒤 정확한 금액과 계좌를 안내드려요.<br>
-          입금 후 입금자명을 남겨주시면 예약이 완료돼요.
+          1:1 상담 후 주문서 전달완료 시 금액 및 결제 방법 안내드립니다. 입금 후 입금자명 확인 + 예약완료 카톡을 받으셔야 예약 완료입니다.
         </p>
       </div>
     </section>
@@ -510,7 +707,7 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
         <input type="search" class="input" id="faqSearch" placeholder="예: 불꽃, 보관, 급행, 초, 용돈" aria-label="질문 검색">
       </div>
       <div class="cat-chips" id="faqCats"></div>
-      <p class="faq-count" id="faqCount">전체 53개 질문</p>
+      <p class="faq-count" id="faqCount">전체 0개 질문</p>
       <div class="card faq-card" id="faqCard">
         <div id="faqList"></div>
       </div>
@@ -545,7 +742,7 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
               <span class="menu-name">불꽃 포토케이크</span>
               <span class="menu-price">65,000원부터</span>
             </div>
-            <p class="menu-desc">케이크 위 종이에 불을 붙이면 타면서 사진이 나타나요. 그을음이 남지 않는 번어웨이 방식이라 케이크를 그대로 드실 수 있어요. 테두리 색도 정하실 수 있어요.</p>
+            <p class="menu-desc">케이크 위 종이에 불을 붙이면 타면서 사진이 나타나요. 흰 바탕으로 제작하고, 그을음이 남지 않는 번어웨이 방식이라 케이크를 그대로 드실 수 있어요.</p>
             <button type="button" class="menu-pick" data-pick="flame">이 메뉴로 주문서 쓰기</button>
           </div>
         </div>
@@ -554,9 +751,9 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
           <div class="menu-body">
             <div class="menu-top">
               <span class="menu-name">포토케이크</span>
-              <span class="menu-price">1호 50,000원부터</span>
+              <span class="menu-price">1호 55,000원부터</span>
             </div>
-            <p class="menu-desc">보내주신 사진을 식용으로 인쇄해 판 위에 올려요. 사진이 판 밖으로 나가면 흰 바탕으로 나오고, 사진은 제작 전까지 바꿀 수 있어요.</p>
+            <p class="menu-desc">보내주신 사진을 식용으로 인쇄해 판 위에 올려요. 일반 포토케이크는 미니 사이즈도 고르실 수 있고, 사진은 제작 전까지 바꿀 수 있어요.</p>
             <button type="button" class="menu-pick" data-pick="photo">이 메뉴로 주문서 쓰기</button>
           </div>
         </div>
@@ -567,7 +764,7 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
               <span class="menu-name">레터링 케이크</span>
               <span class="menu-price">1호 50,000원부터</span>
             </div>
-            <p class="menu-desc">문구와 그림으로 만드는 기본 케이크예요. 한 줄 17자(하트 포함)까지 예쁘게 들어가고, 캐릭터와 테두리 꾸밈을 더할 수 있어요.</p>
+            <p class="menu-desc">문구와 그림으로 만드는 기본 케이크예요. 1호는 한 줄 17자(하트 포함), 2호는 19자, 3호는 21자까지 들어가고 캐릭터와 테두리 꾸밈을 더할 수 있어요.</p>
             <button type="button" class="menu-pick" data-pick="letter">이 메뉴로 주문서 쓰기</button>
           </div>
         </div>
@@ -578,8 +775,19 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
               <span class="menu-name">얼음소주 케이크</span>
               <span class="menu-price">85,000원부터</span>
             </div>
-            <p class="menu-desc">얼음과 소주를 담은 케이크예요. 환갑과 칠순, 기념일에 많이 찾으시고, 얼음이 흐려지지 않게 픽업 시간에 맞춰 제작해요.</p>
+            <p class="menu-desc">무설탕 캔디 얼음과 소주를 담은 케이크예요. 환갑과 칠순, 기념일에 많이 찾으시고, 얼음이 흐려지지 않게 픽업 시간에 맞춰 제작해요.</p>
             <button type="button" class="menu-pick" data-pick="ice">이 메뉴로 주문서 쓰기</button>
+          </div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-body">
+            <div class="menu-top">
+              <span class="menu-name">3호와 2단 케이크</span>
+              <span class="menu-price">3호 90,000원부터</span>
+            </div>
+            <p class="menu-desc">3호는 21cm이고 90,000원부터예요. 2단 케이크는 2호 이상 사이즈에서 상담으로 진행하고, 디자인과 장식에 따라 금액이 달라져요.</p>
+            <button type="button" class="menu-pick" data-pick="letter" data-size="s3">3호로 주문서 쓰기</button>
           </div>
         </div>
 
@@ -589,7 +797,7 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
               <span class="menu-name">미니 케이크</span>
               <span class="menu-price">상담에서 안내</span>
             </div>
-            <p class="menu-desc">미니는 제작하고 있지만 들어가는 디자인이 적어요. 사진을 보내주시면 가능한 디자인인지 먼저 확인해서 금액과 함께 안내드려요.</p>
+            <p class="menu-desc">미니(12cm)는 제작하고 있지만 들어가는 디자인이 적어요. 일반 포토케이크는 미니도 고르실 수 있고, 사진을 보내주시면 가능 여부와 금액을 함께 안내드려요.</p>
             <button type="button" class="menu-pick" data-pick="photo" data-size="mini">미니로 주문서 쓰기</button>
           </div>
         </div>
@@ -598,9 +806,9 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
           <div class="menu-body">
             <div class="menu-top">
               <span class="menu-name">겨울 시즌 생딸기 변경</span>
-              <span class="menu-price">변경 가능</span>
+              <span class="menu-price">모든 사이즈 +10,000원</span>
             </div>
-            <p class="menu-desc">겨울 시즌에는 모든 케이크를 생딸기로 바꿀 수 있어요. 불꽃 포토케이크에도 딸기를 올릴 수 있고, 변경 금액은 상담에서 함께 안내드려요.</p>
+            <p class="menu-desc">겨울 시즌에는 모든 케이크를 생딸기로 바꿀 수 있어요. 미니든 3호든 10,000원으로 같아서 큰 사이즈가 더 알찬 구성이에요.</p>
             <button type="button" class="menu-pick" data-pick="photo" data-straw="1">생딸기로 주문서 쓰기</button>
           </div>
         </div>
@@ -640,9 +848,11 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
             <tr><td>미니 <small>12cm, 들어가는 디자인이 적어 상담 필요</small></td><td class="price">상담에서 안내</td></tr>
             <tr><td>1호 <small>16cm, 가장 많이 찾는 사이즈</small></td><td class="price">50,000원부터</td></tr>
             <tr><td>2호 <small>19cm</small></td><td class="price">75,000원부터</td></tr>
+            <tr><td>3호 <small>21cm</small></td><td class="price">90,000원부터</td></tr>
+            <tr><td>2단 <small>2호 이상에서 상담으로 진행</small></td><td class="price">상담에서 안내</td></tr>
           </tbody>
         </table>
-        <p class="hint">표시된 금액은 시작 금액이에요. 디자인과 추가 옵션에 따라 금액이 달라지고, 정확한 금액은 상담에서 확정돼요.</p>
+        <p class="hint">표시된 금액은 시작 금액이에요. 포토케이크는 1호 55,000원부터, 불꽃 포토케이크는 65,000원부터, 얼음소주 케이크는 85,000원부터예요. 디자인과 추가 옵션에 따라 금액이 달라지고 정확한 금액은 상담에서 확정돼요.</p>
       </div>
 
       <div class="card">
@@ -651,9 +861,21 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
         </div>
         <ul class="info-list">
           <li><span class="k">기본 예약</span><span class="v">픽업일 <b>최소 이틀 전</b>까지 주문서를 주셔야 해요. 예를 들어 금요일 픽업이면 수요일까지예요.</span></li>
-          <li><span class="k">전날 주문</span><span class="v"><b>포토케이크 종류만</b> 가능하고 <b>10,000원</b>이 추가돼요.</span></li>
-          <li><span class="k">당일 주문</span><span class="v"><b>포토케이크 종류만</b> 가능하고 <b>30,000원</b>이 추가돼요. 매장에 없는 시간이 많고 출퇴근 시간과 겹쳐서 원칙적으로는 어렵고, 가능 여부를 확인한 경우에만 진행해요.</span></li>
+          <li><span class="k">급행 주문</span><span class="v"><b>전날(10,000원 추가) 및 당일(30,000원 추가) 급행 주문은 포토케이크 종류만 가능하며, 그 외 케이크는 최소 이틀 전 예약만 가능합니다.</b> 당일 주문은 최소 4시간이 필요하고, 기존 고객님 케이크를 먼저 만들어야 해서 디자인 사진을 보여주셔야 가능 여부를 확인할 수 있어요.</span></li>
           <li><span class="k">주말</span><span class="v">주말 픽업은 보통 1~2주 전에 마감돼요. 성수기에는 주문 접수 자체가 일찍 마감돼요.</span></li>
+          <li><span class="k">문구 규칙</span><span class="v">미니와 1호는 한 줄 <b>17자</b>, 2호는 <b>19자</b>, 3호는 <b>21자</b>까지예요(하트 포함). 단순 하트 기호만 글자로 셀 수 있고 그 밖의 그림은 넣을 수 없으며, 바닥판도 레터링(글씨)과 하트만 가능하고 바닥판 그림은 불가합니다.</span></li>
+          <li><span class="k">생딸기</span><span class="v">겨울 시즌에는 모든 케이크를 생딸기로 바꿀 수 있고, <b>모든 사이즈 동일하게 10,000원</b>이 추가돼요.</span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3 class="card-title">초 구매 안내</h3>
+        </div>
+        <ul class="info-list">
+          <li><span class="k">구매 방법</span><span class="v">무인매장이라 <b>현장 구매가 어려워요</b>. 초 목록 링크에서 고르신 뒤 번호를 알려주시고 결제해 주시면 함께 챙겨드려요.</span></li>
+          <li><span class="k">마감</span><span class="v"><b>당일 구매는 불가</b>하고, 최소 하루 전까지 연락해 주셔야 해요.</span></li>
+          <li><span class="k">목록</span><span class="v"><a href="https://m.blog.naver.com/jjupjjupcake/223084634593" target="_blank" rel="noopener">초 목록 보기 (네이버 블로그)</a></span></li>
         </ul>
       </div>
 
@@ -663,7 +885,7 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
         </div>
         <ul class="info-list">
           <li><span class="k">상담</span><span class="v">매일 <b>오전 10시 ~ 밤 8시</b>, 카카오톡 채널로만 상담해요. 전화와 문자, DM으로는 상담이 어려워요.</span></li>
-          <li><span class="k">픽업</span><span class="v"><b>24시간 비대면 무인 픽업</b>이에요. 픽업존 비밀번호는 카카오톡 채널로 개별 안내드려요. 채널을 나가신 경우 남겨주신 번호로 문자를 보내드려요.</span></li>
+          <li><span class="k">픽업</span><span class="v"><b>24시간 비대면 무인 픽업</b>이에요. 픽업존 비밀번호는 카카오톡 채널로 개별 안내드려요. 예약 시간보다 일찍 오시면 냉장고에 케이크가 없을 수 있고, 늦게 오셔도 따로 연락 없이 편하게 찾아가시면 돼요.</span></li>
           <li><span class="k">위치</span><span class="v"><b>대구 달서구 두류동 밤골길 8, 1층</b>이에요. 반고개역과 내당역에서 도보 5분이고 매장 앞에 주차할 수 있어요.</span></li>
           <li><span class="k">배달</span><span class="v">배달은 하지 않아요. 필요하시면 착불 퀵을 직접 불러 주시면 되고, 매장은 케이크를 전달만 해요.</span></li>
           <li><span class="k">재료</span><span class="v">필링은 <b>100% 동물성 우유 생크림</b>만 사용하고, 겉크림은 서울우유 버터로 만든 이탈리안 머랭 버터크림이에요. 방부제와 인공첨가물 없이 만들어요.</span></li>
@@ -719,12 +941,12 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
 
   /* ---------------- 기본 데이터 ---------------- */
   var KINDS = {
-    photo:  {label:'포토케이크', cake:true, floor:0,
-             note:'보내주신 사진을 식용으로 인쇄해 판 위에 올려요. 1호는 50,000원부터예요.'},
+    photo:  {label:'포토케이크', cake:true, floor:0, base1:55000,
+             note:'보내주신 사진을 식용으로 인쇄해 판 위에 올려요. 1호 55,000원부터이고 미니 사이즈도 고르실 수 있어요.'},
     flame:  {label:'불꽃 포토케이크', cake:true, floor:65000,
-             note:'불에 태우면 사진이 나타나는 케이크예요. 그을음이 남지 않아요. 65,000원부터예요.'},
+             note:'불에 태우면 사진이 나타나는 케이크예요. 흰 바탕으로 제작하고 그을음이 남지 않는 방식이에요. 65,000원부터예요.'},
     ice:    {label:'얼음소주 케이크', cake:true, floor:85000,
-             note:'얼음과 소주를 담은 케이크예요. 85,000원부터예요.'},
+             note:'무설탕 캔디 얼음과 소주를 담은 케이크예요. 85,000원부터예요.'},
     letter: {label:'레터링 케이크', cake:true, floor:0,
              note:'문구와 그림으로 만드는 기본 케이크예요. 1호는 50,000원부터예요.'},
     cls:    {label:'와인잔 케이크 클래스', cake:false, perPerson:35000,
@@ -734,14 +956,49 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
   };
 
   var SIZES = {
-    mini: {label:'미니', cm:'12cm', base:null},
-    s1:   {label:'1호', cm:'16cm', base:50000},
-    s2:   {label:'2호', cm:'19cm', base:75000}
+    mini:  {label:'미니', cm:'12cm', base:null,  limit:17},
+    s1:    {label:'1호',  cm:'16cm', base:50000, limit:17},
+    s2:    {label:'2호',  cm:'19cm', base:75000, limit:19},
+    s3:    {label:'3호',  cm:'21cm', base:90000, limit:21},
+    tier2: {label:'2단',  cm:'상담',  base:null,  limit:21, quote:true}
   };
+
+  var COLORS = {
+    white: {name:'화이트', top:'#FFFCF7', side:'#F0E4D9', edge:'#DFCFC0'},
+    pink:  {name:'연핑크', top:'#FBD3DE', side:'#EFB9C9', edge:'#DFA0B4'},
+    cream: {name:'크림옐로우', top:'#FFEFC4', side:'#F6DD9F', edge:'#E4C783'},
+    sky:   {name:'하늘', top:'#D6E9FA', side:'#BCD7EF', edge:'#9FC1E0'},
+    lilac: {name:'연보라', top:'#E6DBF7', side:'#D1C1ED', edge:'#B9A6DC'},
+    red:   {name:'레드', top:'#C62828', side:'#A61D1D', edge:'#8A1717'}
+  };
+
+  var SIZE_DIMS = {
+    mini:  {rx:0.190, h:0.190},
+    s1:    {rx:0.235, h:0.230},
+    s2:    {rx:0.260, h:0.250},
+    s3:    {rx:0.285, h:0.270},
+    tier2: {rx:0.250, h:0.195, rxTop:0.170, hTop:0.165}
+  };
+
+  var REC = [
+    {k:'birth', n:'생일', items:['생일 축하해 ♥','태어나줘서 고마워','오늘의 주인공 ♥','행복한 하루 보내','우리 사랑하는 날','생일 진심으로 축하해']},
+    {k:'love', n:'연인, 기념일', items:['사랑해 오늘도 ♥','우리 만난 지 오늘까지','함께라서 행복해','100일 축하해 ♥','너의 모든 날을 응원해','첫날처럼 사랑할게']},
+    {k:'parents', n:'부모님', items:['엄마 아빠 사랑해요','건강하게 오래오래','태어나주셔서 감사해요','늘 고맙고 사랑해요 ♥','환갑 진심으로 축하드려요','제일 멋진 우리 아빠']},
+    {k:'friend', n:'친구', items:['너랑이라서 좋았어','고마운 친구야 ♥','앞으로도 잘 부탁해','우정 영원히 ♥','네가 최고야 오늘도','웃는 얼굴이 제일 예뻐']},
+    {k:'cheer', n:'응원, 축하', items:['합격을 진심으로 축하해','새 출발을 응원해 ♥','수고했어 정말 고마워','승진 축하해 ♥','꿈을 향해 화이팅','졸업 축하해 ♥']}
+  ];
+
+  var CANDLE_LINK = 'https://m.blog.naver.com/jjupjjupcake/223084634593';
+  var NOTICE_RUSH = '전날(10,000원 추가) 및 당일(30,000원 추가) 급행 주문은 포토케이크 종류만 가능하며, 그 외 케이크는 최소 이틀 전 예약만 가능합니다.';
+  var NOTICE_BOOK = '1:1 상담 후 주문서 전달완료 시 금액 및 결제 방법 안내드립니다. 입금 후 입금자명 확인 + 예약완료 카톡을 받으셔야 예약 완료입니다.';
 
   var state = {
     date:'', time:'', kind:'photo', size:'s1', straw:false,
-    msg:'', extra:'', people:1, name:'', phone:''
+    sheet:'바닐라', fill:'기본 생크림',
+    msg:'', extra:'', people:1, name:'', phone:'',
+    candle:'none', candleNo:'',
+    color:'white', deco:{border:true, ribbon:false, straw:false, flame:false},
+    recTab:'birth'
   };
 
   /* ---------------- 도우미 ---------------- */
@@ -761,12 +1018,20 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
     return (d.getMonth()+1) + '월 ' + d.getDate() + '일 (' + WEEK[d.getDay()] + ')';
   }
   function won(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  /* 하트와 그림까지 한 글자로 세기 (서로게이트 문자 묶기) */
+  function toChars(s){ return s.match(/[\uD800-\uDBFF][\uDC00-\uDFFF]|[\s\S]/g) || []; }
+  function charLen(s){ return toChars(s).length; }
+  function truncate(s, n){ return toChars(s).slice(0, n).join(''); }
+  function currentLimit(){
+    var size = SIZES[state.size] || SIZES.s1;
+    return size.limit;
+  }
 
   /* ---------------- 계산 ---------------- */
   function calc(){
     var k = KINDS[state.kind];
     var r = {lines:[], amount:null, blocked:false, blockMsg:'', quote:false, mini:false,
-             rush:0, dayOff:null, kind:k, perPerson:0};
+             quoteSize:false, rush:0, dayOff:null, kind:k, perPerson:0, strawAdd:0};
     if (state.date) { r.dayOff = dayDiff(state.date); }
     if (r.dayOff === 0) { r.rush = 30000; }
     else if (r.dayOff === 1) { r.rush = 10000; }
@@ -793,39 +1058,57 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
     }
 
     /* 완성 케이크 */
+    var size = SIZES[state.size] || SIZES.s1;
+
     if (r.dayOff !== null && r.dayOff < 2 && state.kind !== 'photo' && state.kind !== 'flame') {
       r.blocked = true;
-      r.blockMsg = (r.dayOff === 0)
-        ? '당일 픽업은 포토케이크 종류만 가능해요. 레터링과 얼음소주 케이크는 이틀 전까지 예약해 주세요.'
-        : '전날 픽업은 포토케이크 종류만 가능해요. 레터링과 얼음소주 케이크는 이틀 전까지 예약해 주세요.';
+      r.blockMsg = NOTICE_RUSH + ' 그래서 이 날짜에는 포토케이크 종류로만 주문서를 받을 수 있어요.';
     }
 
+    if (state.straw) { r.strawAdd = 10000; }
+
+    /* 2단 */
+    if (size.quote) {
+      r.quoteSize = true;
+      r.lines.push({l:'2단 케이크', v:'2호 이상에서 상담으로 진행'});
+      if (r.strawAdd) { r.lines.push({l:'생딸기 변경', v:'+ ' + won(r.strawAdd) + '원 (모든 사이즈 동일)'}); }
+      if (r.rush) { r.lines.push({l: r.rush === 30000 ? '당일 주문 추가' : '전날 주문 추가', v:'+ ' + won(r.rush) + '원'}); }
+      return r;
+    }
+
+    /* 미니 */
     if (state.size === 'mini') {
       r.mini = true;
-      r.lines.push({l:'미니 사이즈', v:'가능한 디자인 확인 후 금액 안내'});
+      r.lines.push({l:'미니 12cm', v:'가능한 디자인 확인 후 금액 안내'});
+      if (r.strawAdd) {
+        r.lines.push({l:'생딸기 변경', v:'+ ' + won(r.strawAdd) + '원 (모든 사이즈 동일)'});
+      }
       if (r.rush) {
-        r.lines.push({l: r.rush === 30000 ? '당일 주문 추가' : '전날 주문 추가', v: '+ ' + won(r.rush) + '원'});
+        r.lines.push({l: r.rush === 30000 ? '당일 주문 추가' : '전날 주문 추가', v:'+ ' + won(r.rush) + '원'});
       }
       return r;
     }
 
-    var size = SIZES[state.size] || SIZES.s1;
+    /* 금액 있는 사이즈 */
     var base = size.base;
+    var baseLabel = size.label + ' 기본';
+    if (state.kind === 'photo' && state.size === 's1') { base = k.base1; baseLabel = '1호 포토 기본'; }
     var amount = base;
-    r.lines.push({l: size.label + ' 기본', v: won(base) + '원부터'});
+    r.lines.push({l: baseLabel, v: won(base) + '원부터'});
     if (k.floor && k.floor > base) {
       amount = k.floor;
       r.lines.push({l: k.label + ' 기본', v: won(k.floor) + '원부터'});
     }
-    if (state.size === 's2' && state.kind === 'flame') {
-      r.lines.push({l:'2호 불꽃', v:'정확한 금액은 상담에서 확인'});
+    if ((state.kind === 'flame' || state.kind === 'ice' || state.kind === 'photo') && state.size !== 's1') {
+      r.lines.push({l:'2호, 3호 ' + (state.kind === 'photo' ? '포토 인쇄' : '제작'), v:'정확한 금액은 상담에서 확인'});
     }
     if (r.rush) {
       amount += r.rush;
-      r.lines.push({l: r.rush === 30000 ? '당일 주문 추가' : '전날 주문 추가', v: '+ ' + won(r.rush) + '원'});
+      r.lines.push({l: r.rush === 30000 ? '당일 주문 추가' : '전날 주문 추가', v:'+ ' + won(r.rush) + '원'});
     }
-    if (state.straw) {
-      r.lines.push({l:'생딸기 변경', v:'상담에서 함께 안내'});
+    if (r.strawAdd) {
+      amount += r.strawAdd;
+      r.lines.push({l:'생딸기 변경', v:'+ ' + won(r.strawAdd) + '원 (모든 사이즈 동일)'});
     }
     r.amount = r.blocked ? null : amount;
     return r;
@@ -848,18 +1131,24 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
   function render(){
     var c = calc();
     var k = c.kind;
+    var size = SIZES[state.size] || SIZES.s1;
+    var isCake = !!k.cake;
 
     /* 조건부 영역 */
-    $('sizeField').hidden = !k.cake;
-    $('strawField').hidden = !k.cake;
-    $('msgField').hidden = !k.cake;
+    $('sizeField').hidden = !isCake;
+    $('strawField').hidden = !isCake;
+    $('msgField').hidden = !isCake;
+    $('recField').hidden = !isCake;
+    $('tasteField').hidden = !isCake;
+    $('candleCard').hidden = !isCake;
+    $('previewCard').hidden = !isCake;
     $('peopleField').hidden = !(k.perPerson || k.quote);
-    $('nameNum').textContent = (k.perPerson || k.quote) ? '9' : '8';
+    $('nameNum').textContent = (k.perPerson || k.quote) ? '10' : '9';
 
     $('kindNote').textContent = k.note;
 
     if (k.perPerson) {
-      $('peopleHint').textContent = '와인잔 클래스는 1인 35,000원이고, 한 타임에 최대 6명까지 함께할 수 있어요. 초등학교 입학 전 아이는 보호자 1명이 함께해 주세요.';
+      $('peopleHint').textContent = '와인잔 클래스는 1인 35,000원이고, 한 타임에 최대 8명까지 함께할 수 있어요. 초등학교 입학 전 아이는 보호자 1명이 함께해 주세요.';
     } else if (k.quote) {
       $('peopleHint').textContent = '인원과 연령, 희망 날짜를 적어주시면 출강 수업 내용과 견적을 안내드려요.';
     }
@@ -874,10 +1163,10 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
         dh.innerHTML = '지난 날짜예요. 오늘 이후로 다시 골라 주세요.';
         dcls = 'hint warn';
       } else if (off === 0) {
-        dh.innerHTML = '<b>' + korDate(state.date) + '</b> 오늘 픽업이에요. 포토케이크 종류만 가능하고 30,000원이 추가돼요. 매장에 없는 시간이 많아 원칙적으로 어려워요.';
+        dh.innerHTML = '<b>' + korDate(state.date) + '</b> 오늘 픽업이에요. ' + NOTICE_RUSH + ' 당일은 최소 4시간이 필요하고, 기존 고객님 케이크를 먼저 만들어야 해서 디자인 사진을 보여주셔야 가능 여부를 확인할 수 있어요.';
         dcls = 'hint warn';
       } else if (off === 1) {
-        dh.innerHTML = '<b>' + korDate(state.date) + '</b> 전날 픽업이에요. 포토케이크 종류만 가능하고 10,000원이 추가돼요.';
+        dh.innerHTML = '<b>' + korDate(state.date) + '</b> 전날 픽업이에요. ' + NOTICE_RUSH;
         dcls = 'hint warn';
       } else if (off === 2) {
         dh.innerHTML = '<b>' + korDate(state.date) + '</b> 최소 이틀 전 조건에 맞아요.';
@@ -893,10 +1182,19 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
     var sh = $('sizeHint');
     if (state.size === 'mini') {
       sh.className = 'hint warn';
-      sh.innerHTML = '미니는 제작하고 있지만 들어가는 디자인이 적어요. 사진을 보내주시면 가능 여부를 먼저 확인해서 금액을 안내드려요.';
+      sh.innerHTML = '미니는 제작하고 있지만 들어가는 디자인이 적어요. 일반 포토케이크는 미니도 고르실 수 있고, 사진을 보내주시면 가능 여부를 먼저 확인해서 금액을 안내드려요.';
+    } else if (state.size === 'tier2') {
+      sh.className = 'hint';
+      sh.innerHTML = '2단 케이크는 2호 이상 사이즈에서 상담으로 진행해요. 디자인과 장식에 따라 금액이 달라지고, 이동할 때 무너질 수 있어 보냉백을 준비해 주세요.';
+    } else if (state.size === 's3') {
+      sh.className = 'hint';
+      sh.innerHTML = '3호는 21cm로 90,000원부터예요. 문구는 한 줄 21자(하트 포함)까지 들어가요.';
+    } else if (state.size === 's2') {
+      sh.className = 'hint';
+      sh.innerHTML = '2호는 19cm예요. 문구는 한 줄 19자(하트 포함)까지 들어가요.';
     } else {
       sh.className = 'hint';
-      sh.innerHTML = '1호는 16cm, 2호는 19cm예요. 몇 분이 드실지 알려주시면 사이즈를 추천해 드려요.';
+      sh.innerHTML = '1호는 16cm예요. 문구는 한 줄 17자(하트 포함)까지 들어가고, 더 길게 쓰시려면 2호로 올리거나 1호에 2호판을 씌워 19자까지 두 줄로 제작할 수 있어요(추가금 상담). 2호는 19cm, 3호는 21cm예요.';
     }
 
     /* 금액 */
@@ -907,9 +1205,12 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
     } else if (c.quote) {
       text = '상담 후 안내';
       note = '출강은 인원과 연령, 일정에 따라 견적이 달라져서 상담에서 안내드려요.';
+    } else if (c.quoteSize) {
+      text = '상담에서 안내';
+      note = '2단 케이크는 디자인과 장식에 따라 금액이 달라져서 상담에서 안내드려요. 생딸기 변경은 모든 사이즈 동일하게 10,000원이 추가돼요.';
     } else if (c.mini) {
       text = '상담에서 안내';
-      note = '미니는 들어가는 디자인이 적어서, 사진을 확인한 뒤 가능 여부와 금액을 함께 안내드려요. 1호는 50,000원부터예요.';
+      note = '미니는 들어가는 디자인이 적어서, 사진을 확인한 뒤 가능 여부와 금액을 함께 안내드려요. 1호는 50,000원부터, 1호 포토케이크는 55,000원부터예요.';
     } else if (c.perPerson) {
       text = won(c.amount);
       unit = '원';
@@ -929,7 +1230,7 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
     ul.innerHTML = '';
     var lines = c.blocked ? [] : c.lines.slice();
     if (c.blocked) {
-      lines.push({l:'전날, 당일 주문', v:'포토케이크 종류만 가능'});
+      lines.push({l:'급행 주문', v:'포토케이크 종류만 가능'});
       lines.push({l:'가능한 가장 빠른 날짜', v:korDate(addDaysISO(2)) + '부터'});
     }
     for (var i = 0; i < lines.length; i++) {
@@ -945,55 +1246,89 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
     /* 상단 미리보기 */
     var mini = $('miniAmount');
     if (c.blocked) { mini.textContent = '날짜를 다시 골라 주세요'; }
-    else if (c.quote || c.mini) { mini.textContent = '상담에서 안내'; }
+    else if (c.quote || c.mini || c.quoteSize) { mini.textContent = '상담에서 안내'; }
     else { mini.textContent = won(c.amount) + (c.perPerson ? '원' : '원부터'); }
 
     /* 복사 버튼 문구 */
     $('copyBtn').textContent = c.blocked ? '날짜를 다시 골라 주세요' : '주문서 복사하기';
 
     /* 문구 글자수 */
-    var n = state.msg.length;
-    $('msgHint').className = n > 17 ? 'hint warn' : 'hint';
-    $('msgHint').innerHTML = '<b>' + n + ' / 17자</b> ' + (n > 17
-      ? '17자를 넘었어요. 판을 한 단계 키우면 19자나 두 줄로 제작할 수 있어요(추가금).'
-      : '한 줄 17자(하트 포함)까지 예쁘게 들어가요. 넘으면 판을 한 단계 키워 19자나 두 줄로 제작해요.');
+    var lim = currentLimit();
+    var n = charLen(state.msg);
+    if (n > lim) {
+      state.msg = truncate(state.msg, lim);
+      n = lim;
+      if ($('msgInput').value !== state.msg) { $('msgInput').value = state.msg; }
+    }
+    var over = n > lim;
+    $('msgHint').className = over ? 'hint warn' : 'hint';
+    var limitNote;
+    if (state.size === 's2') {
+      limitNote = '한 줄 19자(하트 포함)까지 예쁘게 들어가요.';
+    } else if (state.size === 's3') {
+      limitNote = '한 줄 21자(하트 포함)까지 예쁘게 들어가요.';
+    } else if (state.size === 'tier2') {
+      limitNote = '2단은 윗판 기준 21자(하트 포함)까지이고, 정확한 배치는 상담에서 확인해요.';
+    } else {
+      limitNote = '한 줄 17자(하트 포함)까지 예쁘게 들어가요. 더 길면 2호로 올리거나 1호에 2호판을 씌워 19자까지, 두 줄로 제작할 수 있어요(추가금 상담).';
+    }
+    $('msgHint').innerHTML = '<b>' + n + ' / ' + lim + '자</b> ' + limitNote;
 
     /* 스위치 상태 */
     $('strawRow').setAttribute('aria-checked', state.straw ? 'true' : 'false');
     $('strawSwitch').setAttribute('aria-checked', state.straw ? 'true' : 'false');
+
+    /* 캔버스 */
+    drawCake();
+    updateCanvasCaption();
   }
 
   /* ---------------- 주문서 문구 ---------------- */
   function orderText(){
     var k = KINDS[state.kind];
     var c = calc();
+    var size = SIZES[state.size] || SIZES.s1;
     var out = [];
     out.push('쩝쩝박사케이크 주문서');
+    out.push('주문서 작성 → 상담 → 입금 후 연락 → 예약완료');
     out.push('');
-    out.push('성함 / 연락처: ' + (state.name || '미정') + ' / ' + (state.phone || '미정'));
-    out.push('픽업 날짜: ' + (state.date ? korDate(state.date) : '미정'));
-    out.push('픽업 시간: ' + (state.time ? state.time : '미정'));
-    out.push('케이크 종류: ' + k.label);
+    out.push('✔ 주문서');
+    out.push('1. 픽업 메모용 성함 / 연락처: ' + (state.name || '미정') + ' / ' + (state.phone || '미정'));
+    out.push('2. 픽업 날짜 / 시간 (24시간 무인 픽업 가능): ' +
+             (state.date ? korDate(state.date) : '미정') + ' ' + (state.time ? state.time : ''));
     if (k.cake) {
-      var size = SIZES[state.size] || SIZES.s1;
-      out.push('사이즈: ' + size.label + ' (' + size.cm + ')');
-      out.push('생딸기 변경: ' + (state.straw ? '변경 희망' : '변경 없음'));
-      out.push('케이크 문구: ' + (state.msg ? state.msg : '미정'));
+      out.push('3. 케이크 종류 / 사이즈 / 맛: ' + k.label + ' / ' + size.label + ' (' + size.cm + ') / ' +
+               state.sheet + ' 시트, ' + state.fill + ' 필링');
+      out.push('4. 디자인과 문구: ' + (state.msg ? '"' + state.msg + '"' : '미정') +
+               ' (' + charLen(state.msg) + '자, 하트 포함 ' + currentLimit() + '자 이내)');
+      out.push('   - 바닥판: 위 문구 그대로 레터링 (바닥판은 글씨와 하트만 가능, 그림 불가)');
+      out.push('   - 추가 요청사항: ' + (state.extra ? state.extra : '없음'));
+      out.push('   - 디자인 사진과 미리보기 이미지는 이 대화에 함께 보내드릴게요.');
+      if (state.candle === 'use') {
+        out.push('5. 초구매: ' + (state.candleNo ? state.candleNo : '번호는 따로 알려드릴게요') +
+                 ' (블로그에서 고른 초 번호, 함께 결제)');
+        out.push('   - 무인매장이라 현장 구매 불가, 당일 구매 불가(최소 하루 전 연락)');
+      } else {
+        out.push('5. 초구매: 구매 안 함');
+      }
+      out.push('6. 생딸기 변경: ' + (state.straw ? '변경 희망 (+10,000원)' : '변경 없음'));
+    } else {
+      out.push('3. 신청 내용: ' + k.label + ' / ' + (Number(state.people) || 1) + '명');
+      out.push('4. 희망 날짜 / 시간: ' + (state.date ? korDate(state.date) : '미정') + ' ' + (state.time ? state.time : ''));
+      out.push('5. 추가 요청사항: ' + (state.extra ? state.extra : '없음'));
     }
-    if (k.perPerson || k.quote) {
-      out.push('인원: ' + (Number(state.people) || 1) + '명');
-    }
-    out.push('추가 요청사항: ' + (state.extra ? state.extra : '없음'));
+    out.push('');
+    out.push('---');
+    out.push('예약 안내');
+    out.push(NOTICE_BOOK);
     out.push('');
     if (c.blocked) {
       out.push('예상 금액: 날짜 조정 후 안내');
-    } else if (c.quote || c.mini) {
+    } else if (c.quote || c.mini || c.quoteSize) {
       out.push('예상 금액: 상담에서 안내');
     } else {
       out.push('예상 금액: ' + won(c.amount) + '원부터');
     }
-    out.push('');
-    out.push('디자인 사진은 이 대화에 함께 보내드릴게요.');
     return out.join('\n');
   }
 
@@ -1004,7 +1339,7 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
     t.textContent = msg;
     t.className = 'show';
     if (toastTimer) { clearTimeout(toastTimer); }
-    toastTimer = setTimeout(function(){ t.className = ''; }, 2600);
+    toastTimer = setTimeout(function(){ t.className = ''; }, 2800);
   }
 
   function legacyCopy(text){
@@ -1067,6 +1402,413 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
     }
   }
 
+  /* ---------------- 문구 추천 ---------------- */
+  function renderRec(){
+    var tabs = $('recTabs');
+    tabs.innerHTML = '';
+    for (var i = 0; i < REC.length; i++) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip';
+      b.textContent = REC[i].n;
+      b.setAttribute('data-rec', REC[i].k);
+      b.setAttribute('aria-pressed', REC[i].k === state.recTab ? 'true' : 'false');
+      tabs.appendChild(b);
+    }
+    var list = $('recList');
+    list.innerHTML = '';
+    for (var j = 0; j < REC.length; j++) {
+      if (REC[j].k !== state.recTab) { continue; }
+      var items = REC[j].items;
+      for (var m = 0; m < items.length; m++) {
+        var t = document.createElement('button');
+        t.type = 'button';
+        t.className = 'rec-btn';
+        t.setAttribute('data-phrase', items[m]);
+        t.innerHTML = '';
+        t.appendChild(document.createTextNode(items[m]));
+        var cnt = document.createElement('span');
+        cnt.className = 'rc';
+        cnt.textContent = charLen(items[m]) + '자';
+        t.appendChild(cnt);
+        list.appendChild(t);
+      }
+    }
+  }
+
+  /* ---------------- 캔버스 미리보기 ---------------- */
+  function ellipsePath(ctx, x, y, rx, ry){
+    if (ctx.ellipse) {
+      ctx.beginPath();
+      ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+      return;
+    }
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(rx, ry);
+    ctx.beginPath();
+    ctx.arc(0, 0, 1, 0, Math.PI * 2);
+    ctx.restore();
+  }
+  function arcPath(ctx, x, y, rx, ry, a0, a1, ccw){
+    if (ctx.ellipse) { ctx.ellipse(x, y, rx, ry, 0, a0, a1, ccw); return; }
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(rx, ry);
+    ctx.arc(0, 0, 1, a0, a1, ccw);
+    ctx.restore();
+  }
+
+  function fitText(ctx, text, maxWidth, startSize, weight, family){
+    var size = startSize;
+    while (size > 8) {
+      ctx.font = (weight || '700') + ' ' + size + 'px ' + (family || 'FONT');
+      if (ctx.measureText(text).width <= maxWidth) { return size; }
+      size -= 1;
+    }
+    return 8;
+  }
+
+  var FONT = '"Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+  var FONT_SERIF = '"Noto Serif CJK KR","Apple SD Gothic Neo",serif';
+
+  function drawCake(){
+    var cv = $('cakeCanvas');
+    if (!cv || !cv.getContext) { return; }
+    var ctx = cv.getContext('2d');
+    var W = cv.width, H = cv.height;
+    var c = COLORS[state.color] || COLORS.white;
+    var dims = SIZE_DIMS[state.size] || SIZE_DIMS.s1;
+    var rx = dims.rx * W, h = dims.h * W;
+    var cx = W / 2;
+    var plateY = H * 0.755;
+    var bottomY = plateY - rx * 0.075;
+    var topY = bottomY - h;
+    var ry = rx * 0.30;
+    var dark = state.color === 'red';
+
+    ctx.clearRect(0, 0, W, H);
+
+    /* 배경 */
+    var bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#FFF9FB');
+    bg.addColorStop(0.6, '#FDF1F5');
+    bg.addColorStop(1, '#FBE7EF');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    /* 배경 원 */
+    ctx.save();
+    ctx.globalAlpha = 0.5;
+    ctx.fillStyle = '#FFFFFF';
+    ctx.beginPath();
+    ctx.arc(W * 0.84, H * 0.15, W * 0.135, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    /* 바닥판 그림자와 판 */
+    ctx.save();
+    ctx.globalAlpha = 0.16;
+    ctx.fillStyle = '#8C5B63';
+    ellipsePath(ctx, cx, plateY + rx * 0.16, rx * 1.45, rx * 0.30);
+    ctx.fill();
+    ctx.restore();
+
+    ctx.save();
+    ctx.fillStyle = '#F7E9DA';
+    ctx.strokeStyle = '#E8D3BC';
+    ctx.lineWidth = 3;
+    ellipsePath(ctx, cx, plateY, rx * 1.34, rx * 0.27);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#FFFBF4';
+    ellipsePath(ctx, cx, plateY - 2, rx * 1.28, rx * 0.245);
+    ctx.fill();
+    ctx.restore();
+
+    /* 케이크 */
+    if (state.size === 'tier2') {
+      var bRx = dims.rx * W, bH = dims.h * W;
+      var tRx = dims.rxTop * W, tH = dims.hTop * W;
+      var tBottom = bottomY - bH;
+      drawCylinder(ctx, cx, tBottom - tH, tRx, tH, c, dark);
+      drawCylinder(ctx, cx, bottomY - bH, bRx, bH, c, dark);
+    } else {
+      drawCylinder(ctx, cx, topY, rx, h, c, dark);
+    }
+
+    /* 연출 */
+    var topCx = cx, topCy = (state.size === 'tier2') ? (bottomY - dims.h * W - dims.hTop * W) : topY;
+    var topRx = (state.size === 'tier2') ? dims.rxTop * W : rx;
+    var topRy = topRx * 0.30;
+
+    if (state.deco.straw) { drawStrawberries(ctx, topCx, topCy, topRx, topRy); }
+    if (state.deco.border) { drawBorder(ctx, topCx, topCy, topRx, topRy, dark); }
+    if (state.deco.ribbon) {
+      var sideBottom = (state.size === 'tier2') ? (bottomY - dims.h * W) : bottomY;
+      var sideH = (state.size === 'tier2') ? dims.h * W : h;
+      drawRibbon(ctx, cx, sideBottom - sideH * 0.42, rx * (state.size === 'tier2' ? 1.05 : 1), dark);
+    }
+    if (state.deco.flame) { drawFlame(ctx, topCx, topCy - topRy - topRx * 0.42, topRx); }
+
+    /* 문구는 연출 위에 마지막으로 그려요 */
+    drawCakeText(ctx, topCx, topCy, topRx * 1.08, topRy, dark);
+
+    /* 바닥판 레터링 (글씨와 하트만) */
+    drawPlateText(ctx, cx, plateY, rx * 1.34);
+
+    /* 이미지 라벨 */
+    ctx.save();
+    ctx.fillStyle = 'rgba(74,46,52,.62)';
+    ctx.font = '800 ' + Math.round(W * 0.026) + 'px ' + FONT;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    ctx.fillText('쩝쩝박사케이크', W * 0.055, H * 0.045);
+    ctx.font = '700 ' + Math.round(W * 0.022) + 'px ' + FONT;
+    ctx.fillStyle = 'rgba(74,46,52,.45)';
+    var cap = (SIZES[state.size] || SIZES.s1).label + ' ' + (SIZES[state.size] || SIZES.s1).cm +
+              (state.straw ? '  생딸기' : '') + '  ' + c.name;
+    ctx.fillText(cap, W * 0.055, H * 0.085);
+    ctx.restore();
+  }
+
+  function drawCylinder(ctx, cx, topY, rx, h, c, dark){
+    var ry = rx * 0.30;
+    /* 옆면 */
+    ctx.beginPath();
+    ctx.moveTo(cx - rx, topY);
+    ctx.lineTo(cx - rx, topY + h);
+    arcPath(ctx, cx, topY + h, rx, ry, Math.PI, 0, true);
+    ctx.lineTo(cx + rx, topY);
+    ctx.closePath();
+    var sideGrad = ctx.createLinearGradient(cx - rx, topY, cx + rx, topY + h);
+    sideGrad.addColorStop(0, c.side);
+    sideGrad.addColorStop(0.5, c.top);
+    sideGrad.addColorStop(1, c.side);
+    ctx.fillStyle = sideGrad;
+    ctx.fill();
+    /* 윗면 */
+    ctx.beginPath();
+    if (ctx.ellipse) { ctx.ellipse(cx, topY, rx, ry, 0, 0, Math.PI * 2); }
+    else {
+      ctx.save(); ctx.translate(cx, topY); ctx.scale(rx, ry);
+      ctx.arc(0, 0, 1, 0, Math.PI * 2); ctx.restore();
+    }
+    ctx.fillStyle = c.top;
+    ctx.fill();
+    ctx.strokeStyle = c.edge;
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+    if (dark) {
+      ctx.save();
+      ctx.globalAlpha = 0.18;
+      ctx.fillStyle = '#FFFFFF';
+      ellipsePath(ctx, cx - rx * 0.25, topY - ry * 0.25, rx * 0.35, ry * 0.35);
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  function drawCakeText(ctx, cx, cy, maxW, ry, dark){
+    var msg = state.msg ? state.msg : '';
+    if (!msg) {
+      ctx.save();
+      ctx.fillStyle = dark ? 'rgba(255,255,255,.75)' : 'rgba(120,95,100,.55)';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = '700 ' + Math.round(maxW * 0.095) + 'px ' + FONT;
+      ctx.fillText('문구를 입력해 주세요', cx, cy + ry * 0.05);
+      ctx.restore();
+      return;
+    }
+    var size = fitText(ctx, msg, maxW, Math.round(maxW * 0.150), '800', FONT);
+    if (size > ry * 0.98) { size = Math.round(ry * 0.98); }
+    ctx.save();
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = '800 ' + size + 'px ' + FONT;
+    ctx.fillStyle = dark ? '#FFF6EE' : '#4A2E34';
+    ctx.shadowColor = dark ? 'rgba(0,0,0,.18)' : 'rgba(255,255,255,.55)';
+    ctx.shadowBlur = 2;
+    ctx.fillText(msg, cx, cy + ry * 0.05);
+    ctx.shadowBlur = 0;
+    ctx.restore();
+  }
+
+  function drawPlateText(ctx, cx, plateY, plateRx){
+    var msg = state.msg ? state.msg : '쩝쩝박사케이크';
+    var maxW = plateRx * 1.15;
+    var size = fitText(ctx, msg, maxW, Math.round(plateRx * 0.13), '600', FONT_SERIF);
+    ctx.save();
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = 'italic 600 ' + size + 'px ' + FONT_SERIF;
+    ctx.fillStyle = state.msg ? '#8A5B65' : 'rgba(138,91,101,.55)';
+    ctx.fillText(msg, cx, plateY + plateRx * 0.10);
+    ctx.restore();
+  }
+
+  function drawBorder(ctx, cx, cy, rx, ry, dark){
+    var accent = dark ? '#FFE6D2' : '#F4B8C8';
+    var n = 22;
+    ctx.save();
+    ctx.fillStyle = accent;
+    for (var i = 0; i < n; i++) {
+      var a = Math.PI * 2 * i / n;
+      var x = cx + Math.cos(a) * rx * 0.985;
+      var y = cy + Math.sin(a) * ry * 0.985;
+      ctx.beginPath();
+      ctx.arc(x, y, rx * 0.030, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawStrawberries(ctx, cx, cy, rx, ry){
+    var spots = [-0.85, -0.5, -0.15, 0.2, 0.55, 0.9];
+    ctx.save();
+    for (var i = 0; i < spots.length; i++) {
+      var a = Math.PI * (0.5 + spots[i] * 0.44);
+      var x = cx + Math.cos(a) * rx * 0.94;
+      var y = cy + Math.sin(a) * ry * 0.94 + rx * 0.015;
+      var s = rx * 0.066;
+      ctx.fillStyle = '#D5343B';
+      ctx.beginPath();
+      ctx.moveTo(x, y + s);
+      ctx.bezierCurveTo(x - s * 1.1, y + s * 0.2, x - s * 0.85, y - s * 1.0, x, y - s * 0.75);
+      ctx.bezierCurveTo(x + s * 0.85, y - s * 1.0, x + s * 1.1, y + s * 0.2, x, y + s);
+      ctx.fill();
+      ctx.fillStyle = '#4C8B3E';
+      ctx.beginPath();
+      ctx.moveTo(x, y - s * 0.95);
+      ctx.lineTo(x - s * 0.5, y - s * 0.55);
+      ctx.lineTo(x + s * 0.5, y - s * 0.55);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawRibbon(ctx, cx, cy, rx, dark){
+    var color = dark ? '#FFF1E2' : '#E8637C';
+    var deep = dark ? '#FFD9BE' : '#C93F58';
+    var half = rx * 0.52;
+    ctx.save();
+    /* 띠 */
+    ctx.beginPath();
+    ctx.moveTo(cx - half, cy - rx * 0.015);
+    ctx.quadraticCurveTo(cx, cy - rx * 0.075, cx + half, cy - rx * 0.015);
+    ctx.lineTo(cx + half, cy + rx * 0.075);
+    ctx.quadraticCurveTo(cx, cy + rx * 0.015, cx - half, cy + rx * 0.075);
+    ctx.closePath();
+    ctx.fillStyle = color;
+    ctx.globalAlpha = 0.96;
+    ctx.fill();
+    ctx.globalAlpha = 1;
+    /* 고리 */
+    var lw = rx * 0.20, lh = rx * 0.125, ky = cy + rx * 0.02;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(cx, ky);
+    ctx.bezierCurveTo(cx - lw * 1.5, ky - lh * 1.35, cx - lw * 1.55, ky + lh * 1.15, cx, ky);
+    ctx.closePath();
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(cx, ky);
+    ctx.bezierCurveTo(cx + lw * 1.5, ky - lh * 1.35, cx + lw * 1.55, ky + lh * 1.15, cx, ky);
+    ctx.closePath();
+    ctx.fill();
+    /* 꼬리 */
+    ctx.beginPath();
+    ctx.moveTo(cx, ky);
+    ctx.lineTo(cx - lw * 0.62, ky + lh * 1.9);
+    ctx.lineTo(cx - lw * 0.18, ky + lh * 1.55);
+    ctx.closePath();
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(cx, ky);
+    ctx.lineTo(cx + lw * 0.62, ky + lh * 1.9);
+    ctx.lineTo(cx + lw * 0.18, ky + lh * 1.55);
+    ctx.closePath();
+    ctx.fill();
+    /* 매듭 */
+    ctx.fillStyle = deep;
+    ctx.beginPath();
+    ctx.arc(cx, ky, rx * 0.045, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawFlame(ctx, cx, cy, rx){
+    var s = rx * 0.16;
+    ctx.save();
+    var g = ctx.createRadialGradient(cx, cy, 2, cx, cy, s * 2.4);
+    g.addColorStop(0, 'rgba(255,214,120,.85)');
+    g.addColorStop(1, 'rgba(255,214,120,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(cx, cy, s * 2.4, 0, Math.PI * 2);
+    ctx.fill();
+    /* 불꽃 모양 */
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - s * 1.9);
+    ctx.bezierCurveTo(cx + s * 1.15, cy - s * 0.4, cx + s * 0.6, cy + s * 0.9, cx, cy + s * 0.9);
+    ctx.bezierCurveTo(cx - s * 0.6, cy + s * 0.9, cx - s * 1.15, cy - s * 0.4, cx, cy - s * 1.9);
+    ctx.fillStyle = '#FF9A3C';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - s * 0.8);
+    ctx.bezierCurveTo(cx + s * 0.5, cy - s * 0.05, cx + s * 0.3, cy + s * 0.55, cx, cy + s * 0.55);
+    ctx.bezierCurveTo(cx - s * 0.3, cy + s * 0.55, cx - s * 0.5, cy - s * 0.05, cx, cy - s * 0.8);
+    ctx.fillStyle = '#FFE08A';
+    ctx.fill();
+    /* 불티 */
+    ctx.fillStyle = '#FFC24D';
+    ctx.beginPath(); ctx.arc(cx - s * 1.7, cy - s * 1.5, s * 0.16, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx + s * 1.5, cy - s * 1.9, s * 0.13, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  function updateCanvasCaption(){
+    var size = SIZES[state.size] || SIZES.s1;
+    var c = COLORS[state.color] || COLORS.white;
+    var deco = [];
+    if (state.deco.border) { deco.push('테두리'); }
+    if (state.deco.ribbon) { deco.push('리본'); }
+    if (state.deco.straw) { deco.push('딸기'); }
+    if (state.deco.flame) { deco.push('불꽃'); }
+    $('canvasCap').textContent = KINDS[state.kind].label + ' / ' + size.label + ' ' + size.cm +
+      ' / ' + c.name + (deco.length ? ' / ' + deco.join(', ') : '');
+  }
+
+  function savePreview(){
+    var cv = $('cakeCanvas');
+    if (!cv) { return; }
+    var data;
+    try { data = cv.toDataURL('image/png'); } catch (e) { data = null; }
+    if (data) {
+      $('savedImg').src = data;
+      $('savedImgWrap').hidden = false;
+      $('saveNote').textContent = '저장한 이미지예요. 카톡에 첨부하려면 아래 이미지를 길게 눌러 사진에 저장해 주세요.';
+    }
+    try {
+      cv.toBlob(function(blob){
+        if (!blob) { return; }
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = '쩝쩝박사케이크-미리보기-' + (SIZES[state.size] || SIZES.s1).label + '.png';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function(){ URL.revokeObjectURL(url); }, 5000);
+      }, 'image/png');
+      toast('미리보기 이미지를 준비했어요.');
+    } catch (e) {
+      toast('아래 이미지를 길게 눌러 저장해 주세요.');
+    }
+  }
+
   /* ---------------- FAQ ---------------- */
   var CATS = [
     {k:'all', n:'전체'},
@@ -1076,6 +1818,8 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
     {k:'date', n:'일정과 급행'},
     {k:'pick', n:'픽업과 보관'},
     {k:'candle', n:'초와 토퍼'},
+    {k:'photo', n:'포토와 불꽃'},
+    {k:'money', n:'용돈과 얼음소주'},
     {k:'order', n:'주문과 결제'},
     {k:'class', n:'클래스와 출강'}
   ];
@@ -1085,42 +1829,45 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
      a:'필링은 100% 동물성 우유 생크림만 사용하고 식물성 크림이나 휘핑크림은 섞지 않아요. 겉크림은 서울우유 버터로 만든 이탈리안 머랭 버터크림이고, 방부제와 인공첨가물 없이 시트 숙성과 크림 안정화 과정을 거쳐 만들어요.',
      t:'재료 생크림 동물성 버터크림 우유 서울우유 방부제'},
     {c:'mat', q:'케이크 맛은 어떤 게 있나요?',
-     a:'시트는 바닐라와 초코 중에서 고르시고, 필링은 기본 생크림, 오레오, 라즈베리, 블루베리, 유자, 흑임자, 얼그레이, 딸기 중에서 고를 수 있어요. 오레오 생크림이 가장 인기가 많고, 아이들은 기본 생크림을 많이 찾아요.',
+     a:'시트는 바닐라와 초코 중에서 고르시고, 필링은 기본 생크림, 오레오, 딸기, 블루베리, 라즈베리, 유자, 흑임자, 얼그레이 중에서 고를 수 있어요. 오레오 생크림이 가장 인기가 많고, 아이들은 기본 생크림을 많이 찾아요. 맛에 따라 추가금이 있는 경우가 있어 주문서에 적어 주시면 상담에서 함께 안내드려요.',
      t:'맛 시트 오레오 블루베리 라즈베리 유자 흑임자 얼그레이 딸기 초코 바닐라 필링'},
     {c:'mat', q:'생크림과 버터크림은 어떻게 다른가요?',
      a:'케이크 안쪽 필링은 동물성 생크림으로 채우고, 겉을 감싸는 크림은 이탈리안 머랭 버터크림이에요. 그래서 겉크림 색상과 케이크 맛은 서로 달라도 괜찮아요.',
      t:'생크림 버터크림 이탈리안 머랭 겉크림 차이'},
-    {c:'mat', q:'딸기로 바꿀 수 있나요?',
-     a:'겨울 시즌에는 모든 케이크를 생딸기로 바꿀 수 있어요. 불꽃 포토케이크에도 딸기를 올릴 수 있고, 변경 금액은 상담에서 함께 안내드려요.',
-     t:'딸기 생딸기 시즌 겨울 변경'},
+    {c:'mat', q:'진한 색 크림은 어떤 점을 주의해야 하나요?',
+     a:'빨강과 검정, 네이비처럼 진한 색은 색소가 많이 들어가서 먹을 때 입술과 혀에 잠깐 착색될 수 있어요. 손이나 옷에 묻으면 이염될 수 있으니 조심해 주세요. 색을 여러 겹 올리는 디자인은 레이어마다 굳히는 시간이 필요해서 제작 시간이 더 걸리고, 그래서 색 변경도 최소 이틀 전까지 맞춰 주셔야 해요.',
+     t:'진한 색 색소 착색 이염 레이어 컬러 크림 빨강 검정'},
+    {c:'mat', q:'크림 색은 어떻게 정하나요?',
+     a:'주문서에 원하시는 색을 적어 주시거나 참고 사진을 보내주시면 상담에서 함께 정해요. 진한 색은 색소가 많이 들어가고 굳히는 시간이 더 걸려서 이틀 전 예약 안에서 가능한 범위로 안내드려요.',
+     t:'크림 색 색상 테두리 컬러 변경'},
 
+    {c:'size', q:'사이즈는 어떤 게 있나요?',
+     a:'미니 12cm, 1호 16cm, 2호 19cm, 3호 21cm가 있고 2단 케이크도 상담으로 진행해요. 1호는 50,000원부터, 2호는 75,000원부터, 3호는 90,000원부터예요. 몇 분이 드실지 알려주시면 사이즈를 추천해 드려요.',
+     t:'사이즈 1호 2호 3호 미니 12cm 16cm 19cm 21cm 크기 인원'},
     {c:'size', q:'미니 사이즈로도 만들어 주시나요?',
-     a:'미니는 제작하고 있지만 들어가는 디자인이 적어요. 원하시는 사진을 보내주시면 가능한 디자인인지 먼저 확인해서 금액과 함께 안내드려요. 가능한 디자인이 없으면 다른 사이즈를 권해 드려요.',
-     t:'미니 작은 사이즈 12cm 초미니'},
-    {c:'size', q:'1호와 2호는 몇 cm이고 어떤 사이즈를 골라야 하나요?',
-     a:'1호는 16cm, 2호는 19cm예요. 몇 분이 드시는지 알려주시면 사이즈를 추천해 드릴게요. 레터링이 길거나 캐릭터와 꾸밈이 많으면 1호에서 2호로 올려야 할 수 있어요.',
-     t:'사이즈 1호 2호 16cm 19cm 크기 인원'},
-    {c:'size', q:'불꽃 포토케이크는 뭐예요?',
-     a:'케이크 위에 올린 종이에 불을 붙이면 타면서 사진이 나타나는 케이크예요. 저희 불꽃 포토케이크는 그을음이 남지 않는 방식이라 타고 난 뒤에도 케이크를 그대로 드실 수 있어요.',
-     t:'불꽃 포토 번어웨이 burnaway 사진 나타나는'},
-    {c:'size', q:'불꽃이 타고 나서 재나 그을음이 케이크에 떨어지지 않나요?',
-     a:'그을음이 남지 않는 방식으로 제작해서 타고 난 뒤에도 케이크를 그대로 드실 수 있어요. 사진은 식용으로 제작돼요. 불은 종이가 다 탈 때까지 두시고, 아이가 가까이 있으면 어른이 붙여 주세요.',
-     t:'불꽃 그을음 재 안전 식용 불 붙이기'},
-    {c:'size', q:'불꽃 케이크에 글씨를 써 줄 수 있나요?',
-     a:'사진 위에 얹는 글씨는 포토샵 파일로 보내주시면 사진과 함께 인쇄돼요. 타는 종이 위에 쓰는 글씨는 인쇄가 안 되고 얇은 검은 펜 손글씨만 가능해요.',
-     t:'불꽃 글씨 레터링 포토샵 손글씨'},
-    {c:'size', q:'사진은 어떻게 보내면 되나요?',
-     a:'주문서를 보낸 뒤 카카오톡 채널 대화창에 사진을 그대로 보내주세요. 케이크가 원형이라 동그라미 안에 들어가는지 한 번 확인하시면 좋아요. 사진이 판 밖으로 나가면 흰 바탕으로 나오고, 제작 전까지는 사진을 바꿀 수 있어요.',
-     t:'사진 전송 첨부 보내는 방법 잘림 흰바탕 교체'},
-    {c:'size', q:'캐릭터나 사람 그림도 되나요?',
-     a:'캐릭터와 사람 그림은 가능해요. 다만 저작권이 있는 캐릭터는 사진을 보내주셔야 하고, 같은 그림이라도 저희 방식으로 표현해서 느낌이 조금 다를 수 있어요.',
-     t:'캐릭터 그림 인물 저작권'},
-    {c:'size', q:'2단이나 입체 케이크도 되나요?',
-     a:'2단과 입체는 2호 이상 사이즈에서 상담으로 진행해요. 디자인 난이도와 장식에 따라 금액이 달라지고, 원하시는 사진을 보내주시면 가능 여부와 금액을 안내드려요. 2단은 이동할 때 무너질 수 있어 보냉백을 준비해 주세요.',
+     a:'미니는 제작하고 있지만 들어가는 디자인이 적어요. 일반 포토케이크는 미니도 고르실 수 있고, 원하시는 사진을 보내주시면 가능한 디자인인지 먼저 확인해서 금액과 함께 안내드려요. 가능한 디자인이 없으면 다른 사이즈를 권해 드려요.',
+     t:'미니 작은 사이즈 12cm 초미니 포토'},
+    {c:'size', q:'3호 케이크는 몇 cm이고 얼마인가요?',
+     a:'3호는 21cm이고 90,000원부터예요. 문구는 한 줄 21자(하트 포함)까지 들어가요. 디자인과 추가 옵션에 따라 금액이 달라지고 정확한 금액은 상담에서 확정돼요.',
+     t:'3호 21cm 90000 크기 큰 케이크'},
+    {c:'size', q:'2단 케이크도 되나요?',
+     a:'2단은 2호 이상 사이즈에서 상담으로 진행해요. 디자인 난이도와 장식에 따라 금액이 달라지고, 원하시는 사진을 보내주시면 가능 여부와 금액을 안내드려요. 2단은 이동할 때 무너질 수 있어 보냉백을 준비해 주세요.',
      t:'2단 3단 입체 높은 다층'},
-    {c:'size', q:'다른 매장이나 인스타에 있는 디자인 그대로 해 주시나요?',
-     a:'사진을 참고해 저희 방식으로 재해석해서 만들어요. 원본과 100% 똑같이 나오지는 않을 수 있고, 저작권이 있는 캐릭터나 너무 어려운 디자인은 어렵다고 말씀드릴 수 있어요. 가능하다고 안내드릴 때는 비슷한 실물 사진을 함께 보여드려요.',
-     t:'타매장 인스타 핀터레스트 참고 디자인 똑같이 재해석'},
+    {c:'size', q:'문구는 몇 자까지 들어가나요?',
+     a:'미니와 1호는 한 줄 17자, 2호는 19자, 3호는 21자까지예요. 하트도 한 글자로 세기 때문에 하트 포함으로 봐 주세요. 1호에 2호판을 씌워 제작하면 19자까지, 두 줄로도 넣을 수 있어요(추가금 상담). 생일과 생신처럼 비슷한 낱말은 주문서에 적어 주시면 한 번 더 확인해 드려요.',
+     t:'문구 레터링 글씨 글자수 17자 19자 21자 두줄 하트'},
+    {c:'size', q:'바닥판에는 어떤 글씨를 쓸 수 있나요?',
+     a:'바닥판은 레터링(글씨)과 하트만 가능하고 바닥판 그림은 불가합니다. 글씨도 케이크와 같은 글자수 규칙을 따르고, 주문서에 적어 주신 문구를 그대로 써 드려요.',
+     t:'바닥판 판 글씨 레터링 하트 그림'},
+    {c:'size', q:'하트 말고 다른 그림도 문구에 넣을 수 있나요?',
+     a:'문구에는 단순 하트 기호만 넣을 수 있고, 그 밖의 그림은 넣을 수 없어요. 글자로 표현되지 않는 그림은 크림으로 그리는 디자인으로 따로 상담해 주셔야 해요.',
+     t:'하트 그림 캐릭터 문구 특수문자'},
+    {c:'size', q:'피규어를 케이크에 올릴 수 있나요?',
+     a:'직접 피규어를 준비하셔서 여유 있게 일주일 전까지 전달해 주시면 제작할 수 있어요. 피규어만 지퍼백에 담아서 전해 주세요. 받은 피규어는 깨끗이 씻어서 소독한 뒤 사용하고, 너무 크거나 잘 서지 않는 피규어는 쉽게 무너지거나 넘어질 수 있어요. 대략 가로 5~8cm, 높이 7cm 정도가 가장 안정적이고 크기가 고민되시면 상담에서 함께 확인해 드려요.',
+     t:'피규어 일주일 전 지퍼백 소독 크기 5cm 8cm 7cm'},
+    {c:'size', q:'생화 케이크도 되나요?',
+     a:'농약 우려 등으로 안전을 위해 당분간 생화 케이크는 제작하지 않고 있습니다. 꽃을 올린 디자인을 원하시면 크림으로 표현할 수 있는 범위에서 상담으로 안내드려요.',
+     t:'생화 꽃 장미 데이지 안함 중단'},
     {c:'size', q:'사각이나 책 모양, 축구공 같은 입체 모양도 되나요?',
      a:'케이크는 원형으로 제작해요. 사각과 직사각형, 책 모양, 축구공 같은 입체 모양은 어려워요. 하트 모양은 가능하고 하트 시트는 1호만 있어요.',
      t:'사각 직사각형 책모양 3D 축구공 하트 원형'},
@@ -1130,57 +1877,72 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
     {c:'size', q:'도시락 사이즈 케이크도 있나요?',
      a:'도시락 사이즈 완성 케이크는 판매하지 않아요. 가장 작은 사이즈는 미니(12cm)이고, 미니도 들어가는 디자인이 적어서 사진을 보내주시면 가능 여부를 먼저 확인해 드려요.',
      t:'도시락 사이즈 작은'},
-    {c:'size', q:'토퍼나 피규어를 따로 가져가도 되나요?',
-     a:'네, 픽업 3일 전까지 매장으로 전달해 주시면 소독한 뒤 함께 올려서 제작해요. 무거운 토퍼는 세우기 어려워서 미리 확인이 필요하고, 2단에 올리는 조합은 상담에서 함께 안내드려요.',
-     t:'토퍼 피규어 반입 파츠 장식 소독'},
-    {c:'size', q:'문구는 몇 자까지 들어가나요?',
-     a:'케이크 판에 한 줄로 17자(하트 포함)까지 예쁘게 들어가요. 넘으면 판을 한 단계 키워서 19자나 두 줄로 제작하고, 판을 키우는 추가금이 있어요. 생일과 생신처럼 비슷한 낱말은 주문서에 적어 주시면 한 번 더 확인해 드려요.',
-     t:'문구 레터링 글씨 글자수 17자 두줄'},
-    {c:'size', q:'얼음소주 케이크는 어떻게 되나요?',
-     a:'얼음소주 케이크는 85,000원부터예요. 얼음은 시간이 지나면 조금 흐려지기 때문에 픽업 시간에 맞춰 제작하고, 받으신 뒤에는 냉장 보관해 주세요. 집게를 사용하시면 모양이 무너지지 않아요.',
-     t:'얼음 소주 소주케이크 칠순 환갑'},
-    {c:'size', q:'용돈 케이크도 되나요?',
-     a:'네. 용돈이 나오는 형태는 89,000원부터 안내하고 있고, 박스는 12장과 24장 단위로 최대 50장까지 가능해요. 포토나 꽃과 함께 만드는 조합은 어려운 경우가 있어서, 원하는 장수와 디자인을 알려주시면 가능 여부를 확인해 드려요.',
-     t:'용돈 돈 나오는 돈케이크 지폐 50장'},
-    {c:'size', q:'생화 케이크도 되나요?',
-     a:'생화는 꽃 준비에 3일에서 1주일이 걸려서 상담에서 꽃 종류와 금액을 함께 안내드려요. 줄기가 튼튼하고 농약 걱정이 적은 꽃만 사용해요.',
-     t:'생화 꽃 장미 데이지'},
+    {c:'size', q:'다른 매장이나 인스타에 있는 디자인 그대로 해 주시나요?',
+     a:'사진을 참고해 저희 방식으로 재해석해서 만들어요. 원본과 100% 똑같이 나오지는 않을 수 있고, 저작권이 있는 캐릭터나 너무 어려운 디자인은 어렵다고 말씀드릴 수 있어요. 가능하다고 안내드릴 때는 비슷한 실물 사진을 함께 보여드려요.',
+     t:'타매장 인스타 핀터레스트 참고 디자인 똑같이 재해석'},
+    {c:'size', q:'캐릭터나 사람 그림도 되나요?',
+     a:'캐릭터와 사람 그림은 가능해요. 다만 저작권이 있는 캐릭터는 사진을 보내주셔야 하고, 같은 그림이라도 저희 방식으로 표현해서 느낌이 조금 다를 수 있어요.',
+     t:'캐릭터 그림 인물 저작권'},
+    {c:'size', q:'케이크 디자인 미리보기는 실제 케이크와 같은가요?',
+     a:'홈페이지 미리보기는 고르신 사이즈와 색, 문구, 연출을 그림으로 보여드리는 기준 이미지예요. 실제 케이크는 사진과 디자인을 확인한 뒤 상담에서 정확한 모양과 금액을 안내드리고, 미리보기 이미지를 기준으로 함께 맞춰 가요.',
+     t:'미리보기 디자인 이미지 저장 캔버스 실제'},
 
     {c:'price', q:'얼마인가요?',
-     a:'1호는 50,000원부터, 2호는 75,000원부터, 불꽃 포토케이크는 65,000원부터, 얼음소주 케이크는 85,000원부터예요. 위의 주문서 화면에서 조건을 고르면 예상 시작 금액이 바로 나와요.',
+     a:'1호 50,000원부터, 1호 포토케이크 55,000원부터, 2호 75,000원부터, 3호 90,000원부터, 불꽃 포토케이크 65,000원부터, 얼음소주 케이크 85,000원부터예요. 주문서 화면에서 조건을 고르면 예상 시작 금액이 바로 나와요.',
      t:'가격 얼마 금액 견적 비용'},
+    {c:'price', q:'생딸기로 바꾸면 얼마인가요?',
+     a:'겨울 시즌에는 모든 케이크를 생딸기로 바꿀 수 있고, 모든 사이즈 동일하게 10,000원이 추가돼요. 미니든 3호든 같은 10,000원이라 큰 사이즈로 주문하시면 딸기가 더 많이 들어가서 더 알찬 구성이 돼요.',
+     t:'딸기 생딸기 시즌 겨울 변경 10000 추가'},
     {c:'price', q:'왜 상담할 때마다 금액이 달라지나요?',
      a:'같은 사이즈여도 디자인, 사진 수, 캐릭터, 테두리 꾸밈, 판 크기, 추가 장식에 따라 금액이 달라져요. 사진과 원하는 조건을 함께 주시면 정확한 금액을 안내드릴 수 있어요.',
      t:'가격 다른 이유 추가금 옵션'},
     {c:'price', q:'추가금은 어떤 항목이 있나요?',
      a:'불꽃 포토, 포토 인쇄, 캐릭터와 사람 그림, 로고, 테두리 꾸밈, 판 크기 변경, 높은 상자, 초, 생딸기 변경처럼 항목마다 추가금이 붙어요. 어떤 옵션을 고르면 얼마인지는 상담에서 항목별로 알려드려요.',
      t:'추가금 옵션 단가'},
+    {c:'price', q:'미니 케이크는 얼마인가요?',
+     a:'미니는 들어가는 디자인이 적어서 금액이 정해져 있지 않고, 사진을 보내주시면 가능 여부와 금액을 함께 안내드려요. 생딸기로 바꾸시면 다른 사이즈와 똑같이 10,000원이 추가돼요.',
+     t:'미니 가격 얼마 12cm'},
 
     {c:'date', q:'예약은 언제까지 해야 하나요?',
      a:'픽업일 최소 이틀 전까지 주문서를 주셔야 해요. 예를 들어 금요일 픽업이면 수요일까지예요. 디자인 변경도 이틀 전까지 가능하고, 그 이후에는 어려워요.',
      t:'예약 마감 최소 이틀 전 주문서 마감일'},
+    {c:'date', q:'왜 최소 이틀 전에 예약해야 하나요?',
+     a:'케이크는 주문하신 사이즈와 모양으로 빵을 구운 뒤 24시간 숙성하고, 생크림과 버터크림도 약 2시간 숙성해서 써요. 제작한 뒤 빵과 그림이 스며드는 8시간이 더 필요하고, 애벌 아이싱을 하고 30분에서 한 시간 굳힌 다음 정식 아이싱을 해서 다시 1시간 이상 굳혀야 픽업할 수 있는 모양이 나와요. 색이 들어가면 레이어를 여러 번 올리고 고치는 시간까지 붙어서 기본 3시간 이상 걸려요. 그래서 이틀 전부터는 변경도 취소도 어려워요.',
+     t:'이틀 전 이유 숙성 시트 24시간 크림 8시간 아이싱 레이어 시간'},
     {c:'date', q:'내일(전날) 주문도 되나요?',
-     a:'전날 주문은 포토케이크 종류만 가능하고 10,000원이 추가돼요. 레터링만 있는 케이크와 얼음소주 케이크는 전날 주문이 어려워요.',
+     a:'전날(10,000원 추가) 및 당일(30,000원 추가) 급행 주문은 포토케이크 종류만 가능하며, 그 외 케이크는 최소 이틀 전 예약만 가능합니다. 레터링만 있는 케이크와 얼음소주 케이크는 전날 주문이 어려워요.',
      t:'전날 하루 전 급행 내일 10000'},
     {c:'date', q:'오늘(당일) 주문도 되나요?',
-     a:'당일은 포토케이크 종류만 가능하고 30,000원이 추가돼요. 다만 매장에 없는 시간이 많고 출퇴근 시간과 겹쳐서 원칙적으로는 어려워요. 가능한지 확인된 경우에만 진행하니, 먼저 카카오톡 채널로 문의해 주세요.',
-     t:'당일 오늘 급행 30000 바로'},
+     a:'전날(10,000원 추가) 및 당일(30,000원 추가) 급행 주문은 포토케이크 종류만 가능하며, 그 외 케이크는 최소 이틀 전 예약만 가능합니다. 당일은 최소 4시간이 필요하고, 기존 고객님 케이크를 먼저 만들어야 해서 시간이 오래 걸릴 수 있어요. 원하시는 디자인 사진을 보여주셔야 가능 여부를 말씀드릴 수 있으니 카카오톡 채널로 먼저 문의해 주세요.',
+     t:'당일 오늘 급행 30000 바로 4시간'},
     {c:'date', q:'주말 픽업은 언제까지 예약해야 하나요?',
      a:'주말은 보통 1~2주 전에 마감돼요. 성수기에는 주문 접수 자체가 일찍 마감되니 날짜가 정해지면 먼저 문의해 주세요.',
      t:'주말 토요일 일요일 마감 성수기'},
     {c:'date', q:'날짜나 시간을 바꿀 수 있나요?',
      a:'픽업 날짜와 시간은 상담에서 조정할 수 있어요. 다만 이틀 전부터는 디자인 변경이 어렵고, 당일 변경은 케이크 준비 상황에 따라 안내드려요.',
      t:'날짜 변경 시간 변경 연기 미루기'},
+    {c:'date', q:'디자인이나 색을 나중에 바꿀 수 있나요?',
+     a:'최소 이틀 전까지는 바꿀 수 있어요. 시트를 굽고 숙성하고 아이싱해서 굳히는 시간이 이틀 전부터 시작되기 때문에 그 뒤로는 변경도 취소도 어려워요. 진한 색은 레이어를 여러 번 올려야 해서 변경 마감이 더 빠를 수 있어요.',
+     t:'디자인 변경 색 변경 마감 이틀 전'},
 
     {c:'pick', q:'픽업은 어떻게 하나요?',
      a:'24시간 비대면 무인 픽업이에요. 픽업존 비밀번호를 입력하고 들어가서 냉장고에 있는 성함을 확인해 받으시면 돼요. 비밀번호는 카카오톡 채널로 개별 안내드리고, 채널을 나가신 경우에는 남겨주신 번호로 문자를 보내드려요.',
      t:'픽업 무인 비대면 비밀번호 24시간 냉장고 수령'},
+    {c:'pick', q:'픽업 시간보다 일찍 오면 어떻게 되나요?',
+     a:'무인매장이라 예약 시간보다 일찍 오시면 냉장고에 케이크가 없을 수 있어요. 제작 시간에 맞춰 넣어 두기 때문에 예약한 시간에 맞춰 와 주시면 바로 받으실 수 있어요.',
+     t:'일찍 픽업 시간 전'},
+    {c:'pick', q:'픽업 시간보다 늦게 오면 어떻게 되나요?',
+     a:'예약 시간보다 늦게 오셔도 따로 연락하지 않으셔도 되고, 편하게 찾아가시면 돼요. 다만 생크림 케이크라서 늦어지면 매장에서 바로 냉장 보관해 드려요.',
+     t:'늦게 픽업 지각 연락'},
     {c:'pick', q:'픽업 시간을 바꿀 수 있나요?',
-     a:'네, 픽업 날짜와 시간은 상담에서 조정할 수 있어요. 무인 픽업이라 예약 시간보다 늦게 오셔도 받으실 수 있어요. 다만 예약 시간보다 일찍 오시면 냉장고에 케이크가 없을 수 있어요.',
+     a:'네, 픽업 날짜와 시간은 상담에서 조정할 수 있어요. 무인 픽업이라 예약 시간보다 늦게 오셔도 받으실 수 있고, 일찍 오시면 냉장고에 케이크가 없을 수 있어요.',
      t:'픽업 시간 변경 늦게 일찍'},
     {c:'pick', q:'배달도 되나요?',
-     a:'배달은 하지 않아요. 필요하시면 착불 퀵을 직접 불러 주시면 되고, 매장은 무인 냉장고에서 케이크를 받아갈 수 있게 비밀번호를 알려드려요. 배송에 대한 책임은 지지 않아서 오토바이보다 승용차나 다마스 퀵을 권해요.',
-     t:'배달 퀵 착불 배송 수령'},
+     a:'배달은 하지 않아요. 필요하시면 착불 퀵을 직접 불러 주시면 되고, 매장은 무인 냉장고에 케이크를 넣어 두고 픽업 비밀번호를 알려드려요. 배송에 대한 책임은 지지 않아서 오토바이보다 승용차나 다마스 퀵을 권해요.',
+     t:'배달 퀵 착불 배송 수령 다마스 승용차'},
+    {c:'pick', q:'차로 가져가려면 어떻게 해야 하나요?',
+     a:'생크림은 우유라서 실온에 오래 두면 변질될 수 있어요. 보냉백을 챙겨 오시고, 크림이 부드러운 상태라 급브레이크를 밟으면 모양이 망가질 수 있어서 조수석 바닥에 두시는 게 가장 안전해요.',
+     t:'차량 이동 조수석 바닥 보냉백 급브레이크'},
     {c:'pick', q:'매장 위치와 주차는 어떻게 되나요?',
      a:'대구 달서구 두류동 밤골길 8, 1층이에요. 반고개역과 내당역에서 도보 5분이고, 매장 앞에 주차할 수 있어요. 100% 예약제 매장이라 지정한 픽업 시간에 받으시면 돼요.',
      t:'위치 주소 주차 반고개역 내당역 두류동 밤골길'},
@@ -1188,15 +1950,21 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
      a:'받으신 뒤 30분에서 1시간 안에 냉장해 주세요. 드시기 20분 전에 실온에 두면 겉크림이 부드러워져요. 이동할 때는 조수석 바닥에 두시는 게 가장 안전하고, 멀리 가실 때는 보냉백을 챙겨 주세요. 냉장 보관은 최대 3일이에요.',
      t:'보관 냉장 보냉백 실온 이동 유통기한 3일'},
     {c:'pick', q:'포토케이크 사진이 번지지는 않나요?',
-     a:'냉장고 문을 자주 여닫으면 온도 차로 표면에 물기가 생기거나 번질 수 있어요. 포토케이크는 2℃ 정도로 보관하고 여닫는 횟수를 줄여 주세요.',
-     t:'포토 번짐 물기 기포 보관 온도 2도'},
+     a:'가정집 냉장고에서 문을 자주 여닫으면 내외부 온도 차로 표면에 물기가 생기고, 기포가 생기거나 조금만 문질러도 번질 수 있어요. 최대한 여닫지 마시고 2℃ 정도에서 보관해 주세요. 2~3일 안에 드시면 문제없어요.',
+     t:'포토 번짐 물기 기포 보관 온도 2도 3일'},
     {c:'pick', q:'바닥판 글씨를 만져도 되나요?',
      a:'바닥판 글씨는 크림 손글씨라 만지면 번져요. 상자에서 꺼낼 때 글씨 부분은 잡지 말아 주세요.',
      t:'바닥판 글씨 손글씨 번짐'},
+    {c:'pick', q:'스프링클은 먹어도 되나요?',
+     a:'스프링클은 먹어도 되는 캔디지만 다소 딱딱해서 데코로 생각하시고 제거한 뒤 드시는 걸 권해요. 스프링클이나 색이 들어간 부분은 하루가 지나면 번지기 때문에 최대한 당일 픽업을 권장드려요.',
+     t:'스프링클 캔디 데코 제거 당일 픽업 번짐'},
 
     {c:'candle', q:'초는 어떻게 사나요?',
-     a:'무인 매장이라 현장에서 살 수 없어요. 초 목록에서 번호를 고르셔서 주문서에 적어 주시면 함께 결제되고, 최소 하루 전까지 알려주셔야 챙겨드릴 수 있어요. 기본 초는 매장에 비치되어 있어요.<br><a href="https://blog.naver.com/jjupjjupcake/223084634593" target="_blank" rel="noopener">초 목록 보기 (네이버 블로그)</a>',
+     a:'무인매장이라 현장에서 살 수 없어요. 초 목록에서 번호를 고르셔서 주문서에 적어 주시면 함께 결제되고, 최소 하루 전까지 알려주셔야 챙겨드릴 수 있어요. 기본 초는 매장에 비치되어 있어요.<br><a href="' + CANDLE_LINK + '" target="_blank" rel="noopener">초 목록 보기 (네이버 블로그)</a>',
      t:'초 촛불 번호 구매 링크 하루 전'},
+    {c:'candle', q:'초는 당일에도 살 수 있나요?',
+     a:'당일 구매는 불가하고, 최소 하루 전까지 연락해 주셔야 해요. 당일 구매가 어려운 경우가 많아서 주문서에 초 번호를 적어 주시면 함께 준비해 드려요.',
+     t:'초 당일 구매 하루 전 마감'},
     {c:'candle', q:'초만 따로 살 수 있나요?',
      a:'초는 케이크를 주문하신 분께 함께 준비해 드려요. 초만 따로 구매하는 건 어려워요.',
      t:'초만 구매 따로'},
@@ -1204,18 +1972,50 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
      a:'초는 꽂지 않고 따로 준비해 드려요. 기본 초는 매장에 비치되어 있고 성냥은 칼 뒤쪽에 있어요.',
      t:'초 꽂기 성냥 기본초'},
     {c:'candle', q:'토퍼나 파츠를 케이크에 올릴 수 있나요?',
-     a:'네, 픽업 3일 전까지 매장에 전달해 주시면 소독한 뒤 제작할 때 함께 올려 드려요. 무거운 토퍼는 세울 수 없어서 미리 확인이 필요해요.',
-     t:'토퍼 파츠 올리기 반입'},
+     a:'네, 토퍼는 픽업 3일 전까지 매장으로 전달해 주시면 소독한 뒤 제작할 때 함께 올려 드려요. 무거운 토퍼는 세울 수 없어서 미리 확인이 필요하고, 2단에 올리는 조합은 상담에서 함께 안내드려요. 피규어는 여유 있게 일주일 전까지 지퍼백에 담아 전달해 주세요.',
+     t:'토퍼 파츠 올리기 반입 3일 소독 무게 피규어'},
+
+    {c:'photo', q:'포토케이크는 미니도 되나요?',
+     a:'네, 일반 포토케이크는 미니 사이즈도 고르실 수 있어요. 다만 미니는 들어가는 디자인이 적어서 사진을 보내주시면 가능 여부를 먼저 확인하고 금액을 함께 안내드려요. 1호 포토케이크는 55,000원부터예요.',
+     t:'포토 미니 12cm 가능 55000'},
+    {c:'photo', q:'불꽃 포토케이크는 뭐예요?',
+     a:'케이크 위에 올린 종이에 불을 붙이면 타면서 사진이 나타나는 케이크예요. 저희 불꽃 포토케이크는 흰 바탕으로 제작하고, 타고 난 뒤에도 케이크를 그대로 드실 수 있는 방식이에요.',
+     t:'불꽃 포토 번어웨이 burnaway 사진 나타나는'},
+    {c:'photo', q:'불꽃이 타고 나서 재나 그을음이 케이크에 떨어지지 않나요?',
+     a:'불에 타는 시트지에 인쇄해서 흰 바탕으로 제작하고, 그을음이 케이크 위로 떨어지거나 탄내가 날 수 있어요. 영상에서 보시는 것보다 불이 천천히 타고, 식용종이도 약간 얼룩진 느낌이 날 수 있어요. 식용색소 입자가 굵어서 가장자리가 약간 번지듯 노란끼가 돌 수 있고, 일반 사진 출력이 아니라서 색감과 화질이 조금 다르게 나와요.',
+     t:'불꽃 그을음 재 탄내 천천히 식용종이 노란끼 화질'},
+    {c:'photo', q:'불꽃 케이크에 글씨를 써 줄 수 있나요?',
+     a:'사진 위에 얹는 글씨는 포토샵 파일로 보내주시면 사진과 함께 인쇄돼요. 타는 종이 위에 쓰는 글씨는 인쇄가 안 되고 얇은 검은 펜 손글씨만 가능해요.',
+     t:'불꽃 글씨 레터링 포토샵 손글씨'},
+    {c:'photo', q:'사진은 어떻게 보내면 되나요?',
+     a:'주문서를 보낸 뒤 카카오톡 채널 대화창에 사진을 그대로 보내주세요. 케이크가 원형이라 동그라미 안에 들어가는지 한 번 확인하시면 좋아요. 사진이 판 밖으로 나가면 흰 바탕으로 나오고, 제작 전까지는 사진을 바꿀 수 있어요.',
+     t:'사진 전송 첨부 보내는 방법 잘림 흰바탕 교체'},
+
+    {c:'money', q:'용돈 케이크는 몇 장까지 들어가나요?',
+     a:'1호는 5만원권 기준으로 최대 30장, 2호와 3호는 5만원권 기준으로 최대 50장까지 들어가요. 포토나 꽃과 함께 만드는 조합은 어려운 경우가 있어서, 원하는 장수와 디자인을 알려주시면 가능 여부를 확인해 드려요.',
+     t:'용돈 돈 나오는 돈케이크 지폐 30장 50장 5만원권'},
+    {c:'money', q:'용돈이 나오는 케이크는 어떻게 만드나요?',
+     a:'돈을 뽑아내야 해서 빼는 토퍼가 반드시 필요해요. 매장에서 토퍼를 따로 판매하지는 않고, 원하시는 토퍼를 쿠팡 같은 곳에서 3일 전까지 매장으로 배송 주문해 주시면 돼요.',
+     t:'용돈 토퍼 빼는 토퍼 쿠팡 배송 3일 전'},
+    {c:'money', q:'용돈 케이크에 넣을 신권은 어떻게 준비하나요?',
+     a:'신권은 매장으로 직접 전달해 주셔야 해요. 매장 ATM에서 출금하면 헌돈이 나올 수 있어서 미리 새 돈으로 준비해 오시는 게 좋아요.',
+     t:'신권 새 돈 ATM 헌돈 지폐 전달'},
+    {c:'money', q:'얼음소주 케이크는 어떻게 먹나요?',
+     a:'얼음은 무설탕 캔디예요. 냉장고에서 꺼냈다가 실온을 오가면 표면에 물기가 생겨 진득거릴 수 있으니 꼭 집게로 집어 주세요. 따뜻한 물로 씻으면 금방 투명해지지만 진득거려지니 그렇게 하지 마세요. 초는 얼음 아래가 케이크라서 얼음 사이로 넣어 꽂으면 되고, 잔 속에 담긴 건 젤리라 숟가락으로 퍼 드시면 돼요. 띠지를 제거한 뒤 컷팅해서 드셔도 되고 그냥 숟가락으로 퍼 드셔도 돼요.',
+     t:'얼음 소주 소주케이크 칠순 환갑 집게 젤리 띠지 초'},
+    {c:'money', q:'얼음이 뿌옇게 변했어요. 문제가 있나요?',
+     a:'얼음은 처음엔 투명하지만 냉장고에 두면 불투명하고 꽝꽝 언 느낌으로 변해요. 생크림으로 만들기 때문에 냉장 보관해야 하고, 이렇게 변하는 건 제품에 문제가 없어요. 냉장고와 실온을 자주 오가지 않게 하고 빨리 드시는 게 좋아요.',
+     t:'얼음 뿌옇 불투명 꽝꽝 냉장 상태'},
 
     {c:'order', q:'주문은 어떻게 하나요?',
-     a:'이 페이지에서 조건을 고르고 주문서를 복사해 카카오톡 채널로 보내주시면 돼요. 사장님이 확인한 뒤 금액과 계좌를 안내드리고, 입금하신 뒤 입금자명을 남겨주시면 예약이 완료돼요.',
-     t:'주문 방법 주문서 카톡 순서'},
+     a:'주문서 작성 → 상담 → 입금 후 연락 → 예약완료 순서로 진행돼요. 이 페이지에서 조건을 고르고 주문서를 복사해 카카오톡 채널로 보내주시면, 1:1 상담 후 주문서 전달완료 시 금액 및 결제 방법 안내드립니다. 입금 후 입금자명 확인 + 예약완료 카톡을 받으셔야 예약 완료입니다.',
+     t:'주문 방법 주문서 카톡 순서 입금 예약완료'},
     {c:'order', q:'상담은 전화나 문자로도 되나요?',
      a:'상담은 카카오톡 채널로만 받아요. 전화와 문자, DM으로는 상담이 어려워요. 상담 시간은 매일 오전 10시부터 밤 8시까지예요.',
      t:'전화 문자 DM 상담 채널 시간'},
     {c:'order', q:'밤 8시가 넘었는데 문의하면 어떻게 되나요?',
      a:'상담은 오전 10시부터 밤 8시까지예요. 그 외 시간에 남겨주신 주문서는 다음 상담 시작 후 순차적으로 안내드려요. 주문서는 언제든 남기실 수 있어요.',
-     t:'밤 늦은 시간 영업 종료 자동응답'},
+     t:'밤 늦은 시간 영업 종료 다음날'},
     {c:'order', q:'예약은 어떻게 확정되나요?',
      a:'계좌 입금으로 확정돼요. 입금 후 입금자명을 알려주시면 예약완료 안내를 보내드려요. 입금자명을 알려주지 않으시면 확인이 늦어질 수 있어요.',
      t:'입금 예약 확정 계좌 입금자명 예약완료'},
@@ -1239,8 +2039,8 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
      a:'네, 어린이도 참여할 수 있어요. 초등학교 입학 전 아이는 보호자 1명이 함께해야 하고, 보호자도 만드시려면 따로 예약해 주세요.',
      t:'아이 어린이 동반 보호자 초등'},
     {c:'class', q:'클래스는 어떻게 예약하나요?',
-     a:'최소 이틀 전까지 예약해 주세요. 한 타임에 다른 팀과 함께 진행될 수 있고, 인원과 시간은 상담에서 정해요. 재료 준비가 있어서 예약 후 변경은 미리 알려주세요.',
-     t:'클래스 예약 이틀 전 인원 시간'},
+     a:'최소 이틀 전까지 예약해 주세요. 한 타임에 최대 8명까지 가능하고 여러 팀이 함께 수업할 수 있어요. 운영은 월요일부터 토요일까지이고, 네이버 예약으로 사전 결제해 주시면 돼요. 재료 준비가 있어서 예약 후 변경은 미리 알려주세요.',
+     t:'클래스 예약 이틀 전 인원 시간 8명 네이버 사전결제 월요일 토요일'},
     {c:'class', q:'어린이집이나 기관 출강도 하나요?',
      a:'네, 아동요리 강사로 어린이집과 기관에 나가는 출강 수업을 진행해요. 인원과 연령, 희망 날짜를 알려주시면 수업 내용과 견적을 안내드려요.',
      t:'출강 기관 어린이집 유치원 수업 강사'},
@@ -1323,6 +2123,11 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
     if (KINDS[kind].perPerson || KINDS[kind].quote) {
       if (Number(state.people) < 1) { state.people = 1; $('peopleInput').value = '1'; }
     }
+    if (kind === 'flame' && !state.flameTouched) {
+      state.deco.flame = true;
+      state.flameTouched = true;
+      syncDecoChips();
+    }
     render();
   }
 
@@ -1346,6 +2151,21 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
     render();
   }
 
+  function syncDecoChips(){
+    var chips = document.querySelectorAll('#decoChips .chip');
+    for (var i = 0; i < chips.length; i++) {
+      var k = chips[i].getAttribute('data-deco');
+      chips[i].setAttribute('aria-pressed', state.deco[k] ? 'true' : 'false');
+    }
+  }
+
+  function syncColorChips(){
+    var chips = document.querySelectorAll('#colorSwatches .swatch');
+    for (var i = 0; i < chips.length; i++) {
+      chips[i].setAttribute('aria-pressed', chips[i].getAttribute('data-color') === state.color ? 'true' : 'false');
+    }
+  }
+
   function goTab(name){
     var tabs = document.querySelectorAll('.tab');
     for (var i = 0; i < tabs.length; i++) {
@@ -1360,6 +2180,24 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
     }
     document.body.setAttribute('data-tab', name);
     window.scrollTo(0, 0);
+  }
+
+  function setCandleMode(mode){
+    state.candle = mode;
+    var chips = document.querySelectorAll('#candleChips .chip');
+    for (var i = 0; i < chips.length; i++) {
+      chips[i].setAttribute('aria-pressed', chips[i].getAttribute('data-candle') === mode ? 'true' : 'false');
+    }
+    var input = $('candleInput');
+    input.disabled = (mode !== 'use');
+    if (mode === 'use') {
+      $('candleHint').className = 'hint';
+      $('candleHint').textContent = '블로그에서 고르신 초 번호를 적어 주세요. 당일 구매는 불가하고 최소 하루 전까지 알려주셔야 해요.';
+      input.focus();
+    } else {
+      $('candleHint').className = 'hint';
+      $('candleHint').textContent = '초를 구매하시려면 블로그에서 고른 초 번호를 적어 주세요.';
+    }
   }
 
   function bind(){
@@ -1404,8 +2242,41 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
       render();
     });
 
-    /* 입력 */
-    $('msgInput').addEventListener('input', function(){ state.msg = this.value; render(); });
+    /* 맛 */
+    $('sheetChips').addEventListener('click', function(e){
+      var t = e.target;
+      while (t && t !== this && !t.getAttribute('data-sheet')) { t = t.parentNode; }
+      if (t && t.getAttribute && t.getAttribute('data-sheet')) {
+        state.sheet = t.getAttribute('data-sheet');
+        var chips = this.querySelectorAll('.chip');
+        for (var i = 0; i < chips.length; i++) {
+          chips[i].setAttribute('aria-pressed', chips[i].getAttribute('data-sheet') === state.sheet ? 'true' : 'false');
+        }
+      }
+    });
+    $('fillChips').addEventListener('click', function(e){
+      var t = e.target;
+      while (t && t !== this && !t.getAttribute('data-fill')) { t = t.parentNode; }
+      if (t && t.getAttribute && t.getAttribute('data-fill')) {
+        state.fill = t.getAttribute('data-fill');
+        var chips = this.querySelectorAll('.chip');
+        for (var i = 0; i < chips.length; i++) {
+          chips[i].setAttribute('aria-pressed', chips[i].getAttribute('data-fill') === state.fill ? 'true' : 'false');
+        }
+      }
+    });
+
+    /* 문구 */
+    $('msgInput').addEventListener('input', function(){
+      var lim = currentLimit();
+      var chars = toChars(this.value);
+      if (chars.length > lim) {
+        this.value = chars.slice(0, lim).join('');
+        toast(lim + '자까지 쓸 수 있어요. 더 길게 쓰시려면 사이즈를 키워 주세요.');
+      }
+      state.msg = this.value;
+      render();
+    });
     $('extraInput').addEventListener('input', function(){ state.extra = this.value; });
     $('peopleInput').addEventListener('input', function(){
       state.people = Math.max(1, Number(this.value) || 1);
@@ -1413,6 +2284,61 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
     });
     $('nameInput').addEventListener('input', function(){ state.name = this.value; });
     $('phoneInput').addEventListener('input', function(){ state.phone = this.value; });
+
+    /* 문구 추천 */
+    renderRec();
+    $('recTabs').addEventListener('click', function(e){
+      var t = e.target;
+      while (t && t !== this && !t.getAttribute('data-rec')) { t = t.parentNode; }
+      if (t && t.getAttribute && t.getAttribute('data-rec')) {
+        state.recTab = t.getAttribute('data-rec');
+        renderRec();
+      }
+    });
+    $('recList').addEventListener('click', function(e){
+      var t = e.target;
+      while (t && t !== this && !t.getAttribute('data-phrase')) { t = t.parentNode; }
+      if (t && t.getAttribute && t.getAttribute('data-phrase')) {
+        state.msg = truncate(t.getAttribute('data-phrase'), currentLimit());
+        $('msgInput').value = state.msg;
+        $('msgInput').focus();
+        render();
+        toast('문구를 넣었어요. 필요하면 고쳐 쓰세요.');
+      }
+    });
+
+    /* 초 */
+    $('candleChips').addEventListener('click', function(e){
+      var t = e.target;
+      while (t && t !== this && !t.getAttribute('data-candle')) { t = t.parentNode; }
+      if (t && t.getAttribute && t.getAttribute('data-candle')) {
+        setCandleMode(t.getAttribute('data-candle'));
+      }
+    });
+    $('candleInput').addEventListener('input', function(){ state.candleNo = this.value; });
+
+    /* 색과 연출 */
+    $('colorSwatches').addEventListener('click', function(e){
+      var t = e.target;
+      while (t && t !== this && !t.getAttribute('data-color')) { t = t.parentNode; }
+      if (t && t.getAttribute && t.getAttribute('data-color')) {
+        state.color = t.getAttribute('data-color');
+        syncColorChips();
+        render();
+      }
+    });
+    $('decoChips').addEventListener('click', function(e){
+      var t = e.target;
+      while (t && t !== this && !t.getAttribute('data-deco')) { t = t.parentNode; }
+      if (t && t.getAttribute && t.getAttribute('data-deco')) {
+        var key = t.getAttribute('data-deco');
+        state.deco[key] = !state.deco[key];
+        state.flameTouched = true;
+        syncDecoChips();
+        render();
+      }
+    });
+    $('saveBtn').addEventListener('click', savePreview);
 
     /* 복사 */
     $('copyBtn').addEventListener('click', doCopy);
@@ -1458,14 +2384,14 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
         var kind = this.getAttribute('data-pick');
         var size = this.getAttribute('data-size');
         var straw = this.getAttribute('data-straw');
+        goTab('order');
         pickKind(kind);
         if (size) { pickSize(size); }
         if (straw) { state.straw = true; render(); }
-        goTab('order');
         setTimeout(function(){
           var card = $('estimateCard');
           if (card && card.scrollIntoView) { card.scrollIntoView({behavior:'smooth', block:'center'}); }
-        }, 60);
+        }, 80);
       });
     }
   }
@@ -1486,8 +2412,11 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
       dchips[i].innerHTML = ['오늘','내일','모레'][off] + '<span class="cs">' + (dd.getMonth()+1) + '/' + dd.getDate() + '</span>';
     }
     bind();
+    syncColorChips();
+    syncDecoChips();
     renderFaq();
     render();
+    updateCanvasCaption();
   }
 
   if (document.readyState === 'loading') {
@@ -1502,12 +2431,23 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
     setDate: function(v){ setDate(v); },
     pickKind: pickKind,
     pickSize: pickSize,
+    pickColor: function(c){ state.color = c; syncColorChips(); render(); },
+    setDeco: function(k, v){ state.deco[k] = v; syncDecoChips(); render(); },
+    setMsg: function(v){ state.msg = v; $('msgInput').value = v; render(); },
+    setStraw: function(v){ state.straw = v; render(); },
+    setCandle: function(mode, no){ setCandleMode(mode); if (no) { $('candleInput').value = no; state.candleNo = no; } },
     calc: calc,
     orderText: orderText,
     faqCount: function(){ return FAQ.length; },
+    recCount: function(){ var n = 0; for (var i=0;i<REC.length;i++){ n += REC[i].items.length; } return n; },
+    limit: currentLimit,
+    charLen: charLen,
+    canvas: function(){ return $('cakeCanvas'); },
+    draw: drawCake,
     addDaysISO: addDaysISO
   };
 })();
+
 </script>
 </body>
 </html>
