@@ -3961,7 +3961,7 @@ select.input:focus{
   function dChiffon(ctx, x, y, s, rb, h){
     var k, t;
     ctx.save();
-    ctx.globalAlpha = 0.86;
+    ctx.globalAlpha = 0.78;
     /* 자락 */
     for (t = -1; t <= 1; t += 2) {
       ctx.beginPath();
@@ -3987,9 +3987,10 @@ select.input:focus{
       ctx.bezierCurveTo(x + k*s*1.55, y - s*1.10, x + k*s*1.62, y + s*0.78, x, y + s*0.34);
       ctx.closePath();
       var lg = ctx.createLinearGradient(x, y - s, x + k*s*1.5, y + s);
-      lg.addColorStop(0, dRgba('#FFFFFF', 0.78));
-      lg.addColorStop(0.55, dRgba(rb.top, 0.52));
-      lg.addColorStop(1, dRgba(rb.side, 0.44));
+      lg.addColorStop(0, dRgba('#FFFFFF', 0.86));
+      lg.addColorStop(0.35, dRgba('#FFFFFF', 0.42));
+      lg.addColorStop(0.62, dRgba(rb.top, 0.46));
+      lg.addColorStop(1, dRgba(rb.side, 0.38));
       ctx.fillStyle = lg;
       ctx.fill();
       ctx.strokeStyle = dRgba(rb.edge, 0.20);
