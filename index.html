@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FCE4EC">
 <meta name="format-detection" content="telephone=no">
-<title>쩝쩝박사케이크 | 예상 견적, 주문서, 디자인 미리보기</title>
-<meta name="description" content="대구 달서구 두류동 쩝쩝박사케이크. 픽업 날짜와 케이크 조건을 고르면 예상 시작 금액이 바로 나오고, 문구 추천과 디자인 미리보기 이미지로 상담 전에 모양을 확인할 수 있어요. 주문서를 복사해 카카오톡 채널로 보내면 됩니다.">
+<title>쩝쩝박사케이크 | 예상 견적, 주문서, 실제 케이크 사진</title>
+<meta name="description" content="대구 달서구 두류동 쩝쩝박사케이크. 픽업 날짜와 케이크 조건을 고르면 예상 시작 금액이 바로 나오고, 문구 추천과 실제 매장 케이크 사진을 보며 상담 전에 조건을 정할 수 있어요. 주문서를 복사해 카카오톡 채널로 보내면 됩니다.">
 <style>
 /* ---------- 기본 ---------- */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
@@ -410,15 +410,15 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
 }
 .case-card span{display:block;font-size:10px;font-weight:800;color:var(--red);margin-top:4px;}
 
-/* ---------- 미리보기 캔버스 ---------- */
-.canvas-wrap{
-  background:linear-gradient(160deg,#FFF7F9 0%,#FDEFF4 100%);
-  border:1px solid var(--pink-line);border-radius:16px;
-  padding:8px;margin:4px 0 8px;
+/* ---------- 픽업 시간 고르기 ---------- */
+select.input{
+  color:#2B1D22;font-weight:800;
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%23A8747E' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;background-size:13px 9px;
+  padding-right:40px;text-overflow:ellipsis;
 }
-.canvas-wrap canvas{display:block;width:100%;height:auto;border-radius:12px;background:#FFFDFA;}
-.canvas-cap{
-  margin:0 0 18px;font-size:12px;color:var(--muted);font-weight:800;text-align:center;line-height:1.5;
+select.input:focus{
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%23C62828' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
 /* ---------- 색 고르기 ---------- */
@@ -436,11 +436,6 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
 .swatch[aria-pressed="true"] span{color:var(--red);}
 .swatches{margin-bottom:24px;}
 #sizeChips .chip{flex:1 1 calc(33.333% - 8px);min-width:0;}
-
-/* ---------- 저장한 이미지 ---------- */
-.saved-img{margin-top:12px;padding:10px;border-radius:14px;background:#FFF2F5;border:1px solid var(--pink-line);}
-.saved-img[hidden]{display:none;}
-.saved-img img{display:block;width:100%;height:auto;border-radius:10px;background:#fff;}
 
 /* ---------- 초 구매 ---------- */
 .candle-box{
@@ -529,8 +524,62 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
 
         <div class="field">
           <div class="label"><span class="num">2</span>픽업 시간</div>
-          <input type="time" class="input" id="pickupTime" aria-label="픽업 시간">
-          <p class="hint">24시간 비대면 무인 픽업이라 원하는 시간에 받으실 수 있어요. 픽업존 비밀번호는 카카오톡 채널로 개별 안내드려요.</p>
+          <select class="input" id="pickupTime" aria-label="픽업 시간">
+            <option value="" selected>픽업 시간을 골라 주세요</option>
+            <optgroup label="오전">
+            <option value="00:00">00:00 (자정)</option>
+            <option value="00:30">00:30 (오전 12시 30분)</option>
+            <option value="01:00">01:00 (오전 1시)</option>
+            <option value="01:30">01:30 (오전 1시 30분)</option>
+            <option value="02:00">02:00 (오전 2시)</option>
+            <option value="02:30">02:30 (오전 2시 30분)</option>
+            <option value="03:00">03:00 (오전 3시)</option>
+            <option value="03:30">03:30 (오전 3시 30분)</option>
+            <option value="04:00">04:00 (오전 4시)</option>
+            <option value="04:30">04:30 (오전 4시 30분)</option>
+            <option value="05:00">05:00 (오전 5시)</option>
+            <option value="05:30">05:30 (오전 5시 30분)</option>
+            <option value="06:00">06:00 (오전 6시)</option>
+            <option value="06:30">06:30 (오전 6시 30분)</option>
+            <option value="07:00">07:00 (오전 7시)</option>
+            <option value="07:30">07:30 (오전 7시 30분)</option>
+            <option value="08:00">08:00 (오전 8시)</option>
+            <option value="08:30">08:30 (오전 8시 30분)</option>
+            <option value="09:00">09:00 (오전 9시)</option>
+            <option value="09:30">09:30 (오전 9시 30분)</option>
+            <option value="10:00">10:00 (오전 10시)</option>
+            <option value="10:30">10:30 (오전 10시 30분)</option>
+            <option value="11:00">11:00 (오전 11시)</option>
+            <option value="11:30">11:30 (오전 11시 30분)</option>
+            </optgroup>
+            <optgroup label="오후">
+            <option value="12:00">12:00 (정오)</option>
+            <option value="12:30">12:30 (오후 12시 30분)</option>
+            <option value="13:00">13:00 (오후 1시)</option>
+            <option value="13:30">13:30 (오후 1시 30분)</option>
+            <option value="14:00">14:00 (오후 2시)</option>
+            <option value="14:30">14:30 (오후 2시 30분)</option>
+            <option value="15:00">15:00 (오후 3시)</option>
+            <option value="15:30">15:30 (오후 3시 30분)</option>
+            <option value="16:00">16:00 (오후 4시)</option>
+            <option value="16:30">16:30 (오후 4시 30분)</option>
+            <option value="17:00">17:00 (오후 5시)</option>
+            <option value="17:30">17:30 (오후 5시 30분)</option>
+            <option value="18:00">18:00 (오후 6시)</option>
+            <option value="18:30">18:30 (오후 6시 30분)</option>
+            <option value="19:00">19:00 (오후 7시)</option>
+            <option value="19:30">19:30 (오후 7시 30분)</option>
+            <option value="20:00">20:00 (오후 8시)</option>
+            <option value="20:30">20:30 (오후 8시 30분)</option>
+            <option value="21:00">21:00 (오후 9시)</option>
+            <option value="21:30">21:30 (오후 9시 30분)</option>
+            <option value="22:00">22:00 (오후 10시)</option>
+            <option value="22:30">22:30 (오후 10시 30분)</option>
+            <option value="23:00">23:00 (오후 11시)</option>
+            <option value="23:30">23:30 (오후 11시 30분)</option>
+            </optgroup>
+          </select>
+          <p class="hint" id="timeHint">24시간 비대면 무인 픽업이라 원하는 시간에 받으실 수 있어요. 30분 단위로 골라 주세요. 픽업존 비밀번호는 카카오톡 채널로 개별 안내드려요.</p>
         </div>
 
         <div class="field">
@@ -543,7 +592,7 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
             <button type="button" class="chip" data-kind="cls" aria-pressed="false">와인잔 클래스</button>
             <button type="button" class="chip" data-kind="out" aria-pressed="false">기관 출강</button>
           </div>
-          <p class="hint" id="kindNote">보내주신 사진을 식용으로 인쇄해 판 위에 올려요. 1호 55,000원부터이고 미니 사이즈도 가능해요.</p>
+          <p class="hint" id="kindNote">보내주신 사진을 식용으로 인쇄해 케이크 위에 올려요. 1호 55,000원부터이고 미니 사이즈도 가능해요.</p>
         </div>
 
         <div class="field" id="sizeField">
@@ -566,8 +615,22 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
           </button>
         </div>
 
+        <div class="field" id="colorField">
+          <div class="label"><span class="num">5</span>테두리 색깔 <span class="opt">(기본 케이크는 흰색이에요)</span></div>
+          <div class="swatches" id="colorSwatches">
+            <button type="button" class="swatch" data-color="white" aria-pressed="true" aria-label="화이트" style="background:#FFFFFF"><span>화이트</span></button>
+            <button type="button" class="swatch" data-color="ivory" aria-pressed="false" aria-label="아이보리" style="background:#FFFDF5"><span>아이보리</span></button>
+            <button type="button" class="swatch" data-color="yellow" aria-pressed="false" aria-label="연노랑" style="background:#FFF4C4"><span>연노랑</span></button>
+            <button type="button" class="swatch" data-color="pink" aria-pressed="false" aria-label="연분홍" style="background:#FFD6E0"><span>연분홍</span></button>
+            <button type="button" class="swatch" data-color="sky" aria-pressed="false" aria-label="연하늘" style="background:#CFE8FF"><span>연하늘</span></button>
+            <button type="button" class="swatch" data-color="lavender" aria-pressed="false" aria-label="연보라" style="background:#E6D6F5"><span>연보라</span></button>
+            <button type="button" class="swatch" data-color="mint" aria-pressed="false" aria-label="연민트" style="background:#CFF2E4"><span>연민트</span></button>
+          </div>
+          <p class="hint">케이크 몸통은 흰색으로 만들고, 고르신 색은 테두리 크림에 넣어요. 화면 색과 실제 크림 색은 조금 다를 수 있어요.</p>
+        </div>
+
         <div class="field" id="strawField">
-          <div class="label"><span class="num">5</span>겨울 시즌 생딸기</div>
+          <div class="label"><span class="num">6</span>겨울 시즌 생딸기</div>
           <button type="button" class="switch-row" id="strawRow" role="switch" aria-checked="false">
             <span>
               <strong>생딸기로 변경할게요</strong>
@@ -578,7 +641,7 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
         </div>
 
         <div class="field" id="tasteField">
-          <div class="label"><span class="num">6</span>케이크 맛 <span class="opt">(선택)</span></div>
+          <div class="label"><span class="num">7</span>케이크 맛 <span class="opt">(선택)</span></div>
           <div class="minilabel">시트</div>
           <div class="chips" id="sheetChips">
             <button type="button" class="chip" data-sheet="바닐라" aria-pressed="true">바닐라</button>
@@ -606,7 +669,7 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
         </div>
 
         <div class="field" id="msgField">
-          <div class="label"><span class="num">7</span>케이크 문구 <span class="opt">(선택)</span></div>
+          <div class="label"><span class="num">8</span>케이크 문구 <span class="opt">(선택)</span></div>
           <input type="text" class="input" id="msgInput" placeholder="예: 생일 축하해 ♥" aria-label="케이크 문구">
           <p class="hint" id="msgHint"><b>0 / 17자</b> 한 줄 17자(하트 포함)까지 예쁘게 들어가요.</p>
           <p class="hint" id="msgRule">단순 하트 기호(♥)만 글자로 셀 수 있고, 그 밖의 그림은 넣을 수 없어요. 바닥판도 레터링(글씨)과 하트만 가능하고 바닥판 그림은 불가합니다.</p>
@@ -626,19 +689,19 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
         </div>
 
         <div class="field">
-          <div class="label"><span class="num">8</span>추가 요청사항 <span class="opt">(선택)</span></div>
+          <div class="label"><span class="num">9</span>추가 요청사항 <span class="opt">(선택)</span></div>
           <textarea class="input" id="extraInput" placeholder="예: 초코 시트로 해주세요 / 사진 2장 중 첫 번째 사진 / 테두리 핑크로 / 초는 5번으로" aria-label="추가 요청사항"></textarea>
           <p class="hint">디자인 사진은 주문서를 보낸 뒤 카카오톡 채널 대화창에 함께 보내주세요. 바닥판 그림은 그릴 수 없어요.</p>
         </div>
 
         <div class="field" id="peopleField" hidden>
-          <div class="label"><span class="num">9</span>인원</div>
+          <div class="label"><span class="num">10</span>인원</div>
           <input type="number" class="input" id="peopleInput" value="1" min="1" max="12" aria-label="인원">
           <p class="hint" id="peopleHint">와인잔 클래스는 1인 35,000원이에요.</p>
         </div>
 
         <div class="field">
-          <div class="label"><span class="num" id="nameNum">9</span>성함과 연락처 <span class="opt">(선택)</span></div>
+          <div class="label"><span class="num" id="nameNum">10</span>성함과 연락처 <span class="opt">(선택)</span></div>
           <div class="row2">
             <input type="text" class="input" id="nameInput" placeholder="성함" aria-label="성함">
             <input type="tel" class="input" id="phoneInput" placeholder="연락처" aria-label="연락처">
@@ -670,69 +733,10 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
         </div>
       </div>
 
-      <div class="card" id="previewCard">
-        <div class="card-head">
-          <h3 class="card-title">케이크 디자인 미리보기</h3>
-          <span class="step">4단계</span>
-        </div>
-        <p class="hint" style="margin-top:0">고른 사이즈와 색, 문구가 그대로 그려져요. 이미지로 저장해서 주문서와 함께 보내주시면 상담에서 이 그림을 기준으로 디자인을 잡아요.</p>
-
-        <div class="canvas-wrap">
-          <canvas id="cakeCanvas" width="700" height="700" aria-label="케이크 디자인 미리보기"></canvas>
-        </div>
-        <p class="canvas-cap" id="canvasCap">1호 16cm, 화이트</p>
-
-        <div class="field" id="photoField">
-          <div class="label">내 사진으로 미리보기 <span class="opt">(선택)</span></div>
-          <div class="row2">
-            <button type="button" class="btn btn-outline" id="photoPickBtn">사진 올리기</button>
-            <button type="button" class="btn btn-ghost" id="photoClearBtn" disabled>사진 빼기</button>
-          </div>
-          <input type="file" id="photoInput" accept="image/*" style="display:none">
-          <div id="photoAdjust" hidden style="margin-top:12px">
-            <div class="minilabel">사진 크기</div>
-            <input type="range" id="photoZoom" min="60" max="250" step="5" value="100" aria-label="사진 크기">
-            <p class="hint">사진을 끌면 위치가 움직여요. 작게 줄이면 동그란 판 밖으로 흰 바탕이 보여요.</p>
-          </div>
-          <p class="hint" id="photoHint">사진을 올리면 케이크 윗면 동그란 자리에 맞춰 바로 보여드려요. 고른 사진은 폰 안에서만 쓰고 서버로 보내지 않아요.</p>
-        </div>
-
-        <div class="field">
-          <div class="label">케이크 색</div>
-          <div class="swatches" id="colorSwatches">
-            <button type="button" class="swatch" data-color="white" aria-pressed="true" aria-label="화이트" style="background:#FFFFFF"><span>화이트</span></button>
-            <button type="button" class="swatch" data-color="ivory" aria-pressed="false" aria-label="아이보리" style="background:#FFFDF5"><span>아이보리</span></button>
-            <button type="button" class="swatch" data-color="yellow" aria-pressed="false" aria-label="연노랑" style="background:#FFF4C4"><span>연노랑</span></button>
-            <button type="button" class="swatch" data-color="pink" aria-pressed="false" aria-label="연분홍" style="background:#FFD6E0"><span>연분홍</span></button>
-            <button type="button" class="swatch" data-color="sky" aria-pressed="false" aria-label="연하늘" style="background:#CFE8FF"><span>연하늘</span></button>
-            <button type="button" class="swatch" data-color="lavender" aria-pressed="false" aria-label="연보라" style="background:#E6D6F5"><span>연보라</span></button>
-            <button type="button" class="swatch" data-color="mint" aria-pressed="false" aria-label="연민트" style="background:#CFF2E4"><span>연민트</span></button>
-          </div>
-          <p class="hint">큰 틀의 파스텔 계열로 골라 주세요. 매번 제작할 때마다 색감은 조금씩 달라질 수 있어요.</p>
-        </div>
-
-        <div class="field">
-          <div class="label">연출</div>
-          <div class="chips" id="decoChips">
-            <button type="button" class="chip" data-deco="border" aria-pressed="true">테두리</button>
-            <button type="button" class="chip" data-deco="ribbon" aria-pressed="false">리본</button>
-            <button type="button" class="chip" data-deco="straw" aria-pressed="false">딸기</button>
-            <button type="button" class="chip" data-deco="flame" aria-pressed="false">불꽃</button>
-          </div>
-          <p class="hint">불꽃 연출은 불꽃 포토케이크를 고르면 자동으로 켜져요. 실제 디자인은 상담에서 사진을 보고 함께 정해요.</p>
-        </div>
-
-        <button type="button" class="btn btn-primary" id="saveBtn">미리보기 이미지 저장하기</button>
-        <p class="btn-note" id="saveNote">저장이 안 되면 아래 이미지를 길게 눌러 사진에 저장해 주세요.</p>
-        <div class="saved-img" id="savedImgWrap" hidden>
-          <img id="savedImg" alt="저장한 케이크 미리보기 이미지">
-        </div>
-      </div>
-
       <div class="card" id="estimateCard">
         <div class="card-head">
           <h3 class="card-title">예상 금액과 주문서</h3>
-          <span class="step">5단계</span>
+          <span class="step">4단계</span>
         </div>
 
         <div class="amount-box">
@@ -747,7 +751,7 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
 
         <div class="cta-hint" style="margin-top:14px">
           <span aria-hidden="true">📋</span>
-          <span>아래 버튼을 누르면 주문서가 복사돼요. 카카오톡 채널 대화창에 붙여넣고 디자인 사진과 미리보기 이미지를 함께 보내주세요.</span>
+          <span>아래 버튼을 누르면 주문서가 복사돼요. 카카오톡 채널 대화창에 붙여넣고 디자인 사진을 함께 보내주세요.</span>
         </div>
 
         <button type="button" class="btn btn-primary" id="copyBtn">주문서 복사하기</button>
@@ -825,7 +829,7 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
               <span class="menu-name">포토케이크</span>
               <span class="menu-price">1호 55,000원부터</span>
             </div>
-            <p class="menu-desc">보내주신 사진을 식용으로 인쇄해 판 위에 올려요. 일반 포토케이크는 미니 사이즈도 고르실 수 있고, 사진은 제작 전까지 바꿀 수 있어요.</p>
+            <p class="menu-desc">보내주신 사진을 식용으로 인쇄해 케이크 위에 올려요. 일반 포토케이크는 미니 사이즈도 고르실 수 있고, 사진은 제작 전까지 바꿀 수 있어요.</p>
             <button type="button" class="menu-pick" data-pick="photo">이 메뉴로 주문서 쓰기</button>
           </div>
         </div>
@@ -1014,7 +1018,7 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
   /* ---------------- 기본 데이터 ---------------- */
   var KINDS = {
     photo:  {label:'포토케이크', cake:true, floor:0, base1:55000,
-             note:'보내주신 사진을 식용으로 인쇄해 판 위에 올려요. 1호 55,000원부터이고 미니 사이즈도 고르실 수 있어요.'},
+             note:'보내주신 사진을 식용으로 인쇄해 케이크 위에 올려요. 1호 55,000원부터이고 미니 사이즈도 고르실 수 있어요.'},
     flame:  {label:'불꽃 포토케이크', cake:true, floor:65000,
              note:'불에 태우면 사진이 나타나는 케이크예요. 흰 바탕으로 제작하고 그을음이 남지 않는 방식이에요. 65,000원부터예요.'},
     ice:    {label:'얼음소주 케이크', cake:true, floor:85000,
@@ -1043,14 +1047,6 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
     sky:      {name:'연하늘',   top:'#CFE8FF', side:'#B9D9F5', edge:'#9CC3E3'},
     lavender: {name:'연보라',   top:'#E6D6F5', side:'#D8C4EC', edge:'#C2ACDA'},
     mint:     {name:'연민트',   top:'#CFF2E4', side:'#B7E5D3', edge:'#9ACEB8'}
-  };
-
-  var SIZE_DIMS = {
-    mini:  {rx:0.190, h:0.190},
-    s1:    {rx:0.235, h:0.230},
-    s2:    {rx:0.260, h:0.250},
-    s3:    {rx:0.285, h:0.270},
-    tier2: {rx:0.250, h:0.195, rxTop:0.170, hTop:0.165}
   };
 
   var REC = [
@@ -1149,10 +1145,9 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
     sheet:'바닐라', fill:'기본 생크림',
     msg:'', extra:'', people:1, name:'', phone:'',
     candle:'none', candleNo:'',
-    color:'white', deco:{border:true, ribbon:false, straw:false, flame:false},
-    recTab:'birth', occ:'', photoZoom:1, photoX:0, photoY:0
+    color:'white',
+    recTab:'birth', occ:''
   };
-  var photoImg = null;
 
   /* ---------------- 도우미 ---------------- */
   function $(id){ return document.getElementById(id); }
@@ -1316,12 +1311,11 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
     $('strawField').hidden = !isCake;
     $('msgField').hidden = !isCake;
     $('recField').hidden = !isCake;
-    $('photoField').hidden = !(state.kind === 'photo' || state.kind === 'flame');
+    $('colorField').hidden = !isCake;
     $('tasteField').hidden = !isCake;
     $('candleCard').hidden = !isCake;
-    $('previewCard').hidden = !isCake;
     $('peopleField').hidden = !(k.perPerson || k.quote);
-    $('nameNum').textContent = (k.perPerson || k.quote) ? '10' : '9';
+    $('nameNum').textContent = (k.perPerson || k.quote) ? '11' : '10';
 
     $('kindNote').textContent = k.note;
 
@@ -1473,9 +1467,6 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
     $('strawRow').setAttribute('aria-checked', state.straw ? 'true' : 'false');
     $('strawSwitch').setAttribute('aria-checked', state.straw ? 'true' : 'false');
 
-    /* 캔버스 */
-    drawCake();
-    updateCanvasCaption();
   }
 
   /* ---------------- 주문서 문구 ---------------- */
@@ -1490,18 +1481,18 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
     out.push('✔ 주문서');
     out.push('1. 픽업 메모용 성함 / 연락처: ' + (state.name || '미정') + ' / ' + (state.phone || '미정'));
     out.push('2. 픽업 날짜 / 시간 (24시간 무인 픽업 가능): ' +
-             (state.date ? korDate(state.date) : '미정') + ' ' + (state.time ? state.time : ''));
+             (state.date ? korDate(state.date) : '미정') + ' ' + (state.time ? state.time : '시간 미정'));
     if (k.cake) {
-      out.push('3. 케이크 종류 / 사이즈 / 색 / 맛: ' + k.label + ' / ' + size.label + ' (' + size.cm + ')' +
+      out.push('3. 케이크 종류 / 사이즈 / 맛: ' + k.label + ' / ' + size.label + ' (' + size.cm + ')' +
                (plateUpActive() ? ' 더 큰 케이크 판 ' + size.up.label + '으로 변경 (+1,000원, 두 줄)' : '') +
-               ' / ' + (COLORS[state.color] || COLORS.white).name +
                ' / ' + state.sheet + ' 시트, ' + state.fill + ' 필링');
+      out.push('   - 테두리 색: ' + (COLORS[state.color] || COLORS.white).name + ' (케이크 기본 흰색)');
       out.push('4. 디자인과 문구: ' + (state.msg ? '"' + state.msg + '"' : '미정') +
                ' (' + charLen(state.msg) + '자, 하트 포함 ' + currentLimit() + '자 이내' +
                (plateUpActive() ? ', 두 줄' : '') + ')');
       out.push('   - 바닥판: 위 문구 그대로 레터링 (바닥판은 글씨와 하트만 가능, 그림 불가)');
       out.push('   - 추가 요청사항: ' + (state.extra ? state.extra : '없음'));
-      out.push('   - 디자인 사진과 미리보기 이미지는 이 대화에 함께 보내드릴게요.');
+      out.push('   - 디자인 사진은 이 대화에 함께 보내드릴게요.');
       if (state.candle === 'use') {
         out.push('5. 초구매: ' + (state.candleNo ? state.candleNo : '번호는 따로 알려드릴게요') +
                  ' (블로그에서 고른 초 번호, 함께 결제)');
@@ -1731,9 +1722,6 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
     pickKind(cs.kind);
     if (cs.color && COLORS[cs.color]) { state.color = cs.color; syncColorChips(); }
     state.straw = !!cs.straw;
-    state.deco = {border:true, ribbon:!!cs.ribbon, straw:!!cs.straw, flame:cs.kind === 'flame'};
-    state.flameTouched = true;
-    syncDecoChips();
     if (state.extra.indexOf(cs.request) === -1) {
       state.extra = (state.extra ? state.extra + ' / ' : '') + '사진처럼 ' + cs.request;
     }
@@ -1774,453 +1762,6 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
     }
   }
 
-  /* ---------------- 캔버스 미리보기 ---------------- */
-  function ellipsePath(ctx, x, y, rx, ry){
-    if (ctx.ellipse) {
-      ctx.beginPath();
-      ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
-      return;
-    }
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.scale(rx, ry);
-    ctx.beginPath();
-    ctx.arc(0, 0, 1, 0, Math.PI * 2);
-    ctx.restore();
-  }
-  function arcPath(ctx, x, y, rx, ry, a0, a1, ccw){
-    if (ctx.ellipse) { ctx.ellipse(x, y, rx, ry, 0, a0, a1, ccw); return; }
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.scale(rx, ry);
-    ctx.arc(0, 0, 1, a0, a1, ccw);
-    ctx.restore();
-  }
-
-  function fitText(ctx, text, maxWidth, startSize, weight, family){
-    var size = startSize;
-    while (size > 8) {
-      ctx.font = (weight || '700') + ' ' + size + 'px ' + (family || 'FONT');
-      if (ctx.measureText(text).width <= maxWidth) { return size; }
-      size -= 1;
-    }
-    return 8;
-  }
-
-  var FONT = '"Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
-  var FONT_SERIF = '"Noto Serif CJK KR","Apple SD Gothic Neo",serif';
-
-  function drawCake(){
-    var cv = $('cakeCanvas');
-    if (!cv || !cv.getContext) { return; }
-    var ctx = cv.getContext('2d');
-    var W = cv.width, H = cv.height;
-    var c = COLORS[state.color] || COLORS.white;
-    var dims = SIZE_DIMS[state.size] || SIZE_DIMS.s1;
-    var rx = dims.rx * W, h = dims.h * W;
-    var cx = W / 2;
-    var plateY = H * 0.755;
-    var bottomY = plateY - rx * 0.075;
-    var topY = bottomY - h;
-    var ry = rx * 0.30;
-    var dark = state.color === 'red';
-
-    ctx.clearRect(0, 0, W, H);
-
-    /* 배경 */
-    var bg = ctx.createLinearGradient(0, 0, W, H);
-    bg.addColorStop(0, '#FFF9FB');
-    bg.addColorStop(0.6, '#FDF1F5');
-    bg.addColorStop(1, '#FBE7EF');
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, W, H);
-
-    /* 배경 원 */
-    ctx.save();
-    ctx.globalAlpha = 0.5;
-    ctx.fillStyle = '#FFFFFF';
-    ctx.beginPath();
-    ctx.arc(W * 0.84, H * 0.15, W * 0.135, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-
-    /* 바닥판 그림자와 판 */
-    ctx.save();
-    ctx.globalAlpha = 0.16;
-    ctx.fillStyle = '#8C5B63';
-    ellipsePath(ctx, cx, plateY + rx * 0.16, rx * 1.45, rx * 0.30);
-    ctx.fill();
-    ctx.restore();
-
-    ctx.save();
-    ctx.fillStyle = '#F7E9DA';
-    ctx.strokeStyle = '#E8D3BC';
-    ctx.lineWidth = 3;
-    ellipsePath(ctx, cx, plateY, rx * 1.34, rx * 0.27);
-    ctx.fill();
-    ctx.stroke();
-    ctx.fillStyle = '#FFFBF4';
-    ellipsePath(ctx, cx, plateY - 2, rx * 1.28, rx * 0.245);
-    ctx.fill();
-    ctx.restore();
-
-    /* 케이크 */
-    if (state.size === 'tier2') {
-      var bRx = dims.rx * W, bH = dims.h * W;
-      var tRx = dims.rxTop * W, tH = dims.hTop * W;
-      var tBottom = bottomY - bH;
-      drawCylinder(ctx, cx, tBottom - tH, tRx, tH, c, dark);
-      drawCylinder(ctx, cx, bottomY - bH, bRx, bH, c, dark);
-    } else {
-      drawCylinder(ctx, cx, topY, rx, h, c, dark);
-    }
-
-    /* 연출 */
-    var topCx = cx, topCy = (state.size === 'tier2') ? (bottomY - dims.h * W - dims.hTop * W) : topY;
-    var topRx = (state.size === 'tier2') ? dims.rxTop * W : rx;
-    var topRy = topRx * 0.30;
-
-    /* 내 사진 (포토케이크, 불꽃 포토케이크) */
-    if (photoImg && (state.kind === 'photo' || state.kind === 'flame')) {
-      drawPhoto(ctx, topCx, topCy, topRx, topRy);
-    }
-
-    if (state.deco.straw) { drawStrawberries(ctx, topCx, topCy, topRx, topRy); }
-    if (state.deco.border) { drawBorder(ctx, topCx, topCy, topRx, topRy, dark); }
-    if (state.deco.ribbon) {
-      var sideBottom = (state.size === 'tier2') ? (bottomY - dims.h * W) : bottomY;
-      var sideH = (state.size === 'tier2') ? dims.h * W : h;
-      drawRibbon(ctx, cx, sideBottom - sideH * 0.42, rx * (state.size === 'tier2' ? 1.05 : 1), dark);
-    }
-    if (state.deco.flame) { drawFlame(ctx, topCx, topCy - topRy - topRx * 0.42, topRx); }
-
-    /* 문구는 연출 위에 마지막으로 그려요 */
-    drawCakeText(ctx, topCx, topCy, topRx * 1.08, topRy, dark);
-
-    /* 바닥판 레터링 (글씨와 하트만) */
-    drawPlateText(ctx, cx, plateY, rx * 1.34);
-
-    /* 이미지 라벨 */
-    ctx.save();
-    ctx.fillStyle = 'rgba(74,46,52,.62)';
-    ctx.font = '800 ' + Math.round(W * 0.026) + 'px ' + FONT;
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'top';
-    ctx.fillText('쩝쩝박사케이크', W * 0.055, H * 0.045);
-    ctx.font = '700 ' + Math.round(W * 0.022) + 'px ' + FONT;
-    ctx.fillStyle = 'rgba(74,46,52,.45)';
-    var cap = (SIZES[state.size] || SIZES.s1).label + ' ' + (SIZES[state.size] || SIZES.s1).cm +
-              (plateUpActive() ? ' ' + SIZES[state.size].up.label : '') +
-              (state.straw ? '  생딸기' : '') + '  ' + c.name;
-    ctx.fillText(cap, W * 0.055, H * 0.085);
-    ctx.restore();
-  }
-
-  function drawCylinder(ctx, cx, topY, rx, h, c, dark){
-    var ry = rx * 0.30;
-    /* 옆면 */
-    ctx.beginPath();
-    ctx.moveTo(cx - rx, topY);
-    ctx.lineTo(cx - rx, topY + h);
-    arcPath(ctx, cx, topY + h, rx, ry, Math.PI, 0, true);
-    ctx.lineTo(cx + rx, topY);
-    ctx.closePath();
-    var sideGrad = ctx.createLinearGradient(cx - rx, topY, cx + rx, topY + h);
-    sideGrad.addColorStop(0, c.side);
-    sideGrad.addColorStop(0.5, c.top);
-    sideGrad.addColorStop(1, c.side);
-    ctx.fillStyle = sideGrad;
-    ctx.fill();
-    /* 윗면 */
-    ctx.beginPath();
-    if (ctx.ellipse) { ctx.ellipse(cx, topY, rx, ry, 0, 0, Math.PI * 2); }
-    else {
-      ctx.save(); ctx.translate(cx, topY); ctx.scale(rx, ry);
-      ctx.arc(0, 0, 1, 0, Math.PI * 2); ctx.restore();
-    }
-    ctx.fillStyle = c.top;
-    ctx.fill();
-    ctx.strokeStyle = c.edge;
-    ctx.lineWidth = 2.5;
-    ctx.stroke();
-    if (dark) {
-      ctx.save();
-      ctx.globalAlpha = 0.18;
-      ctx.fillStyle = '#FFFFFF';
-      ellipsePath(ctx, cx - rx * 0.25, topY - ry * 0.25, rx * 0.35, ry * 0.35);
-      ctx.fill();
-      ctx.restore();
-    }
-  }
-
-  function splitTwo(msg){
-    var chars = toChars(msg);
-    if (chars.length < 2) { return [msg]; }
-    var mid = Math.ceil(chars.length / 2);
-    var idx = -1;
-    for (var d = 0; d < chars.length; d++) {
-      var a = mid - d, b = mid + d;
-      if (a > 0 && a < chars.length && /\s/.test(chars[a])) { idx = a; break; }
-      if (b > 0 && b < chars.length && /\s/.test(chars[b])) { idx = b; break; }
-    }
-    if (idx < 0) { idx = mid; }
-    var l1 = chars.slice(0, idx).join('').replace(/\s+$/, '');
-    var l2 = chars.slice(idx).join('').replace(/^\s+/, '');
-    if (!l1) { return [l2]; }
-    if (!l2) { return [l1]; }
-    return [l1, l2];
-  }
-
-  function drawPhoto(ctx, cx, cy, rx, ry){
-    if (!photoImg) { return; }
-    var iw = photoImg.naturalWidth || photoImg.width;
-    var ih = photoImg.naturalHeight || photoImg.height;
-    if (!iw || !ih) { return; }
-    var zoom = state.photoZoom || 1;
-    var cover = Math.max((rx * 2) / iw, (ry * 2) / ih);
-    var s = cover * zoom;
-    var dw = iw * s, dh = ih * s;
-    var px = cx + state.photoX, py = cy + state.photoY;
-
-    ctx.save();
-    ctx.beginPath();
-    if (ctx.ellipse) { ctx.ellipse(cx, cy, rx * 0.985, ry * 0.985, 0, 0, Math.PI * 2); }
-    else { ctx.save(); ctx.translate(cx, cy); ctx.scale(rx * 0.985, ry * 0.985); ctx.arc(0, 0, 1, 0, Math.PI * 2); ctx.restore(); }
-    ctx.clip();
-    ctx.fillStyle = '#FFFFFF';
-    ctx.fillRect(cx - rx, cy - ry, rx * 2, ry * 2);
-    try {
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = 'high';
-      ctx.drawImage(photoImg, px - dw / 2, py - dh / 2, dw, dh);
-    } catch (e) {}
-    ctx.restore();
-
-    ctx.save();
-    ctx.strokeStyle = 'rgba(140,110,116,.32)';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    if (ctx.ellipse) { ctx.ellipse(cx, cy, rx * 0.985, ry * 0.985, 0, 0, Math.PI * 2); }
-    else { ctx.save(); ctx.translate(cx, cy); ctx.scale(rx * 0.985, ry * 0.985); ctx.arc(0, 0, 1, 0, Math.PI * 2); ctx.restore(); }
-    ctx.stroke();
-    ctx.restore();
-  }
-
-  function drawCakeText(ctx, cx, cy, maxW, ry, dark){
-    var msg = state.msg ? state.msg : '';
-    if (!msg) {
-      ctx.save();
-      ctx.fillStyle = dark ? 'rgba(255,255,255,.75)' : 'rgba(120,95,100,.55)';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.font = '700 ' + Math.round(maxW * 0.095) + 'px ' + FONT;
-      ctx.fillText('문구를 입력해 주세요', cx, cy + ry * 0.05);
-      ctx.restore();
-      return;
-    }
-    var sz = SIZES[state.size] || SIZES.s1;
-    var twoLine = plateUpActive() && sz.up && charLen(msg) > sz.limit;
-    var lines = twoLine ? splitTwo(msg) : [msg];
-    var n = lines.length;
-    var start = Math.round(maxW * (n > 1 ? 0.115 : 0.150));
-    var maxLine = n > 1 ? ry * 0.66 : ry * 0.98;
-    var sizes = [], i, s;
-    for (i = 0; i < n; i++) {
-      s = fitText(ctx, lines[i], maxW, start, '800', FONT);
-      if (s > maxLine) { s = Math.round(maxLine); }
-      sizes[i] = s;
-    }
-    var big = Math.max.apply(null, sizes);
-    var gap = Math.max(10, big * 1.12);
-    ctx.save();
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillStyle = dark ? '#FFF6EE' : '#4A2E34';
-    ctx.shadowColor = dark ? 'rgba(0,0,0,.18)' : 'rgba(255,255,255,.55)';
-    ctx.shadowBlur = 2;
-    for (i = 0; i < n; i++) {
-      ctx.font = '800 ' + sizes[i] + 'px ' + FONT;
-      ctx.fillText(lines[i], cx, cy + ry * 0.05 + (i - (n - 1) / 2) * gap);
-    }
-    ctx.shadowBlur = 0;
-    ctx.restore();
-  }
-
-  function drawPlateText(ctx, cx, plateY, plateRx){
-    var msg = state.msg ? state.msg : '쩝쩝박사케이크';
-    var maxW = plateRx * 1.15;
-    var size = fitText(ctx, msg, maxW, Math.round(plateRx * 0.13), '600', FONT_SERIF);
-    ctx.save();
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.font = 'italic 600 ' + size + 'px ' + FONT_SERIF;
-    ctx.fillStyle = state.msg ? '#8A5B65' : 'rgba(138,91,101,.55)';
-    ctx.fillText(msg, cx, plateY + plateRx * 0.10);
-    ctx.restore();
-  }
-
-  function drawBorder(ctx, cx, cy, rx, ry, dark){
-    var accent = dark ? '#FFE6D2' : '#F4B8C8';
-    var n = 22;
-    ctx.save();
-    ctx.fillStyle = accent;
-    for (var i = 0; i < n; i++) {
-      var a = Math.PI * 2 * i / n;
-      var x = cx + Math.cos(a) * rx * 0.985;
-      var y = cy + Math.sin(a) * ry * 0.985;
-      ctx.beginPath();
-      ctx.arc(x, y, rx * 0.030, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.restore();
-  }
-
-  function drawStrawberries(ctx, cx, cy, rx, ry){
-    var spots = [-0.85, -0.5, -0.15, 0.2, 0.55, 0.9];
-    ctx.save();
-    for (var i = 0; i < spots.length; i++) {
-      var a = Math.PI * (0.5 + spots[i] * 0.44);
-      var x = cx + Math.cos(a) * rx * 0.94;
-      var y = cy + Math.sin(a) * ry * 0.94 + rx * 0.015;
-      var s = rx * 0.066;
-      ctx.fillStyle = '#D5343B';
-      ctx.beginPath();
-      ctx.moveTo(x, y + s);
-      ctx.bezierCurveTo(x - s * 1.1, y + s * 0.2, x - s * 0.85, y - s * 1.0, x, y - s * 0.75);
-      ctx.bezierCurveTo(x + s * 0.85, y - s * 1.0, x + s * 1.1, y + s * 0.2, x, y + s);
-      ctx.fill();
-      ctx.fillStyle = '#4C8B3E';
-      ctx.beginPath();
-      ctx.moveTo(x, y - s * 0.95);
-      ctx.lineTo(x - s * 0.5, y - s * 0.55);
-      ctx.lineTo(x + s * 0.5, y - s * 0.55);
-      ctx.closePath();
-      ctx.fill();
-    }
-    ctx.restore();
-  }
-
-  function drawRibbon(ctx, cx, cy, rx, dark){
-    var color = dark ? '#FFF1E2' : '#E8637C';
-    var deep = dark ? '#FFD9BE' : '#C93F58';
-    var half = rx * 0.52;
-    ctx.save();
-    /* 띠 */
-    ctx.beginPath();
-    ctx.moveTo(cx - half, cy - rx * 0.015);
-    ctx.quadraticCurveTo(cx, cy - rx * 0.075, cx + half, cy - rx * 0.015);
-    ctx.lineTo(cx + half, cy + rx * 0.075);
-    ctx.quadraticCurveTo(cx, cy + rx * 0.015, cx - half, cy + rx * 0.075);
-    ctx.closePath();
-    ctx.fillStyle = color;
-    ctx.globalAlpha = 0.96;
-    ctx.fill();
-    ctx.globalAlpha = 1;
-    /* 고리 */
-    var lw = rx * 0.20, lh = rx * 0.125, ky = cy + rx * 0.02;
-    ctx.fillStyle = color;
-    ctx.beginPath();
-    ctx.moveTo(cx, ky);
-    ctx.bezierCurveTo(cx - lw * 1.5, ky - lh * 1.35, cx - lw * 1.55, ky + lh * 1.15, cx, ky);
-    ctx.closePath();
-    ctx.fill();
-    ctx.beginPath();
-    ctx.moveTo(cx, ky);
-    ctx.bezierCurveTo(cx + lw * 1.5, ky - lh * 1.35, cx + lw * 1.55, ky + lh * 1.15, cx, ky);
-    ctx.closePath();
-    ctx.fill();
-    /* 꼬리 */
-    ctx.beginPath();
-    ctx.moveTo(cx, ky);
-    ctx.lineTo(cx - lw * 0.62, ky + lh * 1.9);
-    ctx.lineTo(cx - lw * 0.18, ky + lh * 1.55);
-    ctx.closePath();
-    ctx.fill();
-    ctx.beginPath();
-    ctx.moveTo(cx, ky);
-    ctx.lineTo(cx + lw * 0.62, ky + lh * 1.9);
-    ctx.lineTo(cx + lw * 0.18, ky + lh * 1.55);
-    ctx.closePath();
-    ctx.fill();
-    /* 매듭 */
-    ctx.fillStyle = deep;
-    ctx.beginPath();
-    ctx.arc(cx, ky, rx * 0.045, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-  }
-
-  function drawFlame(ctx, cx, cy, rx){
-    var s = rx * 0.16;
-    ctx.save();
-    var g = ctx.createRadialGradient(cx, cy, 2, cx, cy, s * 2.4);
-    g.addColorStop(0, 'rgba(255,214,120,.85)');
-    g.addColorStop(1, 'rgba(255,214,120,0)');
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.arc(cx, cy, s * 2.4, 0, Math.PI * 2);
-    ctx.fill();
-    /* 불꽃 모양 */
-    ctx.beginPath();
-    ctx.moveTo(cx, cy - s * 1.9);
-    ctx.bezierCurveTo(cx + s * 1.15, cy - s * 0.4, cx + s * 0.6, cy + s * 0.9, cx, cy + s * 0.9);
-    ctx.bezierCurveTo(cx - s * 0.6, cy + s * 0.9, cx - s * 1.15, cy - s * 0.4, cx, cy - s * 1.9);
-    ctx.fillStyle = '#FF9A3C';
-    ctx.fill();
-    ctx.beginPath();
-    ctx.moveTo(cx, cy - s * 0.8);
-    ctx.bezierCurveTo(cx + s * 0.5, cy - s * 0.05, cx + s * 0.3, cy + s * 0.55, cx, cy + s * 0.55);
-    ctx.bezierCurveTo(cx - s * 0.3, cy + s * 0.55, cx - s * 0.5, cy - s * 0.05, cx, cy - s * 0.8);
-    ctx.fillStyle = '#FFE08A';
-    ctx.fill();
-    /* 불티 */
-    ctx.fillStyle = '#FFC24D';
-    ctx.beginPath(); ctx.arc(cx - s * 1.7, cy - s * 1.5, s * 0.16, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.arc(cx + s * 1.5, cy - s * 1.9, s * 0.13, 0, Math.PI * 2); ctx.fill();
-    ctx.restore();
-  }
-
-  function updateCanvasCaption(){
-    var size = SIZES[state.size] || SIZES.s1;
-    var c = COLORS[state.color] || COLORS.white;
-    var deco = [];
-    if (state.deco.border) { deco.push('테두리'); }
-    if (state.deco.ribbon) { deco.push('리본'); }
-    if (state.deco.straw) { deco.push('딸기'); }
-    if (state.deco.flame) { deco.push('불꽃'); }
-    $('canvasCap').textContent = KINDS[state.kind].label + ' / ' + size.label + ' ' + size.cm +
-      (plateUpActive() && size.up ? ' ' + size.up.label : '') +
-      ' / ' + c.name + (deco.length ? ' / ' + deco.join(', ') : '');
-  }
-
-  function savePreview(){
-    var cv = $('cakeCanvas');
-    if (!cv) { return; }
-    var data;
-    try { data = cv.toDataURL('image/png'); } catch (e) { data = null; }
-    if (data) {
-      $('savedImg').src = data;
-      $('savedImgWrap').hidden = false;
-      $('saveNote').textContent = '저장한 이미지예요. 카톡에 첨부하려면 아래 이미지를 길게 눌러 사진에 저장해 주세요.';
-    }
-    try {
-      cv.toBlob(function(blob){
-        if (!blob) { return; }
-        var url = URL.createObjectURL(blob);
-        var a = document.createElement('a');
-        a.href = url;
-        a.download = '쩝쩝박사케이크-미리보기-' + (SIZES[state.size] || SIZES.s1).label + '.png';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(function(){ URL.revokeObjectURL(url); }, 5000);
-      }, 'image/png');
-      toast('미리보기 이미지를 준비했어요.');
-    } catch (e) {
-      toast('아래 이미지를 길게 눌러 저장해 주세요.');
-    }
-  }
-
   /* ---------------- FAQ ---------------- */
   var CATS = [
     {k:'all', n:'전체'},
@@ -2250,8 +1791,8 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
      a:'지금은 부드러운 파스텔 톤 위주로 제작하고 있어요. 진한 색은 색소가 많이 들어가서 입술이나 혀에 잠깐 묻을 수 있고 손이나 옷에 이염될 수 있어요. 같은 느낌을 원하시면 파스텔 톤 중에서 가장 가까운 색으로 추천드리고 있어요.',
      t:'진한 색 색소 착색 이염 레이어 컬러 크림 빨강 검정 파스텔'},
     {c:'mat', q:'크림 색은 어떻게 정하나요?',
-     a:'주문서에 원하시는 색을 적어 주시거나 참고 사진을 보내주시면 상담에서 함께 정해요. 사이트의 케이크 색에서 고르신 색이 주문서에 그대로 적혀서 상담이 빨라요. 화면 색과 실제 크림 색은 조금 다를 수 있어요.',
-     t:'크림 색 색상 테두리 컬러 변경 파스텔'},
+     a:'케이크 몸통은 기본 흰색이고, 사이트의 테두리 색깔에서 고르신 색이 주문서에 그대로 적혀서 상담이 빨라요. 주문서에 원하시는 색을 적어 주시거나 참고 사진을 보내주시면 상담에서 함께 정해요. 화면 색과 실제 크림 색은 조금 다를 수 있어요.',
+     t:'크림 색 색상 테두리 컬러 변경 파스텔 흰색'},
 
     {c:'size', q:'사이즈는 어떤 게 있나요?',
      a:'미니 12cm, 1호 16cm, 2호 19cm, 3호 21cm가 있고 2단 케이크도 상담으로 진행해요. 1호는 50,000원부터, 2호는 75,000원부터, 3호는 90,000원부터예요. 몇 분이 드실지 알려주시면 사이즈를 추천해 드려요.',
@@ -2295,9 +1836,9 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
     {c:'size', q:'캐릭터나 사람 그림도 되나요?',
      a:'캐릭터와 사람 그림은 가능해요. 다만 저작권이 있는 캐릭터는 사진을 보내주셔야 하고, 같은 그림이라도 저희 방식으로 표현해서 느낌이 조금 다를 수 있어요.',
      t:'캐릭터 그림 인물 저작권'},
-    {c:'size', q:'케이크 디자인 미리보기는 실제 케이크와 같은가요?',
-     a:'홈페이지 미리보기는 고르신 사이즈와 색, 문구, 연출을 그림으로 보여드리는 기준 이미지예요. 실제 케이크는 사진과 디자인을 확인한 뒤 상담에서 정확한 모양과 금액을 안내드리고, 미리보기 이미지를 기준으로 함께 맞춰 가요.',
-     t:'미리보기 디자인 이미지 저장 캔버스 실제'},
+    {c:'size', q:'케이크 색은 어디까지 바뀌나요?',
+     a:'케이크 몸통은 기본 흰색으로 만들고, 주문서에서 고르신 색은 테두리 크림에 넣어요. 실제 케이크는 사진과 디자인을 확인한 뒤 상담에서 모양과 금액을 안내드리고, 마음에 드는 매장 사진을 보내주시면 그 느낌에 맞춰 함께 정해요.',
+     t:'케이크 색 테두리 크림 흰색 파스텔 실제'},
 
     {c:'price', q:'얼마인가요?',
      a:'1호 50,000원부터, 1호 포토케이크 55,000원부터, 2호 75,000원부터, 3호 90,000원부터, 불꽃 포토케이크 65,000원부터, 얼음소주 케이크 85,000원부터예요. 주문서 화면에서 조건을 고르면 예상 시작 금액이 바로 나와요.',
@@ -2540,11 +2081,6 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
       state.plateUp = false;
       toast('불꽃 포토케이크는 1호부터 가능해서 1호로 바꿨어요.');
     }
-    if (kind === 'flame' && !state.flameTouched) {
-      state.deco.flame = true;
-      state.flameTouched = true;
-      syncDecoChips();
-    }
     render();
     renderCases();
   }
@@ -2573,14 +2109,6 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
       chips[i].setAttribute('aria-pressed', (v && Number(off) === dayDiff(v)) ? 'true' : 'false');
     }
     render();
-  }
-
-  function syncDecoChips(){
-    var chips = document.querySelectorAll('#decoChips .chip');
-    for (var i = 0; i < chips.length; i++) {
-      var k = chips[i].getAttribute('data-deco');
-      chips[i].setAttribute('aria-pressed', state.deco[k] ? 'true' : 'false');
-    }
   }
 
   function syncColorChips(){
@@ -2779,7 +2307,7 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
     });
     $('candleInput').addEventListener('input', function(){ state.candleNo = this.value; });
 
-    /* 색과 연출 */
+    /* 테두리 색깔 */
     $('colorSwatches').addEventListener('click', function(e){
       var t = e.target;
       while (t && t !== this && !t.getAttribute('data-color')) { t = t.parentNode; }
@@ -2789,79 +2317,6 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
         render();
       }
     });
-    $('decoChips').addEventListener('click', function(e){
-      var t = e.target;
-      while (t && t !== this && !t.getAttribute('data-deco')) { t = t.parentNode; }
-      if (t && t.getAttribute && t.getAttribute('data-deco')) {
-        var key = t.getAttribute('data-deco');
-        state.deco[key] = !state.deco[key];
-        state.flameTouched = true;
-        syncDecoChips();
-        render();
-      }
-    });
-    $('saveBtn').addEventListener('click', savePreview);
-
-    /* 내 사진 올리기와 위치 맞추기 */
-    $('photoPickBtn').addEventListener('click', function(){ $('photoInput').click(); });
-    $('photoInput').addEventListener('change', function(){
-      var f = this.files && this.files[0];
-      if (!f) { return; }
-      if (f.type && f.type.indexOf('image/') !== 0) { toast('사진 파일만 올릴 수 있어요.'); return; }
-      var rd = new FileReader();
-      rd.onload = function(){
-        var im = new Image();
-        im.onload = function(){
-          photoImg = im;
-          state.photoZoom = 1; state.photoX = 0; state.photoY = 0;
-          $('photoZoom').value = 100;
-          $('photoAdjust').hidden = false;
-          $('photoClearBtn').disabled = false;
-          $('photoHint').innerHTML = '<b>' + (f.name || '사진') + '</b>을 케이크 윗면에 맞춰 봤어요. 크기와 위치를 맞춘 뒤 미리보기 이미지로 저장해 주세요.';
-          $('cakeCanvas').style.touchAction = 'none';
-          render();
-          toast('사진을 케이크 윗면에 맞춰 봤어요.');
-        };
-        im.onerror = function(){ toast('사진을 열 수 없어요. 다른 사진으로 해보세요.'); };
-        im.src = rd.result;
-      };
-      rd.readAsDataURL(f);
-    });
-    $('photoZoom').addEventListener('input', function(){
-      var v = Number(this.value) / 100;
-      state.photoZoom = Math.max(0.6, Math.min(2.5, v || 1));
-      drawCake();
-    });
-    $('photoClearBtn').addEventListener('click', function(){
-      photoImg = null;
-      state.photoZoom = 1; state.photoX = 0; state.photoY = 0;
-      $('photoInput').value = '';
-      $('photoAdjust').hidden = true;
-      $('photoClearBtn').disabled = true;
-      $('photoHint').textContent = '사진을 올리면 케이크 윗면 동그란 자리에 맞춰 바로 보여드려요. 고른 사진은 폰 안에서만 쓰고 서버로 보내지 않아요.';
-      $('cakeCanvas').style.touchAction = '';
-      drawCake();
-    });
-
-    /* 사진을 끌어서 위치 옮기기 */
-    var cvEl = $('cakeCanvas');
-    var drag = null;
-    cvEl.addEventListener('pointerdown', function(e){
-      if (!photoImg) { return; }
-      var r = cvEl.getBoundingClientRect();
-      drag = {cx:e.clientX, cy:e.clientY, px:state.photoX, py:state.photoY, k:cvEl.width / (r.width || 1)};
-      if (cvEl.setPointerCapture) { try { cvEl.setPointerCapture(e.pointerId); } catch (err) {} }
-    });
-    cvEl.addEventListener('pointermove', function(e){
-      if (!drag) { return; }
-      state.photoX = drag.px + (e.clientX - drag.cx) * drag.k;
-      state.photoY = drag.py + (e.clientY - drag.cy) * drag.k;
-      drawCake();
-    });
-    var endDrag = function(){ drag = null; };
-    cvEl.addEventListener('pointerup', endDrag);
-    cvEl.addEventListener('pointercancel', endDrag);
-    cvEl.addEventListener('pointerleave', endDrag);
 
     /* 복사 */
     $('copyBtn').addEventListener('click', doCopy);
@@ -2936,10 +2391,8 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
     }
     bind();
     syncColorChips();
-    syncDecoChips();
     renderFaq();
     render();
-    updateCanvasCaption();
   }
 
   if (document.readyState === 'loading') {
@@ -2955,11 +2408,9 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
     pickKind: pickKind,
     pickSize: pickSize,
     pickColor: function(c){ state.color = c; syncColorChips(); render(); },
-    setDeco: function(k, v){ state.deco[k] = v; syncDecoChips(); render(); },
     setMsg: function(v){ state.msg = v; $('msgInput').value = v; render(); },
     setStraw: function(v){ state.straw = v; render(); },
     setPlate: function(v){ state.plateUp = v; render(); },
-    hasPhoto: function(){ return !!photoImg; },
     detectOccasion: detectOccasion,
     applyCase: applyCase,
     occKeys: function(){ return OCCASIONS.map(function(o){ return o.k; }); },
@@ -2976,8 +2427,6 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon{margin-top:11px;font-
     recCount: function(){ var n = 0; for (var i=0;i<REC.length;i++){ n += REC[i].items.length; } return n; },
     limit: currentLimit,
     charLen: charLen,
-    canvas: function(){ return $('cakeCanvas'); },
-    draw: drawCake,
     addDaysISO: addDaysISO
   };
 })();
