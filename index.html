@@ -628,7 +628,7 @@ select.input:focus{
             <button type="button" class="chip" data-offset="2">모레</button>
           </div>
           <input type="date" class="input" id="pickupDate" aria-label="픽업 날짜">
-          <p class="hint" id="dateHint">최소 이틀 전 예약이 원칙이에요. 픽업 날짜를 골라 주세요.</p>
+          <p class="hint" id="dateHint">최소 이틀 전 예약이 원칙이에요. 전날(10,000원 추가)과 당일(30,000원 추가) 급행은 포토케이크 종류만 가능해요. 픽업 날짜를 골라 주세요.</p>
           <div class="minilabel" style="margin-top:12px">픽업 시간</div>
           <select class="input" id="pickupTime" aria-label="픽업 시간">
             <option value="" selected>픽업 시간을 골라 주세요</option>
@@ -1731,7 +1731,7 @@ select.input:focus{
     /* 날짜 안내 */
     var dh = $('dateHint'), dcls = 'hint';
     if (!state.date) {
-      dh.innerHTML = '최소 이틀 전 예약이 원칙이에요. 픽업 날짜를 골라 주세요.';
+      dh.innerHTML = '최소 이틀 전 예약이 원칙이에요. 전날(10,000원 추가)과 당일(30,000원 추가) 급행은 포토케이크 종류만 가능해요. 픽업 날짜를 골라 주세요.';
     } else {
       var off = c.dayOff;
       if (off < 0) {
