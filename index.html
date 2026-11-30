@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FCE4EC">
 <meta name="format-detection" content="telephone=no">
-<title>쩝쩝박사케이크 | 간편 주문서, 도안 꾸미기, 실제 케이크 사진</title>
-<meta name="description" content="대구 달서구 두류동 쩝쩝박사케이크. 성함, 픽업 날짜와 시간, 맛과 사이즈, 디자인 문구, 초 구매 다섯 가지만 적으면 주문서가 완성됩니다. 주문서를 복사해 카카오톡 채널로 보내주세요. 도안 꾸미기와 실제 매장 케이크 사진, 추가금과 취소 규정도 함께 볼 수 있어요.">
+<title>쩝쩝박사케이크 | 주문서 쓰기, 사진 넣어보기, 실제 케이크 사진</title>
+<meta name="description" content="대구 달서구 두류동 쩝쩝박사케이크. 성함, 픽업 날짜와 시간, 맛과 사이즈, 디자인 문구, 초 구매 다섯 가지만 적으면 주문서가 완성됩니다. 주문서를 복사해 카카오톡 채널로 보내주세요. 사진 넣어보기와 실제 매장 케이크 사진, 추가금과 취소 규정도 함께 볼 수 있어요.">
 <style>
 /* ---------- 기본 ---------- */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
@@ -488,7 +488,7 @@ select.input:focus{
 .candle-box b{color:var(--red);font-weight:900;}
 .candle-box .btn{min-height:46px;font-size:13.5px;}
 
-/* ---------- 도안 꾸미기 ---------- */
+/* ---------- 사진 넣어보기 ---------- */
 .seg{display:flex;gap:5px;background:#FDEBF0;border:1px solid var(--pink-line);border-radius:14px;padding:5px;margin-bottom:11px;}
 .seg button{
   flex:1;min-height:44px;border:0;border-radius:10px;background:none;color:#8A5B65;
@@ -652,10 +652,10 @@ select.input:focus{
   </div>
 
   <main>
-    <!-- ================= 간편 주문서 ================= -->
-    <section class="panel is-active" id="panel-order" aria-label="간편 주문서와 예상 견적">
+    <!-- ================= 주문서 쓰기 ================= -->
+    <section class="panel is-active" id="panel-order" aria-label="주문서 쓰기와 예상 금액">
       <div class="panel-head">
-        <h2 class="panel-title">간편 주문서</h2>
+        <h2 class="panel-title">주문서 쓰기</h2>
         <p class="panel-sub">아래 다섯 가지만 적고 주문서를 복사해 카카오톡 채널로 보내주세요. 금액과 결제 방법은 상담에서 안내드려요.</p>
       </div>
 
@@ -668,7 +668,7 @@ select.input:focus{
 
       <div class="preview-warn">
         <b>이 페이지는 주문서 작성과 미리보기용이에요.</b>
-        작성한 주문서와 디자인 사진(저장한 도안)을 카카오톡 채널로 꼭 보내주셔야 상담과 예약이 진행됩니다.
+        작성한 주문서와 저장한 그림(디자인 사진)을 카카오톡 채널로 꼭 보내주셔야 상담과 예약이 진행됩니다.
       </div>
 
       <div class="card">
@@ -987,27 +987,27 @@ select.input:focus{
       </div>
     </section>
 
-    <!-- ================= 도안 꾸미기 ================= -->
-    <section class="panel" id="panel-design" aria-label="도안 꾸미기">
+    <!-- ================= 사진 넣어보기 ================= -->
+    <section class="panel" id="panel-design" aria-label="케이크 미리보기와 사진 넣어보기">
       <div class="panel-head">
-        <h2 class="panel-title">도안 꾸미기</h2>
-        <p class="panel-sub">케이크를 위에서 본 윗면 도안이에요. 사진이 찌그러지지 않고 판 글씨와 테두리도 실제 모양대로 보여요.</p>
+        <h2 class="panel-title">케이크 미리보기</h2>
+        <p class="panel-sub">사진이나 문구를 미리 올려 보고 케이크 느낌을 확인해 보세요. 케이크를 위에서 본 그림이라 사진이 찌그러지지 않고 판 글씨와 테두리도 실제 모양대로 보여요.</p>
       </div>
 
       <div class="preview-warn">
         <b>이 페이지는 주문서 작성과 미리보기용이에요.</b>
-        만든 도안을 저장해서 주문서와 함께 카카오톡 채널로 꼭 보내주셔야 상담과 예약이 진행됩니다.
+        저장한 그림을 주문서와 함께 카카오톡 채널로 보내 주시면 더 정확하게 상담해 드려요.
       </div>
 
       <div class="design-note" id="dNoCake">
-        지금은 케이크가 아닌 <b>클래스나 출강</b>이 골라져 있어서 도안을 그리지 않아요.
-        <button type="button" class="chip" id="dGoCake" style="margin-top:10px">레터링 케이크 도안 꾸미기</button>
+        지금은 케이크가 아닌 <b>클래스나 출강</b>이 골라져 있어서 그림을 그리지 않아요.
+        <button type="button" class="chip" id="dGoCake" style="margin-top:10px">레터링 케이크 미리보기</button>
       </div>
 
       <div id="dBuild">
         <div class="card" style="padding:12px 12px 14px">
           <div class="stage">
-            <canvas id="topCanvas" width="720" height="720" tabindex="0" aria-label="케이크 윗면 정면 도안"></canvas>
+            <canvas id="topCanvas" width="720" height="720" tabindex="0" aria-label="케이크 윗면 정면 그림"></canvas>
           </div>
           <p class="stage-cap" id="dCap">윗면 정면</p>
         </div>
@@ -1028,7 +1028,7 @@ select.input:focus{
             <figure class="real-card"><img src="images/real-pearl.jpg" alt="진주를 콕콕 박은 케이크" loading="lazy"><figcaption>진주 콕콕</figcaption></figure>
             <figure class="real-card"><img src="images/real-photo.jpg" alt="사진을 원형으로 올린 케이크" loading="lazy"><figcaption>사진 붙이기</figcaption></figure>
           </div>
-          <p class="hint">손으로 짜서 만든 실제 케이크라 도안 그림과는 조금 다를 수 있어요. 원하시는 사진을 보내주시면 상담에서 가능 여부를 확인해 드려요.</p>
+          <p class="hint">손으로 짜서 만든 실제 케이크라 미리보기 그림과는 조금 다를 수 있어요. 원하시는 사진을 보내주시면 상담에서 가능 여부를 확인해 드려요.</p>
         </div>
 
         <div class="card">
@@ -1126,9 +1126,9 @@ select.input:focus{
 
         <div class="card">
           <div class="cta-hint">마음에 들면 저장해서 보내주시고, 그대로 주문서로 넘길 수도 있어요.</div>
-          <button type="button" class="btn btn-primary" id="dApply">이 도안으로 주문서 쓰기</button>
-          <button type="button" class="btn btn-ghost" id="dSave" style="margin-top:9px">도안 이미지 저장하기</button>
-          <p class="btn-note" id="dPriceNote">지금 도안 기준 예상 금액을 계산하고 있어요.</p>
+          <button type="button" class="btn btn-primary" id="dApply">이 그림으로 주문서 쓰기</button>
+          <button type="button" class="btn btn-ghost" id="dSave" style="margin-top:9px">만든 그림 저장하기</button>
+          <p class="btn-note" id="dPriceNote">지금 그림 기준 예상 금액을 계산하고 있어요.</p>
         </div>
       </div>
     </section>
@@ -1157,7 +1157,7 @@ select.input:focus{
     </section>
 
     <!-- ================= 메뉴 ================= -->
-    <section class="panel" id="panel-menu" aria-label="대표 메뉴와 안내">
+    <section class="panel" id="panel-menu" aria-label="대표 메뉴와 가격, 매장 안내">
       <div class="panel-head">
         <h2 class="panel-title">대표 메뉴와 매장 안내</h2>
         <p class="panel-sub">지금 만들고 있는 케이크와 실제 운영 안내예요. 메뉴를 누르면 주문서에 그대로 담겨요.</p>
@@ -1416,16 +1416,16 @@ select.input:focus{
 <nav class="tabbar" aria-label="이동">
   <div class="tabbar-inner">
     <button type="button" class="tab is-active" data-tab="order" aria-selected="true">
-      <span class="ico" aria-hidden="true">🎂</span><span>간편 주문서</span>
+      <span class="ico" aria-hidden="true">🎂</span><span>주문서 쓰기</span>
     </button>
     <button type="button" class="tab" data-tab="design" aria-selected="false">
-      <span class="ico" aria-hidden="true">🎨</span><span>도안 꾸미기</span>
+      <span class="ico" aria-hidden="true">🎨</span><span>사진 넣어보기</span>
     </button>
     <button type="button" class="tab" data-tab="faq" aria-selected="false">
-      <span class="ico" aria-hidden="true">🔎</span><span>질문 찾기</span>
+      <span class="ico" aria-hidden="true">🔎</span><span>궁금한 점</span>
     </button>
     <button type="button" class="tab" data-tab="menu" aria-selected="false">
-      <span class="ico" aria-hidden="true">🍰</span><span>메뉴와 안내</span>
+      <span class="ico" aria-hidden="true">🍰</span><span>메뉴와 가격</span>
     </button>
   </div>
 </nav>
@@ -1679,7 +1679,7 @@ select.input:focus{
     /* 초코 시트 */
     if (state.sheet === '초코') { addItem('초코시트', 3000); }
 
-    /* 도안에서 고른 고정 단가 */
+    /* 그림에서 고른 고정 단가 */
     if (design.style === 'parts') { addItem('티아라 왕관', 5000); }
 
     /* 사진과 난이도를 봐야 정해지는 항목은 금액을 임의로 넣지 않아요 */
@@ -1933,7 +1933,7 @@ select.input:focus{
         dparts.push('윗면 ' + dName(D_STYLE, design.style) +
                     (design.style === 'logo' ? ' ' + dName(D_LOGO, design.logo) : ''));
       }
-      if (dparts.length) { out.push('   - 도안: ' + dparts.join(', ')); }
+      if (dparts.length) { out.push('   - 그림: ' + dparts.join(', ')); }
       out.push('4. 디자인과 문구: ' + (state.msg ? '"' + state.msg + '"' : '미정') +
                ' (' + charLen(state.msg) + '자, 하트 포함 ' + currentLimit() + '자 이내' +
                (plateUpActive() ? ', 두 줄' : '') + ')');
@@ -2252,7 +2252,7 @@ select.input:focus{
      a:'지금은 부드러운 파스텔 톤 위주로 제작하고 있어요. 진한 색은 색소가 많이 들어가서 입술이나 혀에 잠깐 묻을 수 있고 손이나 옷에 이염될 수 있어요. 같은 느낌을 원하시면 파스텔 톤 중에서 가장 가까운 색으로 추천드리고 있어요.',
      t:'진한 색 색소 착색 이염 레이어 컬러 크림 빨강 검정 파스텔'},
     {c:'mat', q:'크림 색은 어떻게 정하나요?',
-     a:'주문서와 도안 꾸미기에서 바탕색과 테두리, 꾸밈색을 따로 고를 수 있어요. 바탕색은 기본 화이트에 파스텔 7색, 테두리와 꾸밈색은 파스텔 7색이에요. 2색까지는 기본이고 3가지 이상 색을 쓰거나 부분별로 색을 다르게 하시면 1컬러당 +1,000원(3호 제외)이에요. 고른 색은 주문서에 그대로 적혀서 상담이 빨라지고, 화면 색과 실제 크림 색은 조금 다를 수 있어요.',
+     a:'주문서와 사진 넣어보기에서 바탕색과 테두리, 꾸밈색을 따로 고를 수 있어요. 바탕색은 기본 화이트에 파스텔 7색, 테두리와 꾸밈색은 파스텔 7색이에요. 2색까지는 기본이고 3가지 이상 색을 쓰거나 부분별로 색을 다르게 하시면 1컬러당 +1,000원(3호 제외)이에요. 고른 색은 주문서에 그대로 적혀서 상담이 빨라지고, 화면 색과 실제 크림 색은 조금 다를 수 있어요.',
      t:'크림 색 색상 바탕색 테두리 컬러 변경 파스텔 흰색 추가금'},
     {c:'size', q:'사이즈는 어떤 게 있나요?',
      a:'미니 12cm 35,000원부터, 1호 16cm 50,000원부터, 2호 19cm 75,000원부터, 3호 21cm 90,000원부터이고 2단 케이크도 상담으로 진행해요. 몇 분이 드실지 알려주시면 사이즈를 추천해 드려요. 미니나 1호처럼 작은 사이즈에 많은 인원이 들어가면 선이 뭉개져서 2호 이상으로 안내되거나 제작이 어려울 수 있어요.',
@@ -2882,7 +2882,7 @@ select.input:focus{
   }
 
   /* =========================================================
-     도안 꾸미기 (윗면)
+     사진 넣어보기 (그림 그리기)
      ========================================================= */
   var D_TAU = Math.PI * 2;
 
@@ -2911,7 +2911,7 @@ select.input:focus{
   var D_ZOOM_MIN = 1.0, D_ZOOM_MAX = 4.0;
   var D_ZOOM_START = 1.12;
 
-  /* 지금 도안에 사진이 그려지는 자리인지 (사진 종류이거나 윗면 스타일이 사진) */
+  /* 지금 그림에 사진이 그려지는 자리인지 (사진 종류이거나 윗면 스타일이 사진) */
   function dPhotoSlot(){
     return design.style === 'photo' ||
            ((state.kind === 'photo' || state.kind === 'flame') && design.style === 'none');
@@ -3822,7 +3822,7 @@ select.input:focus{
       if (wasStraw && design.strawOwned) {
         state.straw = false;
         design.strawOwned = false;
-        toast('생딸기 링을 뺐어요. 생딸기는 예상 견적에서도 끌 수 있어요.');
+        toast('생딸기 링을 뺐어요. 생딸기는 예상 금액에서도 끌 수 있어요.');
         render();
       } else {
         render();
@@ -3894,9 +3894,9 @@ select.input:focus{
       tcEl.classList.toggle('grab', slot && !!design.img);
       tcEl.setAttribute('aria-label', slot
         ? (design.img
-            ? '올린 사진을 한 손가락으로 끌어 옮기고 두 손가락으로 크기를 바꾸는 케이크 윗면 도안'
-            : '누르면 사진을 고를 수 있는 케이크 윗면 도안')
-        : '케이크 윗면 정면 도안');
+            ? '올린 사진을 한 손가락으로 끌어 옮기고 두 손가락으로 크기를 바꾸는 케이크 윗면 그림'
+            : '누르면 사진을 고를 수 있는 케이크 윗면 그림')
+        : '케이크 윗면 정면 그림');
     }
     $('dPhotoBox').style.display = photoKind ? 'block' : 'none';
     $('dPhotoLabel').textContent = design.img ? '사진 바꾸기' : '내 사진 올리기';
@@ -3905,8 +3905,8 @@ select.input:focus{
     $('dPhotoHint').textContent = design.img
       ? '사진을 한 손가락으로 끌면 위치가 움직여요. 두 손가락으로 벌리면 커지고 오므리면 작아져요. 아래 막대로도 크기를 맞출 수 있어요.'
       : (state.kind === 'flame'
-          ? '불꽃 포토케이크는 사진이 원형으로 인쇄돼 케이크 위에 올라가요. 도안 가운데를 누르면 바로 사진을 고를 수 있어요.'
-          : '사진은 케이크 위에 원형으로 올라가요. 도안 가운데를 누르면 바로 사진을 고르고, 올린 뒤에는 손가락으로 끌어 위치를 맞춰요.');
+          ? '불꽃 포토케이크는 사진이 원형으로 인쇄돼 케이크 위에 올라가요. 그림 가운데를 누르면 바로 사진을 고를 수 있어요.'
+          : '사진은 케이크 위에 원형으로 올라가요. 그림 가운데를 누르면 바로 사진을 고르고, 올린 뒤에는 손가락으로 끌어 위치를 맞춰요.');
     $('dStyleNote').innerHTML = {
       none:'테두리만 두고 윗면은 매끈하게 마무리해요.',
       photo:'보내주신 인물 사진을 원형으로 인쇄해 올려요. 사진은 이 화면에서 바로 올려 볼 수 있어요.',
@@ -3925,7 +3925,7 @@ select.input:focus{
     if (c.blocked) { note = '지금 픽업 날짜에는 이 종류로 주문할 수 없어요.'; }
     else if (c.quote || c.quoteSize) { note = '이 사이즈는 상담에서 금액을 안내해요.'; }
     else {
-      note = '지금 도안 기준 ' + won(c.amount) + '원부터예요.';
+      note = '지금 그림 기준 ' + won(c.amount) + '원부터예요.';
       if (state.straw) { note += ' 생딸기 변경 10,000원이 포함돼 있어요.'; }
       if (c.open && c.open.length) { note += ' ' + c.open.join(', ') + '은 디자인 확인 후 확정돼요.'; }
     }
@@ -3990,7 +3990,7 @@ select.input:focus{
     g.font = '900 42px "Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
     g.textAlign = 'left';
     g.textBaseline = 'alphabetic';
-    g.fillText('쩝쩝박사케이크 도안', pad, 82);
+    g.fillText('쩝쩝박사케이크 미리보기 그림', pad, 82);
 
     var size = SIZES[state.size] || SIZES.s1;
     var deco = COLORS[state.color] || COLORS.white;
@@ -4018,7 +4018,7 @@ select.input:focus{
     g.font = '700 24px "Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
     g.fillText('판 문구  ' + (state.msg || '없음'), pad, y + 84);
     g.fillStyle = '#9C898E';
-    var footLines = ['이 도안은 상담을 돕기 위한 그림이에요.',
+    var footLines = ['이 그림은 상담을 돕기 위한 미리보기예요.',
                      '실제 케이크는 손으로 짜서 조금 다를 수 있어요.',
                      '대구 달서구 두류동 밤골길 8, 1층   카카오톡 채널 @쩝쩝박사케이크'];
     var footPx = 21, footFits = false;
@@ -4034,10 +4034,10 @@ select.input:focus{
     g.fillText(footLines[1], pad, y + 158);
     g.fillText(footLines[2], pad, y + 190);
 
-    var name = '쩝쩝박사케이크-도안-' + iso(new Date()) + '.png';
+    var name = '쩝쩝박사케이크-그림-' + iso(new Date()) + '.png';
     try {
       out.toBlob(function(blob){
-        if (!blob) { toast('도안을 저장하지 못했어요.'); return; }
+        if (!blob) { toast('그림을 저장하지 못했어요.'); return; }
         var u = URL.createObjectURL(blob);
         var a = document.createElement('a');
         a.href = u;
@@ -4048,7 +4048,7 @@ select.input:focus{
           document.body.removeChild(a);
           URL.revokeObjectURL(u);
         }, 1500);
-        toast('도안을 저장했어요. 아이폰은 사진첩에서, 안드로이드는 다운로드 폴더에서 확인해 주세요.');
+        toast('그림을 저장했어요. 아이폰은 사진첩에서, 안드로이드는 다운로드 폴더에서 확인해 주세요.');
       }, 'image/png');
     } catch (e) {
       toast('이 브라우저에서는 저장이 안 돼요. 화면을 길게 눌러 저장해 주세요.');
@@ -4073,9 +4073,9 @@ select.input:focus{
     if (design.img && ((state.kind === 'photo' || state.kind === 'flame') || design.style === 'photo')) {
       parts.push('올린 사진 원형 인쇄');
     }
-    var line = '도안 꾸미기에서 만든 도안대로 해주세요 (' + parts.join(', ') + ')';
+    var line = '사진 넣어보기에서 만든 그림대로 해주세요 (' + parts.join(', ') + ')';
     var old = state.extra || '';
-    if (old.indexOf('도안 꾸미기에서 만든 도안대로') === -1) {
+    if (old.indexOf('사진 넣어보기에서 만든 그림대로') === -1) {
       state.extra = (old ? old + ' / ' : '') + line;
     }
     $('extraInput').value = state.extra;
@@ -4083,7 +4083,7 @@ select.input:focus{
     goTab('order');
     openDetails();
     render();
-    toast('도안을 주문서에 넣었어요. 날짜와 맛만 확인해 주세요.');
+    toast('그림을 주문서에 넣었어요. 날짜와 맛만 확인해 주세요.');
     setTimeout(function(){
       var card = $('estimateCard');
       if (card && card.scrollIntoView) { card.scrollIntoView({behavior:'smooth', block:'start'}); }
@@ -4213,7 +4213,7 @@ select.input:focus{
       var chars = toChars(this.value);
       if (chars.length > lim) {
         this.value = chars.slice(0, lim).join('');
-        toast(lim + '자까지 넣을 수 있어요. 더 길게는 견적 탭에서 큰 판으로 바꿔 주세요.');
+        toast(lim + '자까지 넣을 수 있어요. 더 길게는 큰 판으로 바꿔 주세요.');
       }
       state.msg = this.value;
       $('msgInput').value = state.msg;
@@ -4297,7 +4297,7 @@ select.input:focus{
     cv.addEventListener('pointercancel', endPointer);
     cv.addEventListener('lostpointercapture', endPointer);
 
-    /* 사진이 없을 때 도안을 누르면 바로 사진 고르기 */
+    /* 사진이 없을 때 그림을 누르면 바로 사진 고르기 */
     function openPhotoPicker(){
       if (!dPhotoSlot() || design.img) { return; }
       $('dPhotoInput').click();
