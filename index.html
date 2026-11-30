@@ -1863,7 +1863,7 @@ select.input:focus{
                ' / ' + state.sheet + ' 시트, ' + state.fill + ' 필링');
       out.push('   - 색: 바탕 ' + (COLORS[state.body] || COLORS.white).name + ', 테두리와 꾸밈 ' + (COLORS[state.color] || COLORS.white).name);
       var dparts = [];
-      if (design.top && design.top !== 'plain') { dparts.push('테두리 ' + dName(D_TOP, design.top)); }
+      if (design.top && design.top !== 'plain') { dparts.push('윗면 ' + dName(D_TOP, design.top)); }
       if (design.style && design.style !== 'none') {
         dparts.push('윗면 ' + dName(D_STYLE, design.style) +
                     (design.style === 'logo' ? ' ' + dName(D_LOGO, design.logo) : ''));
@@ -3714,7 +3714,7 @@ select.input:focus{
     var body = COLORS[state.body] || COLORS.white;
     var msg = state.msg ? '판 문구 "' + state.msg + '"' : '판 문구 없음';
     var txt = '<b>윗면 정면</b> ' + size.label + ' ' + size.cm + ', 바탕 ' + body.name +
-              ', 테두리 ' + dName(D_TOP, design.top) + ' ' + deco.name;
+              ', ' + dName(D_TOP, design.top) + ' ' + deco.name;
     if (design.style && design.style !== 'none') {
       txt += ', 윗면 ' + dName(D_STYLE, design.style) +
              (design.style === 'logo' ? ' (' + dName(D_LOGO, design.logo) + ')' : '');
@@ -3871,7 +3871,7 @@ select.input:focus{
     var W = 900, pad = 64;
     var topW = W - pad*2;
     var topH = Math.round(topW * tc.height / tc.width);
-    var headH = 160, footH = 218;
+    var headH = 160, footH = 250;
     var H = headH + 34 + topH + 52 + footH;
     var out = document.createElement('canvas');
     out.width = W;
@@ -3911,7 +3911,7 @@ select.input:focus{
     y = y + 18 + topH + 52;
     g.fillStyle = '#4A2E34';
     g.font = '800 24px "Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
-    g.fillText('윗면  테두리 ' + dName(D_TOP, design.top) + '   /   윗면 스타일 ' +
+    g.fillText('윗면  ' + dName(D_TOP, design.top) + '   /   스타일 ' +
                (design.style === 'none' ? '없음' : dName(D_STYLE, design.style) +
                 (design.style === 'logo' ? ' ' + dName(D_LOGO, design.logo) : '')), pad, y);
     g.fillText('바탕 ' + body.name + '   테두리와 꾸밈 ' + deco.name, pad, y + 40);
@@ -3919,9 +3919,21 @@ select.input:focus{
     g.font = '700 24px "Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
     g.fillText('판 문구  ' + (state.msg || '없음'), pad, y + 84);
     g.fillStyle = '#9C898E';
-    g.font = '600 21px "Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
-    g.fillText('이 도안은 상담을 돕기 위한 그림이에요. 실제 케이크는 손으로 짜서 조금 다를 수 있어요.', pad, y + 126);
-    g.fillText('대구 달서구 두류동 밤골길 8, 1층   카카오톡 채널 @쩝쩝박사케이크', pad, y + 160);
+    var footLines = ['이 도안은 상담을 돕기 위한 그림이에요.',
+                     '실제 케이크는 손으로 짜서 조금 다를 수 있어요.',
+                     '대구 달서구 두류동 밤골길 8, 1층   카카오톡 채널 @쩝쩝박사케이크'];
+    var footPx = 21, footFits = false;
+    while (!footFits && footPx >= 16) {
+      g.font = '600 ' + footPx + 'px "Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
+      footFits = true;
+      for (var fi = 0; fi < footLines.length; fi++) {
+        if (g.measureText(footLines[fi]).width > topW) { footFits = false; break; }
+      }
+      if (!footFits) { footPx -= 1; }
+    }
+    g.fillText(footLines[0], pad, y + 126);
+    g.fillText(footLines[1], pad, y + 158);
+    g.fillText(footLines[2], pad, y + 190);
 
     var name = '쩝쩝박사케이크-도안-' + iso(new Date()) + '.png';
     try {
@@ -3954,7 +3966,7 @@ select.input:focus{
     var bodyName = (COLORS[state.body] || COLORS.white).name;
     var decoName = (COLORS[state.color] || COLORS.white).name;
     parts.push('바탕 ' + bodyName + ', 테두리 ' + decoName);
-    parts.push('윗면 테두리 ' + dName(D_TOP, design.top));
+    parts.push('윗면 ' + dName(D_TOP, design.top));
     if (design.style && design.style !== 'none') {
       parts.push('윗면 ' + dName(D_STYLE, design.style) +
                  (design.style === 'logo' ? ' ' + dName(D_LOGO, design.logo) : ''));
