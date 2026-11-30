@@ -490,6 +490,11 @@ select.input:focus{
 .stage{background:linear-gradient(170deg,#FFF9FB 0%,#FCEEF3 100%);border:1px solid var(--pink-line);border-radius:16px;padding:8px;}
 .stage canvas{display:block;width:100%;height:auto;border-radius:11px;touch-action:none;}
 .stage canvas[hidden]{display:none !important;}
+#topCanvas{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}
+#topCanvas.pick{cursor:pointer;}
+#topCanvas.grab{cursor:grab;}
+#topCanvas.grab:active{cursor:grabbing;}
+#topCanvas:focus-visible{outline:3px solid rgba(198,40,40,.45);outline-offset:2px;}
 .stage-cap{margin:9px 4px 2px;font-size:12px;color:#8A5B65;font-weight:700;line-height:1.55;text-align:center;}
 .stage-cap b{color:var(--red);font-weight:900;}
 .thumbs{display:flex;gap:8px;margin-top:9px;}
@@ -989,7 +994,7 @@ select.input:focus{
       <div id="dBuild">
         <div class="card" style="padding:12px 12px 14px">
           <div class="stage">
-            <canvas id="topCanvas" width="720" height="720" aria-label="케이크 윗면 정면 도안"></canvas>
+            <canvas id="topCanvas" width="720" height="720" tabindex="0" aria-label="케이크 윗면 정면 도안"></canvas>
           </div>
           <p class="stage-cap" id="dCap">윗면 정면</p>
         </div>
@@ -1093,7 +1098,7 @@ select.input:focus{
             <input type="file" id="dPhotoInput" accept="image/*" hidden>
             <div class="zoom-row" id="dZoomRow" hidden>
               <span class="zl">작게</span>
-              <input type="range" id="dZoom" min="100" max="190" value="112" step="1" aria-label="사진 크기">
+              <input type="range" id="dZoom" min="100" max="400" value="112" step="1" aria-label="사진 크기">
               <span class="zl">크게</span>
             </div>
             <p class="hint" id="dPhotoHint">사진은 케이크 위에 원형으로 올라가요. 사진을 올린 뒤 손가락으로 끌면 위치가 조금씩 움직여요.</p>
@@ -2889,6 +2894,14 @@ select.input:focus{
     top:'plain', style:'none', logo:'logo',
     img:null, zoom:1, ox:0, oy:0, applied:false, strawOwned:false
   };
+  var D_ZOOM_MIN = 1.0, D_ZOOM_MAX = 4.0;
+  var D_ZOOM_START = 1.12;
+
+  /* 지금 도안에 사진이 그려지는 자리인지 (사진 종류이거나 윗면 스타일이 사진) */
+  function dPhotoSlot(){
+    return design.style === 'photo' ||
+           ((state.kind === 'photo' || state.kind === 'flame') && design.style === 'none');
+  }
 
   /* ---------- 색 도우미 ---------- */
   function dHx(h){
@@ -3216,10 +3229,13 @@ select.input:focus{
     if (!design.img) { return; }
     var m = dPhotoBoxMeta(pR, design.zoom);
     var dx = design.ox*pR*2, dy = design.oy*pR*2;
-    if (dx > m.mx) { dx = m.mx; }
-    if (dx < -m.mx) { dx = -m.mx; }
-    if (dy > m.my) { dy = m.my; }
-    if (dy < -m.my) { dy = -m.my; }
+    /* 사진이 원보다 크면 빈 곳이 생기지 않게, 작으면 원 밖으로 나가지 않게 잡아 줘요 */
+    var mx = Math.abs(m.dw - pR*2)/2;
+    var my = Math.abs(m.dh - pR*2)/2;
+    if (dx > mx) { dx = mx; }
+    if (dx < -mx) { dx = -mx; }
+    if (dy > my) { dy = my; }
+    if (dy < -my) { dy = -my; }
     design.ox = dx/(pR*2);
     design.oy = dy/(pR*2);
   }
@@ -3290,6 +3306,9 @@ select.input:focus{
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText('사진 올리기', cx, cy + pR*0.34);
+    ctx.font = '700 ' + Math.round(pR*0.088) + 'px "Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
+    ctx.fillStyle = dRgba(flame ? '#B0742A' : '#B39A9A', 0.82);
+    ctx.fillText('눌러서 사진 고르기', cx, cy + pR*0.53);
   }
 
   function dFlameGlow(ctx, cx, cy, pR, cakeR){
@@ -3730,7 +3749,16 @@ select.input:focus{
     var tc = $('topCanvas');
     if (!tc) { return; }
     dDrawTop(tc, {});
+    dSyncZoom();
     dCap();
+  }
+
+  /* 사진 크기 막대를 지금 배율에 맞춰요 */
+  function dSyncZoom(){
+    var z = $('dZoom');
+    if (!z) { return; }
+    var v = Math.round(design.zoom*100);
+    if (Number(z.value) !== v) { z.value = v; }
   }
 
   function dPaintOpts(){
@@ -3845,15 +3873,26 @@ select.input:focus{
       }
     }
     var photoKind = (state.kind === 'photo' || state.kind === 'flame') || design.style === 'photo';
+    var slot = dPhotoSlot();
+    var tcEl = $('topCanvas');
+    if (tcEl) {
+      tcEl.classList.toggle('pick', slot && !design.img);
+      tcEl.classList.toggle('grab', slot && !!design.img);
+      tcEl.setAttribute('aria-label', slot
+        ? (design.img
+            ? '올린 사진을 한 손가락으로 끌어 옮기고 두 손가락으로 크기를 바꾸는 케이크 윗면 도안'
+            : '누르면 사진을 고를 수 있는 케이크 윗면 도안')
+        : '케이크 윗면 정면 도안');
+    }
     $('dPhotoBox').style.display = photoKind ? 'block' : 'none';
     $('dPhotoLabel').textContent = design.img ? '사진 바꾸기' : '내 사진 올리기';
     $('dPhotoClear').style.display = design.img ? 'flex' : 'none';
     $('dZoomRow').hidden = !design.img;
     $('dPhotoHint').textContent = design.img
-      ? '사진을 손가락으로 끌면 위치가 움직이고, 아래 막대로 크기를 맞출 수 있어요.'
+      ? '사진을 한 손가락으로 끌면 위치가 움직여요. 두 손가락으로 벌리면 커지고 오므리면 작아져요. 아래 막대로도 크기를 맞출 수 있어요.'
       : (state.kind === 'flame'
-          ? '불꽃 포토케이크는 사진이 원형으로 인쇄돼 케이크 위에 올라가요. 불을 붙이면 사진이 나타나요.'
-          : '사진은 케이크 위에 원형으로 올라가요. 올린 뒤 손가락으로 끌면 위치가 조금씩 움직여요.');
+          ? '불꽃 포토케이크는 사진이 원형으로 인쇄돼 케이크 위에 올라가요. 도안 가운데를 누르면 바로 사진을 고를 수 있어요.'
+          : '사진은 케이크 위에 원형으로 올라가요. 도안 가운데를 누르면 바로 사진을 고르고, 올린 뒤에는 손가락으로 끌어 위치를 맞춰요.');
     $('dStyleNote').innerHTML = {
       none:'테두리만 두고 윗면은 매끈하게 마무리해요.',
       photo:'보내주신 인물 사진을 원형으로 인쇄해 올려요. 사진은 이 화면에서 바로 올려 볼 수 있어요.',
@@ -3890,10 +3929,10 @@ select.input:focus{
     var img = new Image();
     img.onload = function(){
       design.img = img;
-      design.zoom = 1.12;
+      design.zoom = D_ZOOM_START;
       design.ox = 0;
       design.oy = 0;
-      $('dZoom').value = 112;
+      $('dZoom').value = Math.round(D_ZOOM_START*100);
       var tryR = 1;
       function boot(){
         try { URL.revokeObjectURL(url); } catch(e){}
@@ -3901,7 +3940,7 @@ select.input:focus{
       boot();
       dRender();
       dPaint();
-      toast('사진을 케이크 위에 올렸어요. 끌어서 위치를 맞춰 보세요.');
+      toast('사진을 케이크 위에 올렸어요. 한 손가락으로 끌어 옮기고 두 손가락으로 벌려 크기를 맞춰 보세요.');
     };
     img.onerror = function(){
       try { URL.revokeObjectURL(url); } catch(e){}
@@ -4144,14 +4183,15 @@ select.input:focus{
     });
     $('dPhotoClear').addEventListener('click', function(){
       design.img = null;
-      design.zoom = 1.12;
+      design.zoom = D_ZOOM_START;
       design.ox = 0;
       design.oy = 0;
       dRender();
       dPaint();
     });
     $('dZoom').addEventListener('input', function(){
-      design.zoom = Math.max(1, Number(this.value)/100);
+      design.zoom = Math.max(D_ZOOM_MIN, Math.min(D_ZOOM_MAX, Number(this.value)/100));
+      dClampPhoto(dTopGeom($('topCanvas').width).pR);
       dPaint();
     });
     $('dMsgInput').addEventListener('input', function(){
@@ -4174,28 +4214,92 @@ select.input:focus{
       dPaint();
     });
 
-    /* 사진 끌기 */
+    /* 사진 올리기, 한 손가락 끌기, 두 손가락으로 크기 조절 */
     var cv = $('topCanvas');
+    var active = [];
     var drag = null;
+    var pinch = null;
+
+    function cvScale(){
+      var rect = cv.getBoundingClientRect();
+      return cv.width/(rect.width || 1);
+    }
+    function beginGesture(){
+      drag = null;
+      pinch = null;
+      if (!design.img || !dPhotoSlot()) { return; }
+      if (active.length >= 2) {
+        var a = active[0], b = active[1];
+        pinch = {
+          dist: Math.max(1, Math.sqrt((b.x-a.x)*(b.x-a.x) + (b.y-a.y)*(b.y-a.y))),
+          mx: (a.x + b.x)/2, my: (a.y + b.y)/2,
+          zoom: design.zoom, ox: design.ox, oy: design.oy
+        };
+      } else if (active.length === 1) {
+        drag = {x: active[0].x, y: active[0].y, ox: design.ox, oy: design.oy};
+      }
+    }
+    function endPointer(e){
+      for (var i = active.length - 1; i >= 0; i--) {
+        if (active[i].id === e.pointerId) { active.splice(i, 1); }
+      }
+      beginGesture();
+    }
     cv.addEventListener('pointerdown', function(e){
-      if (!design.img || !(state.kind === 'photo' || state.kind === 'flame')) { return; }
-      drag = {x:e.clientX, y:e.clientY, ox:design.ox, oy:design.oy};
+      if (!dPhotoSlot() || !design.img) { return; }
+      if (e.pointerType === 'mouse' && e.button !== 0) { return; }
+      active.push({id:e.pointerId, x:e.clientX, y:e.clientY});
+      if (active.length > 2) { active = active.slice(-2); }
       try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+      beginGesture();
+      e.preventDefault();
     });
     cv.addEventListener('pointermove', function(e){
-      if (!drag) { return; }
-      var rect = cv.getBoundingClientRect();
-      var sx = cv.width/rect.width;
+      var i, p = null;
+      for (i = 0; i < active.length; i++) {
+        if (active[i].id === e.pointerId) { p = active[i]; break; }
+      }
+      if (!p) { return; }
+      p.x = e.clientX; p.y = e.clientY;
       var g = dTopGeom(cv.width);
-      design.ox = drag.ox + (e.clientX - drag.x)*sx/(g.pR*2);
-      design.oy = drag.oy + (e.clientY - drag.y)*sx/(g.pR*2);
+      var sx = cvScale();
+      if (pinch && active.length >= 2) {
+        var a = active[0], b = active[1];
+        var dist = Math.sqrt((b.x-a.x)*(b.x-a.x) + (b.y-a.y)*(b.y-a.y));
+        design.zoom = Math.max(D_ZOOM_MIN, Math.min(D_ZOOM_MAX, pinch.zoom*(dist/pinch.dist)));
+        design.ox = pinch.ox + ((a.x + b.x)/2 - pinch.mx)*sx/(g.pR*2);
+        design.oy = pinch.oy + ((a.y + b.y)/2 - pinch.my)*sx/(g.pR*2);
+      } else if (drag) {
+        design.ox = drag.ox + (p.x - drag.x)*sx/(g.pR*2);
+        design.oy = drag.oy + (p.y - drag.y)*sx/(g.pR*2);
+      } else {
+        return;
+      }
       dClampPhoto(g.pR);
       dPaint();
+      e.preventDefault();
     });
-    function endDrag(){ drag = null; }
-    cv.addEventListener('pointerup', endDrag);
-    cv.addEventListener('pointercancel', endDrag);
-    cv.addEventListener('pointerleave', endDrag);
+    cv.addEventListener('pointerup', endPointer);
+    cv.addEventListener('pointercancel', endPointer);
+    cv.addEventListener('lostpointercapture', endPointer);
+
+    /* 사진이 없을 때 도안을 누르면 바로 사진 고르기 */
+    function openPhotoPicker(){
+      if (!dPhotoSlot() || design.img) { return; }
+      $('dPhotoInput').click();
+    }
+    cv.addEventListener('click', function(e){
+      if (!dPhotoSlot() || design.img) { return; }
+      e.preventDefault();
+      openPhotoPicker();
+    });
+    cv.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+        if (!dPhotoSlot() || design.img) { return; }
+        e.preventDefault();
+        openPhotoPicker();
+      }
+    });
   }
 
   function dInit(){
