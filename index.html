@@ -218,6 +218,16 @@ input[type="number"]{max-width:130px;}
 .btn:disabled{opacity:.45;box-shadow:none;cursor:default;}
 .btn-note{font-size:11.5px;color:var(--muted);text-align:center;margin:9px 0 0;line-height:1.55;}
 .btn-note b{color:#8A2B33;font-weight:900;}
+/* ---------- 기존 매장 안내 링크 ---------- */
+.store-link{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  margin:14px 0 0;padding:11px 14px;border-radius:999px;
+  background:#fff;border:1px solid var(--pink-line);
+  font-size:12.5px;font-weight:800;color:#7A4B54;text-decoration:none;
+  text-align:center;line-height:1.45;
+}
+.store-link:active{background:#FFF7F9;}
+.store-link-note{font-size:11.5px;color:var(--muted);text-align:center;margin:12px 0 0;line-height:1.5;}
 .cta-hint{
   display:flex;align-items:center;gap:8px;background:#FFF2F5;border:1px dashed var(--pink-deep);
   border-radius:12px;padding:10px 12px;font-size:12.5px;color:#7A4B54;font-weight:700;margin-bottom:12px;line-height:1.5;
@@ -805,6 +815,9 @@ select.input:focus{
         <a class="btn btn-kakao" id="kakaoBtn" href="http://pf.kakao.com/_hxfYxjb/chat" target="_blank" rel="noopener">카카오톡 채널 열기</a>
         <p class="btn-note"><b>복사한 주문서를 카카오톡 채널 채팅창에 붙여넣어 보내 주세요.</b><br>디자인 사진도 같은 대화창에 함께 보내주세요.</p>
 
+        <p class="store-link-note">영업시간과 주소, 메뉴 안내를 한 번에 보고 싶으시면 아래 링크를 눌러 주세요.</p>
+        <a class="store-link" href="https://cardmelo.com/jjupjjup" target="_blank" rel="noopener">매장 기본 안내와 링크 모음 보기 (cardmelo)</a>
+
         <div class="fallback" id="copyFallback" hidden>
           <p>자동 복사가 안 되면 아래 내용을 길게 눌러 전체 선택한 뒤 복사해 주세요.</p>
           <textarea id="copyText" readonly aria-label="주문서 내용"></textarea>
@@ -1371,6 +1384,7 @@ select.input:focus{
           <li><span class="k">재료</span><span class="v">필링은 <b>100% 동물성 우유 생크림</b>만 사용하고, 겉크림은 서울우유 버터로 만든 이탈리안 머랭 버터크림이에요. 방부제와 인공첨가물 없이 만들어요.</span></li>
           <li><span class="k">보관</span><span class="v">받으신 뒤 30분에서 1시간 안에 냉장해 주세요. 드시기 20분 전에 실온에 두면 겉크림이 부드러워지고, 냉장 보관은 최대 3일이에요.</span></li>
         </ul>
+        <a class="store-link" href="https://cardmelo.com/jjupjjup" target="_blank" rel="noopener">기존 매장 안내 페이지 보기 (cardmelo)</a>
       </div>
 
       <div class="card">
