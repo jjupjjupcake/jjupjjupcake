@@ -343,6 +343,36 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon,body[data-tab="design
 }
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);}
 
+/* ---------- 맨 위 바로 채팅하기 ---------- */
+.easy-chat{
+  margin:0 0 16px;padding:15px 14px 13px;border-radius:18px;
+  background:linear-gradient(180deg,#FFFAE8,#FFF3D0);
+  border:2px solid #F3C51A;
+  box-shadow:0 10px 22px rgba(214,160,0,.15);
+}
+.easy-chat-lead{
+  margin:0 0 12px;text-align:center;font-size:15.5px;line-height:1.5;
+  color:#6B4E0C;font-weight:700;letter-spacing:-.01em;
+}
+.easy-chat-lead b{display:block;margin-top:3px;font-size:16px;font-weight:900;color:#4A3500;}
+.easy-chat-main{
+  display:flex;align-items:center;justify-content:center;gap:11px;width:100%;
+  min-height:80px;padding:12px 16px;border-radius:16px;
+  background:linear-gradient(180deg,#FFE94A,#FEE500 62%,#F0D200);
+  color:#3A1D1D;text-decoration:none;
+  box-shadow:0 8px 18px rgba(190,155,0,.35);
+}
+.easy-chat-main:active{transform:translateY(1px);box-shadow:0 4px 10px rgba(190,155,0,.3);}
+.easy-chat-main .ico{font-size:27px;line-height:1;flex:0 0 auto;}
+.easy-chat-main .txt{display:flex;flex-direction:column;align-items:flex-start;text-align:left;}
+.easy-chat-main .txt b{font-size:24px;font-weight:900;letter-spacing:-.02em;line-height:1.2;}
+.easy-chat-main .txt small{font-size:13.5px;font-weight:800;color:#6B4A00;letter-spacing:-.01em;}
+.easy-chat-sub{
+  display:block;margin:11px auto 1px;padding:7px 4px;text-align:center;
+  font-size:13.5px;font-weight:700;color:#7A5A12;line-height:1.5;
+  text-decoration:underline;text-underline-offset:3px;
+}
+
 /* ---------- 주문 흐름 ---------- */
 .flow{
   list-style:none;display:flex;gap:4px;margin:0 0 12px;padding:0;
@@ -596,6 +626,21 @@ select.input:focus{
       <div class="panel-head">
         <h2 class="panel-title">간편 주문서</h2>
         <p class="panel-sub">아래 다섯 가지만 적고 주문서를 복사해 카카오톡 채널로 보내주세요. 금액과 결제 방법은 상담에서 안내드려요.</p>
+      </div>
+
+      <div class="easy-chat" id="easyChat">
+        <p class="easy-chat-lead">
+          입력이 어려우신가요?
+          <b>아래 버튼을 누르면 바로 채팅으로 주문하실 수 있어요.</b>
+        </p>
+        <a class="easy-chat-main" href="http://pf.kakao.com/_hxfYxjb/chat" target="_blank" rel="noopener">
+          <span class="ico" aria-hidden="true">💬</span>
+          <span class="txt">
+            <b>바로 채팅하기</b>
+            <small>(카카오톡)</small>
+          </span>
+        </a>
+        <a class="easy-chat-sub" href="https://talk.naver.com/W7230JD" target="_blank" rel="noopener">카카오톡이 없다면 네이버 톡톡으로 채팅하기</a>
       </div>
 
       <ol class="flow" aria-label="주문 진행 순서">
