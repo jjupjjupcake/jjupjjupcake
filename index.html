@@ -3445,7 +3445,7 @@ select.input:focus{
       bp = [(i-2)*s*0.175, s*0.36];
       ep = dShellArc(ac, R*0.95, py);
       ctl = dShellArc(ac*0.40, R*0.40, py);
-      dShellStrand(ctx, bp, ctl, ep, s*0.30, s*0.335);
+      dShellStrand(ctx, bp, ctl, ep, s*0.34, s*0.40);
       /* 줄 하나를 둥글게 보이도록 빛 쪽은 밝게, 반대쪽은 살짝 그늘지게 */
       t = 0.58; mt = 1-t;
       mid = [mt*mt*bp[0] + 2*mt*t*ctl[0] + t*t*ep[0],
@@ -3454,7 +3454,7 @@ select.input:focus{
       dy = 2*mt*(ctl[1]-bp[1]) + 2*t*(ep[1]-ctl[1]);
       len = Math.sqrt(dx*dx + dy*dy) || 1;
       nx = -dy/len; ny = dx/len;
-      w = (s*0.30 + s*0.035*Math.pow(t, 0.7))*0.52;
+      w = (s*0.34 + s*0.060*Math.pow(t, 0.7))*0.52;
       d = (nx*lx + ny*ly) >= 0 ? 1 : -1;
       g = ctx.createLinearGradient(mid[0]-nx*w*d, mid[1]-ny*w*d,
                                    mid[0]+nx*w*d, mid[1]+ny*w*d);
