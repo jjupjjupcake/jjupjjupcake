@@ -254,7 +254,7 @@ input[type="number"]{max-width:130px;}
 .menu-thumb{flex:0 0 auto;width:52px;height:52px;border-radius:13px;object-fit:cover;border:1px solid var(--pink-line);background:#FBF3F5;}
 .menu-thumb-emoji{display:flex;align-items:center;justify-content:center;font-size:22px;}
 .menu-row-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}
-.menu-row-t b{font-size:13.8px;font-weight:900;color:#4A2E34;letter-spacing:-.01em;line-height:1.3;}
+.menu-row-t b{font-size:13.8px;font-weight:900;color:#4A2E34;letter-spacing:-.01em;line-height:1.3;word-break:keep-all;}
 .menu-row-t em{font-style:normal;font-size:12.5px;font-weight:900;color:var(--red);}
 .menu-tap{flex:0 0 auto;font-size:11px;font-weight:800;color:#9A4A52;background:#FFF2F5;border:1px solid var(--pink-line);border-radius:999px;padding:5px 9px;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;}
 .menu-tap .chev{font-style:normal;display:inline-block;transition:transform .18s;}
@@ -668,9 +668,9 @@ select.input:focus{
 }
 .lineup button[aria-pressed="true"]{border-color:var(--red);background:#FFF6F7;box-shadow:0 4px 12px rgba(198,40,40,.10);}
 .lineup .ln-t{flex:1;min-width:0;}
-.lineup b{display:block;font-size:13.5px;font-weight:900;color:#4A3136;}
-.lineup i{display:block;font-style:normal;font-size:11.5px;font-weight:700;color:var(--muted);margin-top:2px;}
+.lineup b{display:block;font-size:13.5px;font-weight:900;color:#4A3136;}.lineup i{display:block;font-style:normal;font-size:11.5px;font-weight:700;color:var(--muted);margin-top:2px;}
 .lineup em{font-style:normal;font-size:13px;font-weight:900;color:var(--red);white-space:nowrap;}
+.lineup b,.lineup i{word-break:keep-all;}
 .lineup-photo{margin:0 0 12px;border-radius:16px;overflow:hidden;border:1px solid var(--pink-line);background:#fff;}
 .lineup-photo img{display:block;width:100%;height:auto;}
 .lineup-photo figcaption{padding:8px 10px;font-size:11.5px;font-weight:700;color:var(--muted);text-align:center;line-height:1.5;}
@@ -681,6 +681,12 @@ select.input:focus{
 .xmas-note{margin:14px 0 0;padding:12px 13px;border-radius:13px;background:#FFF6DE;border:1px solid #F2DFA6;color:#6E5210;font-size:12px;line-height:1.68;}
 .xmas-note b{display:block;margin:9px 0 2px;font-size:12px;color:#8A6512;font-weight:900;}
 .xmas-note b:first-child{margin-top:0;}
+.xmas-list{list-style:none;margin:0;padding:0;}
+.xmas-list li{display:flex;align-items:baseline;gap:9px;padding:9px 0;border-bottom:1px solid #F8E7EC;font-size:12.5px;color:var(--ink-soft);line-height:1.55;}
+.xmas-list li:last-child{border-bottom:0;padding-bottom:0;}
+.xmas-list b{flex:0 0 auto;font-size:12.5px;font-weight:900;color:#4A3136;white-space:nowrap;}
+.xmas-list span{flex:1;min-width:0;word-break:keep-all;}
+.xmas-list em{flex:0 0 auto;font-style:normal;font-size:12.5px;font-weight:900;color:var(--red);white-space:nowrap;}
 .xmas-shots{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px;}
 .xmas-shots.single{grid-template-columns:1fr;}
 .xmas-shots figure{margin:0;border-radius:13px;overflow:hidden;border:1px solid var(--pink-line);background:#fff;}
@@ -1580,12 +1586,12 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
           <img src="images/christmas-lineup-2026-thumb.jpg" alt="2026 크리스마스 라인업 5종 케이크" loading="lazy">
           <figcaption>2026 크리스마스 라인업 5종. 사진 속 캐릭터는 예시 이미지예요.</figcaption>
         </figure>
-        <ul class="info-list">
-          <li><span class="k">1. 더블 불꽃</span><span class="v">크리스마스 더블 불꽃 포토케이크 1호 16cm, <b>68,000원</b></span></li>
-          <li><span class="k">2. 생딸기 가득</span><span class="v">생딸기 가득 케이크 미니 12cm <b>46,000원</b>, 1호 16cm <b>54,000원</b></span></li>
-          <li><span class="k">3. 딸기 바구니</span><span class="v">미니 딸기 바구니 케이크 미니 12cm, <b>48,000원</b></span></li>
-          <li><span class="k">4. 산타 도시락</span><span class="v">산타 도시락 케이크, <b>20,000원</b></span></li>
-          <li><span class="k">5. 와인잔 클래스</span><span class="v">와인잔 케이크 만들기 원데이 클래스 2잔 1세트, <b>35,000원</b></span></li>
+        <ul class="xmas-list">
+          <li><b>1. 더블 불꽃</b><span>크리스마스 더블 불꽃 포토케이크 1호 16cm</span><em>68,000원</em></li>
+          <li><b>2. 생딸기 가득</b><span>미니 12cm, 1호 16cm</span><em>46,000원, 54,000원</em></li>
+          <li><b>3. 딸기 바구니</b><span>미니 딸기 바구니 케이크 미니 12cm</span><em>48,000원</em></li>
+          <li><b>4. 산타 도시락</b><span>산타 도시락 케이크</span><em>20,000원</em></li>
+          <li><b>5. 와인잔 클래스</b><span>원데이 클래스 2잔 1세트</span><em>35,000원</em></li>
         </ul>
         <div class="xmas-shots">
           <figure><img src="images/xmas-1-after.jpg" alt="더블 불꽃 포토케이크, 불이 타서 사진이 나타난 모습" loading="lazy"><figcaption>1. 더블 불꽃 (탄 뒤)</figcaption></figure>
@@ -1923,7 +1929,7 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
 
   /* 크리스마스 시즌 라인업 (12월 한정) */
   var XMAS = [
-    {id:'flame-double', n:'크리스마스 더블 불꽃 포토케이크', s:'1호 16cm, 68,000원', sz:'1호 (16cm)',
+    {id:'flame-double', n:'크리스마스 더블 불꽃 포토케이크', s:'1호 16cm, 더블 번어웨이', sz:'1호 (16cm)',
      size:'s1', price:68000, kind:'flame', topper:true, straw:false,
      shots:[{src:'images/xmas-1-before.jpg', cap:'타기 전 달력과 앞면 D-DAY'},
             {src:'images/xmas-1-after.jpg', cap:'탄 뒤 사진과 메리 크리스마스 토퍼'}],
@@ -1936,17 +1942,17 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
      shots:[{src:'images/xmas-2-straw-full.jpg', cap:'위쪽과 안쪽 모두 생딸기 가득'}],
      d:['위쪽뿐 아니라 케이크 내부에도 생딸기가 가득 들어가요',
         '딸기 케이크는 요거트생크림으로 제작해요']},
-    {id:'basket-mini', n:'미니 딸기 바구니 케이크', s:'미니 12cm, 48,000원', sz:'미니 (12cm)',
+    {id:'basket-mini', n:'미니 딸기 바구니 케이크', s:'미니 12cm, 생딸기 바구니', sz:'미니 (12cm)',
      size:'mini', price:48000, kind:'letter', straw:true, topper:false,
      shots:[{src:'images/xmas-3-basket.jpg', cap:'바구니 모양에 딸기를 가득'}],
      d:['케이크 내부까지 생딸기가 알차게 채워진 비주얼 케이크예요',
         '딸기 케이크는 요거트생크림으로 제작해요']},
-    {id:'santa-dosa', n:'산타 도시락 케이크', s:'도시락 사이즈, 20,000원', sz:'도시락 사이즈',
+    {id:'santa-dosa', n:'산타 도시락 케이크', s:'도시락 사이즈, 1인 선물용', sz:'도시락 사이즈',
      size:'mini', price:20000, kind:'letter', straw:true, topper:false,
      shots:[{src:'images/xmas-4-dosa.jpg', cap:'부담 없이 선물하기 좋은 사이즈'}],
      d:['부담 없이 선물하기 좋은 도시락 사이즈예요',
         '내부에 딸기가 들어가고 요거트생크림으로 제작해요']},
-    {id:'wine-class', n:'와인잔 케이크 만들기 원데이 클래스', s:'2잔 1세트, 35,000원', sz:'2잔 1세트',
+    {id:'wine-class', n:'와인잔 케이크 만들기 원데이 클래스', s:'2잔 1세트, 매장 체험 수업', sz:'2잔 1세트',
      size:'mini', price:35000, kind:'cls', straw:false, topper:false, cls:true,
      shots:[{src:'images/xmas-5-class.jpg', cap:'딸기 케이크 1잔, 크리스마스 디자인 1잔'}],
      video:{src:'videos/xmas-1.mp4', poster:'images/xmas-1-video-poster.jpg', cap:'만드는 모습'},
