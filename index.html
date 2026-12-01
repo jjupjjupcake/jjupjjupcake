@@ -4365,7 +4365,12 @@ select.input:focus{
               '  테두리 ' + deco.name + (plateUpActive() ? '  ' + size.up.label : '') +
               (state.kind === 'flame' ? '  타는 종이 ' + (state.flamePaper === 'calendar' ? '달력' : '글씨') : '');
     g.fillStyle = '#8A5B65';
-    g.font = '700 24px "Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
+    var subPx = 24;
+    g.font = '700 ' + subPx + 'px "Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
+    while (g.measureText(sub).width > topW && subPx > 15) {
+      subPx -= 1;
+      g.font = '700 ' + subPx + 'px "Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
+    }
     g.fillText(sub, pad, 124);
 
     var y = headH + 34;
@@ -4437,7 +4442,7 @@ select.input:focus{
     goTab('order');
     openDetails();
     render();
-    toast('그림을 주문서에 넣었어요. 바탕색과 테두리 색은 3번 색에 그대로 적렀어요.');
+    toast('그림을 주문서에 넣었어요. 바탕색과 테두리 색은 3번 색에 그대로 적혔어요.');
     showPhotoGuide('apply');
     setTimeout(function(){
       var card = $('estimateCard');
