@@ -629,6 +629,60 @@ select.input:focus{
 .chip-straw{border-style:dashed;border-color:#E7A6B2;background:#FFF8F9;color:#9A4A52;font-weight:800;}
 .chip-straw[aria-pressed="true"]{border-style:solid;background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 4px 12px rgba(198,40,40,.22);}
 
+/* ---------- 주문서 종류 고르기 ---------- */
+.sheet-pick{display:grid;gap:8px;margin:0 0 10px;}
+.sheet-btn{
+  display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;
+  padding:13px 14px;border-radius:14px;border:1.5px solid var(--pink-line);
+  background:#fff;font-family:inherit;cursor:pointer;
+}
+.sheet-btn[aria-pressed="true"]{border-color:var(--red);background:#FFF6F7;box-shadow:0 4px 12px rgba(198,40,40,.12);}
+.sheet-btn .sb-no{
+  flex:0 0 auto;width:24px;height:24px;border-radius:999px;background:var(--pink);
+  color:var(--red);font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:1px;
+}
+.sheet-btn[aria-pressed="true"] .sb-no{background:var(--red);color:#fff;}
+.sheet-btn .sb-t{flex:1;min-width:0;}
+.sheet-btn b{display:block;font-size:14px;font-weight:900;color:#4A3136;letter-spacing:-.01em;}
+.sheet-btn i{display:block;font-style:normal;font-size:12px;font-weight:600;color:var(--muted);margin-top:3px;line-height:1.5;}
+.sheet-other{margin:0 0 16px;text-align:center;}
+.sheet-other p{font-size:11.5px;color:var(--muted);font-weight:700;margin:0 0 7px;}
+.sheet-other .chips{justify-content:center;margin-bottom:0;}
+.sheet-other .chip{font-size:12px;padding:7px 12px;}
+
+/* ---------- 시즌 라인업 ---------- */
+.lineup{display:grid;gap:8px;}
+.lineup button{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;
+  padding:12px 13px;border-radius:13px;border:1.5px solid var(--pink-line);
+  background:#fff;font-family:inherit;cursor:pointer;
+}
+.lineup button[aria-pressed="true"]{border-color:var(--red);background:#FFF6F7;box-shadow:0 4px 12px rgba(198,40,40,.10);}
+.lineup .ln-t{flex:1;min-width:0;}
+.lineup b{display:block;font-size:13.5px;font-weight:900;color:#4A3136;}
+.lineup i{display:block;font-style:normal;font-size:11.5px;font-weight:700;color:var(--muted);margin-top:2px;}
+.lineup em{font-style:normal;font-size:13px;font-weight:900;color:var(--red);white-space:nowrap;}
+
+/* ---------- 생딸기 겉, 안 고르기 ---------- */
+.pic-choice{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.pic-choice button{
+  padding:0;border:1.5px solid var(--pink-line);border-radius:13px;background:#fff;
+  overflow:hidden;font-family:inherit;cursor:pointer;text-align:left;
+}
+.pic-choice button[aria-pressed="true"]{border-color:var(--red);box-shadow:0 4px 12px rgba(198,40,40,.16);}
+.pic-choice img{display:block;width:100%;height:100px;object-fit:cover;background:#FDF1F5;}
+.pic-choice span{display:block;font-size:11.5px;font-weight:800;color:#4A3136;padding:7px 8px 8px;line-height:1.4;}
+.pic-choice button[aria-pressed="true"] span{color:var(--red);}
+#xmasSizeChips[hidden],#xmasStrawChips[hidden]{display:none;}
+
+/* ---------- 선택 사항 안내 ---------- */
+.option-note{
+  margin:0 0 12px;padding:12px 14px;border-radius:14px;
+  background:#F3F8FF;border:1px solid #CFE0F5;color:#2F4A66;
+  font-size:12.5px;line-height:1.62;font-weight:700;
+}
+.option-note b{color:#274869;font-weight:900;}
+
 </style>
 </head>
 <body>
@@ -684,6 +738,40 @@ select.input:focus{
       <div class="panel-head">
         <h2 class="panel-title">주문서 쓰기</h2>
         <p class="panel-sub">아래 다섯 가지만 적고 주문서를 복사해 카카오톡 채널로 보내주세요. 금액과 결제 방법은 상담에서 안내드려요.</p>
+      </div>
+
+      <div class="minilabel" style="font-size:13.5px;font-weight:900;color:#4A3136;margin:0 2px 8px">어떤 케이크를 주문하시나요?</div>
+      <div class="sheet-pick" id="sheetPick" role="group" aria-label="주문서 종류 고르기">
+        <button type="button" class="sheet-btn" data-sheetmode="flame" aria-pressed="true">
+          <span class="sb-no" aria-hidden="true">1</span>
+          <span class="sb-t">
+            <b>불꽃 포토케이크 주문서</b>
+            <i>1호부터, 윗면 쉘(조개) 테두리, 타는 종이와 메리 크리스마스 토퍼</i>
+          </span>
+        </button>
+        <button type="button" class="sheet-btn" data-sheetmode="letter" aria-pressed="false">
+          <span class="sb-no" aria-hidden="true">2</span>
+          <span class="sb-t">
+            <b>레터링 케이크 주문서</b>
+            <i>미니부터 2단까지, 문구와 색, 큰 케이크 판</i>
+          </span>
+        </button>
+        <button type="button" class="sheet-btn" data-sheetmode="xmas" aria-pressed="false">
+          <span class="sb-no" aria-hidden="true">3</span>
+          <span class="sb-t">
+            <b>크리스마스 케이크 주문서</b>
+            <i>시즌 라인업 4종에서 고르는 주문서</i>
+          </span>
+        </button>
+      </div>
+      <div class="sheet-other" id="sheetOther">
+        <p>포토케이크, 얼음소주 케이크, 클래스, 기관 출강은 아래에서 골라 주세요.</p>
+        <div class="chips" id="otherKindChips">
+          <button type="button" class="chip" data-sheetkind="photo">포토케이크</button>
+          <button type="button" class="chip" data-sheetkind="ice">얼음소주 케이크</button>
+          <button type="button" class="chip" data-sheetkind="cls">와인잔 클래스</button>
+          <button type="button" class="chip" data-sheetkind="out">기관 출강</button>
+        </div>
       </div>
 
       <ol class="flow" aria-label="주문 진행 순서">
@@ -776,8 +864,27 @@ select.input:focus{
           <p class="hint" id="timeHint">24시간 비대면 무인 픽업이라 원하는 시간에 받으실 수 있어요. 30분 단위로 골라 주세요. 픽업존 비밀번호는 카카오톡 채널로 개별 안내드려요.</p>
         </div>
 
+        <div class="field" id="xmasField" hidden>
+          <div class="label"><span class="num">3</span>크리스마스 라인업 <span class="opt">4종 중 1종</span></div>
+          <div class="lineup" id="xmasList"></div>
+          <div class="chips" id="xmasSizeChips" hidden style="margin-top:10px"></div>
+          <div class="chips" id="xmasStrawChips" hidden style="margin-top:10px"></div>
+          <p class="hint" id="xmasHint">시즌 한정 라인업이에요. 12월 25일 앞뒤 픽업은 일찍 마감되니 날짜를 먼저 정해 주세요.</p>
+        </div>
+
         <div class="field" id="tasteField">
           <div class="label"><span class="num">3</span>케이크 맛 / 사이즈</div>
+          <div id="sizeField">
+            <div class="minilabel">사이즈</div>
+            <div class="chips" id="sizeChips">
+              <button type="button" class="chip" data-size="mini">미니<span class="cs">12cm</span></button>
+              <button type="button" class="chip" data-size="s1" aria-pressed="true">1호<span class="cs">16cm</span></button>
+              <button type="button" class="chip" data-size="s2">2호<span class="cs">19cm</span></button>
+              <button type="button" class="chip" data-size="s3">3호<span class="cs">21cm</span></button>
+              <button type="button" class="chip" data-size="tier2">2단<span class="cs">상담</span></button>
+            </div>
+            <p class="hint" id="sizeHint">1호는 16cm, 2호는 19cm, 3호는 21cm예요. 2단은 상담으로 진행해요.</p>
+          </div>
           <div class="minilabel">맛 (시트)</div>
           <div class="chips" id="sheetChips">
             <button type="button" class="chip" data-sheet="바닐라" aria-pressed="true">바닐라</button>
@@ -796,16 +903,97 @@ select.input:focus{
             <button type="button" class="chip chip-straw" id="strawChip" data-straw="1" aria-pressed="false">생딸기 변경 (+10,000원)</button>
           </div>
           <p class="hint" id="strawHint">생딸기 변경은 필링과 따로 골라 주세요. 어떤 필링을 골라도 모든 사이즈 10,000원이 추가되고, 예상 금액에 바로 더해져요.</p>
-          <div id="sizeField">
-            <div class="minilabel">사이즈</div>
-            <div class="chips" id="sizeChips">
-              <button type="button" class="chip" data-size="mini">미니<span class="cs">12cm</span></button>
-              <button type="button" class="chip" data-size="s1" aria-pressed="true">1호<span class="cs">16cm</span></button>
-              <button type="button" class="chip" data-size="s2">2호<span class="cs">19cm</span></button>
-              <button type="button" class="chip" data-size="s3">3호<span class="cs">21cm</span></button>
-              <button type="button" class="chip" data-size="tier2">2단<span class="cs">상담</span></button>
+        </div>
+
+
+        <div class="field" id="strawLookField" hidden>
+          <div class="label">생딸기가 겉으로 보이게 할까요? <span class="opt">둘 중 하나</span></div>
+          <div class="pic-choice" id="strawLookChips">
+            <button type="button" class="pic-choice-btn" data-strawlook="show" aria-pressed="false">
+              <img src="images/straw-visible.jpg" alt="옆면으로 생딸기가 보이게 만든 케이크" loading="lazy">
+              <span>딸기가 겉으로 보이게</span>
+            </button>
+            <button type="button" class="pic-choice-btn" data-strawlook="hide" aria-pressed="true">
+              <img src="images/straw-covered.jpg" alt="크림으로 덮어 딸기가 겉으로 보이지 않는 케이크" loading="lazy">
+              <span>안 보이게, 크림으로 덮기</span>
+            </button>
+          </div>
+          <p class="hint" id="strawLookHint">기본은 크림으로 깔끔하게 덮어 드려요. 딸기가 겉으로 보이게 원하시면 첫 번째를 골라 주세요. 둘 다 생딸기 변경 금액은 같아요.</p>
+        </div>
+
+        <div id="flameOpts" hidden>
+          <p class="hint warn" id="shellFixNote">불꽃 포토케이크는 불꽃이 타오르는 구조라 <b>윗면 테두리가 쉘(조개) 테두리로 고정</b>돼요. 민무늬로는 만들 수 없어요.</p>
+          <div class="field" id="flamePaperField" hidden>
+            <div class="label">타는 종이 내용 <span class="opt">(윗면 종이)</span></div>
+            <div class="chips" id="flamePaperChips">
+              <button type="button" class="chip" data-paper="text" aria-pressed="true">글씨 쓰기</button>
+              <button type="button" class="chip" data-paper="calendar" aria-pressed="false">달력에 하트 표시</button>
             </div>
-            <p class="hint" id="sizeHint">1호는 16cm, 2호는 19cm, 3호는 21cm예요. 2단은 상담으로 진행해요.</p>
+            <input type="text" class="input" id="flameTextInput" maxlength="24" placeholder="예: 생일 축하해 ♥" aria-label="타는 종이에 넣을 글씨">
+            <input type="date" class="input" id="flameDateInput" aria-label="달력에 하트로 표시할 날짜" hidden>
+            <p class="hint" id="flamePaperHint">윗면 타는 종이는 글씨 또는 달력만 가능해요. 불이 타서 종이가 사라진 뒤 아래에 보내주신 사진이 나타나요.</p>
+          </div>
+
+          <div class="field" id="topperField" style="margin-top:18px">
+            <div class="label">메리 크리스마스 토퍼 <span class="opt">선택</span></div>
+            <div class="chips" id="topperChips">
+              <button type="button" class="chip" data-topper="none" aria-pressed="true">넣지 않음</button>
+              <button type="button" class="chip" data-topper="merry" aria-pressed="false">메리 크리스마스 넣기</button>
+            </div>
+            <p class="hint" id="topperHint">불꽃이 다 탄 뒤 앞면에 세우는 기성품 토퍼예요. 기성품 1종만 있고, 다른 문구나 그림 토퍼는 준비되어 있지 않아요.</p>
+          </div>
+        </div>
+
+          <div class="field" id="colorField" style="margin-top:18px">
+            <div class="label">케이크 색 <span class="opt">(바탕색, 꾸밈색)</span></div>
+
+            <div class="palette-block">
+              <div class="palette-head"><b>바탕색</b><span>케이크 몸통 색, 기본 화이트</span></div>
+              <div class="swatches sm" id="bodySwatches">
+                <button type="button" class="swatch" data-body="white" aria-pressed="true" aria-label="화이트" style="background:#FFFFFF"><span>화이트</span></button>
+                <button type="button" class="swatch" data-body="ivory" aria-pressed="false" aria-label="아이보리" style="background:#FFFDF5"><span>아이보리</span></button>
+                <button type="button" class="swatch" data-body="yellow" aria-pressed="false" aria-label="연노랑" style="background:#FFF4C4"><span>연노랑</span></button>
+                <button type="button" class="swatch" data-body="peach" aria-pressed="false" aria-label="살구" style="background:#FFE2CC"><span>살구</span></button>
+                <button type="button" class="swatch" data-body="pink" aria-pressed="false" aria-label="연분홍" style="background:#FFD6E0"><span>연분홍</span></button>
+                <button type="button" class="swatch" data-body="sky" aria-pressed="false" aria-label="연하늘" style="background:#CFE8FF"><span>연하늘</span></button>
+                <button type="button" class="swatch" data-body="lavender" aria-pressed="false" aria-label="연보라" style="background:#E6D6F5"><span>연보라</span></button>
+                <button type="button" class="swatch" data-body="mint" aria-pressed="false" aria-label="연민트" style="background:#CFF2E4"><span>연민트</span></button>
+              </div>
+            </div>
+
+            <div class="palette-block">
+              <div class="palette-head"><b>테두리와 꾸밈색</b><span>크림 테두리, 꽃과 리본</span></div>
+              <div class="swatches sm" id="colorSwatches">
+                <button type="button" class="swatch" data-color="white" aria-pressed="true" aria-label="화이트" style="background:#FFFFFF"><span>화이트</span></button>
+                <button type="button" class="swatch" data-color="ivory" aria-pressed="false" aria-label="아이보리" style="background:#FFFDF5"><span>아이보리</span></button>
+                <button type="button" class="swatch" data-color="yellow" aria-pressed="false" aria-label="연노랑" style="background:#FFF4C4"><span>연노랑</span></button>
+                <button type="button" class="swatch" data-color="peach" aria-pressed="false" aria-label="살구" style="background:#FFE2CC"><span>살구</span></button>
+                <button type="button" class="swatch" data-color="pink" aria-pressed="false" aria-label="연분홍" style="background:#FFD6E0"><span>연분홍</span></button>
+                <button type="button" class="swatch" data-color="sky" aria-pressed="false" aria-label="연하늘" style="background:#CFE8FF"><span>연하늘</span></button>
+                <button type="button" class="swatch" data-color="lavender" aria-pressed="false" aria-label="연보라" style="background:#E6D6F5"><span>연보라</span></button>
+                <button type="button" class="swatch" data-color="mint" aria-pressed="false" aria-label="연민트" style="background:#CFF2E4"><span>연민트</span></button>
+              </div>
+            </div>
+
+            <p class="color-note">
+              <b>2색까지는 기본</b>이에요. 3가지 이상 색을 쓰거나 부분별로 색을 다르게 원하시면
+              1컬러당 +1,000원(3호 제외)이 추가되며, 아래 요청사항에 적어 주세요.
+            </p>
+          </div>
+
+        <div id="plateBlock">
+          <button type="button" class="switch-row" id="plateRow" role="switch" aria-checked="false">
+            <span>
+              <strong>더 큰 케이크 판으로 변경 (+1,000원)</strong>
+              <span class="sub" id="plateSub">1호는 2호판으로 바꿔 문구를 두 줄로 19자까지 넣을 수 있어요.</span>
+            </span>
+            <span class="switch" id="plateSwitch" aria-checked="false"></span>
+          </button>
+
+          <div class="field" id="plateMsgField" hidden style="margin-top:16px">
+            <div class="label">바닥판 문구 <span class="opt">비우면 위 문구와 같게</span></div>
+            <input type="text" class="input" id="plateMsgInput" placeholder="비워 두시면 위 문구를 그대로 바닥판에 써 드려요" aria-label="바닥판 문구">
+            <p class="hint" id="plateMsgHint">바닥판은 글씨와 하트만 가능해요. 다른 문구를 원하시면 여기에 적어 주세요.</p>
           </div>
         </div>
 
@@ -859,6 +1047,28 @@ select.input:focus{
         </div>
       </div>
 
+      <div class="card" id="designGuide">
+        <div class="card-head">
+          <h3 class="card-title">사진 넣어보기</h3>
+          <span class="step">선택 사항</span>
+        </div>
+        <div class="option-note"><b>선택 사항이에요!</b> 안 하셔도 주문할 수 있고, 미리 그려보실 분만 편하게 써 보세요.</div>
+        <button type="button" class="btn btn-ghost" id="goDesignBtn">사진 넣어보기 열어 보기</button>
+        <p class="hint">사진을 올려 케이크 느낌을 미리 확인할 수 있어요. 만든 그림은 저장만 되니 카카오톡 채팅방에서 직접 보내 주세요.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3 class="card-title">퀵 배송, 보관, 24시간 픽업</h3>
+          <span class="step">자주 묻는 안내</span>
+        </div>
+        <ul class="info-list">
+          <li><span class="k">퀵 배송</span><span class="v">당일 퀵도 가능해요. 매장에서 배달하는 게 아니라 <b>고객님이 직접 착불 퀵을 불러 주시면</b> 돼요. 무인 냉장고 <b>비밀번호를 퀵 기사님께 전달</b>해 주시고, 퀵 배송 중 생긴 파손은 책임지지 않아요. 오토바이보다 <b>승용차나 다마스</b>를 권해요.</span></li>
+          <li><span class="k">보관</span><span class="v"><b>냉장 보관 2일 이내</b>로 드시고, 그 이상은 냉동 보관을 권해요. 특히 <b>생딸기 케이크는 픽업 2일 전까지만</b> 추천해요. 기념일 날짜에 가깝게 픽업해 주세요.</span></li>
+          <li><span class="k">24시간 픽업</span><span class="v">영업시간과 상관없이 <b>새벽이나 늦은 밤에도 무인 냉장고로 픽업</b>할 수 있어요. 픽업 시간은 30분 단위로 골라 주세요.</span></li>
+        </ul>
+      </div>
+
       <button type="button" class="more-toggle" id="moreToggle" aria-expanded="false" aria-controls="detailWrap">
         <span>예상 금액 자세히 계산해보기 / 옵션 더 보기</span>
         <span class="chev" aria-hidden="true">▼</span>
@@ -872,7 +1082,7 @@ select.input:focus{
 
         <div class="card">
           <div class="card-head">
-            <h3 class="card-title">케이크 종류와 색</h3>
+            <h3 class="card-title">케이크 종류 바꾸기</h3>
             <span class="step">선택</span>
           </div>
 
@@ -888,61 +1098,8 @@ select.input:focus{
           <p class="hint" id="kindNote">보내주신 사진을 식용으로 인쇄해 케이크 위에 올려요. 1호 55,000원부터이고 미니 사이즈도 가능해요.</p>
           <p class="hint warn" id="flameTopNote" hidden>불꽃 포토케이크는 불꽃이 타오르는 구조라 <b>윗면 테두리가 쉘(조개) 테두리로 고정</b>돼요. 민무늬로는 만들 수 없어요.</p>
 
-          <div class="field" id="flamePaperField" hidden>
-            <div class="label">타는 종이 내용 <span class="opt">(윗면 종이)</span></div>
-            <div class="chips" id="flamePaperChips">
-              <button type="button" class="chip" data-paper="text" aria-pressed="true">글씨 쓰기</button>
-              <button type="button" class="chip" data-paper="calendar" aria-pressed="false">달력에 하트 표시</button>
-            </div>
-            <input type="text" class="input" id="flameTextInput" maxlength="24" placeholder="예: 생일 축하해 ♥" aria-label="타는 종이에 넣을 글씨">
-            <input type="date" class="input" id="flameDateInput" aria-label="달력에 하트로 표시할 날짜" hidden>
-            <p class="hint" id="flamePaperHint">윗면 타는 종이는 글씨 또는 달력만 가능해요. 불이 타서 종이가 사라진 뒤 아래에 보내주신 사진이 나타나요.</p>
-          </div>
 
-          <div class="field" id="colorField" style="margin-top:18px">
-            <div class="label">케이크 색 <span class="opt">(바탕색, 꾸밈색)</span></div>
 
-            <div class="palette-block">
-              <div class="palette-head"><b>바탕색</b><span>케이크 몸통 색, 기본 화이트</span></div>
-              <div class="swatches sm" id="bodySwatches">
-                <button type="button" class="swatch" data-body="white" aria-pressed="true" aria-label="화이트" style="background:#FFFFFF"><span>화이트</span></button>
-                <button type="button" class="swatch" data-body="ivory" aria-pressed="false" aria-label="아이보리" style="background:#FFFDF5"><span>아이보리</span></button>
-                <button type="button" class="swatch" data-body="yellow" aria-pressed="false" aria-label="연노랑" style="background:#FFF4C4"><span>연노랑</span></button>
-                <button type="button" class="swatch" data-body="peach" aria-pressed="false" aria-label="살구" style="background:#FFE2CC"><span>살구</span></button>
-                <button type="button" class="swatch" data-body="pink" aria-pressed="false" aria-label="연분홍" style="background:#FFD6E0"><span>연분홍</span></button>
-                <button type="button" class="swatch" data-body="sky" aria-pressed="false" aria-label="연하늘" style="background:#CFE8FF"><span>연하늘</span></button>
-                <button type="button" class="swatch" data-body="lavender" aria-pressed="false" aria-label="연보라" style="background:#E6D6F5"><span>연보라</span></button>
-                <button type="button" class="swatch" data-body="mint" aria-pressed="false" aria-label="연민트" style="background:#CFF2E4"><span>연민트</span></button>
-              </div>
-            </div>
-
-            <div class="palette-block">
-              <div class="palette-head"><b>테두리와 꾸밈색</b><span>크림 테두리, 꽃과 리본</span></div>
-              <div class="swatches sm" id="colorSwatches">
-                <button type="button" class="swatch" data-color="white" aria-pressed="true" aria-label="화이트" style="background:#FFFFFF"><span>화이트</span></button>
-                <button type="button" class="swatch" data-color="ivory" aria-pressed="false" aria-label="아이보리" style="background:#FFFDF5"><span>아이보리</span></button>
-                <button type="button" class="swatch" data-color="yellow" aria-pressed="false" aria-label="연노랑" style="background:#FFF4C4"><span>연노랑</span></button>
-                <button type="button" class="swatch" data-color="peach" aria-pressed="false" aria-label="살구" style="background:#FFE2CC"><span>살구</span></button>
-                <button type="button" class="swatch" data-color="pink" aria-pressed="false" aria-label="연분홍" style="background:#FFD6E0"><span>연분홍</span></button>
-                <button type="button" class="swatch" data-color="sky" aria-pressed="false" aria-label="연하늘" style="background:#CFE8FF"><span>연하늘</span></button>
-                <button type="button" class="swatch" data-color="lavender" aria-pressed="false" aria-label="연보라" style="background:#E6D6F5"><span>연보라</span></button>
-                <button type="button" class="swatch" data-color="mint" aria-pressed="false" aria-label="연민트" style="background:#CFF2E4"><span>연민트</span></button>
-              </div>
-            </div>
-
-            <p class="color-note">
-              <b>2색까지는 기본</b>이에요. 3가지 이상 색을 쓰거나 부분별로 색을 다르게 원하시면
-              1컬러당 +1,000원(3호 제외)이 추가되며, 아래 요청사항에 적어 주세요.
-            </p>
-          </div>
-
-          <button type="button" class="switch-row" id="plateRow" role="switch" aria-checked="false">
-            <span>
-              <strong>더 큰 케이크 판으로 변경 (+1,000원)</strong>
-              <span class="sub" id="plateSub">1호는 2호판으로 바꿔 문구를 두 줄로 19자까지 넣을 수 있어요.</span>
-            </span>
-            <span class="switch" id="plateSwitch" aria-checked="false"></span>
-          </button>
         </div>
 
         <div class="card">
@@ -966,8 +1123,8 @@ select.input:focus{
 
           <div class="field">
             <div class="label">추가 요청사항 <span class="opt">(선택)</span></div>
-            <textarea class="input" id="extraInput" placeholder="예: 초코 시트로 해주세요 / 사진 2장 중 첫 번째 사진 / 초는 5번으로" aria-label="추가 요청사항"></textarea>
-            <p class="hint">디자인 사진은 주문서를 보낸 뒤 카카오톡 채널 대화창에 함께 보내주세요. 바닥판 그림은 그릴 수 없어요.</p>
+            <textarea class="input" id="extraInput" placeholder="예: 원하는 데코, 참고 사진 있음, 아직 못 정한 부분은 카톡에서 상의할게요" aria-label="추가 요청사항"></textarea>
+            <p class="hint">못 정하셨어도 괜찮아요. 여기서 다 적지 마시고 카카오톡 채널에서 편하게 상의해 주세요. 바닥판 그림은 그릴 수 없어요.</p>
           </div>
 
           <div class="field" id="peopleField" hidden>
@@ -1029,6 +1186,8 @@ select.input:focus{
         <p class="panel-sub">사진이나 문구를 미리 올려 보고 케이크 느낌을 확인해 보세요. 케이크를 위에서 본 그림이라 사진이 찌그러지지 않고 판 글씨와 테두리도 실제 모양대로 보여요.</p>
       </div>
 
+      <div class="option-note"><b>선택 사항이에요!</b> 안 하셔도 주문할 수 있고, 미리 그려보실 분만 편하게 써 보세요.</div>
+
       <div class="preview-warn">
         <b>이 페이지는 주문서 작성과 미리보기용이에요.</b>
         저장한 그림은 카카오톡 채널 채팅방에서 + 버튼을 눌러 직접 보내주셔야 해요. 주문서 글만으로는 그림이 전달되지 않아요.
@@ -1057,7 +1216,8 @@ select.input:focus{
             <figure class="real-card"><img src="images/real-calendar.jpg" alt="달력이 인쇄된 케이크 윗면" loading="lazy"><figcaption>달력 인쇄</figcaption></figure>
             <figure class="real-card"><img src="images/real-plaque.jpg" alt="감사패 모양으로 만든 케이크" loading="lazy"><figcaption>감사패</figcaption></figure>
             <figure class="real-card"><img src="images/real-logo.jpg" alt="명품 로고를 넣은 케이크" loading="lazy"><figcaption>로고</figcaption></figure>
-            <figure class="real-card"><img src="images/real-straw-ring.jpg" alt="생딸기와 꽃으로 테두리를 두른 케이크" loading="lazy"><figcaption>생딸기 링</figcaption></figure>
+            <figure class="real-card"><img src="images/straw-visible.jpg" alt="옆면으로 생딸기가 보이게 만든 케이크" loading="lazy"><figcaption>생딸기 겉으로 보이게</figcaption></figure>
+            <figure class="real-card"><img src="images/straw-covered.jpg" alt="크림으로 덮어 생딸기가 겉으로 보이지 않게 만든 케이크" loading="lazy"><figcaption>생딸기 안 보이게</figcaption></figure>
             <figure class="real-card"><img src="images/real-chiffon.jpg" alt="큰 쉬폰 리본을 묶은 케이크" loading="lazy"><figcaption>큰 쉬폰 리본</figcaption></figure>
             <figure class="real-card"><img src="images/real-goldband.jpg" alt="골드 코인 띠와 골드 리본을 두른 케이크" loading="lazy"><figcaption>골드바 띠</figcaption></figure>
             <figure class="real-card"><img src="images/real-pearl.jpg" alt="진주를 콕콕 박은 케이크" loading="lazy"><figcaption>진주 콕콕</figcaption></figure>
@@ -1401,7 +1561,7 @@ select.input:focus{
           <li><span class="k">급행 주문</span><span class="v"><b>전날(10,000원 추가) 및 당일(30,000원 추가) 급행 주문은 포토케이크 종류만 가능하며, 그 외 케이크는 최소 이틀 전 예약만 가능합니다.</b> 당일 주문은 최소 4시간이 필요하고, 기존 고객님 케이크를 먼저 만들어야 해서 디자인 사진을 보여주셔야 가능 여부를 확인할 수 있어요.</span></li>
           <li><span class="k">주말</span><span class="v">주말 픽업은 보통 1~2주 전에 마감돼요. 성수기에는 주문 접수 자체가 일찍 마감돼요.</span></li>
           <li><span class="k">문구 규칙</span><span class="v">미니와 1호는 한 줄 <b>17자</b>, 2호는 <b>19자</b>, 3호는 <b>21자</b>까지예요(하트 포함). 더 큰 케이크 판으로 바꾸면 1호는 19자, 2호는 21자, 3호는 24자까지 두 줄로 들어가고 1,000원이 추가돼요. 단순 하트 기호만 글자로 셀 수 있고 그 밖의 그림은 넣을 수 없으며, 바닥판도 레터링(글씨)과 하트만 가능하고 바닥판 그림은 불가합니다.</span></li>
-          <li><span class="k">생딸기</span><span class="v">겨울 시즌에는 모든 케이크를 생딸기로 바꿀 수 있고, <b>모든 사이즈 동일하게 10,000원</b>이 추가돼요.</span></li>
+          <li><span class="k">생딸기</span><span class="v">겨울 시즌에는 모든 케이크를 생딸기로 바꿀 수 있고, <b>모든 사이즈 동일하게 10,000원</b>이 추가돼요. 딸기가 겉으로 보이게도, 크림으로 덮어 안 보이게도 만들 수 있어요.</span></li>
         </ul>
       </div>
 
@@ -1442,9 +1602,21 @@ select.input:focus{
           <li><span class="k">위치</span><span class="v"><b>대구 달서구 두류동 밤골길 8, 1층</b>이에요. 반고개역과 내당역에서 도보 5분이고 매장 앞에 주차할 수 있어요.</span></li>
           <li><span class="k">배달</span><span class="v">배달은 하지 않아요. 필요하시면 착불 퀵을 직접 불러 주시면 되고, 매장은 케이크를 전달만 해요.</span></li>
           <li><span class="k">재료</span><span class="v">필링은 <b>100% 동물성 우유 생크림</b>만 사용하고, 겉크림은 서울우유 버터로 만든 이탈리안 머랭 버터크림이에요. 방부제와 인공첨가물 없이 만들어요.</span></li>
-          <li><span class="k">보관</span><span class="v">받으신 뒤 30분에서 1시간 안에 냉장해 주세요. 드시기 20분 전에 실온에 두면 겉크림이 부드러워지고, 냉장 보관은 최대 3일이에요.</span></li>
+          <li><span class="k">보관</span><span class="v">받으신 뒤 30분에서 1시간 안에 냉장해 주세요. 드시기 20분 전에 실온에 두면 겉크림이 부드러워지고, <b>냉장 보관은 2일 이내</b>, 그 이상은 냉동 보관이 좋아요.</span></li>
         </ul>
         <a class="store-link" href="https://cardmelo.com/jjupjjup" target="_blank" rel="noopener">매장 안내 및 인스타, 블로그 바로가기</a>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3 class="card-title">퀵 배송, 보관, 24시간 픽업</h3>
+          <span class="step">자주 묻는 안내</span>
+        </div>
+        <ul class="info-list">
+          <li><span class="k">퀵 배송</span><span class="v">당일 퀵도 가능해요. 매장에서 배달하는 게 아니라 <b>고객님이 직접 착불 퀵을 불러 주시면</b> 돼요. 무인 냉장고 <b>비밀번호를 퀵 기사님께 전달</b>해 주시고, 퀵 배송 중 생긴 파손은 책임지지 않아요. 오토바이보다 <b>승용차나 다마스</b>를 권해요.</span></li>
+          <li><span class="k">보관</span><span class="v"><b>냉장 보관 2일 이내</b>로 드시고, 그 이상은 냉동 보관을 권해요. 특히 <b>생딸기 케이크는 픽업 2일 전까지만</b> 추천해요. 기념일 날짜에 가깝게 픽업해 주세요.</span></li>
+          <li><span class="k">24시간 픽업</span><span class="v">영업시간과 상관없이 <b>새벽이나 늦은 밤에도 무인 냉장고로 픽업</b>할 수 있어요. 픽업 시간은 30분 단위로 골라 주세요.</span></li>
+        </ul>
       </div>
 
       <div class="card">
@@ -1644,6 +1816,22 @@ select.input:focus{
      look:'비둘기 입체 디자인처럼'}
   ];
 
+  /* 크리스마스 시즌 라인업 (12월 한정) */
+  var XMAS = [
+    {id:'flame-double', n:'더블 불꽃 포토케이크', s:'1호 16cm, 불꽃이 타면 사진이 나타나요',
+     size:'s1', price:68000, kind:'flame', topper:true},
+    {id:'straw-full', n:'생딸기 가득 케이크', s:'미니 46,000원, 1호 54,000원',
+     sizes:{mini:46000, s1:54000}, kind:'letter', straw:true, topper:false},
+    {id:'basket-mini', n:'미니 딸기 바구니', s:'미니 12cm, 딸기를 가득 담아요',
+     size:'mini', price:48000, kind:'letter', straw:true, topper:false},
+    {id:'santa-dosa', n:'철푸덕 산타 도시락', s:'도시락 사이즈, 1인부터 2인까지',
+     size:'mini', price:20000, kind:'letter', straw:false, topper:false}
+  ];
+  function xmasById(id){
+    for (var i = 0; i < XMAS.length; i++) { if (XMAS[i].id === id) { return XMAS[i]; } }
+    return null;
+  }
+
   var CANDLE_LINK = 'https://m.blog.naver.com/jjupjjupcake/223084634593';
   var NOTICE_RUSH = '전날(10,000원 추가) 및 당일(30,000원 추가) 급행 주문은 포토케이크 종류만 가능하며, 그 외 케이크는 최소 이틀 전 예약만 가능합니다.';
   var NOTICE_TODAY = '당일 급행 주문(30,000원 추가)은 포토케이크 종류만 가능해요.';
@@ -1652,7 +1840,9 @@ select.input:focus{
   var NOTICE_BOOK = '1:1 상담 후 주문서 전달완료 시 금액 및 결제 방법 안내드립니다. 입금 후 입금자명 확인 + 예약완료 카톡을 받으셔야 예약 완료입니다.';
 
   var state = {
-    date:'', time:'', kind:'photo', size:'s1', plateUp:false, straw:false,
+    date:'', time:'', kind:'flame', size:'s1', plateUp:false, straw:false,
+    sheetMode:'flame', xmas:'flame-double', xmasSize:'s1',
+    topper:'none', strawLook:'hide', plateMsg:'',
     sheet:'바닐라', fill:'기본 생크림',
     msg:'', extra:'', people:1, name:'', phone:'',
     candle:'none', candleNo:'',
@@ -1754,6 +1944,36 @@ select.input:focus{
     if (r.dayOff === 0) { r.rush = 30000; }
     else if (r.dayOff === 1) { r.rush = 10000; }
 
+    /* 크리스마스 시즌 라인업은 정해진 금액으로 계산해요 */
+    if (state.sheetMode === 'xmas') {
+      var xi = xmasById(state.xmas) || XMAS[0];
+      var xp = xi.price;
+      r.fixed = true;
+      if (xi.sizes) { xp = xi.sizes[state.xmasSize] || xi.sizes.s1; }
+      r.lines.push({l: xi.n, v: won(xp) + '원'});
+      if (state.straw && !xi.straw) {
+        xp += 10000;
+        r.lines.push({l:'생딸기 변경', v:'+ 10,000원'});
+      }
+      if (state.straw) {
+        r.lines.push({l:'생딸기 연출', v: state.strawLook === 'show' ? '겉으로 보이게' : '겉은 크림으로 덮음'});
+      }
+      if (state.topper === 'merry' && xi.topper) {
+        r.lines.push({l:'메리 크리스마스 기성품 토퍼', v:'상담에서 안내'});
+      }
+      if (r.rush) {
+        if (xi.kind === 'flame') {
+          xp += r.rush;
+          r.lines.push({l: r.rush === 30000 ? '당일 주문' : '전날 주문', v:'+ ' + won(r.rush) + '원'});
+        } else if (r.dayOff !== null && r.dayOff < 2) {
+          r.blocked = true;
+          r.blockMsg = (r.dayOff === 0 ? NOTICE_TODAY : NOTICE_PREV) + ' 그래서 이 라인업은 이 날짜에 주문서를 받을 수 없어요.';
+        }
+      }
+      r.amount = r.blocked ? null : xp;
+      return r;
+    }
+
     /* 클래스 */
     if (k.perPerson) {
       var ppl = Math.max(1, Number(state.people) || 1);
@@ -1837,11 +2057,153 @@ select.input:focus{
     if (r.strawAdd) {
       addItem('생딸기 변경', r.strawAdd);
     }
+    if (state.topper === 'merry' && state.kind === 'flame') {
+      r.lines.push({l:'메리 크리스마스 기성품 토퍼', v:'상담에서 안내'});
+    }
 
     r.items = items;
     r.open = open;
     r.amount = r.blocked ? null : amount;
     return r;
+  }
+
+  /* ---------------- 주문서 종류 분리 ---------------- */
+  var SHEET_OF_KIND = {flame:'flame', letter:'letter', photo:'other', ice:'other', cls:'other', out:'other'};
+
+  function syncKindChips(){
+    var chips = document.querySelectorAll('#kindChips .chip');
+    for (var i = 0; i < chips.length; i++) {
+      chips[i].setAttribute('aria-pressed', chips[i].getAttribute('data-kind') === state.kind ? 'true' : 'false');
+    }
+  }
+
+  function xmasIsFlame(){
+    var xi = xmasById(state.xmas);
+    return !!(xi && xi.kind === 'flame');
+  }
+
+  function applyXmasState(){
+    var xi = xmasById(state.xmas) || XMAS[0];
+    state.kind = xi.kind;
+    if (xi.sizes) {
+      if (!xi.sizes[state.xmasSize]) { state.xmasSize = 's1'; }
+      state.size = state.xmasSize;
+    } else {
+      state.size = xi.size;
+    }
+    state.straw = !!xi.straw;
+    if (!xi.topper) { state.topper = 'none'; }
+  }
+
+  function syncSheet(){
+    var mode = state.sheetMode;
+    var btns = document.querySelectorAll('#sheetPick .sheet-btn');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-sheetmode') === mode ? 'true' : 'false');
+    }
+    var okinds = document.querySelectorAll('#otherKindChips .chip');
+    for (var j = 0; j < okinds.length; j++) {
+      okinds[j].setAttribute('aria-pressed', okinds[j].getAttribute('data-sheetkind') === state.kind ? 'true' : 'false');
+    }
+    var k = KINDS[state.kind];
+    var isCake = !!(k && k.cake);
+    var isXmas = (mode === 'xmas');
+    $('xmasField').hidden = !isXmas;
+    $('tasteField').hidden = isXmas || !isCake;
+    $('strawLookField').hidden = !(isCake && state.straw);
+    $('flameOpts').hidden = !(isCake && (mode === 'flame' || (isXmas && xmasIsFlame())));
+    $('colorField').hidden = !isCake || isXmas;
+    $('plateBlock').hidden = !isCake || isXmas;
+    $('plateMsgField').hidden = (mode !== 'letter');
+    if (isXmas) { renderXmas(); }
+    var tchips = document.querySelectorAll('#topperChips .chip');
+    for (var t = 0; t < tchips.length; t++) {
+      tchips[t].setAttribute('aria-pressed', tchips[t].getAttribute('data-topper') === state.topper ? 'true' : 'false');
+    }
+    var schips = document.querySelectorAll('#strawLookChips .pic-choice-btn');
+    for (var q = 0; q < schips.length; q++) {
+      schips[q].setAttribute('aria-pressed', schips[q].getAttribute('data-strawlook') === state.strawLook ? 'true' : 'false');
+    }
+    if ($('strawLookHint')) {
+      $('strawLookHint').className = state.straw ? 'hint ok' : 'hint';
+    }
+  }
+
+  function renderXmas(){
+    var box = $('xmasList');
+    if (!box) { return; }
+    box.innerHTML = '';
+    for (var i = 0; i < XMAS.length; i++) {
+      var it = XMAS[i];
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('data-xmas', it.id);
+      b.setAttribute('aria-pressed', it.id === state.xmas ? 'true' : 'false');
+      var t = document.createElement('span');
+      t.className = 'ln-t';
+      var nm = document.createElement('b');
+      nm.textContent = it.n;
+      var sb = document.createElement('i');
+      sb.textContent = it.s;
+      t.appendChild(nm); t.appendChild(sb);
+      var pr = document.createElement('em');
+      pr.textContent = it.sizes ? won(it.sizes.mini) + '원부터' : won(it.price) + '원';
+      b.appendChild(t); b.appendChild(pr);
+      box.appendChild(b);
+    }
+    var xi = xmasById(state.xmas) || XMAS[0];
+    var szBox = $('xmasSizeChips');
+    if (xi.sizes) {
+      szBox.hidden = false;
+      szBox.innerHTML = '';
+      var keys = ['mini', 's1'];
+      for (var k = 0; k < keys.length; k++) {
+        var key = keys[k];
+        var sb2 = document.createElement('button');
+        sb2.type = 'button';
+        sb2.className = 'chip has-sub';
+        sb2.setAttribute('data-xmassize', key);
+        sb2.setAttribute('aria-pressed', state.xmasSize === key ? 'true' : 'false');
+        sb2.innerHTML = SIZES[key].label + '<span class="cs">' + won(xi.sizes[key]) + '원</span>';
+        szBox.appendChild(sb2);
+      }
+    } else {
+      szBox.hidden = true;
+      szBox.innerHTML = '';
+    }
+    var strawBox = $('xmasStrawChips');
+    if (strawBox) {
+      strawBox.hidden = !!xi.straw;
+      strawBox.innerHTML = xi.straw ? '' :
+        '<button type="button" class="chip chip-straw" data-xmasstraw="1" aria-pressed="' + (state.straw ? 'true' : 'false') + '">생딸기 변경 (+10,000원)</button>';
+    }
+    $('xmasHint').innerHTML = xi.straw
+      ? '이 라인업은 <b>생딸기가 기본</b>으로 들어가요. 딸기를 겉으로 보이게 할지는 아래에서 골라 주세요.'
+      : '시즌 한정 라인업이에요. 12월 25일 앞뒤 픽업은 일찍 마감되니 날짜를 먼저 정해 주세요.';
+  }
+
+  function setSheet(mode){
+    if (state.sheetMode === mode) { return; }
+    state.sheetMode = mode;
+    if (mode === 'flame') {
+      state.kind = 'flame';
+      if (state.size === 'mini' || state.size === 'tier2') { state.size = 's1'; }
+      state.plateUp = false;
+    } else if (mode === 'letter') {
+      state.kind = 'letter';
+      state.topper = 'none';
+      if (!SIZES[state.size]) { state.size = 's1'; }
+    } else if (mode === 'xmas') {
+      if (!xmasById(state.xmas)) { state.xmas = 'flame-double'; }
+      applyXmasState();
+    } else if (mode === 'other') {
+      state.topper = 'none';
+      if (state.kind === 'flame' || state.kind === 'letter') { state.kind = 'photo'; }
+    }
+    syncKindChips();
+    render();
+    renderCases();
+    dPaint();
   }
 
   /* ---------------- 화면 반영 ---------------- */
@@ -1878,6 +2240,7 @@ select.input:focus{
       design.top = 'shell';
     }
     if (state.kind === 'flame' && design.style !== 'none') { design.style = 'none'; }
+    syncKindChips();
     syncSizeChips();
     var size = SIZES[state.size] || SIZES.s1;
     if (!k.cake || !size.up) { state.plateUp = false; }
@@ -1979,7 +2342,7 @@ select.input:focus{
       note = '1인 35,000원으로 계산한 예상 금액이에요. 한 타임에 다른 팀과 함께 진행될 수 있어요.';
     } else {
       text = won(c.amount);
-      unit = '원부터';
+      unit = c.fixed ? '원' : '원부터';
       if (c.mini) {
         note = '미니는 35,000원부터예요. 들어가는 디자인이 적어서, 사진을 확인한 뒤 가능 여부와 금액을 함께 안내드려요.';
       } else if (c.rush === 30000) {
@@ -2019,7 +2382,7 @@ select.input:focus{
     var mini = $('miniAmount');
     if (c.blocked) { mini.textContent = '날짜를 다시 골라 주세요'; }
     else if (c.quote || c.quoteSize) { mini.textContent = '상담에서 안내'; }
-    else { mini.textContent = won(c.amount) + (c.perPerson ? '원' : '원부터'); }
+    else { mini.textContent = won(c.amount) + (c.perPerson || c.fixed ? '원' : '원부터'); }
 
     /* 복사 버튼 문구 */
     var copyLabel = c.blocked ? '날짜를 다시 골라 주세요' : '주문서 복사하고 카톡 보내기';
@@ -2060,6 +2423,7 @@ select.input:focus{
         : '생딸기 변경은 필링과 따로 골라 주세요. 어떤 필링을 골라도 모든 사이즈 10,000원이 추가되고, 예상 금액에 바로 더해져요.';
     }
 
+    syncSheet();
     dRender();
   }
 
@@ -2077,25 +2441,44 @@ select.input:focus{
     out.push('2. 픽업 날짜 / 시간 (24시간 무인 픽업 가능): ' +
              (state.date ? korDate(state.date) : '미정') + ' ' + (state.time ? state.time : '시간 미정'));
     if (k.cake) {
-      out.push('3. 케이크 종류 / 사이즈 / 맛: ' + k.label + ' / ' + size.label + ' (' + size.cm + ')' +
-               (plateUpActive() ? ' 더 큰 케이크 판 ' + size.up.label + '으로 변경 (+1,000원, 두 줄)' : '') +
-               ' / ' + state.sheet + ' 시트, ' + state.fill + ' 필링' +
-               (state.straw ? ', 생딸기 변경 (+10,000원)' : ''));
-      out.push('   - 색: 바탕 ' + (COLORS[state.body] || COLORS.white).name + ', 테두리와 꾸밈 ' + (COLORS[state.color] || COLORS.white).name);
-      var dparts = [];
-      if (design.top && design.top !== 'plain') { dparts.push('윗면 ' + dName(D_TOP, design.top)); }
-      if (design.style && design.style !== 'none') {
-        dparts.push('윗면 ' + dName(D_STYLE, design.style) +
-                    (design.style === 'logo' ? ' ' + dName(D_LOGO, design.logo) : ''));
-      }
-      if (dparts.length) { out.push('   - 그림: ' + dparts.join(', ')); }
-      if (state.kind === 'flame') {
-        out.push('   - 타는 종이: ' + flamePaperLabel() + ' (타서 종이가 사라진 뒤 아래에 사진이 나타나요)');
+      if (state.sheetMode === 'xmas') {
+        var xi = xmasById(state.xmas) || XMAS[0];
+        out.push('3. 크리스마스 라인업: ' + xi.n + ' / ' + size.label + ' (' + size.cm + ')' +
+                 (state.straw && !xi.straw ? ', 생딸기 변경 (+10,000원)' : ''));
+        if (state.straw) {
+          out.push('   - 생딸기: ' + (state.strawLook === 'show' ? '겉으로 보이게' : '겉으로 안 보이게 (크림으로 덮음)'));
+        }
+        if (state.topper === 'merry' && xi.topper) {
+          out.push('   - 앞면 토퍼: 메리 크리스마스 기성품 토퍼 (기성품 1종, 금액은 상담에서 안내)');
+        }
+      } else {
+        out.push('3. 케이크 종류 / 사이즈 / 맛: ' + k.label + ' / ' + size.label + ' (' + size.cm + ')' +
+                 (plateUpActive() ? ' 더 큰 케이크 판 ' + size.up.label + '으로 변경 (+1,000원, 두 줄)' : '') +
+                 ' / ' + state.sheet + ' 시트, ' + state.fill + ' 필링' +
+                 (state.straw ? ', 생딸기 변경 (+10,000원)' : ''));
+        out.push('   - 색: 바탕 ' + (COLORS[state.body] || COLORS.white).name + ', 테두리와 꾸밈 ' + (COLORS[state.color] || COLORS.white).name);
+        var dparts = [];
+        if (design.top && design.top !== 'plain') { dparts.push('윗면 ' + dName(D_TOP, design.top)); }
+        if (design.style && design.style !== 'none') {
+          dparts.push('윗면 ' + dName(D_STYLE, design.style) +
+                      (design.style === 'logo' ? ' ' + dName(D_LOGO, design.logo) : ''));
+        }
+        if (dparts.length) { out.push('   - 그림: ' + dparts.join(', ')); }
+        if (state.kind === 'flame') {
+          out.push('   - 타는 종이: ' + flamePaperLabel() + ' (타서 종이가 사라진 뒤 아래에 사진이 나타나요)');
+        }
+        if (state.straw) {
+          out.push('   - 생딸기: ' + (state.strawLook === 'show' ? '겉으로 보이게' : '겉으로 안 보이게 (크림으로 덮음)'));
+        }
+        if (state.topper === 'merry' && state.kind === 'flame') {
+          out.push('   - 앞면 토퍼: 메리 크리스마스 기성품 토퍼 (기성품 1종, 금액은 상담에서 안내)');
+        }
       }
       out.push('4. 디자인과 문구: ' + (state.msg ? '"' + state.msg + '"' : '미정') +
                ' (' + charLen(state.msg) + '자, 하트 포함 ' + currentLimit() + '자 이내' +
                (plateUpActive() ? ', 두 줄' : '') + ')');
-      out.push('   - 바닥판: 위 문구 그대로 레터링 (바닥판은 글씨와 하트만 가능, 그림 불가)');
+      out.push('   - 바닥판: ' + ((state.plateMsg || '').trim() ? '"' + state.plateMsg.trim() + '"' : '위 문구 그대로 레터링') +
+               ' (바닥판은 글씨와 하트만 가능, 그림 불가)');
       out.push('   - 추가 요청사항: ' + (state.extra ? state.extra : '없음'));
       out.push('   - 사진은 이 대화에 자동으로 안 붙어요. 카톡 채팅방에서 + 버튼을 눌러 직접 첨부해서 보내드릴게요.');
       if (state.candle === 'use') {
@@ -2122,7 +2505,7 @@ select.input:focus{
     } else if (c.quote || c.quoteSize) {
       out.push('예상 금액: 상담에서 안내');
     } else {
-      out.push('예상 금액: ' + won(c.amount) + '원부터');
+      out.push('예상 금액: ' + won(c.amount) + (c.fixed ? '원' : '원부터'));
       if (c.items && c.items.length) {
         var ip = [];
         for (var ii = 0; ii < c.items.length; ii++) {
@@ -2487,8 +2870,8 @@ select.input:focus{
      a:'알파벳 틀과 슈가케이크는 하지 않아요. 알파벳 글자 모양이 필요하시면 글자 틀이 있는 떡집이 더 잘 맞고, 슈가케이크는 슈가케이크 전문 업체를 안내드려요. 크림으로 표현할 수 있는 범위에서는 최대한 맞춰 드려요.',
      t:'알파벳 슈가케이크 글자 틀'},
     {c:'size', q:'도시락 사이즈 케이크도 있나요?',
-     a:'도시락 사이즈 완성 케이크는 판매하지 않아요. 가장 작은 사이즈는 미니(12cm)이고, 미니도 들어가는 디자인이 적어서 사진을 보내주시면 가능 여부를 먼저 확인해 드려요.',
-     t:'도시락 사이즈 작은'},
+     a:'도시락 사이즈 완성 케이크는 기본으로 판매하지 않아요. 가장 작은 사이즈는 미니(12cm)이고, 미니도 들어가는 디자인이 적어서 사진을 보내주시면 가능 여부를 먼저 확인해 드려요. 크리스마스 시즌에는 주문서의 시즌 라인업에서 <b>철푸덕 산타 도시락</b>을 고르실 수 있어요.',
+     t:'도시락 사이즈 작은 크리스마스 산타 시즌'},
     {c:'size', q:'다른 매장이나 인스타에 있는 디자인 그대로 해 주시나요?',
      a:'사진을 참고해 저희 방식으로 재해석해서 만들어요. 원본과 100% 똑같이 나오지는 않을 수 있고, 저작권이 있는 캐릭터나 너무 어려운 디자인은 어렵다고 말씀드릴 수 있어요. 가능하다고 안내드릴 때는 비슷한 실물 사진을 함께 보여드려요.',
      t:'타매장 인스타 핀터레스트 참고 디자인 똑같이 재해석'},
@@ -2556,9 +2939,9 @@ select.input:focus{
     {c:'pick', q:'픽업 시간을 바꿀 수 있나요?',
      a:'네, 픽업 날짜와 시간은 상담에서 조정할 수 있어요. 무인 픽업이라 예약 시간보다 늦게 오셔도 받으실 수 있고, 일찍 오시면 냉장고에 케이크가 없을 수 있어요.',
      t:'픽업 시간 변경 늦게 일찍'},
-    {c:'pick', q:'배달도 되나요?',
-     a:'배달은 하지 않아요. 필요하시면 착불 퀵을 직접 불러 주시면 되고, 매장은 무인 냉장고에 케이크를 넣어 두고 픽업 비밀번호를 알려드려요. 배송에 대한 책임은 지지 않아서 오토바이보다 승용차나 다마스 퀵을 권해요.',
-     t:'배달 퀵 착불 배송 수령 다마스 승용차'},
+    {c:'pick', q:'당일 퀵 배송으로 받을 수 있나요?',
+     a:'네, 당일 퀵도 가능해요. 매장에서 배달하는 게 아니라 <b>고객님이 직접 착불 퀵을 불러 주시면</b> 돼요. 무인 냉장고 비밀번호를 퀵 기사님께 전달해 주시면 기사님이 케이크를 찾아 가져가요. 퀵 배송 중에 생긴 파손은 책임지지 않으니 오토바이보다 <b>승용차나 다마스</b> 퀵을 권해요.',
+     t:'퀵 당일 배송 착불 기사 비밀번호 파손 승용차 다마스 배달'},
     {c:'pick', q:'차로 가져가려면 어떻게 해야 하나요?',
      a:'생크림은 우유라서 실온에 오래 두면 변질될 수 있어요. 보냉백을 챙겨 오시고, 크림이 부드러운 상태라 급브레이크를 밟으면 모양이 망가질 수 있어서 조수석 바닥에 두시는 게 가장 안전해요.',
      t:'차량 이동 조수석 바닥 보냉백 급브레이크'},
@@ -2566,10 +2949,16 @@ select.input:focus{
      a:'대구 달서구 두류동 밤골길 8, 1층이에요. 반고개역과 내당역에서 도보 5분이고, 매장 앞에 주차할 수 있어요. 100% 예약제 매장이라 지정한 픽업 시간에 받으시면 돼요.',
      t:'위치 주소 주차 반고개역 내당역 두류동 밤골길'},
     {c:'pick', q:'케이크는 어떻게 보관하나요?',
-     a:'받으신 뒤 30분에서 1시간 안에 냉장해 주세요. 드시기 20분 전에 실온에 두면 겉크림이 부드러워져요. 이동할 때는 조수석 바닥에 두시는 게 가장 안전하고, 멀리 가실 때는 보냉백을 챙겨 주세요. 냉장 보관은 최대 3일이에요.',
-     t:'보관 냉장 보냉백 실온 이동 유통기한 3일'},
+     a:'받으신 뒤 30분에서 1시간 안에 냉장해 주세요. 드시기 20분 전에 실온에 두면 겉크림이 부드러워져요. 이동할 때는 조수석 바닥에 두시는 게 가장 안전하고, 멀리 가실 때는 보냉백을 챙겨 주세요. <b>냉장 보관은 2일 이내</b>로 드시고, 그 이상은 냉동 보관을 권해요.',
+     t:'보관 냉장 보냉백 실온 이동 유통기한 2일 이틀 냉동'},
+    {c:'pick', q:'생딸기 케이크는 언제 픽업하는 게 좋나요?',
+     a:'생딸기 케이크는 <b>픽업 2일 전까지만</b> 추천해요. 기념일 날짜에 가깝게 픽업하실수록 맛이 좋아요. 냉장 보관은 2일 이내로 드시고, 그 이상 두실 때는 냉동 보관해 주세요.',
+     t:'생딸기 신선도 픽업 이틀 전 기념일 냉장 냉동 맛'},
+    {c:'pick', q:'새벽이나 늦은 밤에도 픽업할 수 있나요?',
+     a:'네, <b>24시간 무인 픽업</b>이라 영업시간과 상관없이 새벽이나 늦은 밤에도 무인 냉장고에서 받으실 수 있어요. 픽업 시간은 30분 단위로 골라 주시고, 비밀번호는 카카오톡 채널로 안내드려요.',
+     t:'새벽 밤 늦은 시간 24시간 무인 픽업 냉장고 비밀번호'},
     {c:'pick', q:'포토케이크 사진이 번지지는 않나요?',
-     a:'가정집 냉장고에서 문을 자주 여닫으면 내외부 온도 차로 표면에 물기가 생기고, 기포가 생기거나 조금만 문질러도 번질 수 있어요. 최대한 여닫지 마시고 2℃ 정도에서 보관해 주세요. 2~3일 안에 드시면 문제없어요.',
+     a:'가정집 냉장고에서 문을 자주 여닫으면 내외부 온도 차로 표면에 물기가 생기고, 기포가 생기거나 조금만 문질러도 번질 수 있어요. 최대한 여닫지 마시고 2℃ 정도에서 보관해 주세요. 냉장 2일 안에 드시면 문제없어요.',
      t:'포토 번짐 물기 기포 보관 온도 2도 3일'},
     {c:'pick', q:'바닥판 글씨를 만져도 되나요?',
      a:'바닥판 글씨는 크림 손글씨라 만지면 번져요. 상자에서 꺼낼 때 글씨 부분은 잡지 말아 주세요.',
@@ -2735,10 +3124,8 @@ select.input:focus{
   /* ---------------- 이벤트 ---------------- */
   function pickKind(kind){
     state.kind = kind;
-    var chips = document.querySelectorAll('#kindChips .chip');
-    for (var i = 0; i < chips.length; i++) {
-      chips[i].setAttribute('aria-pressed', chips[i].getAttribute('data-kind') === kind ? 'true' : 'false');
-    }
+    state.sheetMode = SHEET_OF_KIND[kind] || 'other';
+    syncKindChips();
     if (KINDS[kind].perPerson || KINDS[kind].quote) {
       if (Number(state.people) < 1) { state.people = 1; $('peopleInput').value = '1'; }
     }
@@ -2856,6 +3243,71 @@ select.input:focus{
       kchips[k].addEventListener('click', function(){
         pickKind(this.getAttribute('data-kind'));
       });
+    }
+
+    /* 주문서 종류: 불꽃, 레터링, 크리스마스, 그 밖 */
+    var sheetBtns = document.querySelectorAll('#sheetPick .sheet-btn');
+    for (var sb = 0; sb < sheetBtns.length; sb++) {
+      sheetBtns[sb].addEventListener('click', function(){
+        setSheet(this.getAttribute('data-sheetmode'));
+      });
+    }
+    $('otherKindChips').addEventListener('click', function(e){
+      var t = e.target;
+      while (t && t !== this && !t.getAttribute('data-sheetkind')) { t = t.parentNode; }
+      if (t && t.getAttribute && t.getAttribute('data-sheetkind')) {
+        pickKind(t.getAttribute('data-sheetkind'));
+        dPaint();
+      }
+    });
+    $('xmasList').addEventListener('click', function(e){
+      var t = e.target;
+      while (t && t !== this && !t.getAttribute('data-xmas')) { t = t.parentNode; }
+      if (t && t.getAttribute && t.getAttribute('data-xmas')) {
+        state.xmas = t.getAttribute('data-xmas');
+        applyXmasState();
+        render();
+        dPaint();
+      }
+    });
+    $('xmasSizeChips').addEventListener('click', function(e){
+      var t = e.target;
+      while (t && t !== this && !t.getAttribute('data-xmassize')) { t = t.parentNode; }
+      if (t && t.getAttribute && t.getAttribute('data-xmassize')) {
+        state.xmasSize = t.getAttribute('data-xmassize');
+        applyXmasState();
+        render();
+        dPaint();
+      }
+    });
+    $('xmasStrawChips').addEventListener('click', function(e){
+      var t = e.target;
+      while (t && t !== this && !t.getAttribute('data-xmasstraw')) { t = t.parentNode; }
+      if (t && t.getAttribute && t.getAttribute('data-xmasstraw')) {
+        state.straw = !state.straw;
+        render();
+        dPaint();
+      }
+    });
+    $('topperChips').addEventListener('click', function(e){
+      var t = e.target;
+      while (t && t !== this && !t.getAttribute('data-topper')) { t = t.parentNode; }
+      if (t && t.getAttribute && t.getAttribute('data-topper')) {
+        state.topper = t.getAttribute('data-topper');
+        render();
+      }
+    });
+    $('strawLookChips').addEventListener('click', function(e){
+      var t = e.target;
+      while (t && t !== this && !t.getAttribute('data-strawlook')) { t = t.parentNode; }
+      if (t && t.getAttribute && t.getAttribute('data-strawlook')) {
+        state.strawLook = t.getAttribute('data-strawlook');
+        render();
+      }
+    });
+    $('plateMsgInput').addEventListener('input', function(){ state.plateMsg = this.value; });
+    if ($('goDesignBtn')) {
+      $('goDesignBtn').addEventListener('click', function(){ goTab('design'); });
     }
 
     /* 사이즈 */
@@ -4633,6 +5085,7 @@ select.input:focus{
     }
     bind();
     syncColorChips();
+    renderXmas();
     renderFaq();
     dInit();
     render();
@@ -4650,6 +5103,12 @@ select.input:focus{
     setDate: function(v){ setDate(v); },
     pickKind: pickKind,
     pickSize: pickSize,
+    setSheet: setSheet,
+    setXmas: function(id){ state.xmas = id; applyXmasState(); render(); },
+    setXmasSize: function(v){ state.xmasSize = v; applyXmasState(); render(); },
+    setTopper: function(v){ state.topper = v; render(); },
+    setStrawLook: function(v){ state.strawLook = v; render(); },
+    setPlateMsg: function(v){ state.plateMsg = v; $('plateMsgInput').value = v; },
     pickColor: function(c){ state.color = c; syncColorChips(); render(); },
     pickBody: function(c){ state.body = c; syncColorChips(); render(); },
     setMsg: function(v){ state.msg = v; $('msgInput').value = v; render(); },
