@@ -3344,7 +3344,7 @@ select.input:focus{
   function dShellPath(ctx, s){
     var R = s*1.06, py = s*0.24, A = 0.98, n = 40;
     var pts = [], i, u, a, rr, t, mt, q;
-    var bl = [-s*0.90, s*0.44], br = [s*0.90, s*0.44];
+    var bl = [-s*0.90, s*0.50], br = [s*0.90, s*0.50];
     /* 왼쪽 옆선 */
     q = [bl, [-s*1.00, s*0.06], dShellArc(-A, R, py)];
     for (i = 0; i <= 10; i++) {
@@ -3417,8 +3417,8 @@ select.input:focus{
 
     /* 그림자 */
     ctx.save();
-    ctx.shadowColor = dRgbA(sh, 0.30);
-    ctx.shadowBlur = s*0.18;
+    ctx.shadowColor = dRgbA(sh, 0.24);
+    ctx.shadowBlur = s*0.13;
     ctx.shadowOffsetX = s*0.05;
     ctx.shadowOffsetY = s*0.04;
     dShellPath(ctx, s);
@@ -3441,7 +3441,7 @@ select.input:focus{
       bp = [(i-2)*s*0.175, s*0.36];
       ep = dShellArc(ac, R*0.95, py);
       ctl = dShellArc(ac*0.40, R*0.40, py);
-      dShellStrand(ctx, bp, ctl, ep, s*0.30, s*0.355);
+      dShellStrand(ctx, bp, ctl, ep, s*0.30, s*0.335);
       /* 줄 하나를 둥글게 보이도록 빛 쪽은 밝게, 반대쪽은 살짝 그늘지게 */
       t = 0.58; mt = 1-t;
       mid = [mt*mt*bp[0] + 2*mt*t*ctl[0] + t*t*ep[0],
@@ -3450,7 +3450,7 @@ select.input:focus{
       dy = 2*mt*(ctl[1]-bp[1]) + 2*t*(ep[1]-ctl[1]);
       len = Math.sqrt(dx*dx + dy*dy) || 1;
       nx = -dy/len; ny = dx/len;
-      w = (s*0.30 + s*0.055*Math.pow(t, 0.7))*0.52;
+      w = (s*0.30 + s*0.035*Math.pow(t, 0.7))*0.52;
       d = (nx*lx + ny*ly) >= 0 ? 1 : -1;
       g = ctx.createLinearGradient(mid[0]-nx*w*d, mid[1]-ny*w*d,
                                    mid[0]+nx*w*d, mid[1]+ny*w*d);
@@ -3506,13 +3506,13 @@ select.input:focus{
       s = D_TAU*r/(n*1.30);
       /* 조개 밑을 받쳐 주는 크림 띠 */
       var shDeep = dDeep(col.edge, 0.30);
-      var shBg = ctx.createRadialGradient(cx, cy, r - s*0.60, cx, cy, r + s*0.55);
-      shBg.addColorStop(0, dMix(col.side, shDeep, 0.30));
+      var shBg = ctx.createRadialGradient(cx, cy, r - s*0.30, cx, cy, r + s*0.55);
+      shBg.addColorStop(0, dMix(col.side, shDeep, 0.20));
       shBg.addColorStop(0.5, dMix(col.side, col.top, 0.55));
       shBg.addColorStop(1, col.side);
       ctx.beginPath();
       ctx.arc(cx, cy, r + s*0.55, 0, D_TAU);
-      ctx.arc(cx, cy, r - s*0.60, 0, D_TAU, true);
+      ctx.arc(cx, cy, r - s*0.30, 0, D_TAU, true);
       ctx.fillStyle = shBg;
       ctx.fill();
       for (i = 0; i < n; i++) {
@@ -3523,7 +3523,7 @@ select.input:focus{
       ctx.save();
       ctx.beginPath();
       ctx.arc(cx, cy, r + s*0.60, 0, D_TAU);
-      ctx.arc(cx, cy, r - s*0.64, 0, D_TAU, true);
+      ctx.arc(cx, cy, r - s*0.34, 0, D_TAU, true);
       ctx.clip();
       var shLg = ctx.createRadialGradient(cx - r*0.40, cy - r*0.40, r*0.15,
                                           cx - r*0.40, cy - r*0.40, r*1.8);
