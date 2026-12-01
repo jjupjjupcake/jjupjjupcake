@@ -4330,6 +4330,17 @@ select.input:focus{
   }
 
   /* ---------- 저장 ---------- */
+  /* 저장 그림의 윗줄 글자가 밖으로 나가지 않게 줄여요 */
+  function dHeaderLine(g, text, x, y, px, maxW){
+    var p = px;
+    g.font = '700 ' + p + 'px "Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
+    while (g.measureText(text).width > maxW && p > 11) {
+      p -= 1;
+      g.font = '700 ' + p + 'px "Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
+    }
+    g.fillText(text, x, y);
+  }
+
   function dSave(){
     var tc = $('topCanvas');
     if (!tc) { return; }
@@ -4361,17 +4372,17 @@ select.input:focus{
     var size = SIZES[state.size] || SIZES.s1;
     var deco = COLORS[state.color] || COLORS.white;
     var body = COLORS[state.body] || COLORS.white;
-    var sub = KINDS[state.kind].label + '  ' + size.label + ' (' + size.cm + ')  바탕 ' + body.name +
-              '  테두리 ' + deco.name + (plateUpActive() ? '  ' + size.up.label : '') +
-              (state.kind === 'flame' ? '  타는 종이 ' + (state.flamePaper === 'calendar' ? '달력' : '글씨') : '');
-    g.fillStyle = '#8A5B65';
-    var subPx = 24;
-    g.font = '700 ' + subPx + 'px "Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
-    while (g.measureText(sub).width > topW && subPx > 15) {
-      subPx -= 1;
-      g.font = '700 ' + subPx + 'px "Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
+    var sub = KINDS[state.kind].label + '  ' + size.label + ' (' + size.cm + ')' +
+                (plateUpActive() ? '  ' + size.up.label : '');
+    var sub2 = '바탕 ' + body.name + '   테두리와 꾸밈 ' + deco.name;
+    if (state.kind === 'flame') {
+      sub2 += (state.flamePaper === 'calendar')
+        ? '   타는 종이 달력 ' + flameDateLabel().replace(/^\d+년 /, '') + ' 하트'
+        : '   타는 종이 글씨';
     }
-    g.fillText(sub, pad, 124);
+    g.fillStyle = '#8A5B65';
+    dHeaderLine(g, sub, pad, 120, 24, topW);
+    dHeaderLine(g, sub2, pad, 148, 20, topW);
 
     var y = headH + 34;
     g.fillStyle = '#C62828';
