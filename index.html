@@ -3476,8 +3476,8 @@ select.input:focus{
     }
 
     /* 결 사이 고랑 */
-    ctx.strokeStyle = dRgba(sh, 0.38);
-    ctx.lineWidth = s*0.014;
+    ctx.strokeStyle = dRgba(sh, 0.50);
+    ctx.lineWidth = s*0.015;
     for (i = 1; i < 5; i++) {
       ac = -A + i*(2*A/5);
       ep = dShellArc(ac, R*0.96, py);
@@ -3491,7 +3491,7 @@ select.input:focus{
     /* 바깥으로 말린 끝 */
     ctx.beginPath();
     ctx.arc(0, py, R*0.955, -A-0.10, A+0.10);
-    ctx.strokeStyle = 'rgba(255,255,255,.45)';
+    ctx.strokeStyle = 'rgba(255,255,255,.55)';
     ctx.lineWidth = s*0.050;
     ctx.stroke();
 
@@ -3499,8 +3499,8 @@ select.input:focus{
 
     /* 윤곽 */
     dShellPath(ctx, s);
-    ctx.strokeStyle = dRgba(sh, 0.34);
-    ctx.lineWidth = Math.max(0.5, s*0.013);
+    ctx.strokeStyle = dRgba(sh, 0.44);
+    ctx.lineWidth = Math.max(0.5, s*0.014);
     ctx.stroke();
 
     ctx.restore();
