@@ -3409,7 +3409,7 @@ select.input:focus{
   function dShell(ctx, x, y, s, rot, col){
     var R = s*1.06, py = s*0.24, A = 0.98;
     var i, ac, t, mt, mid, dx, dy, len, nx, ny, w, d, g, bp, ep, ctl, mp;
-    var sh = dDeep(col.edge, 0.30);
+    var sh = dDeep(col.edge, 0.36);
     /* 화면 기준 빛 방향(왼쪽 위)을 조개 좌표로 옮겨요 */
     var cs = Math.cos(rot), sn = Math.sin(rot);
     var lx = -0.45*cs + -0.89*sn, ly = 0.45*sn + -0.89*cs;
@@ -3421,8 +3421,8 @@ select.input:focus{
 
     /* 그림자 */
     ctx.save();
-    ctx.shadowColor = dRgba(sh, 0.24);
-    ctx.shadowBlur = s*0.13;
+    ctx.shadowColor = dRgba(sh, 0.16);
+    ctx.shadowBlur = s*0.10;
     ctx.shadowOffsetX = s*0.05;
     ctx.shadowOffsetY = s*0.04;
     dShellPath(ctx, s);
@@ -3509,7 +3509,7 @@ select.input:focus{
       n = Math.max(8, Math.round(D_TAU*r/(r*0.250)));
       s = D_TAU*r/(n*1.30);
       /* 조개 밑을 받쳐 주는 크림 띠 */
-      var shDeep = dDeep(col.edge, 0.30);
+      var shDeep = dDeep(col.edge, 0.36);
       var shBg = ctx.createRadialGradient(cx, cy, r - s*0.30, cx, cy, r + s*0.55);
       shBg.addColorStop(0, dMix(col.side, shDeep, 0.20));
       shBg.addColorStop(0.5, dMix(col.side, col.top, 0.55));
