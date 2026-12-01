@@ -873,7 +873,7 @@ select.input:focus{
         </div>
 
         <div class="field" id="tasteField">
-          <div class="label"><span class="num">3</span><span id="tasteLabel">케이크 맛 / 사이즈</span></div>
+          <div class="label"><span class="num" id="tasteNum">3</span><span id="tasteLabel">케이크 맛 / 사이즈</span></div>
           <div id="sizeField">
             <div class="minilabel">사이즈</div>
             <div class="chips" id="sizeChips">
@@ -2128,6 +2128,9 @@ select.input:focus{
     $('tasteField').hidden = !isCake;
     $('sizeField').hidden = isXmas || !isCake;
     $('tasteLabel').textContent = isXmas ? '케이크 맛' : '케이크 맛 / 사이즈';
+    $('tasteNum').style.display = isXmas ? 'none' : '';
+    var xiNow = isXmas ? (xmasById(state.xmas) || XMAS[0]) : null;
+    if ($('strawHint')) { $('strawHint').style.display = (!isXmas || (xiNow && xiNow.straw)) ? '' : 'none'; }
     $('strawLookField').hidden = !(isCake && state.straw);
     if ($('strawChip')) { $('strawChip').style.display = isXmas ? 'none' : ''; }
     $('flameOpts').hidden = !(isCake && (mode === 'flame' || (isXmas && xmasIsFlame())));
