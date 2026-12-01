@@ -886,6 +886,18 @@ select.input:focus{
             <button type="button" class="chip" data-kind="out" aria-pressed="false">기관 출강</button>
           </div>
           <p class="hint" id="kindNote">보내주신 사진을 식용으로 인쇄해 케이크 위에 올려요. 1호 55,000원부터이고 미니 사이즈도 가능해요.</p>
+          <p class="hint warn" id="flameTopNote" hidden>불꽃 포토케이크는 불꽃이 타오르는 구조라 <b>윗면 테두리가 쉘(조개) 테두리로 고정</b>돼요. 민무늬로는 만들 수 없어요.</p>
+
+          <div class="field" id="flamePaperField" hidden>
+            <div class="label">타는 종이 내용 <span class="opt">(윗면 종이)</span></div>
+            <div class="chips" id="flamePaperChips">
+              <button type="button" class="chip" data-paper="text" aria-pressed="true">글씨 쓰기</button>
+              <button type="button" class="chip" data-paper="calendar" aria-pressed="false">달력에 하트 표시</button>
+            </div>
+            <input type="text" class="input" id="flameTextInput" maxlength="24" placeholder="예: 생일 축하해 ♥" aria-label="타는 종이에 넣을 글씨">
+            <input type="date" class="input" id="flameDateInput" aria-label="달력에 하트로 표시할 날짜" hidden>
+            <p class="hint" id="flamePaperHint">윗면 타는 종이는 글씨 또는 달력만 가능해요. 불이 타서 종이가 사라진 뒤 아래에 보내주신 사진이 나타나요.</p>
+          </div>
 
           <div class="field" id="colorField" style="margin-top:18px">
             <div class="label">케이크 색 <span class="opt">(바탕색, 꾸밈색)</span></div>
@@ -1114,11 +1126,33 @@ select.input:focus{
           </div>
           <div class="minilabel">테두리</div>
           <div class="opt-strip" id="dTopOpts"></div>
+          <p class="hint warn" id="dTopLock" hidden>불꽃 포토케이크는 윗면 테두리를 <b>쉘(조개) 테두리로만</b> 만들 수 있어요. 민무늬는 고를 수 없고, 생딸기 변경은 주문서에서 고르시면 돼요.</p>
           <p class="hint" id="dTopHint">쉘(조개) 테두리는 매장에서 가장 많이 만드는 방식이에요.</p>
 
-          <div class="minilabel" style="margin-top:15px">윗면 스타일</div>
-          <div class="opt-strip" id="dStyleOpts"></div>
-          <p class="style-note" id="dStyleNote"></p>
+          <div class="field" id="dFlamePaperField" hidden style="margin-top:14px">
+            <div class="label">타는 종이 내용 <span class="opt">(윗면 종이)</span></div>
+            <div class="chips" id="dFlamePaperChips">
+              <button type="button" class="chip" data-paper="text" aria-pressed="true">글씨 쓰기</button>
+              <button type="button" class="chip" data-paper="calendar" aria-pressed="false">달력에 하트 표시</button>
+            </div>
+            <input type="text" class="input" id="dFlameTextInput" maxlength="24" placeholder="예: 생일 축하해 ♥" aria-label="타는 종이에 넣을 글씨">
+            <input type="date" class="input" id="dFlameDateInput" aria-label="달력에 하트로 표시할 날짜" hidden>
+            <div class="chips" id="dFlameViewChips" style="margin-top:10px">
+              <button type="button" class="chip" data-flameview="paper" aria-pressed="true">타는 종이</button>
+              <button type="button" class="chip" data-flameview="burned" aria-pressed="false">불 탄 뒤 사진</button>
+            </div>
+            <p class="hint" id="dFlamePaperHint"></p>
+          </div>
+          <div class="photo-warn" id="dFlamePhotoWarn" hidden>
+            <b>올린 사진은 불이 타서 종이가 사라진 뒤 아래에 나타나요.</b> 윗면 타는 종이는 글씨나 달력만 가능해요.
+          </div>
+
+          <div id="dStyleBlock">
+            <div class="minilabel" style="margin-top:15px">윗면 스타일</div>
+            <div class="opt-strip" id="dStyleOpts"></div>
+            <p class="style-note" id="dStyleNote"></p>
+          </div>
+          <p class="hint" id="dStyleFlameNote" hidden>불꽃 포토케이크는 윗면 타는 종이와 그 아래 사진으로만 만들어서 다른 윗면 장식은 고를 수 없어요.</p>
           <div class="sub-chips" id="dLogoRow" hidden>
             <button type="button" class="chip" data-logo="logo">로고</button>
             <button type="button" class="chip" data-logo="calendar">달력</button>
@@ -1207,7 +1241,7 @@ select.input:focus{
               <span class="menu-name">불꽃 포토케이크</span>
               <span class="menu-price">65,000원부터</span>
             </div>
-            <p class="menu-desc">케이크 위 종이에 불을 붙이면 타면서 사진이 나타나요. 흰 바탕으로 제작하고, 그을음이 남지 않는 번어웨이 방식이라 케이크를 그대로 드실 수 있어요. 1호부터 가능하고 미니 사이즈는 없어요.</p>
+            <p class="menu-desc">케이크 위 종이에 불을 붙이면 타면서 아래에 인쇄된 사진이 나타나요. 윗면 타는 종이에는 글씨나 달력(날짜에 하트 표시)만 넣을 수 있고, 그을음이 남지 않는 번어웨이 방식이라 케이크를 그대로 드실 수 있어요. 1호부터 가능하고 미니 사이즈는 없어요.</p>
             <button type="button" class="menu-pick" data-pick="flame">이 메뉴로 주문서 쓰기</button>
           </div>
         </div>
@@ -1623,6 +1657,7 @@ select.input:focus{
     msg:'', extra:'', people:1, name:'', phone:'',
     candle:'none', candleNo:'',
     color:'white', body:'white',
+    flamePaper:'text', flameText:'', flameDate:'',
     recTab:'birth', occ:''
   };
 
@@ -1643,6 +1678,58 @@ select.input:focus{
     return (d.getMonth()+1) + '월 ' + d.getDate() + '일 (' + WEEK[d.getDay()] + ')';
   }
   function won(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+
+  /* ---------------- 불꽃 타는 종이 ---------------- */
+  var MONTH_EN = ['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
+  function flameDateValue(){
+    var v = state.flameDate || state.date || todayISO();
+    return v;
+  }
+  function flameTextValue(){
+    return (state.flameText || '').trim() || (state.msg || '').trim();
+  }
+  function flameDateLabel(){
+    var d = parseISO(flameDateValue());
+    return d.getFullYear() + '년 ' + (d.getMonth()+1) + '월 ' + d.getDate() + '일';
+  }
+  function flamePaperLabel(){
+    if (state.flamePaper === 'calendar') { return '달력 ' + flameDateLabel() + ' 하트 표시'; }
+    return '글씨 "' + (flameTextValue() || '미정') + '"';
+  }
+  function syncFlamePaper(){
+    var isFlame = (state.kind === 'flame');
+    var paper = state.flamePaper === 'calendar' ? 'calendar' : 'text';
+    var pres = ['flame', 'dFlame'];
+    for (var i = 0; i < pres.length; i++) {
+      var pre = pres[i];
+      if ($(pre + 'PaperField')) { $(pre + 'PaperField').hidden = !isFlame; }
+      var chips = document.querySelectorAll('#' + pre + 'PaperChips .chip');
+      for (var c = 0; c < chips.length; c++) {
+        chips[c].setAttribute('aria-pressed', chips[c].getAttribute('data-paper') === paper ? 'true' : 'false');
+      }
+      if ($(pre + 'TextInput')) {
+        $(pre + 'TextInput').hidden = (paper !== 'text');
+        if ($(pre + 'TextInput').value !== state.flameText) { $(pre + 'TextInput').value = state.flameText; }
+      }
+      if ($(pre + 'DateInput')) {
+        $(pre + 'DateInput').hidden = (paper !== 'calendar');
+        var dv = flameDateValue();
+        if ($(pre + 'DateInput').value !== dv) { $(pre + 'DateInput').value = dv; }
+      }
+      if ($(pre + 'PaperHint')) {
+        $(pre + 'PaperHint').className = 'hint';
+        $(pre + 'PaperHint').innerHTML = paper === 'calendar'
+          ? '달력에 빨간 하트로 표시할 날짜를 골라 주세요. 불이 타서 종이가 사라진 뒤 아래에 사진이 나타나요.'
+          : '타는 종이에 넣을 글씨를 적어 주세요. 짧을수록 또렷하게 보이고, 불이 타서 종이가 사라진 뒤 아래에 사진이 나타나요.';
+      }
+    }
+    var vchips = document.querySelectorAll('#dFlameViewChips .chip');
+    for (var v = 0; v < vchips.length; v++) {
+      var want = design.flameBurned ? 'burned' : 'paper';
+      vchips[v].setAttribute('aria-pressed', vchips[v].getAttribute('data-flameview') === want ? 'true' : 'false');
+    }
+    if ($('dFlamePhotoWarn')) { $('dFlamePhotoWarn').hidden = !isFlame; }
+  }
   /* 하트와 그림까지 한 글자로 세기 (서로게이트 문자 묶기) */
   function toChars(s){ return s.match(/[\uD800-\uDBFF][\uDC00-\uDFFF]|[\s\S]/g) || []; }
   function charLen(s){ return toChars(s).length; }
@@ -1786,6 +1873,12 @@ select.input:focus{
   function render(){
     var k = KINDS[state.kind];
     if (state.kind === 'flame' && state.size === 'mini') { state.size = 's1'; state.plateUp = false; }
+    /* 불꽃 포토케이크는 불꽃이 타오르는 구조라 윗면 테두리를 쉘(조개)로 고정해요 */
+    if (state.kind === 'flame' && design.top !== 'shell') {
+      design.top = 'shell';
+      design.strawOwned = false;
+    }
+    if (state.kind === 'flame' && design.style !== 'none') { design.style = 'none'; }
     syncSizeChips();
     var size = SIZES[state.size] || SIZES.s1;
     if (!k.cake || !size.up) { state.plateUp = false; }
@@ -1802,6 +1895,8 @@ select.input:focus{
     $('peopleField').hidden = !(k.perPerson || k.quote);
 
     $('kindNote').textContent = k.note;
+    $('flameTopNote').hidden = (state.kind !== 'flame');
+    syncFlamePaper();
 
     if (k.perPerson) {
       $('peopleHint').textContent = '와인잔 클래스는 1인 35,000원이고, 한 타임에 최대 8명까지 함께할 수 있어요. 초등학교 입학 전 아이는 보호자 1명이 함께해 주세요.';
@@ -1995,6 +2090,9 @@ select.input:focus{
                     (design.style === 'logo' ? ' ' + dName(D_LOGO, design.logo) : ''));
       }
       if (dparts.length) { out.push('   - 그림: ' + dparts.join(', ')); }
+      if (state.kind === 'flame') {
+        out.push('   - 타는 종이: ' + flamePaperLabel() + ' (타서 종이가 사라진 뒤 아래에 사진이 나타나요)');
+      }
       out.push('4. 디자인과 문구: ' + (state.msg ? '"' + state.msg + '"' : '미정') +
                ' (' + charLen(state.msg) + '자, 하트 포함 ' + currentLimit() + '자 이내' +
                (plateUpActive() ? ', 두 줄' : '') + ')');
@@ -2500,13 +2598,13 @@ select.input:focus{
      a:'네, 일반 포토케이크는 미니 사이즈도 고르실 수 있어요. 다만 미니는 들어가는 디자인이 적어서 사진을 보내주시면 가능 여부를 먼저 확인하고 금액을 함께 안내드려요. 1호 포토케이크는 55,000원부터예요.',
      t:'포토 미니 12cm 가능 55000'},
     {c:'photo', q:'불꽃 포토케이크는 뭐예요?',
-     a:'케이크 위에 올린 종이에 불을 붙이면 타면서 사진이 나타나는 케이크예요. 저희 불꽃 포토케이크는 흰 바탕으로 제작하고, 타고 난 뒤에도 케이크를 그대로 드실 수 있는 방식이에요.',
+     a:'케이크 위에 올린 종이에 불을 붙이면 타면서 아래에 인쇄된 사진이 나타나는 케이크예요. 윗면 타는 종이에는 글씨나 달력만 넣을 수 있고, 불이 타서 종이가 사라진 뒤에 보내주신 사진이 드러나요. 저희 불꽃 포토케이크는 흰 바탕으로 제작하고, 타고 난 뒤에도 케이크를 그대로 드실 수 있는 방식이에요.',
      t:'불꽃 포토 번어웨이 burnaway 사진 나타나는'},
     {c:'photo', q:'불꽃이 타고 나서 재나 그을음이 케이크에 떨어지지 않나요?',
      a:'불에 타는 시트지에 인쇄해서 흰 바탕으로 제작하고, 그을음이 케이크 위로 떨어지거나 탄내가 날 수 있어요. 영상에서 보시는 것보다 불이 천천히 타고, 식용종이도 약간 얼룩진 느낌이 날 수 있어요. 식용색소 입자가 굵어서 가장자리가 약간 번지듯 노란끼가 돌 수 있고, 일반 사진 출력이 아니라서 색감과 화질이 조금 다르게 나와요.',
      t:'불꽃 그을음 재 탄내 천천히 식용종이 노란끼 화질'},
     {c:'photo', q:'불꽃 케이크에 글씨를 써 줄 수 있나요?',
-     a:'사진 위에 얹는 글씨는 포토샵 파일로 보내주시면 사진과 함께 인쇄돼요. 타는 종이 위에 쓰는 글씨는 인쇄가 안 되고 얇은 검은 펜 손글씨만 가능해요.',
+     a:'타는 종이에는 주문서에서 글씨를 적어 인쇄하거나, 달력에 원하는 날짜를 빨간 하트로 표시해서 넣을 수 있어요. 사진 위에 얹는 글씨는 포토샵 파일로 보내주시면 사진과 함께 인쇄돼요.',
      t:'불꽃 글씨 레터링 포토샵 손글씨'},
     {c:'photo', q:'사진은 어떻게 보내면 되나요?',
      a:'주문서를 보낸 뒤 카카오톡 채널 대화창에 사진을 그대로 보내주세요. 케이크가 원형이라 동그라미 안에 들어가는지 한 번 확인하시면 좋아요. 사진이 판 밖으로 나가면 흰 바탕으로 나오고, 제작 전까지는 사진을 바꿀 수 있어요.',
@@ -2789,9 +2887,28 @@ select.input:focus{
       render();
     });
 
-    /* 맛 */
-    $('sheetChips').addEventListener('click', function(e){
+    /* 불꽃 타는 종이 */
+    $('flamePaperChips').addEventListener('click', function(e){
       var t = e.target;
+      while (t && t !== this && !t.getAttribute('data-paper')) { t = t.parentNode; }
+      if (t && t.getAttribute && t.getAttribute('data-paper')) {
+        state.flamePaper = t.getAttribute('data-paper');
+        render();
+        dPaint();
+      }
+    });
+    $('flameTextInput').addEventListener('input', function(){
+      state.flameText = this.value;
+      dPaint();
+    });
+    $('flameDateInput').addEventListener('change', function(){
+      state.flameDate = this.value;
+      render();
+      dPaint();
+    });
+
+    /* 맛 */
+    $('sheetChips').addEventListener('click', function(e){      var t = e.target;
       while (t && t !== this && !t.getAttribute('data-sheet')) { t = t.parentNode; }
       if (t && t.getAttribute && t.getAttribute('data-sheet')) {
         state.sheet = t.getAttribute('data-sheet');
@@ -3020,7 +3137,7 @@ select.input:focus{
   ];
   var design = {
     top:'plain', style:'none', logo:'logo',
-    img:null, zoom:1, ox:0, oy:0, applied:false, strawOwned:false
+    img:null, zoom:1, ox:0, oy:0, applied:false, strawOwned:false, flameBurned:false
   };
   var D_ZOOM_MIN = 1.0, D_ZOOM_MAX = 4.0;
   var D_ZOOM_START = 1.12;
@@ -3402,6 +3519,110 @@ select.input:focus{
     ctx.restore();
   }
 
+  /* ---------- 불꽃 타는 종이 ---------- */
+  function dHeartPath(ctx, cx, cy, s){
+    ctx.beginPath();
+    ctx.moveTo(cx, cy + s*0.62);
+    ctx.bezierCurveTo(cx - s*1.06, cy - s*0.10, cx - s*0.54, cy - s*0.88, cx, cy - s*0.30);
+    ctx.bezierCurveTo(cx + s*0.54, cy - s*0.88, cx + s*1.06, cy - s*0.10, cx, cy + s*0.62);
+    ctx.closePath();
+  }
+
+  /* 타는 종이는 글씨나 달력만 올라가요 (사진 불가) */
+  function dFlamePaper(ctx, cx, cy, pR){
+    var r = pR*0.97;
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, D_TAU);
+    ctx.fillStyle = '#FFFDFA';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(186,162,150,.45)';
+    ctx.lineWidth = Math.max(1, pR*0.014);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, D_TAU);
+    ctx.clip();
+    if (state.flamePaper === 'calendar') { dFlameCalendar(ctx, cx, cy, r); }
+    else { dFlameText(ctx, cx, cy, r); }
+    ctx.restore();
+  }
+
+  function dFlameCalendar(ctx, cx, cy, r){
+    var d = parseISO(flameDateValue());
+    var y = d.getFullYear(), m = d.getMonth(), day = d.getDate();
+    var startDow = new Date(y, m, 1).getDay();
+    var last = new Date(y, m+1, 0).getDate();
+    var cw = r*0.238, ch = r*0.156, gridW = cw*7;
+    var top = cy - r*0.68;
+    var title = MONTH_EN[m];
+    var fs = r*0.128, i, ws = [], tw = 0, gap = r*0.030;
+    ctx.font = '700 ' + fs + 'px "Helvetica Neue",Arial,sans-serif';
+    for (i = 0; i < title.length; i++) { ws.push(ctx.measureText(title[i]).width); tw += ws[i] + gap; }
+    tw -= gap;
+    var tx = cx - tw/2;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = 'rgba(74,62,64,.92)';
+    for (i = 0; i < title.length; i++) { ctx.fillText(title[i], tx, top); tx += ws[i] + gap; }
+
+    var wk = ['S','M','T','W','T','F','S'];
+    var hy = top + r*0.215;
+    ctx.textAlign = 'center';
+    ctx.font = '700 ' + Math.round(r*0.074) + 'px "Helvetica Neue",Arial,sans-serif';
+    ctx.fillStyle = 'rgba(140,120,116,.85)';
+    for (i = 0; i < 7; i++) { ctx.fillText(wk[i], cx - gridW/2 + cw*(i+0.5), hy); }
+
+    var y0 = hy + r*0.170;
+    var cells = [];
+    for (i = 0; i < last; i++) {
+      var idx = startDow + i;
+      var nx = cx - gridW/2 + cw*((idx % 7) + 0.5);
+      var ny = y0 + ch*Math.floor(idx/7);
+      cells.push({n:i+1, x:nx, y:ny});
+      ctx.font = '700 ' + Math.round(r*0.084) + 'px "Helvetica Neue",Arial,sans-serif';
+      ctx.fillStyle = (i+1 === day) ? '#B4342F' : 'rgba(96,84,82,.88)';
+      ctx.fillText(String(i+1), nx, ny);
+    }
+    var hit = cells[day-1];
+    if (hit) {
+      ctx.strokeStyle = '#C0392B';
+      ctx.lineWidth = Math.max(1.2, r*0.019);
+      dHeartPath(ctx, hit.x, hit.y, cw*0.54);
+      ctx.stroke();
+    }
+  }
+
+  function dFlameText(ctx, cx, cy, r){
+    var txt = flameTextValue();
+    var maxW = r*1.50;
+    if (!txt) {
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = 'rgba(198,178,174,.95)';
+      ctx.font = '700 ' + Math.round(r*0.095) + 'px "Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
+      ctx.fillText('타는 종이에 넣을 글씨를 적어 보세요', cx, cy);
+      return;
+    }
+    var fs = r*0.26;
+    function linesAt(size){
+      ctx.font = '900 ' + Math.round(size) + 'px "Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
+      var chars = toChars(txt), cur = '', out = [], i;
+      for (i = 0; i < chars.length; i++) {
+        var next = cur + chars[i];
+        if (ctx.measureText(next).width > maxW && cur) { out.push(cur); cur = chars[i]; }
+        else { cur = next; }
+      }
+      if (cur) { out.push(cur); }
+      return out;
+    }
+    var lines = linesAt(fs);
+    while (lines.length > 3 && fs > r*0.075) { fs *= 0.93; lines = linesAt(fs); }
+    if (lines.length > 3) { lines = lines.slice(0, 3); }
+    var lh = fs*1.30;
+    var y0 = cy - (lines.length-1)*lh/2 + fs*0.34;
+    for (var li = 0; li < lines.length; li++) { dTextLine(ctx, lines[li], cx, y0 + li*lh, fs); }
+  }
+
   function dPhotoEmpty(ctx, cx, cy, pR, flame){
     ctx.save();
     ctx.beginPath();
@@ -3439,8 +3660,7 @@ select.input:focus{
     ctx.fillText('눌러서 사진 고르기', cx, cy + pR*0.53);
   }
 
-  function dFlameGlow(ctx, cx, cy, pR, cakeR){
-    ctx.save();
+  function dFlameGlow(ctx, cx, cy, pR, cakeR){    ctx.save();
     ctx.beginPath();
     ctx.arc(cx, cy, cakeR*0.985, 0, D_TAU);
     ctx.clip();
@@ -3832,20 +4052,25 @@ select.input:focus{
     /* 사진과 윗면 스타일 */
     var styleId = opt.style || design.style;
     var isPhotoKind = (state.kind === 'photo' || state.kind === 'flame');
+    var flameKind = (state.kind === 'flame');
     var drawPhoto = (styleId === 'photo') || (isPhotoKind && styleId === 'none');
+    var showPaper = flameKind && styleId === 'none' && !design.flameBurned;
     if (prev && !opt.photo) {
       /* 테두리 옵션 미리보기에서는 사진을 그리지 않아요 */
       if (styleId === 'char') { dTopChar(ctx, cx, cy, pR, col); }
       else if (styleId === 'logo') { dTopPrint(ctx, cx, cy, pR, opt.logo || design.logo, col); }
       else if (styleId === 'parts') { dTopTiara(ctx, cx, cy, pR); }
+    } else if (showPaper) {
+      dFlamePaper(ctx, cx, cy, pR);
+      dFlameGlow(ctx, cx, cy, pR, cakeR);
     } else if (drawPhoto) {
       if (design.img) {
         dClampPhoto(pR);
         dPhotoCircle(ctx, cx, cy, pR);
       } else {
-        dPhotoEmpty(ctx, cx, cy, pR, state.kind === 'flame');
+        dPhotoEmpty(ctx, cx, cy, pR, flameKind);
       }
-      if (state.kind === 'flame') { dFlameGlow(ctx, cx, cy, pR, cakeR); }
+      if (flameKind) { dFlameGlow(ctx, cx, cy, pR, cakeR); }
     } else if (styleId === 'char') {
       dTopChar(ctx, cx, cy, pR, col);
     } else if (styleId === 'logo') {
@@ -3921,11 +4146,20 @@ select.input:focus{
       txt += ', 윗면 ' + dName(D_STYLE, design.style) +
              (design.style === 'logo' ? ' (' + dName(D_LOGO, design.logo) + ')' : '');
     }
+    if (state.kind === 'flame') {
+      txt += ', 타는 종이 ' + (state.flamePaper === 'calendar'
+        ? '달력 ' + flameDateLabel() + ' 하트 표시'
+        : '글씨 "' + (flameTextValue() || '미정') + '"');
+    }
     txt += ', ' + msg;
     el.innerHTML = txt;
   }
 
   function dPickTop(id){
+    if (state.kind === 'flame' && id !== 'shell') {
+      toast('불꽃 포토케이크는 윗면 테두리를 쉘(조개) 테두리로만 만들 수 있어요.');
+      return;
+    }
     var wasStraw = (design.top === 'straw');
     design.top = id;
     if (id === 'straw') {
@@ -3950,9 +4184,11 @@ select.input:focus{
     if (!panel) { return; }
     var cake = !!(KINDS[state.kind] && KINDS[state.kind].cake);
     panel.classList.toggle('no-cake', !cake);
+    syncFlamePaper();
     if (!cake) { dPaint(); return; }
 
     var size = SIZES[state.size] || SIZES.s1;
+    var flameKindNow = (state.kind === 'flame');
     var i;
     var kchips = document.querySelectorAll('#dKindChips .chip');
     for (i = 0; i < kchips.length; i++) {
@@ -3985,13 +4221,21 @@ select.input:focus{
       (plateOn ? size.up.label + '으로 제작해서 두 줄로 들어가요.' : '한 줄로 판에 예쁘게 들어가요.');
 
     var tops = document.querySelectorAll('#dTopOpts .opt');
+    var flameTop = (state.kind === 'flame');
     for (i = 0; i < tops.length; i++) {
-      tops[i].setAttribute('aria-pressed', tops[i].getAttribute('data-top') === design.top ? 'true' : 'false');
+      var tid = tops[i].getAttribute('data-top');
+      var topLock = flameTop && tid !== 'shell';
+      tops[i].disabled = topLock;
+      tops[i].setAttribute('aria-disabled', topLock ? 'true' : 'false');
+      tops[i].setAttribute('aria-pressed', tid === design.top ? 'true' : 'false');
     }
+    if ($('dTopLock')) { $('dTopLock').hidden = !flameTop; }
     var stys = document.querySelectorAll('#dStyleOpts .opt');
     for (i = 0; i < stys.length; i++) {
       stys[i].setAttribute('aria-pressed', stys[i].getAttribute('data-style') === design.style ? 'true' : 'false');
     }
+    if ($('dStyleBlock')) { $('dStyleBlock').hidden = flameKindNow; }
+    if ($('dStyleFlameNote')) { $('dStyleFlameNote').hidden = !flameKindNow; }
     var lrow = $('dLogoRow');
     if (lrow) {
       lrow.hidden = (design.style !== 'logo');
@@ -4002,24 +4246,29 @@ select.input:focus{
     }
     var photoKind = (state.kind === 'photo' || state.kind === 'flame') || design.style === 'photo';
     var slot = dPhotoSlot();
-    var tcEl = $('topCanvas');
-    if (tcEl) {
-      tcEl.classList.toggle('pick', slot && !design.img);
-      tcEl.classList.toggle('grab', slot && !!design.img);
-      tcEl.setAttribute('aria-label', slot
-        ? (design.img
-            ? '올린 사진을 한 손가락으로 끌어 옮기고 두 손가락으로 크기를 바꾸는 케이크 윗면 그림'
-            : '누르면 사진을 고를 수 있는 케이크 윗면 그림')
-        : '케이크 윗면 정면 그림');
+    var pickable = slot && !design.img && !(flameKindNow && !design.flameBurned);
+    var gcEl = $('topCanvas');
+    if (gcEl) {
+      gcEl.classList.toggle('pick', pickable);
+      gcEl.classList.toggle('grab', slot && !!design.img);
+      gcEl.setAttribute('aria-label', flameKindNow && !design.flameBurned
+        ? '윗면 타는 종이 미리보기 그림'
+        : (slot
+            ? (design.img
+                ? '올린 사진을 한 손가락으로 끌어 옮기고 두 손가락으로 크기를 바꾸는 케이크 윗면 그림'
+                : '누르면 사진을 고를 수 있는 케이크 윗면 그림')
+            : '케이크 윗면 정면 그림'));
     }
     $('dPhotoBox').style.display = photoKind ? 'block' : 'none';
-    $('dPhotoLabel').textContent = design.img ? '사진 바꾸기' : '내 사진 올리기';
+    $('dPhotoLabel').textContent = design.img ? '사진 바꾸기' : (flameKindNow ? '아래에 나올 사진 올리기' : '내 사진 올리기');
     $('dPhotoClear').style.display = design.img ? 'flex' : 'none';
     $('dZoomRow').hidden = !design.img;
-    $('dPhotoHint').textContent = design.img
-      ? '사진을 한 손가락으로 끌면 위치가 움직여요. 두 손가락으로 벌리면 커지고 오므리면 작아져요. 아래 막대로도 크기를 맞출 수 있어요.'
-      : (state.kind === 'flame'
-          ? '불꽃 포토케이크는 사진이 원형으로 인쇄돼 케이크 위에 올라가요. 그림 가운데를 누르면 바로 사진을 고를 수 있어요.'
+    $('dPhotoHint').textContent = flameKindNow
+      ? (design.img
+          ? '올린 사진은 윗면 타는 종이 아래에 인쇄돼요. 불이 타서 종이가 사라지면 이 사진이 나타나요. 위의 [불 탄 뒤 사진]을 누르면 확인할 수 있어요.'
+          : '불꽃 포토케이크는 윗면 타는 종이 아래에 사진이 인쇄돼요. 불이 타서 종이가 사라지면 사진이 나타나요. 여기서 사진을 올려 보세요.')
+      : (design.img
+          ? '사진을 한 손가락으로 끌면 위치가 움직여요. 두 손가락으로 벌리면 커지고 오므리면 작아져요. 아래 막대로도 크기를 맞출 수 있어요.'
           : '사진은 케이크 위에 원형으로 올라가요. 그림 가운데를 누르면 바로 사진을 고르고, 올린 뒤에는 손가락으로 끌어 위치를 맞춰요.');
     $('dStyleNote').innerHTML = {
       none:'테두리만 두고 윗면은 매끈하게 마무리해요.',
@@ -4028,11 +4277,13 @@ select.input:focus{
       logo:'로고, 달력, 감사패, 문구를 인쇄해서 올려요. 아래에서 어떤 인쇄인지 골라 주세요.',
       parts:'티아라 왕관이나 파츠를 올려요. 파츠는 1,000원부터이고 무게와 크기에 따라 상담이 필요해요.'
     }[design.style] || '';
-    $('dTopHint').textContent = {
-      plain:'테두리 없이 매끈하게 마무리하는 방식이에요.',
-      shell:'쉘(조개) 테두리는 매장에서 가장 많이 만드는 방식이에요.',
-      straw:'겨울 생딸기를 올려요. 모든 사이즈 10,000원이 추가돼요.'
-    }[design.top] || '';
+    $('dTopHint').textContent = flameTop
+      ? '불꽃 포토케이크는 불꽃이 타오르는 구조라 윗면 테두리를 쉘(조개) 테두리로 고정해요.'
+      : ({
+        plain:'테두리 없이 매끈하게 마무리하는 방식이에요.',
+        shell:'쉘(조개) 테두리는 매장에서 가장 많이 만드는 방식이에요.',
+        straw:'겨울 생딸기를 올려요. 모든 사이즈 10,000원이 추가돼요.'
+      }[design.top] || '');
 
     var c = calc();
     var note;
@@ -4110,7 +4361,8 @@ select.input:focus{
     var deco = COLORS[state.color] || COLORS.white;
     var body = COLORS[state.body] || COLORS.white;
     var sub = KINDS[state.kind].label + '  ' + size.label + ' (' + size.cm + ')  바탕 ' + body.name +
-              '  테두리 ' + deco.name + (plateUpActive() ? '  ' + size.up.label : '');
+              '  테두리 ' + deco.name + (plateUpActive() ? '  ' + size.up.label : '') +
+              (state.kind === 'flame' ? '  타는 종이 ' + (state.flamePaper === 'calendar' ? '달력' : '글씨') : '');
     g.fillStyle = '#8A5B65';
     g.font = '700 24px "Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
     g.fillText(sub, pad, 124);
@@ -4251,6 +4503,36 @@ select.input:focus{
       }
     });
     $('dPlateRow').addEventListener('click', dTogglePlate);
+    $('dFlamePaperChips').addEventListener('click', function(e){
+      var t = e.target;
+      while (t && t !== this && !t.getAttribute('data-paper')) { t = t.parentNode; }
+      if (t && t.getAttribute && t.getAttribute('data-paper')) {
+        state.flamePaper = t.getAttribute('data-paper');
+        render();
+        dRender();
+        dPaint();
+      }
+    });
+    $('dFlameTextInput').addEventListener('input', function(){
+      state.flameText = this.value;
+      if ($('flameTextInput').value !== this.value) { $('flameTextInput').value = this.value; }
+      dPaint();
+    });
+    $('dFlameDateInput').addEventListener('change', function(){
+      state.flameDate = this.value;
+      render();
+      dRender();
+      dPaint();
+    });
+    $('dFlameViewChips').addEventListener('click', function(e){
+      var t = e.target;
+      while (t && t !== this && !t.getAttribute('data-flameview')) { t = t.parentNode; }
+      if (t && t.getAttribute && t.getAttribute('data-flameview')) {
+        design.flameBurned = (t.getAttribute('data-flameview') === 'burned');
+        dRender();
+        dPaint();
+      }
+    });
     $('dColorSwatches').addEventListener('click', function(e){
       var t = e.target;
       while (t && t !== this && !t.getAttribute('data-color')) { t = t.parentNode; }
@@ -4406,12 +4688,17 @@ select.input:focus{
     }
     cv.addEventListener('click', function(e){
       if (!dPhotoSlot() || design.img) { return; }
+      if (state.kind === 'flame' && !design.flameBurned) {
+        toast('불꽃 포토케이크는 [불 탄 뒤 사진]을 눌러 사진을 올릴 수 있어요.');
+        return;
+      }
       e.preventDefault();
       openPhotoPicker();
     });
     cv.addEventListener('keydown', function(e){
       if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
         if (!dPhotoSlot() || design.img) { return; }
+        if (state.kind === 'flame' && !design.flameBurned) { return; }
         e.preventDefault();
         openPhotoPicker();
       }
