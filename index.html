@@ -1151,14 +1151,14 @@ select.input:focus{
             <div class="minilabel" style="margin-top:15px">윗면 스타일</div>
             <div class="opt-strip" id="dStyleOpts"></div>
             <p class="style-note" id="dStyleNote"></p>
+            <div class="sub-chips" id="dLogoRow" hidden>
+              <button type="button" class="chip" data-logo="logo">로고</button>
+              <button type="button" class="chip" data-logo="calendar">달력</button>
+              <button type="button" class="chip" data-logo="plaque">감사패</button>
+              <button type="button" class="chip" data-logo="text">문구</button>
+            </div>
           </div>
           <p class="hint" id="dStyleFlameNote" hidden>불꽃 포토케이크는 윗면 타는 종이와 그 아래 사진으로만 만들어서 다른 윗면 장식은 고를 수 없어요.</p>
-          <div class="sub-chips" id="dLogoRow" hidden>
-            <button type="button" class="chip" data-logo="logo">로고</button>
-            <button type="button" class="chip" data-logo="calendar">달력</button>
-            <button type="button" class="chip" data-logo="plaque">감사패</button>
-            <button type="button" class="chip" data-logo="text">문구</button>
-          </div>
 
           <div class="photo-box" id="dPhotoBox">
             <div class="photo-row">
@@ -3660,7 +3660,7 @@ select.input:focus{
     ctx.fillText('눌러서 사진 고르기', cx, cy + pR*0.53);
   }
 
-  function dFlameGlow(ctx, cx, cy, pR, cakeR){    ctx.save();
+  function dFlameGlow(ctx, cx, cy, pR, cakeR, sparks){    ctx.save();
     ctx.beginPath();
     ctx.arc(cx, cy, cakeR*0.985, 0, D_TAU);
     ctx.clip();
@@ -3674,6 +3674,7 @@ select.input:focus{
     ctx.fillStyle = g;
     ctx.fill();
     /* 불티 */
+    if (sparks === false) { ctx.restore(); return; }
     var pts = [[0.06,0.10],[-0.16,0.02],[0.20,-0.10],[-0.05,-0.18],[0.13,0.20]];
     for (var i = 0; i < pts.length; i++) {
       var x = cx + pts[i][0]*cakeR*1.02, y = cy + pts[i][1]*cakeR*1.02;
@@ -4062,7 +4063,7 @@ select.input:focus{
       else if (styleId === 'parts') { dTopTiara(ctx, cx, cy, pR); }
     } else if (showPaper) {
       dFlamePaper(ctx, cx, cy, pR);
-      dFlameGlow(ctx, cx, cy, pR, cakeR);
+      dFlameGlow(ctx, cx, cy, pR, cakeR, false);
     } else if (drawPhoto) {
       if (design.img) {
         dClampPhoto(pR);
