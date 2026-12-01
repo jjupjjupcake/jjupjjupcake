@@ -3359,7 +3359,7 @@ select.input:focus{
     /* 바깥 모서리: 결마다 둥글게 굴곡진 호 */
     for (i = 1; i <= n; i++) {
       u = i/n; a = -A + u*2*A;
-      rr = R + s*0.012*Math.sin(Math.PI*u*5);
+      rr = R + s*0.007*Math.sin(Math.PI*u*5);
       pts.push(dShellArc(a, rr, py));
     }
     /* 오른쪽 옆선 */
@@ -3421,8 +3421,8 @@ select.input:focus{
 
     /* 그림자 */
     ctx.save();
-    ctx.shadowColor = dRgba(sh, 0.16);
-    ctx.shadowBlur = s*0.10;
+    ctx.shadowColor = dRgba(sh, 0.22);
+    ctx.shadowBlur = s*0.12;
     ctx.shadowOffsetX = s*0.05;
     ctx.shadowOffsetY = s*0.04;
     dShellPath(ctx, s);
@@ -3458,19 +3458,19 @@ select.input:focus{
       d = (nx*lx + ny*ly) >= 0 ? 1 : -1;
       g = ctx.createLinearGradient(mid[0]-nx*w*d, mid[1]-ny*w*d,
                                    mid[0]+nx*w*d, mid[1]+ny*w*d);
-      g.addColorStop(0, dMix(col.top, sh, 0.34));
-      g.addColorStop(0.12, dMix(col.top, sh, 0.07));
-      g.addColorStop(0.40, '#FFFFFF');
-      g.addColorStop(0.72, dMix(col.top, sh, 0.12));
-      g.addColorStop(0.90, dMix(col.top, sh, 0.30));
-      g.addColorStop(1, dMix(col.top, sh, 0.40));
+      g.addColorStop(0, dMix(col.top, sh, 0.26));
+      g.addColorStop(0.14, dMix(col.top, '#FFFFFF', 0.55));
+      g.addColorStop(0.42, dMix(col.top, '#FFFFFF', 0.90));
+      g.addColorStop(0.74, dMix(col.top, '#FFFFFF', 0.45));
+      g.addColorStop(0.90, dMix(col.top, sh, 0.14));
+      g.addColorStop(1, dMix(col.top, sh, 0.26));
       ctx.fillStyle = g;
       ctx.fill();
     }
 
     /* 결 사이 고랑 */
-    ctx.strokeStyle = dRgba(sh, 0.48);
-    ctx.lineWidth = s*0.014;
+    ctx.strokeStyle = dRgba(sh, 0.40);
+    ctx.lineWidth = s*0.012;
     for (i = 1; i < 5; i++) {
       ac = -A + i*(2*A/5);
       ep = dShellArc(ac, R*0.96, py);
@@ -3506,13 +3506,13 @@ select.input:focus{
 
     if (id === 'shell') {
       /* 한입 크림 조개를 테두리를 따라 같은 방향으로 겹쳐 짜요 */
-      n = Math.max(8, Math.round(D_TAU*r/(r*0.250)));
+      n = Math.max(8, Math.round(D_TAU*r/(r*0.320)));
       s = D_TAU*r/(n*1.30);
       /* 조개 밑을 받쳐 주는 크림 띠 */
       var shDeep = dDeep(col.edge, 0.36);
       var shBg = ctx.createRadialGradient(cx, cy, r - s*0.30, cx, cy, r + s*0.55);
-      shBg.addColorStop(0, dMix(col.side, shDeep, 0.20));
-      shBg.addColorStop(0.5, dMix(col.side, col.top, 0.55));
+      shBg.addColorStop(0, dMix(col.side, shDeep, 0.12));
+      shBg.addColorStop(0.5, dMix(col.side, col.top, 0.75));
       shBg.addColorStop(1, col.side);
       ctx.beginPath();
       ctx.arc(cx, cy, r + s*0.55, 0, D_TAU);
