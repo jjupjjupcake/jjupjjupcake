@@ -1876,7 +1876,6 @@ select.input:focus{
     /* 불꽃 포토케이크는 불꽃이 타오르는 구조라 윗면 테두리를 쉘(조개)로 고정해요 */
     if (state.kind === 'flame' && design.top !== 'shell') {
       design.top = 'shell';
-      design.strawOwned = false;
     }
     if (state.kind === 'flame' && design.style !== 'none') { design.style = 'none'; }
     syncSizeChips();
@@ -2870,8 +2869,6 @@ select.input:focus{
     /* 생딸기 변경 (필링 맛 선택지 줄에서 같이 고름) */
     function toggleStraw(){
       state.straw = !state.straw;
-      if (!state.straw && design.top === 'straw') { design.top = 'shell'; }
-      if (!state.straw) { design.strawOwned = false; }
       render();
       dPaint();
     }
@@ -3120,8 +3117,7 @@ select.input:focus{
 
   var D_TOP = [
     {id:'plain', n:'민무늬', s:'테두리 없이'},
-    {id:'shell', n:'쉘(조개) 테두리', s:'한입 크림 조개'},
-    {id:'straw', n:'생딸기 링', s:'+10,000원'}
+    {id:'shell', n:'쉘(조개) 테두리', s:'한입 크림 조개'}
   ];
   var D_STYLE = [
     {id:'none',  n:'민무늬', s:'올리지 않기'},
@@ -3138,7 +3134,7 @@ select.input:focus{
   ];
   var design = {
     top:'plain', style:'none', logo:'logo',
-    img:null, zoom:1, ox:0, oy:0, applied:false, strawOwned:false, flameBurned:false
+    img:null, zoom:1, ox:0, oy:0, applied:false, flameBurned:false
   };
   var D_ZOOM_MIN = 1.0, D_ZOOM_MAX = 4.0;
   var D_ZOOM_START = 1.12;
@@ -3255,79 +3251,6 @@ select.input:focus{
     ctx.restore();
   }
 
-  function dDaisy(ctx, x, y, s){
-    var i, a;
-    ctx.save();
-    ctx.translate(x, y);
-    for (i = 0; i < 8; i++) {
-      a = i * D_TAU / 8;
-      ctx.save();
-      ctx.rotate(a);
-      ctx.beginPath();
-      ctx.ellipse(0, -s*0.62, s*0.26, s*0.50, 0, 0, D_TAU);
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(206,180,168,.35)';
-      ctx.lineWidth = Math.max(0.4, s*0.05);
-      ctx.stroke();
-      ctx.restore();
-    }
-    ctx.beginPath();
-    ctx.arc(0, 0, s*0.30, 0, D_TAU);
-    var g = ctx.createRadialGradient(-s*0.1, -s*0.1, s*0.02, 0, 0, s*0.32);
-    g.addColorStop(0, '#FFE9A8');
-    g.addColorStop(1, '#F0B429');
-    ctx.fillStyle = g;
-    ctx.fill();
-    ctx.restore();
-  }
-
-  function dBerry(ctx, x, y, s, rot){
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate(rot);
-    ctx.shadowColor = 'rgba(120,20,40,.24)';
-    ctx.shadowBlur = s*0.55;
-    ctx.shadowOffsetY = s*0.10;
-    ctx.beginPath();
-    ctx.moveTo(0, -s*0.50);
-    ctx.bezierCurveTo(s*0.86, -s*0.46, s*0.76, s*0.52, 0, s*0.96);
-    ctx.bezierCurveTo(-s*0.76, s*0.52, -s*0.86, -s*0.46, 0, -s*0.50);
-    ctx.closePath();
-    var g = ctx.createRadialGradient(-s*0.28, -s*0.34, s*0.06, 0, s*0.05, s*1.05);
-    g.addColorStop(0, '#F85A6E');
-    g.addColorStop(0.45, '#DC2A45');
-    g.addColorStop(1, '#9E0E28');
-    ctx.fillStyle = g;
-    ctx.fill();
-    ctx.shadowColor = 'transparent';
-    /* 씨 */
-    var seeds = [[0,-0.12],[0.34,0.06],[-0.34,0.06],[0.18,0.44],[-0.18,0.44],[0,0.66]];
-    for (var i = 0; i < seeds.length; i++) {
-      ctx.beginPath();
-      ctx.ellipse(seeds[i][0]*s, seeds[i][1]*s, s*0.045, s*0.065, 0, 0, D_TAU);
-      ctx.fillStyle = 'rgba(255,232,170,.92)';
-      ctx.fill();
-    }
-    /* 꼭지 잎 */
-    for (var k = -2; k <= 2; k++) {
-      ctx.save();
-      ctx.translate(0, -s*0.46);
-      ctx.rotate(k * 0.42);
-      ctx.beginPath();
-      ctx.ellipse(0, -s*0.14, s*0.10, s*0.24, 0, 0, D_TAU);
-      ctx.fillStyle = '#3F8F4B';
-      ctx.fill();
-      ctx.restore();
-    }
-    /* 하이라이트 */
-    ctx.beginPath();
-    ctx.ellipse(-s*0.30, -s*0.22, s*0.20, s*0.33, -0.45, 0, D_TAU);
-    ctx.fillStyle = 'rgba(255,255,255,.30)';
-    ctx.fill();
-    ctx.restore();
-  }
-
   /* 조개 테두리 한 개: 바깥은 둥글게, 안쪽은 뾰족하게 흐르는 크림 */
   function dShell(ctx, x, y, s, rot, col){
     ctx.save();
@@ -3424,30 +3347,6 @@ select.input:focus{
         y = cy + Math.sin(a)*r;
         if (i % 2 === 0) { dHeart(ctx, x, y, s, col); }
         else { dPearl(ctx, x, y, s*0.40, col); }
-      }
-      return;
-    }
-
-    if (id === 'straw') {
-      s = r*0.150;
-      n = 9;
-      ctx.beginPath();
-      ctx.arc(cx, cy, r*0.95, 0, D_TAU);
-      ctx.strokeStyle = dRgba(col.edge, 0.36);
-      ctx.lineWidth = s*0.44;
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(cx, cy, r*0.95, 0, D_TAU);
-      ctx.strokeStyle = dRgba(col.side, 0.95);
-      ctx.lineWidth = s*0.34;
-      ctx.stroke();
-      for (i = 0; i < n; i++) {
-        a = -Math.PI/2 + i*D_TAU/n;
-        dBerry(ctx, cx + Math.cos(a)*r*0.87, cy + Math.sin(a)*r*0.87, s*1.10, a + Math.PI/2);
-      }
-      for (i = 0; i < n; i++) {
-        a = Math.PI/2 + (i + 0.5)*D_TAU/n;
-        dDaisy(ctx, cx + Math.cos(a)*r*0.99, cy + Math.sin(a)*r*0.99, s*0.50);
       }
       return;
     }
@@ -4162,22 +4061,8 @@ select.input:focus{
       toast('불꽃 포토케이크는 윗면 테두리를 쉘(조개) 테두리로만 만들 수 있어요.');
       return;
     }
-    var wasStraw = (design.top === 'straw');
     design.top = id;
-    if (id === 'straw') {
-      state.straw = true;
-      design.strawOwned = true;
-      render();
-    } else {
-      if (wasStraw && design.strawOwned) {
-        state.straw = false;
-        design.strawOwned = false;
-        toast('생딸기 링을 뺐어요. 생딸기는 예상 금액에서도 끌 수 있어요.');
-        render();
-      } else {
-        render();
-      }
-    }
+    render();
     dPaint();
   }
 
@@ -4283,8 +4168,7 @@ select.input:focus{
       ? '불꽃 포토케이크는 불꽃이 타오르는 구조라 윗면 테두리를 쉘(조개) 테두리로 고정해요.'
       : ({
         plain:'테두리 없이 매끈하게 마무리하는 방식이에요.',
-        shell:'쉘(조개) 테두리는 매장에서 가장 많이 만드는 방식이에요.',
-        straw:'겨울 생딸기를 올려요. 모든 사이즈 10,000원이 추가돼요.'
+        shell:'쉘(조개) 테두리는 매장에서 가장 많이 만드는 방식이에요.'
       }[design.top] || '');
 
     var c = calc();
