@@ -3506,8 +3506,8 @@ select.input:focus{
 
     if (id === 'shell') {
       /* 한입 크림 조개를 테두리를 따라 같은 방향으로 겹쳐 짜요 */
-      n = Math.max(8, Math.round(D_TAU*r/(r*0.320)));
-      s = D_TAU*r/(n*1.30);
+      n = Math.max(8, Math.round(D_TAU*r/(r*0.250)));
+      s = D_TAU*r/(n*1.00);
       /* 조개 밑을 받쳐 주는 크림 띠 */
       var shDeep = dDeep(col.edge, 0.36);
       var shBg = ctx.createRadialGradient(cx, cy, r - s*0.30, cx, cy, r + s*0.55);
