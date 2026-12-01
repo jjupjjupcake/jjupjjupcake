@@ -137,6 +137,8 @@ button{font-family:inherit;}
 }
 .input:focus,textarea.input:focus{outline:none;border-color:var(--pink-deep);box-shadow:0 0 0 3px rgba(252,228,236,.95);}
 textarea.input{min-height:88px;resize:vertical;line-height:1.6;}
+#msgInput{min-height:76px;}
+#dMsgInput{min-height:72px;}
 input[type="date"],input[type="time"]{min-height:48px;-webkit-appearance:auto;appearance:auto;}
 input[type="number"]{max-width:130px;}
 .row2{display:flex;gap:9px;}
@@ -1071,8 +1073,8 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
         </div>
 
         <div class="field" id="msgField">
-          <div class="label"><span class="num">4</span>원하시는 디자인, 문구 <span class="opt">한 줄 17자까지</span></div>
-          <input type="text" class="input" id="msgInput" placeholder="예: 생일 축하해 ♥" aria-label="케이크 문구">
+          <div class="label"><span class="num">4</span>원하시는 디자인, 문구 <span class="opt" id="msgLimitTag">한 줄 17자까지</span></div>
+          <textarea class="input" id="msgInput" rows="2" placeholder="예: 생일 축하해 ♥" aria-label="케이크 문구"></textarea>
           <p class="hint" id="msgHint"><b>0 / 17자</b> 한 줄 17자(하트 포함)까지 예쁘게 들어가요.</p>
           <p class="hint" id="msgRule">단순 하트 기호(♥)만 글자로 셀 수 있고, 그 밖의 그림은 넣을 수 없어요. 바닥판도 레터링(글씨)과 하트만 가능하고 바닥판 그림은 불가합니다.</p>
           <p class="hint">문구가 더 길면 <b>옵션 더 보기</b>에서 더 큰 판으로 바꿀 수 있어요(+1,000원). 디자인 사진은 주문 후 카카오톡 채널로 보내주세요.</p>
@@ -1408,7 +1410,7 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
 
           <div class="field" style="margin:16px 0 2px">
             <div class="label" style="margin-bottom:8px">판에 넣을 문구</div>
-            <input type="text" class="input" id="dMsgInput" placeholder="예: 생일 축하해 ♥" aria-label="판에 넣을 문구">
+            <textarea class="input" id="dMsgInput" rows="2" placeholder="예: 생일 축하해 ♥" aria-label="판에 넣을 문구"></textarea>
             <p class="hint" id="dMsgHint"><b>0 / 17자</b></p>
           </div>
         </div>
@@ -2007,7 +2009,7 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
     return v;
   }
   function flameTextValue(){
-    return (state.flameText || '').trim() || (state.msg || '').trim();
+    return (state.flameText || '').trim() || (state.msg || '').replace(/[\r\n]+/g, ' ').trim();
   }
   function flameDateLabel(){
     var d = parseISO(flameDateValue());
@@ -2054,6 +2056,18 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
   /* 하트와 그림까지 한 글자로 세기 (서로게이트 문자 묶기) */
   function toChars(s){ return s.match(/[\uD800-\uDBFF][\uDC00-\uDFFF]|[\s\S]/g) || []; }
   function charLen(s){ return toChars(s).length; }
+  /* 문구 글자수는 줄바꿈을 빼고 세요 */
+  function msgLen(s){ return charLen(String(s || '').replace(/[\r\n]/g, '')); }
+  function truncateMsg(s, n){
+    var chars = toChars(String(s || '')), out = '', count = 0;
+    for (var i = 0; i < chars.length; i++) {
+      var c = chars[i];
+      if (c === '\n' || c === '\r') { out += c; continue; }
+      if (count >= n) { continue; }
+      out += c; count++;
+    }
+    return out;
+  }
   function truncate(s, n){ return toChars(s).slice(0, n).join(''); }
   function currentLimit(){
     var size = SIZES[state.size] || SIZES.s1;
@@ -2581,11 +2595,19 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
 
     /* 문구 글자수 */
     var lim = currentLimit();
-    var n = charLen(state.msg);
+    var n = msgLen(state.msg);
     if (n > lim) {
-      state.msg = truncate(state.msg, lim);
+      state.msg = truncateMsg(state.msg, lim);
       n = lim;
       if ($('msgInput').value !== state.msg) { $('msgInput').value = state.msg; }
+    }
+    var tag = $('msgLimitTag');
+    if (tag) {
+      if (plateOn) { tag.textContent = '두 줄 ' + size.up.limit + '자까지'; }
+      else if (state.size === 's2') { tag.textContent = '한 줄 19자까지'; }
+      else if (state.size === 's3') { tag.textContent = '한 줄 21자까지'; }
+      else if (state.size === 'tier2') { tag.textContent = '한 줄 19자까지'; }
+      else { tag.textContent = '한 줄 17자까지'; }
     }
     var over = n > lim;
     $('msgHint').className = over ? 'hint warn' : 'hint';
@@ -2672,8 +2694,8 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
           out.push('   - 앞면 토퍼: 메리 크리스마스 기성품 토퍼 (기성품 1종, 금액은 상담에서 안내)');
         }
       }
-      out.push('4. 디자인과 문구: ' + (state.msg ? '"' + state.msg + '"' : '미정') +
-               ' (' + charLen(state.msg) + '자, 하트 포함 ' + currentLimit() + '자 이내' +
+      out.push('4. 디자인과 문구: ' + (state.msg ? '"' + state.msg.replace(/[\r\n]+/g, ' / ') + '"' : '미정') +
+               ' (' + msgLen(state.msg) + '자, 하트 포함 ' + currentLimit() + '자 이내' +
                (plateUpActive() ? ', 두 줄' : '') + ')');
       if (state.sheetMode === 'letter') {
         out.push('   - [디자인 사진 또는 스케치를 꼭 함께 보내주세요] 제작할 디자인을 사진이나 스케치로 설명해 주세요.');
@@ -3551,7 +3573,7 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
       var turningOff = state.plateUp;
       state.plateUp = !state.plateUp;
       var lim = currentLimit();
-      if (turningOff && charLen(state.msg) > lim) {
+      if (turningOff && msgLen(state.msg) > lim) {
         toast('더 큰 판을 끄면 문구가 ' + lim + '자까지로 줄어요.');
       }
       render();
@@ -3609,9 +3631,9 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
     /* 문구 */
     $('msgInput').addEventListener('input', function(){
       var lim = currentLimit();
-      var chars = toChars(this.value);
-      if (chars.length > lim) {
-        this.value = chars.slice(0, lim).join('');
+      var n = msgLen(this.value);
+      if (n > lim) {
+        this.value = truncateMsg(this.value, lim);
         toast(lim + '자까지 쓸 수 있어요. 더 길게 쓰시려면 사이즈를 키워 주세요.');
       }
       state.msg = this.value;
@@ -4518,7 +4540,9 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
       text = '판에 넣을 문구를 적어 보세요';
       placeholder = true;
       two = false;
-    }    var lines = two ? dSplitTwo(text) : [text];
+    }    var lines = two
+      ? (text.indexOf('\n') >= 0 ? text.split(/\r?\n/).slice(0, 2) : dSplitTwo(text))
+      : [text.replace(/[\r\n]+/g, ' ')];
     var fs = bw*(two ? 0.058 : 0.066);
     var maxW = 0, i;
     for (i = 0; i < lines.length; i++) {
@@ -4712,7 +4736,7 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
     var size = SIZES[state.size] || SIZES.s1;
     var deco = COLORS[state.color] || COLORS.white;
     var body = COLORS[state.body] || COLORS.white;
-    var msg = state.msg ? '판 문구 "' + state.msg + '"' : '판 문구 없음';
+    var msg = state.msg ? '판 문구 "' + state.msg.replace(/[\r\n]+/g, ' / ') + '"' : '판 문구 없음';
     var txt = '<b>윗면 정면</b> ' + size.label + ' ' + size.cm + ', 바탕 ' + body.name +
               ', ' + dName(D_TOP, design.top) + ' ' + deco.name;
     if (design.style && design.style !== 'none') {
@@ -5168,9 +5192,8 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
     });
     $('dMsgInput').addEventListener('input', function(){
       var lim = currentLimit();
-      var chars = toChars(this.value);
-      if (chars.length > lim) {
-        this.value = chars.slice(0, lim).join('');
+      if (msgLen(this.value) > lim) {
+        this.value = truncateMsg(this.value, lim);
         toast(lim + '자까지 넣을 수 있어요. 더 길게는 큰 판으로 바꿔 주세요.');
       }
       state.msg = this.value;
