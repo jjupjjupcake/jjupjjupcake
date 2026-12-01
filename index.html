@@ -2246,7 +2246,7 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
     }
     var okinds = document.querySelectorAll('#otherKindChips .chip');
     for (var j = 0; j < okinds.length; j++) {
-      okinds[j].setAttribute('aria-pressed', okinds[j].getAttribute('data-sheetkind') === state.kind ? 'true' : 'false');
+      okinds[j].setAttribute('aria-pressed', (mode === 'other' && okinds[j].getAttribute('data-sheetkind') === state.kind) ? 'true' : 'false');
     }
     var k = KINDS[state.kind];
     var isCake = !!(k && k.cake);
