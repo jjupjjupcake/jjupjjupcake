@@ -3328,181 +3328,51 @@ select.input:focus{
     ctx.restore();
   }
 
-  /* 조개 테두리 한 개: 생크림 깍지로 짠 부채꼴 조개 모양이에요.
-     밑동에서 바깥으로 크림 결이 5줄 퍼지고, 바깥 끝은 둥글게 말려요. */
-  function dShellArc(a, rr, py){
-    return [Math.sin(a)*rr, py - Math.cos(a)*rr];
-  }
-  /* 테두리 색을 조금 더 진하게 만들어 그늘색으로 써요 */
-  function dHex2(v){
-    var t = Math.round(v).toString(16);
-    return t.length < 2 ? '0' + t : t;
-  }
-  function dDeep(h, t){
-    var c = dHx(h), d = dHx('#6E5344');
-    return '#' + dHex2(c[0] + (d[0]-c[0])*t)
-               + dHex2(c[1] + (d[1]-c[1])*t)
-               + dHex2(c[2] + (d[2]-c[2])*t);
-  }
-
-  function dShellPath(ctx, s){
-    var R = s*1.06, py = s*0.24, A = 0.98, n = 40;
-    var pts = [], i, u, a, rr, t, mt, q;
-    var bl = [-s*0.90, s*0.50], br = [s*0.90, s*0.50];
-    /* 왼쪽 옆선 */
-    q = [bl, [-s*1.00, s*0.06], dShellArc(-A, R, py)];
-    for (i = 0; i <= 10; i++) {
-      t = i/10; mt = 1-t;
-      pts.push([mt*mt*q[0][0] + 2*mt*t*q[1][0] + t*t*q[2][0],
-                mt*mt*q[0][1] + 2*mt*t*q[1][1] + t*t*q[2][1]]);
-    }
-    /* 바깥 모서리: 결마다 둥글게 굴곡진 호 */
-    for (i = 1; i <= n; i++) {
-      u = i/n; a = -A + u*2*A;
-      rr = R + s*0.020*Math.sin(Math.PI*u*5);
-      pts.push(dShellArc(a, rr, py));
-    }
-    /* 오른쪽 옆선 */
-    q = [dShellArc(A, R, py), [s*1.00, s*0.06], br];
-    for (i = 1; i <= 10; i++) {
-      t = i/10; mt = 1-t;
-      pts.push([mt*mt*q[0][0] + 2*mt*t*q[1][0] + t*t*q[2][0],
-                mt*mt*q[0][1] + 2*mt*t*q[1][1] + t*t*q[2][1]]);
-    }
-    /* 밑동: 안쪽으로 오목하게 들어간 자리 */
-    for (i = 1; i <= 8; i++) {
-      t = i/8; mt = 1-t;
-      pts.push([mt*mt*br[0] + t*t*bl[0],
-                mt*mt*br[1] + 2*mt*t*s*0.26 + t*t*bl[1]]);
-    }
-    ctx.beginPath();
-    ctx.moveTo(pts[0][0], pts[0][1]);
-    for (i = 1; i < pts.length; i++) { ctx.lineTo(pts[i][0], pts[i][1]); }
-    ctx.closePath();
-  }
-
-  /* 크림 줄 하나: 밑동은 가늘고 바깥으로 갈수록 굵어지는 둥근 줄 */
-  function dShellStrand(ctx, p0, c1, p1, w0, w1){
-    var steps = 16, L = [], Rt = [], i, t, mt, x, y, dx, dy, len, nx, ny, w;
-    for (i = 0; i <= steps; i++) {
-      t = i/steps; mt = 1-t;
-      x = mt*mt*p0[0] + 2*mt*t*c1[0] + t*t*p1[0];
-      y = mt*mt*p0[1] + 2*mt*t*c1[1] + t*t*p1[1];
-      dx = 2*mt*(c1[0]-p0[0]) + 2*t*(p1[0]-c1[0]);
-      dy = 2*mt*(c1[1]-p0[1]) + 2*t*(p1[1]-c1[1]);
-      len = Math.sqrt(dx*dx + dy*dy) || 1;
-      nx = -dy/len; ny = dx/len;
-      w = (w0 + (w1-w0)*Math.pow(t, 0.7))/2;
-      L.push([x + nx*w, y + ny*w]);
-      Rt.push([x - nx*w, y - ny*w]);
-    }
-    ctx.beginPath();
-    ctx.moveTo(L[0][0], L[0][1]);
-    for (i = 1; i < L.length; i++) { ctx.lineTo(L[i][0], L[i][1]); }
-    ctx.arc(p1[0], p1[1], w1/2,
-            Math.atan2(L[steps][1]-p1[1], L[steps][0]-p1[0]),
-            Math.atan2(Rt[steps][1]-p1[1], Rt[steps][0]-p1[0]), false);
-    for (i = Rt.length-1; i >= 0; i--) { ctx.lineTo(Rt[i][0], Rt[i][1]); }
-    ctx.closePath();
-  }
-
+  /* 조개 테두리 한 개: 바깥은 둥글게, 안쪽은 뾰족하게 흐르는 크림 */
   function dShell(ctx, x, y, s, rot, col){
-    var R = s*1.06, py = s*0.24, A = 0.98;
-    var i, ac, t, mt, mid, dx, dy, len, nx, ny, w, d, g, bp, ep, ctl, mp;
-    var sh = dDeep(col.edge, 0.36);
-    /* 화면 기준 빛 방향(왼쪽 위)을 조개 좌표로 옮겨요 */
-    var cs = Math.cos(rot), sn = Math.sin(rot);
-    var lx = -0.45*cs + -0.89*sn, ly = 0.45*sn + -0.89*cs;
-
     ctx.save();
     ctx.translate(x, y);
     ctx.rotate(rot);
-    ctx.transform(1, 0, 0.16, 1, 0, 0);
-
-    /* 그림자 */
-    ctx.save();
-    ctx.shadowColor = dRgba(sh, 0.12);
-    ctx.shadowBlur = s*0.06;
-    ctx.shadowOffsetX = s*0.04;
-    ctx.shadowOffsetY = s*0.03;
-    dShellPath(ctx, s);
-    ctx.fillStyle = col.side;
-    ctx.fill();
-    ctx.restore();
-
-    /* 몸통 */
-    dShellPath(ctx, s);
-    ctx.fillStyle = dMix(col.side, col.top, 0.70);
-    ctx.fill();
-
-    ctx.save();
-    dShellPath(ctx, s);
-    ctx.clip();
-
-    /* 밑동 그늘 */
-    var bsg = ctx.createRadialGradient(0, s*0.62, 0, 0, s*0.62, s*0.45);
-    bsg.addColorStop(0, dRgba(sh, 0.10));
-    bsg.addColorStop(1, dRgba(sh, 0));
-    ctx.fillStyle = bsg;
-    ctx.fillRect(-s, -s*0.2, s*2, s*1.4);
-
-    /* 결 5줄 */
-    for (i = 0; i < 5; i++) {
-      ac = -A + (i + 0.5)*(2*A/5);
-      bp = [(i-2)*s*0.175, s*0.36];
-      ep = dShellArc(ac, R*0.95, py);
-      ctl = dShellArc(ac*0.40, R*0.40, py);
-      dShellStrand(ctx, bp, ctl, ep, s*0.34, s*0.40);
-      /* 줄 하나를 둥글게 보이도록 빛 쪽은 밝게, 반대쪽은 살짝 그늘지게 */
-      t = 0.58; mt = 1-t;
-      mid = [mt*mt*bp[0] + 2*mt*t*ctl[0] + t*t*ep[0],
-             mt*mt*bp[1] + 2*mt*t*ctl[1] + t*t*ep[1]];
-      dx = 2*mt*(ctl[0]-bp[0]) + 2*t*(ep[0]-ctl[0]);
-      dy = 2*mt*(ctl[1]-bp[1]) + 2*t*(ep[1]-ctl[1]);
-      len = Math.sqrt(dx*dx + dy*dy) || 1;
-      nx = -dy/len; ny = dx/len;
-      w = (s*0.34 + s*0.060*Math.pow(t, 0.7))*0.52;
-      d = (nx*lx + ny*ly) >= 0 ? 1 : -1;
-      g = ctx.createLinearGradient(mid[0]-nx*w*d, mid[1]-ny*w*d,
-                                   mid[0]+nx*w*d, mid[1]+ny*w*d);
-      g.addColorStop(0, dMix(col.top, sh, 0.10));
-      g.addColorStop(0.14, dMix(col.top, '#FFFFFF', 0.30));
-      g.addColorStop(0.42, dMix(col.top, '#FFFFFF', 0.42));
-      g.addColorStop(0.74, dMix(col.top, '#FFFFFF', 0.18));
-      g.addColorStop(0.90, dMix(col.top, sh, 0.07));
-      g.addColorStop(1, dMix(col.top, sh, 0.14));
-      ctx.fillStyle = g;
-      ctx.fill();
-    }
-
-    /* 결 사이 고랑 */
-    ctx.strokeStyle = dRgba(sh, 0.50);
-    ctx.lineWidth = s*0.015;
-    for (i = 1; i < 5; i++) {
-      ac = -A + i*(2*A/5);
-      ep = dShellArc(ac, R*0.96, py);
-      mp = dShellArc(ac*0.42, R*0.40, py);
-      ctx.beginPath();
-      ctx.moveTo((i-2.5)*s*0.175, s*0.28);
-      ctx.quadraticCurveTo(mp[0], mp[1], ep[0], ep[1]);
-      ctx.stroke();
-    }
-
-    /* 바깥으로 말린 끝 */
+    ctx.shadowColor = dRgba(col.edge, 0.24);
+    ctx.shadowBlur = s*0.60;
+    ctx.shadowOffsetY = s*0.14;
     ctx.beginPath();
-    ctx.arc(0, py, R*0.955, -A-0.10, A+0.10);
-    ctx.strokeStyle = 'rgba(255,255,255,.55)';
-    ctx.lineWidth = s*0.050;
+    ctx.moveTo(0, s*0.42);
+    ctx.bezierCurveTo(s*0.50, s*0.30, s*0.57, -s*0.26, s*0.44, -s*0.50);
+    ctx.bezierCurveTo(s*0.24, -s*0.76, -s*0.24, -s*0.76, -s*0.44, -s*0.50);
+    ctx.bezierCurveTo(-s*0.57, -s*0.26, -s*0.50, s*0.30, 0, s*0.42);
+    ctx.closePath();
+    var g = ctx.createLinearGradient(0, -s*0.72, 0, s*0.46);
+    g.addColorStop(0, dMix(col.top, '#FFFFFF', 0.55));
+    g.addColorStop(0.40, col.top);
+    g.addColorStop(1, dMix(col.side, col.edge, 0.60));
+    ctx.fillStyle = g;
+    ctx.fill();
+    ctx.shadowColor = 'transparent';
+    ctx.strokeStyle = dRgba(col.edge, 0.30);
+    ctx.lineWidth = Math.max(0.5, s*0.06);
     ctx.stroke();
-
-    ctx.restore();
-
-    /* 윤곽 */
-    dShellPath(ctx, s);
-    ctx.strokeStyle = dRgba(sh, 0.50);
-    ctx.lineWidth = Math.max(0.5, s*0.014);
+    /* 결 */
+    ctx.strokeStyle = 'rgba(255,255,255,.62)';
+    ctx.lineWidth = Math.max(0.5, s*0.075);
+    ctx.beginPath();
+    ctx.moveTo(0, s*0.30);
+    ctx.quadraticCurveTo(s*0.04, -s*0.14, 0, -s*0.62);
     ctx.stroke();
-
+    ctx.strokeStyle = dRgba(col.edge, 0.16);
+    ctx.lineWidth = Math.max(0.5, s*0.050);
+    ctx.beginPath();
+    ctx.moveTo(-s*0.05, s*0.22);
+    ctx.quadraticCurveTo(-s*0.32, -s*0.14, -s*0.26, -s*0.52);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(s*0.05, s*0.22);
+    ctx.quadraticCurveTo(s*0.32, -s*0.14, s*0.26, -s*0.52);
+    ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,.58)';
+    ctx.beginPath();
+    ctx.ellipse(-s*0.17, -s*0.44, s*0.14, s*0.16, -0.5, 0, D_TAU);
+    ctx.fill();
     ctx.restore();
   }
 
@@ -3512,40 +3382,31 @@ select.input:focus{
     var i, a, n, s, x, y;
 
     if (id === 'shell') {
-      /* 한입 크림 조개를 테두리를 따라 같은 방향으로 겹쳐 짜요 */
-      n = Math.max(8, Math.round(D_TAU*r/(r*0.250)));
-      s = D_TAU*r/(n*1.00);
-      /* 조개 밑을 받쳐 주는 크림 띠 */
-      var shDeep = dDeep(col.edge, 0.36);
-      var shBg = ctx.createRadialGradient(cx, cy, r - s*0.10, cx, cy, r + s*0.55);
-      shBg.addColorStop(0, dMix(col.side, col.top, 0.30));
-      shBg.addColorStop(0.5, dMix(col.side, col.top, 0.85));
-      shBg.addColorStop(1, dMix(col.side, col.top, 0.60));
+      s = r*0.150;
+      n = Math.max(12, Math.round(D_TAU*r/(s*0.94)));
+      /* 테두리 안쪽 그림자 */
+      var inSh = ctx.createRadialGradient(cx, cy, r*0.72, cx, cy, r*0.98);
+      inSh.addColorStop(0, 'rgba(150,110,92,0)');
+      inSh.addColorStop(1, 'rgba(150,110,92,.13)');
       ctx.beginPath();
-      ctx.arc(cx, cy, r + s*0.55, 0, D_TAU);
-      ctx.arc(cx, cy, r - s*0.10, 0, D_TAU, true);
-      ctx.fillStyle = shBg;
+      ctx.arc(cx, cy, r*0.98, 0, D_TAU);
+      ctx.fillStyle = inSh;
       ctx.fill();
+      /* 이어지는 크림 줄 */
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, D_TAU);
+      ctx.strokeStyle = dRgba(col.edge, 0.45);
+      ctx.lineWidth = s*0.62;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, D_TAU);
+      ctx.strokeStyle = dRgba(col.side, 0.98);
+      ctx.lineWidth = s*0.50;
+      ctx.stroke();
       for (i = 0; i < n; i++) {
         a = -Math.PI/2 + i*D_TAU/n;
         dShell(ctx, cx + Math.cos(a)*r, cy + Math.sin(a)*r, s, a + Math.PI/2, col);
       }
-      /* 띠 전체에 은은한 빛과 그늘 */
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(cx, cy, r + s*0.60, 0, D_TAU);
-      ctx.arc(cx, cy, r - s*0.14, 0, D_TAU, true);
-      ctx.clip();
-      var shLg = ctx.createRadialGradient(cx - r*0.40, cy - r*0.40, r*0.15,
-                                          cx - r*0.40, cy - r*0.40, r*1.8);
-      shLg.addColorStop(0, 'rgba(255,255,255,.20)');
-      shLg.addColorStop(0.5, 'rgba(255,255,255,0)');
-      shLg.addColorStop(1, dRgba(shDeep, 0.08));
-      ctx.fillStyle = shLg;
-      ctx.beginPath();
-      ctx.arc(cx, cy, r + s*0.60, 0, D_TAU);
-      ctx.fill();
-      ctx.restore();
       return;
     }
 
