@@ -3518,9 +3518,9 @@ select.input:focus{
       /* 조개 밑을 받쳐 주는 크림 띠 */
       var shDeep = dDeep(col.edge, 0.36);
       var shBg = ctx.createRadialGradient(cx, cy, r - s*0.10, cx, cy, r + s*0.55);
-      shBg.addColorStop(0, dMix(col.side, shDeep, 0.05));
-      shBg.addColorStop(0.5, dMix(col.side, col.top, 0.75));
-      shBg.addColorStop(1, col.side);
+      shBg.addColorStop(0, dMix(col.side, col.top, 0.30));
+      shBg.addColorStop(0.5, dMix(col.side, col.top, 0.85));
+      shBg.addColorStop(1, dMix(col.side, col.top, 0.60));
       ctx.beginPath();
       ctx.arc(cx, cy, r + s*0.55, 0, D_TAU);
       ctx.arc(cx, cy, r - s*0.10, 0, D_TAU, true);
@@ -3540,7 +3540,7 @@ select.input:focus{
                                           cx - r*0.40, cy - r*0.40, r*1.8);
       shLg.addColorStop(0, 'rgba(255,255,255,.20)');
       shLg.addColorStop(0.5, 'rgba(255,255,255,0)');
-      shLg.addColorStop(1, dRgba(shDeep, 0.12));
+      shLg.addColorStop(1, dRgba(shDeep, 0.08));
       ctx.fillStyle = shLg;
       ctx.beginPath();
       ctx.arc(cx, cy, r + s*0.60, 0, D_TAU);
