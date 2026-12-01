@@ -2129,6 +2129,7 @@ select.input:focus{
     $('sizeField').hidden = isXmas || !isCake;
     $('tasteLabel').textContent = isXmas ? '케이크 맛' : '케이크 맛 / 사이즈';
     $('strawLookField').hidden = !(isCake && state.straw);
+    if ($('strawChip')) { $('strawChip').style.display = isXmas ? 'none' : ''; }
     $('flameOpts').hidden = !(isCake && (mode === 'flame' || (isXmas && xmasIsFlame())));
     $('colorField').hidden = !isCake;
     $('plateBlock').hidden = !isCake || isXmas;
