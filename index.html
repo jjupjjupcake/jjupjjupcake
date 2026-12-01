@@ -3421,10 +3421,10 @@ select.input:focus{
 
     /* 그림자 */
     ctx.save();
-    ctx.shadowColor = dRgba(sh, 0.22);
-    ctx.shadowBlur = s*0.12;
-    ctx.shadowOffsetX = s*0.05;
-    ctx.shadowOffsetY = s*0.04;
+    ctx.shadowColor = dRgba(sh, 0.12);
+    ctx.shadowBlur = s*0.06;
+    ctx.shadowOffsetX = s*0.04;
+    ctx.shadowOffsetY = s*0.03;
     dShellPath(ctx, s);
     ctx.fillStyle = col.side;
     ctx.fill();
@@ -3438,6 +3438,13 @@ select.input:focus{
     ctx.save();
     dShellPath(ctx, s);
     ctx.clip();
+
+    /* 밑동 그늘 */
+    var bsg = ctx.createRadialGradient(0, s*0.62, 0, 0, s*0.62, s*0.55);
+    bsg.addColorStop(0, dRgba(sh, 0.24));
+    bsg.addColorStop(1, dRgba(sh, 0));
+    ctx.fillStyle = bsg;
+    ctx.fillRect(-s, -s*0.2, s*2, s*1.4);
 
     /* 결 5줄 */
     for (i = 0; i < 5; i++) {
