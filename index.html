@@ -647,8 +647,8 @@ select.input:focus{
 .sheet-btn i{display:block;font-style:normal;font-size:12px;font-weight:600;color:var(--muted);margin-top:3px;line-height:1.5;}
 .sheet-other{margin:0 0 16px;text-align:center;}
 .sheet-other p{font-size:11.5px;color:var(--muted);font-weight:700;margin:0 0 7px;}
-.sheet-other .chips{justify-content:center;margin-bottom:0;}
-.sheet-other .chip{font-size:12px;padding:7px 12px;}
+.sheet-other .chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:0;}
+.sheet-other .chip{font-size:12.5px;padding:9px 12px;justify-content:center;}
 
 /* ---------- 시즌 라인업 ---------- */
 .lineup{display:grid;gap:8px;}
@@ -873,7 +873,7 @@ select.input:focus{
         </div>
 
         <div class="field" id="tasteField">
-          <div class="label"><span class="num">3</span>케이크 맛 / 사이즈</div>
+          <div class="label"><span class="num">3</span><span id="tasteLabel">케이크 맛 / 사이즈</span></div>
           <div id="sizeField">
             <div class="minilabel">사이즈</div>
             <div class="chips" id="sizeChips">
@@ -1497,6 +1497,21 @@ select.input:focus{
 
       <div class="card">
         <div class="card-head">
+          <h3 class="card-title">크리스마스 시즌 라인업</h3>
+          <span class="step">12월 한정</span>
+        </div>
+        <ul class="info-list">
+          <li><span class="k">더블 불꽃</span><span class="v">더블 불꽃 포토케이크 1호 16cm, <b>68,000원</b></span></li>
+          <li><span class="k">생딸기 가득</span><span class="v">생딸기 가득 케이크 미니 12cm <b>46,000원</b>, 1호 16cm <b>54,000원</b></span></li>
+          <li><span class="k">딸기 바구니</span><span class="v">미니 딸기 바구니 미니 12cm, <b>48,000원</b></span></li>
+          <li><span class="k">산타 도시락</span><span class="v">철푸덕 산타 도시락, <b>20,000원</b></span></li>
+        </ul>
+        <p class="hint">불꽃 앞면에는 메리 크리스마스 기성품 토퍼를 세울 수 있어요. 시즌 케이크도 픽업 이틀 전까지 주문서를 주셔야 해요.</p>
+        <button type="button" class="btn btn-outline" id="menuXmasBtn" style="margin-top:14px">크리스마스 주문서 쓰기</button>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
           <h3 class="card-title">사이즈와 시작 금액</h3>
         </div>
         <table class="size-table">
@@ -1951,6 +1966,7 @@ select.input:focus{
       r.fixed = true;
       if (xi.sizes) { xp = xi.sizes[state.xmasSize] || xi.sizes.s1; }
       r.lines.push({l: xi.n, v: won(xp) + '원'});
+      if (state.sheet === '초코') { xp += 3000; r.lines.push({l:'초코시트', v:'+ 3,000원'}); }
       if (state.straw && !xi.straw) {
         xp += 10000;
         r.lines.push({l:'생딸기 변경', v:'+ 10,000원'});
@@ -2109,13 +2125,26 @@ select.input:focus{
     var isCake = !!(k && k.cake);
     var isXmas = (mode === 'xmas');
     $('xmasField').hidden = !isXmas;
-    $('tasteField').hidden = isXmas || !isCake;
+    $('tasteField').hidden = !isCake;
+    $('sizeField').hidden = isXmas || !isCake;
+    $('tasteLabel').textContent = isXmas ? '케이크 맛' : '케이크 맛 / 사이즈';
     $('strawLookField').hidden = !(isCake && state.straw);
     $('flameOpts').hidden = !(isCake && (mode === 'flame' || (isXmas && xmasIsFlame())));
-    $('colorField').hidden = !isCake || isXmas;
+    $('colorField').hidden = !isCake;
     $('plateBlock').hidden = !isCake || isXmas;
     $('plateMsgField').hidden = (mode !== 'letter');
-    if (isXmas) { renderXmas(); }
+    if (isXmas) {
+      var xi2 = xmasById(state.xmas) || XMAS[0];
+      if (xi2.straw) {
+        state.straw = true;
+        if ($('strawHint')) {
+          $('strawHint').className = 'hint ok';
+          $('strawHint').textContent = '이 라인업은 생딸기가 기본으로 들어가요. 금액에 이미 포함되어 있어요.';
+        }
+        if ($('strawChip')) { $('strawChip').setAttribute('aria-pressed', 'true'); }
+      }
+      renderXmas();
+    }
     var tchips = document.querySelectorAll('#topperChips .chip');
     for (var t = 0; t < tchips.length; t++) {
       tchips[t].setAttribute('aria-pressed', tchips[t].getAttribute('data-topper') === state.topper ? 'true' : 'false');
@@ -2445,6 +2474,8 @@ select.input:focus{
         var xi = xmasById(state.xmas) || XMAS[0];
         out.push('3. 크리스마스 라인업: ' + xi.n + ' / ' + size.label + ' (' + size.cm + ')' +
                  (state.straw && !xi.straw ? ', 생딸기 변경 (+10,000원)' : ''));
+        out.push('   - 맛: ' + state.sheet + ' 시트, ' + state.fill + ' 필링');
+        out.push('   - 색: 바탕 ' + (COLORS[state.body] || COLORS.white).name + ', 테두리와 꾸밈 ' + (COLORS[state.color] || COLORS.white).name);
         if (state.straw) {
           out.push('   - 생딸기: ' + (state.strawLook === 'show' ? '겉으로 보이게' : '겉으로 안 보이게 (크림으로 덮음)'));
         }
@@ -3308,6 +3339,16 @@ select.input:focus{
     $('plateMsgInput').addEventListener('input', function(){ state.plateMsg = this.value; });
     if ($('goDesignBtn')) {
       $('goDesignBtn').addEventListener('click', function(){ goTab('design'); });
+    }
+    if ($('menuXmasBtn')) {
+      $('menuXmasBtn').addEventListener('click', function(){
+        goTab('order');
+        setSheet('xmas');
+        setTimeout(function(){
+          var box = $('sheetPick');
+          if (box && box.scrollIntoView) { box.scrollIntoView({behavior:'smooth', block:'center'}); }
+        }, 80);
+      });
     }
 
     /* 사이즈 */
