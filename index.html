@@ -3359,7 +3359,7 @@ select.input:focus{
     /* 바깥 모서리: 결마다 둥글게 굴곡진 호 */
     for (i = 1; i <= n; i++) {
       u = i/n; a = -A + u*2*A;
-      rr = R + s*0.007*Math.sin(Math.PI*u*5);
+      rr = R + s*0.020*Math.sin(Math.PI*u*5);
       pts.push(dShellArc(a, rr, py));
     }
     /* 오른쪽 옆선 */
@@ -3499,7 +3499,7 @@ select.input:focus{
 
     /* 윤곽 */
     dShellPath(ctx, s);
-    ctx.strokeStyle = dRgba(sh, 0.44);
+    ctx.strokeStyle = dRgba(sh, 0.50);
     ctx.lineWidth = Math.max(0.5, s*0.014);
     ctx.stroke();
 
