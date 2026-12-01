@@ -3329,16 +3329,23 @@ select.input:focus{
   }
 
   /* 조개 테두리 한 개: 생크림 깍지로 짠 부채꼴 조개 모양이에요.
-     밑동에서 바깥으로 5줄의 크림 결이 퍼지고, 바깥 끝은 둥글게 말려요. */
+     밑동에서 바깥으로 크림 결이 5줄 퍼지고, 바깥 끝은 둥글게 말려요. */
   function dShellArc(a, rr, py){
     return [Math.sin(a)*rr, py - Math.cos(a)*rr];
+  }
+  /* 테두리 색을 조금 더 진하게 만들어 그늘색으로 써요 */
+  function dDeep(h, t){
+    return dMix(h, '#6E5344', t);
+  }
+  function dRgbA(rgb, a){
+    return String(rgb).replace('rgb(', 'rgba(').replace(')', ',' + a + ')');
   }
 
   function dShellPath(ctx, s){
     var R = s*1.06, py = s*0.24, A = 0.98, n = 40;
     var pts = [], i, u, a, rr, t, mt, q;
     var bl = [-s*0.90, s*0.44], br = [s*0.90, s*0.44];
-    /* 왼쪽 옆선: 밑동에서 바깥 모서리로 */
+    /* 왼쪽 옆선 */
     q = [bl, [-s*1.00, s*0.06], dShellArc(-A, R, py)];
     for (i = 0; i <= 10; i++) {
       t = i/10; mt = 1-t;
@@ -3397,7 +3404,8 @@ select.input:focus{
 
   function dShell(ctx, x, y, s, rot, col){
     var R = s*1.06, py = s*0.24, A = 0.98;
-    var i, ac, t, mt, mid, dx, dy, len, nx, ny, w, d, g, bp, ep, ctl, mp, gp;
+    var i, ac, t, mt, mid, dx, dy, len, nx, ny, w, d, g, bp, ep, ctl, mp;
+    var sh = dDeep(col.edge, 0.30);
     /* 화면 기준 빛 방향(왼쪽 위)을 조개 좌표로 옮겨요 */
     var cs = Math.cos(rot), sn = Math.sin(rot);
     var lx = -0.45*cs + -0.89*sn, ly = 0.45*sn + -0.89*cs;
@@ -3409,8 +3417,8 @@ select.input:focus{
 
     /* 그림자 */
     ctx.save();
-    ctx.shadowColor = dRgba(col.edge, 0.20);
-    ctx.shadowBlur = s*0.16;
+    ctx.shadowColor = dRgbA(sh, 0.30);
+    ctx.shadowBlur = s*0.18;
     ctx.shadowOffsetX = s*0.05;
     ctx.shadowOffsetY = s*0.04;
     dShellPath(ctx, s);
@@ -3420,7 +3428,7 @@ select.input:focus{
 
     /* 몸통 */
     dShellPath(ctx, s);
-    ctx.fillStyle = dMix(col.side, col.edge, 0.12);
+    ctx.fillStyle = dMix(col.side, sh, 0.16);
     ctx.fill();
 
     ctx.save();
@@ -3446,17 +3454,19 @@ select.input:focus{
       d = (nx*lx + ny*ly) >= 0 ? 1 : -1;
       g = ctx.createLinearGradient(mid[0]-nx*w*d, mid[1]-ny*w*d,
                                    mid[0]+nx*w*d, mid[1]+ny*w*d);
-      g.addColorStop(0, dMix(col.top, col.side, 0.42));
-      g.addColorStop(0.12, dMix(col.top, col.side, 0.06));
+      g.addColorStop(0, dMix(col.top, sh, 0.34));
+      g.addColorStop(0.12, dMix(col.top, sh, 0.07));
       g.addColorStop(0.40, '#FFFFFF');
-      g.addColorStop(0.72, dMix(col.top, col.side, 0.12));
-      g.addColorStop(0.90, dMix(col.top, col.side, 0.42));
-      g.addColorStop(1, dMix(col.top, col.side, 0.55));
+      g.addColorStop(0.72, dMix(col.top, sh, 0.12));
+      g.addColorStop(0.90, dMix(col.top, sh, 0.30));
+      g.addColorStop(1, dMix(col.top, sh, 0.40));
       ctx.fillStyle = g;
       ctx.fill();
     }
 
     /* 결 사이 고랑 */
+    ctx.strokeStyle = dRgbA(sh, 0.48);
+    ctx.lineWidth = s*0.014;
     for (i = 1; i < 5; i++) {
       ac = -A + i*(2*A/5);
       ep = dShellArc(ac, R*0.96, py);
@@ -3464,24 +3474,22 @@ select.input:focus{
       ctx.beginPath();
       ctx.moveTo((i-2.5)*s*0.175, s*0.28);
       ctx.quadraticCurveTo(mp[0], mp[1], ep[0], ep[1]);
-      ctx.strokeStyle = dRgba(col.edge, 0.32);
-      ctx.lineWidth = s*0.013;
       ctx.stroke();
     }
 
     /* 바깥으로 말린 끝 */
     ctx.beginPath();
     ctx.arc(0, py, R*0.955, -A-0.10, A+0.10);
-    ctx.strokeStyle = 'rgba(255,255,255,.40)';
-    ctx.lineWidth = s*0.048;
+    ctx.strokeStyle = 'rgba(255,255,255,.45)';
+    ctx.lineWidth = s*0.050;
     ctx.stroke();
 
     ctx.restore();
 
     /* 윤곽 */
     dShellPath(ctx, s);
-    ctx.strokeStyle = dRgba(col.edge, 0.18);
-    ctx.lineWidth = Math.max(0.5, s*0.012);
+    ctx.strokeStyle = dRgbA(sh, 0.34);
+    ctx.lineWidth = Math.max(0.5, s*0.013);
     ctx.stroke();
 
     ctx.restore();
@@ -3494,11 +3502,12 @@ select.input:focus{
 
     if (id === 'shell') {
       /* 한입 크림 조개를 테두리를 따라 같은 방향으로 겹쳐 짜요 */
-      n = Math.max(8, Math.round(D_TAU*r/(r*0.215)));
+      n = Math.max(8, Math.round(D_TAU*r/(r*0.250)));
       s = D_TAU*r/(n*1.30);
       /* 조개 밑을 받쳐 주는 크림 띠 */
+      var shDeep = dDeep(col.edge, 0.30);
       var shBg = ctx.createRadialGradient(cx, cy, r - s*0.60, cx, cy, r + s*0.55);
-      shBg.addColorStop(0, dMix(col.side, col.edge, 0.22));
+      shBg.addColorStop(0, dMix(col.side, shDeep, 0.30));
       shBg.addColorStop(0.5, dMix(col.side, col.top, 0.55));
       shBg.addColorStop(1, col.side);
       ctx.beginPath();
@@ -3518,9 +3527,9 @@ select.input:focus{
       ctx.clip();
       var shLg = ctx.createRadialGradient(cx - r*0.40, cy - r*0.40, r*0.15,
                                           cx - r*0.40, cy - r*0.40, r*1.8);
-      shLg.addColorStop(0, 'rgba(255,255,255,.18)');
+      shLg.addColorStop(0, 'rgba(255,255,255,.20)');
       shLg.addColorStop(0.5, 'rgba(255,255,255,0)');
-      shLg.addColorStop(1, dRgba(col.edge, 0.16));
+      shLg.addColorStop(1, dRgbA(shDeep, 0.20));
       ctx.fillStyle = shLg;
       ctx.beginPath();
       ctx.arc(cx, cy, r + s*0.60, 0, D_TAU);
