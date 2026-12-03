@@ -392,7 +392,6 @@ textarea.input{min-height:78px;resize:vertical;line-height:1.55;}
     $('app').hidden = false;
     document.body.style.background = '#FFF5F7';
     token = localStorage.getItem(TOKEN_KEY) || '';
-    if (token) { $('tokenInput').value = token; }
     bindApp();
     loadAll();
   }
