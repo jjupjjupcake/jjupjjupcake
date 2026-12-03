@@ -1089,34 +1089,31 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
           <p class="hint warn" id="shellFixNote">불꽃 포토케이크는 불꽃이 타오르는 구조라 <b>윗면 테두리가 쉘(조개) 테두리로 고정</b>돼요. 민무늬로는 만들 수 없어요.</p>
 
           <div class="field" id="flameTopField">
-            <div class="label">윗면 타는 종이 인쇄 <span class="opt optional">선택 사항이에요, 안 하셔도 됩니다</span></div>
+            <div class="label">윗면 타는 종이 손글씨 <span class="opt optional">선택 사항이에요, 안 하셔도 됩니다</span></div>
             <div class="chips" id="flamePaperChips">
-              <button type="button" class="chip" data-paper="none" aria-pressed="true">인쇄 없이 (+0원)</button>
-              <button type="button" class="chip" data-paper="text" aria-pressed="false">글씨 인쇄 (+1,000원)</button>
-              <button type="button" class="chip" data-paper="calendar" aria-pressed="false">달력에 하트 (+1,000원)</button>
+              <button type="button" class="chip" data-paper="none" aria-pressed="true">그냥 종이만 (+0원)</button>
+              <button type="button" class="chip" data-paper="text" aria-pressed="false">손글씨 메모 (+1,000원)</button>
+              <button type="button" class="chip" data-paper="calendar" aria-pressed="false">날짜 쓰기 (+1,000원)</button>
             </div>
-            <input type="text" class="input" id="flameTextInput" maxlength="24" placeholder="예: 생일 축하해 ♥" aria-label="타는 종이에 넣을 글씨">
-            <input type="date" class="input" id="flameDateInput" aria-label="달력에 하트로 표시할 날짜" hidden>
-            <p class="hint" id="flamePaperHint">윗면 타는 종이는 글씨 또는 달력만 가능해요. 불이 타서 종이가 사라진 뒤 아래에 보내주신 사진이 나타나요.</p>
+            <input type="text" class="input" id="flameTextInput" maxlength="24" placeholder="예: 생일 축하해 ♥" aria-label="타는 종이에 쓸 메모">
+            <input type="date" class="input" id="flameDateInput" aria-label="타는 종이에 쓸 날짜" hidden>
+            <p class="hint" id="flamePaperHint">윗면 타는 종이는 메모나 날짜만 쓸 수 있어요. 불이 타서 종이가 사라진 뒤 아래에 보내주신 사진이 나타나요.</p>
+            <div class="tape-warn" id="flamePenNote">
+              <b>타는 종이 위 글씨와 달력은 얇은 펜으로 직접 써 드려요.</b>
+              두꺼운 글씨나 사진 인쇄 같은 건 어렵습니다.
+            </div>
           </div>
 
           <div class="field" id="frontField">
             <div class="label">앞면 꾸미기 <span class="opt optional">선택 사항이에요, 안 하셔도 됩니다</span></div>
-            <p class="hint" id="frontLead">앞면은 그냥 두셔도 돼요. 아래에서 <b>하나만</b> 고르시면 되고, 고르지 않으면 추가금이 없어요.</p>
+            <p class="hint" id="frontLead">앞면은 그냥 두셔도 돼요. 사진을 한 장 더 넣고 싶으실 때만 골라 주세요.</p>
             <div class="chips" id="frontChips">
               <button type="button" class="chip" data-front="none" aria-pressed="true">안 함 (기본)</button>
-              <button type="button" class="chip" data-front="topper" aria-pressed="false">직접 준비한 토퍼 꽂기</button>
-              <button type="button" class="chip" data-front="text" aria-pressed="false">앞면 글씨 인쇄 (+1,000원)</button>
               <button type="button" class="chip" data-front="photo" aria-pressed="false">앞면 포토 추가 (+3,000원)</button>
-            </div>
-            <input type="text" class="input" id="frontTextInput" maxlength="20" placeholder="예: 사랑해 ♥" aria-label="앞면에 넣을 글씨" hidden>
-            <div class="tape-warn" id="frontTopperGuide" hidden>
-              <b>가로 12cm × 세로 6cm 이내, 픽업 이틀 전까지 매장 도착</b>
-              기성품 토퍼는 일반 불꽃 포토케이크에는 없어요. 직접 준비한 아크릴 토퍼를 꽂고 싶으시면 이 크기로 픽업 이틀 전까지 매장으로 가져다주시거나 보내주시면 꽂아 드려요. 추가금은 없어요.
             </div>
             <div class="tape-warn" id="frontPhotoGuide" hidden>
               <b>앞면 포토 추가 3,000원</b>
-              불꽃이 다 탄 뒤 앞면에 일반 사진을 한 장 더 인쇄해요. 앞면에 넣을 사진은 카카오톡 채팅방으로 따로 보내주세요.
+              불꽃이 다 탄 뒤 앞면에 일반 사진을 가로 12cm × 세로 6cm 크기로 넣어 드려요. 크리스마스 케이크에서 메리 크리스마스 토퍼가 꽂히던 자리예요. 앞면에 넣을 사진은 카카오톡 채팅방으로 따로 보내주세요.
             </div>
             <p class="hint" id="frontHint">사진은 윗면용과 앞면용을 따로 보내주셔야 해요.</p>
           </div>
@@ -1499,14 +1496,14 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
           <p class="hint" id="dTopHint">쉘(조개) 테두리는 매장에서 가장 많이 만드는 방식이에요.</p>
 
           <div class="field" id="dFlamePaperField" hidden style="margin-top:14px">
-            <div class="label">윗면 타는 종이 <span class="opt">선택 사항</span></div>
+            <div class="label">윗면 타는 종이 손글씨 <span class="opt">선택 사항</span></div>
             <div class="chips" id="dFlamePaperChips">
-              <button type="button" class="chip" data-paper="none" aria-pressed="true">인쇄 없이 (+0원)</button>
-              <button type="button" class="chip" data-paper="text" aria-pressed="false">글씨 쓰기 (+1,000원)</button>
-              <button type="button" class="chip" data-paper="calendar" aria-pressed="false">달력에 하트 표시 (+1,000원)</button>
+              <button type="button" class="chip" data-paper="none" aria-pressed="true">그냥 종이만 (+0원)</button>
+              <button type="button" class="chip" data-paper="text" aria-pressed="false">손글씨 메모 (+1,000원)</button>
+              <button type="button" class="chip" data-paper="calendar" aria-pressed="false">날짜 쓰기 (+1,000원)</button>
             </div>
-            <input type="text" class="input" id="dFlameTextInput" maxlength="24" placeholder="예: 생일 축하해 ♥" aria-label="타는 종이에 넣을 글씨">
-            <input type="date" class="input" id="dFlameDateInput" aria-label="달력에 하트로 표시할 날짜" hidden>
+            <input type="text" class="input" id="dFlameTextInput" maxlength="24" placeholder="예: 생일 축하해 ♥" aria-label="타는 종이에 쓸 메모">
+            <input type="date" class="input" id="dFlameDateInput" aria-label="타는 종이에 쓸 날짜" hidden>
             <div class="chips" id="dFlameViewChips" style="margin-top:10px">
               <button type="button" class="chip" data-flameview="paper" aria-pressed="true">타는 종이</button>
               <button type="button" class="chip" data-flameview="burned" aria-pressed="false">불 탄 뒤 사진</button>
@@ -1514,7 +1511,7 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
             <p class="hint" id="dFlamePaperHint"></p>
           </div>
           <div class="photo-warn" id="dFlamePhotoWarn" hidden>
-            <b>올린 사진은 불이 타서 종이가 사라진 뒤 아래에 나타나요.</b> 윗면 타는 종이는 글씨나 달력만 가능해요.
+            <b>올린 사진은 불이 타서 종이가 사라진 뒤 아래에 나타나요.</b> 윗면 타는 종이는 메모나 날짜만 쓸 수 있고, 얇은 펜으로 직접 써 드려요.
           </div>
 
           <div id="dStyleBlock">
@@ -1612,7 +1609,7 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
             <span class="menu-tap">자세히 <i class="chev" aria-hidden="true">▾</i></span>
           </summary>
           <div class="menu-body">
-            <p class="menu-desc">케이크 위 종이에 불을 붙이면 타면서 아래에 인쇄된 사진이 나타나요. 윗면 타는 종이에는 글씨나 달력(날짜에 하트 표시)만 넣을 수 있고, 그을음이 남지 않는 번어웨이 방식이라 케이크를 그대로 드실 수 있어요. 1호부터 가능하고 미니 사이즈는 없어요. 타는 종이에 글씨나 달력을 인쇄하면 1,000원이 추가되고, 인쇄 없이 종이만 올리는 것도 고를 수 있어요.</p>
+            <p class="menu-desc">케이크 위 종이에 불을 붙이면 타면서 아래에 인쇄된 사진이 나타나요. 윗면 타는 종이는 메모나 날짜만 쓸 수 있고, 그을음이 남지 않는 번어웨이 방식이라 케이크를 그대로 드실 수 있어요. 1호부터 가능하고 미니 사이즈는 없어요. 타는 종이에 메모나 날짜를 얇은 펜으로 써 드리면 1,000원이 추가되고, 아무것도 쓰지 않고 종이만 올리는 것도 고를 수 있어요.</p>
             <button type="button" class="menu-pick" data-pick="flame">이 메뉴로 주문서 쓰기</button>
           </div>
         </details>
@@ -1741,7 +1738,7 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
           <figcaption>2026 크리스마스 라인업 5종. 사진 속 캐릭터는 예시 이미지예요.</figcaption>
         </figure>
         <ul class="xmas-list">
-          <li><b>1. 더블 불꽃</b><span>크리스마스 더블 불꽃 포토케이크 1호 16cm, 타는 종이 인쇄 포함</span><em>68,000원</em></li>
+          <li><b>1. 더블 불꽃</b><span>크리스마스 더블 불꽃 포토케이크 1호 16cm, 타는 종이 손글씨 포함</span><em>68,000원</em></li>
           <li><b>2. 생딸기 가득</b><span>미니 12cm, 1호 16cm</span><em>46,000원, 54,000원</em></li>
           <li><b>3. 딸기 바구니</b><span>미니 딸기 바구니 케이크 미니 12cm</span><em>48,000원</em></li>
           <li><b>4. 산타 도시락</b><span>산타 도시락 케이크</span><em>20,000원</em></li>
@@ -1789,9 +1786,8 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
             <tr class="grp"><td colspan="2">포토와 그림</td></tr>
             <tr><td>포토케이크<small>사진을 식용으로 인쇄해서 올리기</small></td><td>+5,000원</td></tr>
             <tr><td>불꽃 포토케이크<small>불에 타면 사진이 나타나는 시트</small></td><td>+15,000원</td></tr>
-            <tr><td>윗면 타는 종이 인쇄<small>윗면 종이에 글씨나 달력(하트 표시)을 인쇄할 때, 인쇄 없이는 +0원. 크리스마스 더블 불꽃은 시즌가에 포함</small></td><td>+1,000원</td></tr>
-            <tr><td>앞면 글씨 인쇄<small>불꽃 포토케이크 앞면에 글씨를 인쇄할 때, 선택 사항</small></td><td>+1,000원</td></tr>
-            <tr><td>앞면 포토 추가<small>불꽃이 탄 뒤 앞면에 사진 한 장을 더 인쇄. 토퍼와는 하나만 고를 수 있어요</small></td><td>+3,000원</td></tr>
+            <tr><td>윗면 타는 종이 손글씨<small>윗면 종이에 메모나 날짜(12월 25일 등)를 얇은 펜으로 직접 써 드릴 때, 쓰지 않으면 +0원. 크리스마스 더블 불꽃은 시즌가에 포함</small></td><td>+1,000원</td></tr>
+            <tr><td>앞면 포토 추가<small>불꽃이 탄 뒤 앞면에 가로 12cm × 세로 6cm로 사진 한 장을 더 넣어 드려요</small></td><td>+3,000원</td></tr>
             <tr><td>캐릭터 1개당<small>난이도별</small></td><td>+5,000원부터</td></tr>
             <tr><td>사진 그림화(캐리커처) 1명당</td><td>+10,000원부터</td></tr>
             <tr><td>명품 로고</td><td>+5,000원부터</td></tr>
@@ -2031,14 +2027,14 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
      tags:['birth','couple'], kinds:['flame'], kind:'flame', color:'white', ribbon:true, straw:false,
      request:'불꽃 포토케이크를 화이트 크림에 레드 리본으로 해주세요',
      look:'불꽃 포토케이크에 리본으로 (리본 색은 사진 참고)'},
-    {id:'flame-pink-calendar', title:'핑크 달력 불꽃', alt:'핑크 테두리 달력 인쇄 불꽃 포토케이크',
+    {id:'flame-pink-calendar', title:'핑크 달력 불꽃', alt:'핑크 테두리에 달력 날짜를 쓴 불꽃 포토케이크',
      tags:['birth','newyear','christmas'], kinds:['flame'], kind:'flame', color:'pink', ribbon:false, straw:false,
-     request:'불꽃 포토케이크를 핑크 테두리로, 달력 인쇄로 해주세요',
-     look:'불꽃 포토케이크에 달력 인쇄로', paper:'calendar'},
-    {id:'flame-navy-calendar', title:'네이비 달력 불꽃', alt:'네이비 테두리 달력 인쇄 불꽃 포토케이크',
+     request:'불꽃 포토케이크를 핑크 테두리로, 타는 종이에 날짜를 써 주세요',
+     look:'불꽃 포토케이크에 달력 날짜로', paper:'calendar'},
+    {id:'flame-navy-calendar', title:'네이비 달력 불꽃', alt:'네이비 테두리에 달력 날짜를 쓴 불꽃 포토케이크',
      tags:['newyear'], kinds:['flame'], kind:'flame', color:'white', ribbon:false, straw:false,
-     request:'불꽃 포토케이크를 네이비 테두리로, 달력 인쇄로 해주세요',
-     look:'불꽃 포토케이크에 달력 인쇄로 (테두리 색은 사진 참고)', paper:'calendar'},
+     request:'불꽃 포토케이크를 네이비 테두리로, 타는 종이에 날짜를 써 주세요',
+     look:'불꽃 포토케이크에 달력 날짜로 (테두리 색은 사진 참고)', paper:'calendar'},
     {id:'flame-gold-parents', title:'골드 테두리 환갑 불꽃', alt:'골드 장식에 부모님 문구를 넣은 불꽃 포토케이크',
      tags:['parents','birth'], kinds:['flame'], kind:'flame', color:'ivory', ribbon:false, straw:false,
      request:'불꽃 포토케이크를 골드 느낌 테두리로, 부모님 문구와 함께 해주세요',
@@ -2101,7 +2097,7 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
             {src:'images/xmas-1-after.jpg', cap:'탄 뒤 사진과 메리 크리스마스 토퍼'}],
      video:{src:'videos/xmas-2.mp4', poster:'images/xmas-2-video-poster.jpg', cap:'불이 타는 모습'},
      d:['앞면과 윗면 두 번 다 태우는 더블 번어웨이 방식이에요',
-        '시즌 할인가에 타는 종이 인쇄비가 포함되어 있어 글씨나 달력을 골라도 추가금이 없어요',
+        '시즌 할인가에 타는 종이 손글씨가 포함되어 있어 메모나 날짜를 골라도 추가금이 없어요',
         '기본은 100% 동물성 생크림이고, +10,000원을 더하면 내부 생딸기와 요거트생크림으로 바꿀 수 있어요',
         '원하시는 사진으로 바꿔 제작해요. 사진 속 캐릭터는 예시 이미지예요']},
     {id:'straw-full', n:'생딸기 가득 케이크', s:'미니 46,000원, 1호 54,000원', sz:'',
@@ -2148,7 +2144,7 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
     candle:'none', candleNo:'',
     color:'white', body:'white',
     flamePaper:'none', flameText:'', flameDate:'',
-    front:'none', frontText:'',
+    front:'none',
     deco:{ribbon:0, daisy:0, rose:0, parts:0},
     recTab:'birth', occ:''
   };
@@ -2259,35 +2255,29 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
     return d.getFullYear() + '년 ' + (d.getMonth()+1) + '월 ' + d.getDate() + '일';
   }
   function flamePaperLabel(){
-    if (state.flamePaper === 'calendar') { return '달력 ' + flameDateLabel() + ' 하트 표시'; }
-    if (state.flamePaper === 'text') { return '글씨 "' + (flameTextValue() || '미정') + '"'; }
-    return '인쇄 없이 (종이만 올림)';
+    if (state.flamePaper === 'calendar') { return '날짜 손글씨 ' + flameDateLabel(); }
+    if (state.flamePaper === 'text') { return '손글씨 메모 "' + (flameTextValue() || '미정') + '"'; }
+    return '그냥 종이만 (글씨 없음)';
   }
-  /* 앞면 꾸미기는 토퍼, 글씨, 포토 중 하나만 골라요 (기본은 안 함) */
+  /* 앞면 꾸미기는 앞면 포토 하나만 골라요 (기본은 안 함) */
   function frontLabel(){
-    if (state.front === 'topper') { return '직접 준비한 토퍼 꽂기 (가로 12cm × 세로 6cm 이내, 픽업 이틀 전까지 매장 도착)'; }
-    if (state.front === 'text') { return '앞면 글씨 인쇄 "' + ((state.frontText || '').trim() || '미정') + '" (+1,000원)'; }
-    if (state.front === 'photo') { return '앞면 포토 추가 (+3,000원)'; }
+    if (state.front === 'photo') { return '앞면 포토 추가 (가로 12cm × 세로 6cm, +3,000원)'; }
     return '안 함 (기본)';
   }
   function syncFront(){
     var on = (state.kind === 'flame' && state.sheetMode === 'flame');
     if ($('frontField')) { $('frontField').hidden = !on; }
     if (!on) { return; }
-    var f = state.front || 'none';
+    var f = (state.front === 'photo') ? 'photo' : 'none';
+    if (state.front !== f) { state.front = f; }
     var chips = document.querySelectorAll('#frontChips .chip');
     for (var i = 0; i < chips.length; i++) {
       chips[i].setAttribute('aria-pressed', chips[i].getAttribute('data-front') === f ? 'true' : 'false');
     }
-    if ($('frontTextInput')) {
-      $('frontTextInput').hidden = (f !== 'text');
-      if ($('frontTextInput').value !== state.frontText) { $('frontTextInput').value = state.frontText; }
-    }
-    if ($('frontTopperGuide')) { $('frontTopperGuide').hidden = (f !== 'topper'); }
     if ($('frontPhotoGuide')) { $('frontPhotoGuide').hidden = (f !== 'photo'); }
     if ($('frontHint')) {
       $('frontHint').innerHTML = f === 'none'
-        ? '안 하셔도 되는 선택 사항이에요. 앞면에 넣을 사진과 윗면에 넣을 사진은 따로 보내주세요.'
+        ? '안 하셔도 되는 선택 사항이에요. 윗면에 넣을 사진은 그대로 보내주세요.'
         : '사진은 윗면용과 앞면용을 따로 보내주세요. 어느 쪽에 쓰는 사진인지도 적어 주시면 좋아요.';
     }
   }
@@ -2298,12 +2288,12 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
     for (var i = 0; i < pres.length; i++) {
       var pre = pres[i];
       if ($(pre + 'PaperField')) { $(pre + 'PaperField').hidden = !isFlame; }
-      var xmasPaper = (pre === 'flame' && state.sheetMode === 'xmas');
+      var xmasPaper = (state.sheetMode === 'xmas' && state.kind === 'flame');
       var chips = document.querySelectorAll('#' + pre + 'PaperChips .chip');
       for (var c = 0; c < chips.length; c++) {
         var dp = chips[c].getAttribute('data-paper');
         chips[c].setAttribute('aria-pressed', dp === paper ? 'true' : 'false');
-        chips[c].textContent = (dp === 'text' ? '글씨 인쇄' : (dp === 'calendar' ? '달력에 하트' : '인쇄 없이')) +
+        chips[c].textContent = (dp === 'text' ? '손글씨 메모' : (dp === 'calendar' ? '날짜 쓰기' : '그냥 종이만')) +
           (dp === 'none' ? ' (+0원)' : (xmasPaper ? ' (시즌 포함)' : ' (+1,000원)'));
       }
       if ($(pre + 'TextInput')) {
@@ -2318,16 +2308,16 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
       if ($(pre + 'PaperHint')) {
         $(pre + 'PaperHint').className = 'hint';
         var ph = paper === 'calendar'
-          ? '달력에 빨간 하트로 표시할 날짜를 골라 주세요. 인쇄하면 1,000원이 추가되고, 불이 타서 종이가 사라진 뒤 아래에 사진이 나타나요.'
+          ? '타는 종이에 쓸 날짜를 골라 주세요. 12월 25일처럼 얇은 펜으로 직접 써 드려요. 1,000원이 추가되고, 불이 타서 종이가 사라진 뒤 아래에 사진이 나타나요.'
           : (paper === 'text'
-              ? '타는 종이에 넣을 글씨를 적어 주세요. 짧을수록 또렷하게 보이고, 인쇄하면 1,000원이 추가돼요. 불이 타서 종이가 사라진 뒤 아래에 사진이 나타나요.'
-              : '타는 종이에 아무것도 인쇄하지 않고 종이만 올려요. 글씨나 달력을 인쇄하려면 골라 주시면 1,000원이 추가돼요. 불이 타서 종이가 사라진 뒤 아래에 사진이 나타나요.');
+              ? '타는 종이에 쓸 짧은 메모를 적어 주세요. 얇은 펜으로 직접 써 드리고, 두꺼운 글씨나 사진 인쇄는 어려워요. 1,000원이 추가되고, 불이 타서 종이가 사라진 뒤 아래에 사진이 나타나요.'
+              : '타는 종이에 아무것도 쓰지 않고 종이만 올려요. 메모나 날짜를 쓰시려면 골라 주시면 1,000원이 추가돼요. 불이 타서 종이가 사라진 뒤 아래에 사진이 나타나요.');
         if (xmasPaper) {
           ph = paper === 'calendar'
-            ? '달력에 빨간 하트로 표시할 날짜를 골라 주세요. 시즌 할인가에 타는 종이 인쇄비가 포함돼 있어 금액은 그대로예요. 불이 타서 종이가 사라진 뒤 아래에 사진이 나타나요.'
+            ? '타는 종이에 쓸 날짜를 골라 주세요. 12월 25일처럼 얇은 펜으로 직접 써 드려요. 시즌 할인가에 포함돼 있어 금액은 그대로예요. 불이 타서 종이가 사라진 뒤 아래에 사진이 나타나요.'
             : (paper === 'text'
-                ? '타는 종이에 넣을 글씨를 적어 주세요. 시즌 할인가에 타는 종이 인쇄비가 포함돼 있어 금액은 그대로예요. 불이 타서 종이가 사라진 뒤 아래에 사진이 나타나요.'
-                : '타는 종이에 아무것도 인쇄하지 않고 종이만 올려요. 시즌 할인가에 타는 종이 인쇄비가 포함돼 있어 글씨나 달력을 골라도 금액은 그대로예요. 불이 타서 종이가 사라진 뒤 아래에 사진이 나타나요.');
+                ? '타는 종이에 쓸 짧은 메모를 적어 주세요. 얇은 펜으로 직접 써 드리고, 두꺼운 글씨나 사진 인쇄는 어려워요. 시즌 할인가에 포함돼 있어 금액은 그대로예요. 불이 타서 종이가 사라진 뒤 아래에 사진이 나타나요.'
+                : '타는 종이에 아무것도 쓰지 않고 종이만 올려요. 시즌 할인가에 타는 종이 손글씨가 포함돼 있어 메모나 날짜를 골라도 금액은 그대로예요. 불이 타서 종이가 사라진 뒤 아래에 사진이 나타나요.');
         }
         $(pre + 'PaperHint').innerHTML = ph;
       }
@@ -2452,8 +2442,8 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
       r.lines.push({l: xi.n, v: won(xp) + '원'});
       if (state.sheet === '초코') { xp += 3000; r.lines.push({l:'초코시트', v:'+ 3,000원'}); }
       if (xi.kind === 'flame' && state.flamePaper !== 'none') {
-        /* 크리스마스 더블 불꽃은 시즌 할인가에 타는 종이 인쇄비가 포함돼 있어요 */
-        r.lines.push({l:'타는 종이 인쇄', v:'시즌 가격에 포함'});
+        /* 크리스마스 더블 불꽃은 시즌 할인가에 타는 종이 손글씨가 포함돼 있어요 */
+        r.lines.push({l:'타는 종이 손글씨', v:'시즌 가격에 포함'});
       }
       if (state.straw && !xi.straw) {
         xp += 10000;
@@ -2541,13 +2531,11 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
     if (state.kind === 'photo') { addItem('포토 인쇄', 5000); }
     if (state.kind === 'flame') { addItem('불꽃 포토', 15000); }
     if (state.kind === 'flame' && state.flamePaper !== 'none') {
-      addItem(state.flamePaper === 'calendar' ? '윗면 타는 종이 달력 인쇄' : '윗면 타는 종이 글씨 인쇄', PAPER_ADD);
+      addItem(state.flamePaper === 'calendar' ? '윗면 타는 종이 날짜 손글씨' : '윗면 타는 종이 손글씨 메모', PAPER_ADD);
     }
-    /* 앞면 꾸미기는 토퍼, 글씨, 포토 중 하나만 골라서 더해요 (기본 안 함은 0원) */
+    /* 앞면 꾸미기는 앞면 포토만 골라서 더해요 (기본 안 함은 0원) */
     if (state.kind === 'flame' && state.sheetMode === 'flame') {
-      if (state.front === 'text') { addItem('앞면 글씨 인쇄', 1000); }
-      else if (state.front === 'photo') { addItem('앞면 포토 추가', 3000); }
-      else if (state.front === 'topper') { r.lines.push({l:'앞면 토퍼 (직접 준비)', v:'추가금 없음'}); }
+      if (state.front === 'photo') { addItem('앞면 포토 추가', 3000); }
     }
 
     /* 얼음소주는 정해진 시작 금액이 있어요 */
@@ -2776,8 +2764,8 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
   function setSheet(mode){
     if (state.sheetMode === mode) { return; }
     state.sheetMode = mode;
-    /* 앞면 꾸미기는 불꽃 포토케이크에서만 고르므로 종류를 바꾸면 기본(안 함)으로 돌려요 */
-    state.front = 'none'; state.frontText = '';
+    /* 앞면 꾸미기는 앞면 포토만 골라요 (기본은 안 함) */
+    state.front = 'none';
     if (mode === 'flame') {
       state.kind = 'flame';
       state.topper = 'none';
@@ -3158,7 +3146,7 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
         }
         if (dparts.length) { out.push('   - 그림: ' + dparts.join(', ')); }
         if (state.kind === 'flame') {
-          out.push('   - 윗면 타는 종이 (선택): ' + flamePaperLabel() +
+          out.push('   - 윗면 타는 종이 손글씨 (선택): ' + flamePaperLabel() +
                    (state.flamePaper === 'none' ? ' (+0원)' : ' (+1,000원)'));
           out.push('   - 앞면 꾸미기 (선택): ' + frontLabel());
           out.push('   - 사진: 윗면용과 앞면용을 따로 보내주세요.');
@@ -3616,11 +3604,11 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
      a:'네, 메뉴와 가격의 <b>생딸기 케이크 실제 사진과 후기</b>에서 매장에서 만든 생딸기 케이크 사진을 볼 수 있어요. 네이버 블로그에도 생딸기 케이크 글이 올라가 있어서 사진과 후기를 함께 보실 수 있어요.',
      t:'생딸기 후기 사진 실제 블로그 볼 수 있어'},
     {c:'price', q:'예상 금액은 어떻게 계산되나요?',
-     a:'기본가(미니 35,000원, 1호 50,000원, 2호 75,000원, 3호 90,000원)에 정해진 단가만 더해요. 포토 인쇄 +5,000원, 불꽃 포토 +15,000원, 타는 종이 인쇄 +1,000원(인쇄 없이는 +0원, 크리스마스 더블 불꽃은 시즌 할인가에 포함), 초코시트 +3,000원, 생딸기 +10,000원, 더 큰 판 +1,000원, 전날 +10,000원, 당일 +30,000원, 티아라 왕관 +5,000원, 골드바 초콜릿 +10,000원, 리본 1개 +1,000원, 데이지 1송이 +500원, 장미 1송이 +1,000원, 파츠 1개 +1,000원부터예요.<br>인물 그림(1명당 10,000원부터), 캐릭터(1개당 5,000원부터), 명품 로고(5,000원부터), 3색 이상 컬러처럼 사진과 난이도를 봐야 하는 항목은 금액을 임의로 넣지 않고 <b>디자인과 그림 확인 후 추가금 확정</b>으로 표시해요. 그래서 주문서에는 기본 내역과 함께 확정이 필요한 항목이 같이 적혀요.',
-     t:'예상 금액 계산 기본가 항목별 내역 추가금 확정 사진 확인 타는 종이 인쇄 리본 데이지 장미 파츠'},
+     a:'기본가(미니 35,000원, 1호 50,000원, 2호 75,000원, 3호 90,000원)에 정해진 단가만 더해요. 포토 인쇄 +5,000원, 불꽃 포토 +15,000원, 타는 종이 손글씨 +1,000원(쓰지 않으면 +0원, 크리스마스 더블 불꽃은 시즌 할인가에 포함), 초코시트 +3,000원, 생딸기 +10,000원, 더 큰 판 +1,000원, 전날 +10,000원, 당일 +30,000원, 티아라 왕관 +5,000원, 골드바 초콜릿 +10,000원, 리본 1개 +1,000원, 데이지 1송이 +500원, 장미 1송이 +1,000원, 파츠 1개 +1,000원부터예요.<br>인물 그림(1명당 10,000원부터), 캐릭터(1개당 5,000원부터), 명품 로고(5,000원부터), 3색 이상 컬러처럼 사진과 난이도를 봐야 하는 항목은 금액을 임의로 넣지 않고 <b>디자인과 그림 확인 후 추가금 확정</b>으로 표시해요. 그래서 주문서에는 기본 내역과 함께 확정이 필요한 항목이 같이 적혀요.',
+     t:'예상 금액 계산 기본가 항목별 내역 추가금 확정 사진 확인 타는 종이 손글씨 리본 데이지 장미 파츠'},
     {c:'price', q:'추가금은 어떤 항목이 있나요?',
-     a:'<b>포토와 그림</b> 포토케이크 +5,000원, 불꽃 포토케이크 +15,000원, 타는 종이 인쇄 +1,000원(인쇄 없이는 +0원, 크리스마스 더블 불꽃은 시즌 할인가에 포함), 캐릭터 1개당 +5,000원부터, 사진 그림화(캐리커처) 1명당 +10,000원부터, 명품 로고 +5,000원부터예요.<br><b>꽃과 테두리</b> 데이지 꽃(작은 꽃) 1송이 +500원, 장미 꽃(큰 꽃) 1송이 +1,000원, 테두리 한 줄당 +1,000원, 스프링클 1종류당 +1,000원, 불꽃 줄 형태 한 줄당 +3,000원이에요.<br><b>리본과 파츠</b> 끈 리본 개당 +1,000원, 파츠 +1,000원부터, 용돈케이크 제작비 +5,000원, 높은 투명 케이크상자 +5,000원이에요. 리본과 꽃, 파츠는 주문서의 추가 꾸미기 (데코)에서 개수를 고르면 예상 금액에 바로 더해져요.<br><b>시트와 판</b> 하트 시트(미니, 1호) +3,000원, 직사각형(1호) +3,000원이고, 바닥판 레터링은 17자까지 무료이고, 더 큰 판으로 바꿔 두 줄로 넣으면 +1,000원이에요.<br><b>컬러</b> 3색 이상일 때 1컬러당 +1,000원이고 3호는 컬러 추가금이 없어요. 도시락케이크와 케이크 만들기 키트는 이 홈페이지에서 주문하지 않아 빠졌어요.',
-     t:'추가금 옵션 단가 포토 불꽃 타는 종이 인쇄 캐릭터 캐리커처 로고 데이지 장미 테두리 스프링클 리본 파츠 용돈 상자 하트 시트 직사각형 컬러 3색 판 데코'},
+     a:'<b>포토와 그림</b> 포토케이크 +5,000원, 불꽃 포토케이크 +15,000원, 타는 종이 손글씨 +1,000원(쓰지 않으면 +0원, 크리스마스 더블 불꽃은 시즌 할인가에 포함), 캐릭터 1개당 +5,000원부터, 사진 그림화(캐리커처) 1명당 +10,000원부터, 명품 로고 +5,000원부터예요.<br><b>꽃과 테두리</b> 데이지 꽃(작은 꽃) 1송이 +500원, 장미 꽃(큰 꽃) 1송이 +1,000원, 테두리 한 줄당 +1,000원, 스프링클 1종류당 +1,000원, 불꽃 줄 형태 한 줄당 +3,000원이에요.<br><b>리본과 파츠</b> 끈 리본 개당 +1,000원, 파츠 +1,000원부터, 용돈케이크 제작비 +5,000원, 높은 투명 케이크상자 +5,000원이에요. 리본과 꽃, 파츠는 주문서의 추가 꾸미기 (데코)에서 개수를 고르면 예상 금액에 바로 더해져요.<br><b>시트와 판</b> 하트 시트(미니, 1호) +3,000원, 직사각형(1호) +3,000원이고, 바닥판 레터링은 17자까지 무료이고, 더 큰 판으로 바꿔 두 줄로 넣으면 +1,000원이에요.<br><b>컬러</b> 3색 이상일 때 1컬러당 +1,000원이고 3호는 컬러 추가금이 없어요. 도시락케이크와 케이크 만들기 키트는 이 홈페이지에서 주문하지 않아 빠졌어요.',
+     t:'추가금 옵션 단가 포토 불꽃 타는 종이 손글씨 캐릭터 캐리커처 로고 데이지 장미 테두리 스프링클 리본 파츠 용돈 상자 하트 시트 직사각형 컬러 3색 판 데코'},
     {c:'price', q:'색을 여러 개 쓰면 추가금이 있나요?',
      a:'2색까지는 기본이에요. 3가지 이상 색을 쓰거나 부분별로 색을 다르게 하시면 1컬러당 +1,000원이 추가되고, 3호는 컬러 추가금이 없어요. 주문서에서 바탕색과 테두리, 꾸밈색을 고르시고 더 쓰고 싶은 색은 요청사항에 적어 주세요.',
      t:'컬러 추가금 3색 1컬러당 1000 3호 바탕색 테두리색 꾸밈색'},
@@ -3709,27 +3697,30 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
      a:'네, 일반 포토케이크는 미니 사이즈도 고르실 수 있어요. 다만 미니는 들어가는 디자인이 적어서 사진을 보내주시면 가능 여부를 먼저 확인하고 금액을 함께 안내드려요. 1호 포토케이크는 55,000원부터예요.',
      t:'포토 미니 12cm 가능 55000'},
     {c:'photo', q:'불꽃 포토케이크는 뭐예요?',
-     a:'케이크 위에 올린 종이에 불을 붙이면 타면서 아래에 인쇄된 사진이 나타나는 케이크예요. 윗면 타는 종이에는 글씨나 달력만 넣을 수 있고, 불이 타서 종이가 사라진 뒤에 보내주신 사진이 드러나요. 저희 불꽃 포토케이크는 흰 바탕으로 제작하고, 타고 난 뒤에도 케이크를 그대로 드실 수 있는 방식이에요.',
+     a:'케이크 위에 올린 종이에 불을 붙이면 타면서 아래에 인쇄된 사진이 나타나는 케이크예요. 윗면 타는 종이에는 메모나 날짜만 쓸 수 있고, 불이 타서 종이가 사라진 뒤에 보내주신 사진이 드러나요. 저희 불꽃 포토케이크는 흰 바탕으로 제작하고, 타고 난 뒤에도 케이크를 그대로 드실 수 있는 방식이에요.',
      t:'불꽃 포토 번어웨이 burnaway 사진 나타나는'},
     {c:'photo', q:'불꽃이 타고 나서 재나 그을음이 케이크에 떨어지지 않나요?',
      a:'불에 타는 시트지에 인쇄해서 흰 바탕으로 제작하고, 그을음이 케이크 위로 떨어지거나 탄내가 날 수 있어요. 영상에서 보시는 것보다 불이 천천히 타고, 식용종이도 약간 얼룩진 느낌이 날 수 있어요. 식용색소 입자가 굵어서 가장자리가 약간 번지듯 노란끼가 돌 수 있고, 일반 사진 출력이 아니라서 색감과 화질이 조금 다르게 나와요.',
      t:'불꽃 그을음 재 탄내 천천히 식용종이 노란끼 화질'},
     {c:'photo', q:'불꽃 케이크에 글씨를 써 줄 수 있나요?',
-     a:'타는 종이에는 주문서에서 글씨를 적어 인쇄하거나, 달력에 원하는 날짜를 빨간 하트로 표시해서 넣을 수 있어요. 타는 종이에 인쇄하면 1,000원이 추가되고, 인쇄 없이 종이만 올리는 것도 고를 수 있어요. 크리스마스 더블 불꽃은 시즌 할인가에 타는 종이 인쇄비가 포함되어 있어 추가금이 없어요. 불꽃 포토케이크는 앞면에 글씨를 인쇄하거나(1,000원 추가) 불꽃이 탄 뒤 앞면에 사진을 한 장 더 넣는 것(3,000원 추가)도 선택 사항으로 있어요. 앞면에 직접 준비한 아크릴 토퍼를 꽂고 싶으시면 가로 12cm × 세로 6cm 이내로 픽업 이틀 전까지 매장으로 가져다주시거나 보내주시면 돼요. 사진 위에 얹는 글씨는 포토샵 파일로 보내주시면 사진과 함께 인쇄돼요.',
-     t:'불꽃 글씨 레터링 포토샵 손글씨 타는 종이 인쇄 1000 인쇄 없이'},
+     a:'네. 타는 종이에는 주문서에서 짧은 메모를 적어 주시거나 날짜(12월 25일처럼)를 골라 주시면 얇은 펜으로 직접 써 드려요. 두꺼운 글씨나 사진 인쇄는 어려워요. 메모나 날짜를 쓰면 1,000원이 추가되고, 아무것도 쓰지 않고 종이만 올리는 것도 고를 수 있어요. 크리스마스 더블 불꽃은 시즌 할인가에 타는 종이 손글씨가 포함되어 있어 추가금이 없어요. 불꽃 포토케이크는 불꽃이 다 탄 뒤 앞면에 가로 12cm × 세로 6cm 크기로 일반 사진을 한 장 더 넣는 것(3,000원 추가)도 선택 사항으로 있어요. 사진 위에 얹는 글씨는 포토샵 파일로 보내주시면 사진과 함께 인쇄돼요.',
+     t:'불꽃 메모 손글씨 레터링 포토샵 타는 종이 1000 날짜 12월 25일 앞면 포토 3000 12cm 6cm'},
     {c:'photo', q:'사진은 어떻게 보내면 되나요?',
      a:'주문서를 보낸 뒤 카카오톡 채널 대화창에 사진을 그대로 보내주세요. 케이크가 원형이라 동그라미 안에 들어가는지 한 번 확인하시면 좋아요. 사진이 판 밖으로 나가면 흰 바탕으로 나오고, 제작 전까지는 사진을 바꿀 수 있어요.',
      t:'사진 전송 첨부 보내는 방법 잘림 흰바탕 교체'},
 
     {c:'money', q:'용돈 케이크는 몇 장까지 들어가나요?',
-     a:'1호는 5만원권 기준으로 최대 30장, 2호와 3호는 5만원권 기준으로 최대 50장까지 들어가요. 포토나 다른 장식과 함께 만드는 조합은 어려운 경우가 있어서, 원하는 장수와 디자인을 알려주시면 가능 여부를 확인해 드려요.',
-     t:'용돈 돈 나오는 돈케이크 지폐 30장 50장 5만원권'},
+     a:'1호는 5만원권 기준으로 최대 30장, 2호와 3호는 5만원권 기준으로 최대 50장까지 들어가요. 장수와 디자인에 따라 금액과 제작 가능 여부가 달라져서, 원하는 장수와 디자인을 알려주시면 상담에서 함께 확인해 드려요.',
+     t:'용돈 돈 나오는 돈케이크 지폐 30장 50장 5만원권 장수'},
     {c:'money', q:'용돈이 나오는 케이크는 어떻게 만드나요?',
-     a:'돈을 뽑아내야 해서 빼는 토퍼가 반드시 필요해요. 매장에서 토퍼를 따로 판매하지는 않고, 원하시는 토퍼를 쿠팡 같은 곳에서 3일 전까지 매장으로 배송 주문해 주시면 돼요.',
-     t:'용돈 토퍼 빼는 토퍼 쿠팡 배송 3일 전'},
-    {c:'money', q:'용돈 케이크에 넣을 신권은 어떻게 준비하나요?',
-     a:'신권은 매장으로 직접 전달해 주셔야 해요. 매장 ATM에서 출금하면 헌돈이 나올 수 있어서 미리 새 돈으로 준비해 오시는 게 좋아요.',
-     t:'신권 새 돈 ATM 헌돈 지폐 전달'},
+     a:'돈을 뽑아내야 해서 빼는 토퍼가 꼭 필요해요. 쓰실 토퍼와 새 돈(신권)은 픽업 3일 전까지 매장으로 직접 가져다주세요. 매장에서 토퍼를 따로 팔지는 않아요.',
+     t:'용돈 토퍼 빼는 토퍼 신권 새돈 3일 전 직접 전달'},
+    {c:'money', q:'용돈 케이크에 넣을 돈은 어떻게 준비하나요?',
+     a:'새 돈(신권)을 원하시면 픽업 3일 전까지 매장으로 직접 가져다주세요. 매장 ATM에서 출금하면 헌 돈이 나올 수 있어서 미리 새 돈으로 준비해 오시는 게 좋아요. 헌 돈도 괜찮으시면 용돈으로 넣을 현금 금액을 함께 입금해 주시면 사장님이 ATM에서 직접 돈을 뽑아 제작해 드려요.',
+     t:'신권 새 돈 ATM 헌돈 지폐 전달 입금 현금 3일 전'},
+    {c:'money', q:'돈을 직접 준비하지 않고 맡길 수 있나요?',
+     a:'네, 헌 돈도 괜찮으시면 용돈으로 넣을 현금 금액을 함께 입금해 주세요. 그러면 사장님이 ATM에서 직접 돈을 뽑아서 케이크에 넣어 제작해 드려요. ATM 인출이라 새 돈이 아니라 헌 돈이 나올 수 있어요.',
+     t:'용돈 돈 맡기기 입금 ATM 인출 헌돈 새 돈 준비 없이 대신'},
     {c:'money', q:'얼음소주 케이크는 어떻게 먹나요?',
      a:'얼음은 무설탕 캔디예요. 냉장고에서 꺼냈다가 실온을 오가면 표면에 물기가 생겨 진득거릴 수 있으니 꼭 집게로 집어 주세요. 따뜻한 물로 씻으면 금방 투명해지지만 진득거려지니 그렇게 하지 마세요. 초는 얼음 아래가 케이크라서 얼음 사이로 넣어 꽂으면 되고, 잔 속에 담긴 건 젤리라 숟가락으로 퍼 드시면 돼요. 띠지를 제거한 뒤 컷팅해서 드셔도 되고 그냥 숟가락으로 퍼 드셔도 돼요.',
      t:'얼음 소주 소주케이크 칠순 환갑 집게 젤리 띠지 초'},
@@ -4116,7 +4107,7 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
       dPaint();
     });
 
-    /* 앞면 꾸미기 (토퍼, 글씨, 포토 중 하나만) */
+    /* 앞면 꾸미기 (앞면 포토만) */
     $('frontChips').addEventListener('click', function(e){
       var t = e.target;
       while (t && t !== this && !t.getAttribute('data-front')) { t = t.parentNode; }
@@ -4125,10 +4116,6 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
         render();
         dPaint();
       }
-    });
-    $('frontTextInput').addEventListener('input', function(){
-      state.frontText = this.value;
-      render();
     });
 
     /* 추가 꾸미기 (데코) 개수 */
@@ -4668,49 +4655,28 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
     ctx.restore();
   }
 
+  /* 날짜는 달력 그림이 아니라 12월 25일처럼 얇은 펜으로 직접 써 드려요 */
   function dFlameCalendar(ctx, cx, cy, r){
     var d = parseISO(flameDateValue());
-    var y = d.getFullYear(), m = d.getMonth(), day = d.getDate();
-    var startDow = new Date(y, m, 1).getDay();
-    var last = new Date(y, m+1, 0).getDate();
-    var cw = r*0.238, ch = r*0.156, gridW = cw*7;
-    var top = cy - r*0.68;
-    var title = MONTH_EN[m];
-    var fs = r*0.128, i, ws = [], tw = 0, gap = r*0.030;
-    ctx.font = '700 ' + fs + 'px "Helvetica Neue",Arial,sans-serif';
-    for (i = 0; i < title.length; i++) { ws.push(ctx.measureText(title[i]).width); tw += ws[i] + gap; }
-    tw -= gap;
-    var tx = cx - tw/2;
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'middle';
-    ctx.fillStyle = 'rgba(74,62,64,.92)';
-    for (i = 0; i < title.length; i++) { ctx.fillText(title[i], tx, top); tx += ws[i] + gap; }
-
-    var wk = ['S','M','T','W','T','F','S'];
-    var hy = top + r*0.215;
+    var txt = (d.getMonth()+1) + '월 ' + d.getDate() + '일';
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(-0.03);
     ctx.textAlign = 'center';
-    ctx.font = '700 ' + Math.round(r*0.074) + 'px "Helvetica Neue",Arial,sans-serif';
-    ctx.fillStyle = 'rgba(140,120,116,.85)';
-    for (i = 0; i < 7; i++) { ctx.fillText(wk[i], cx - gridW/2 + cw*(i+0.5), hy); }
-
-    var y0 = hy + r*0.170;
-    var cells = [];
-    for (i = 0; i < last; i++) {
-      var idx = startDow + i;
-      var nx = cx - gridW/2 + cw*((idx % 7) + 0.5);
-      var ny = y0 + ch*Math.floor(idx/7);
-      cells.push({n:i+1, x:nx, y:ny});
-      ctx.font = '700 ' + Math.round(r*0.084) + 'px "Helvetica Neue",Arial,sans-serif';
-      ctx.fillStyle = (i+1 === day) ? '#B4342F' : 'rgba(96,84,82,.88)';
-      ctx.fillText(String(i+1), nx, ny);
+    ctx.textBaseline = 'middle';
+    var fs = r*0.30;
+    ctx.font = '400 ' + Math.round(fs) + 'px "Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
+    while (ctx.measureText(txt).width > r*1.55 && fs > r*0.12) {
+      fs *= 0.94;
+      ctx.font = '400 ' + Math.round(fs) + 'px "Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
     }
-    var hit = cells[day-1];
-    if (hit) {
-      ctx.strokeStyle = '#C0392B';
-      ctx.lineWidth = Math.max(1.2, r*0.019);
-      dHeartPath(ctx, hit.x, hit.y, cw*0.54);
-      ctx.stroke();
-    }
+    ctx.fillStyle = 'rgba(70,58,60,.90)';
+    ctx.fillText(txt, 0, -r*0.05);
+    ctx.strokeStyle = '#C0392B';
+    ctx.lineWidth = Math.max(1, r*0.011);
+    dHeartPath(ctx, 0, r*0.30, r*0.085);
+    ctx.stroke();
+    ctx.restore();
   }
 
   function dFlameText(ctx, cx, cy, r){
@@ -4721,12 +4687,12 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
       ctx.textBaseline = 'middle';
       ctx.fillStyle = 'rgba(198,178,174,.95)';
       ctx.font = '700 ' + Math.round(r*0.095) + 'px "Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
-      ctx.fillText('타는 종이에 넣을 글씨를 적어 보세요', cx, cy);
+      ctx.fillText('타는 종이에 쓸 메모를 적어 보세요', cx, cy);
       return;
     }
     var fs = r*0.26;
     function linesAt(size){
-      ctx.font = '900 ' + Math.round(size) + 'px "Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
+      ctx.font = '400 ' + Math.round(size) + 'px "Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
       var chars = toChars(txt), cur = '', out = [], i;
       for (i = 0; i < chars.length; i++) {
         var next = cur + chars[i];
@@ -4741,7 +4707,7 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
     if (lines.length > 3) { lines = lines.slice(0, 3); }
     var lh = fs*1.30;
     var y0 = cy - (lines.length-1)*lh/2 + fs*0.34;
-    for (var li = 0; li < lines.length; li++) { dTextLine(ctx, lines[li], cx, y0 + li*lh, fs); }
+    for (var li = 0; li < lines.length; li++) { dTextLine(ctx, lines[li], cx, y0 + li*lh, fs, 400); }
   }
 
   function dPhotoEmpty(ctx, cx, cy, pR, flame){
@@ -5038,9 +5004,9 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
     return w;
   }
 
-  function dTextLine(ctx, text, cx, y, fs){
+  function dTextLine(ctx, text, cx, y, fs, weight){
     var chars = toChars(text);
-    ctx.font = '900 ' + fs + 'px "Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
+    ctx.font = (weight || 900) + ' ' + fs + 'px "Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'alphabetic';
     var widths = [], total = 0, i;
@@ -5404,7 +5370,7 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
     else {
       note = '지금 그림 기준 ' + won(c.amount) + '원부터예요.';
       if (state.straw) { note += ' 생딸기 변경 10,000원이 포함돼 있어요.'; }
-      if (state.kind === 'flame' && state.flamePaper !== 'none') { note += ' 타는 종이 인쇄 1,000원이 포함돼 있어요.'; }
+      if (state.kind === 'flame' && state.flamePaper !== 'none' && state.sheetMode !== 'xmas') { note += ' 타는 종이 손글씨 1,000원이 포함돼 있어요.'; }
       if (decoOn() && decoTotal() > 0) { note += ' 추가 꾸미기 ' + won(decoTotal()) + '원이 포함돼 있어요.'; }
       if (c.open && c.open.length) { note += ' ' + c.open.join(', ') + '은 디자인 확인 후 확정돼요.'; }
     }
@@ -5490,8 +5456,8 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
     var sub2 = '바탕 ' + body.name + '   테두리와 꾸밈 ' + deco.name;
     if (state.kind === 'flame') {
       sub2 += (state.flamePaper === 'calendar')
-        ? '   타는 종이 달력 ' + flameDateLabel().replace(/^\d+년 /, '') + ' 하트'
-        : (state.flamePaper === 'text' ? '   타는 종이 글씨' : '   타는 종이 인쇄 없음');
+        ? '   타는 종이 날짜 손글씨 ' + flameDateLabel().replace(/^\d+년 /, '')
+        : (state.flamePaper === 'text' ? '   타는 종이 손글씨 메모' : '   타는 종이 그냥 종이만');
     }
     g.fillStyle = '#8A5B65';
     dHeaderLine(g, sub, pad, 120, 24, topW);
