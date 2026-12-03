@@ -6629,7 +6629,8 @@ body[data-tab="gallery"] .easy-chat{display:none;}
 
   function loadPortfolio(){
     var req;
-    try { req = fetch('portfolio.json', {cache:'no-store'}); }
+    var stamp = Math.floor(Date.now() / 60000);
+    try { req = fetch('portfolio.json?v=' + stamp, {cache:'no-store'}); }
     catch (e) { pfFail(); return; }
     req.then(function(r){
       if (!r.ok) { throw new Error('HTTP ' + r.status); }

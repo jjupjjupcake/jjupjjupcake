@@ -651,7 +651,7 @@ textarea.input{min-height:78px;resize:vertical;line-height:1.55;}
     busy = true;
     $('noticeSave').disabled = true;
     saveJson('시즌 공지 배너 설정').then(function(){
-      toast(pf.notice.enabled ? '공지 배너를 켰어요. 1분 안에 홈페이지에 보여요.' : '공지 배너를 껐어요.');
+      toast(pf.notice.enabled ? '공지 배너를 켰어요. 1~2분 안에 홈페이지에 보여요.' : '공지 배너를 껐어요. 1~2분 안에 홈페이지에서 사라져요.');
     }).catch(function(e){
       toast('저장하지 못했어요: ' + e.message);
     }).then(function(){
@@ -856,7 +856,7 @@ textarea.input{min-height:78px;resize:vertical;line-height:1.55;}
       if (!queue.length) {
         if (done) {
           saveJson('디자인 사진 ' + done + '장 추가 (' + catName(cat) + ')').then(function(){
-            toast(done + '장을 올렸어요. 1분 안에 홈페이지에 보여요.');
+            toast(done + '장을 올렸어요. 1~2분 안에 홈페이지에 보여요.');
           }).catch(function(e){
             toast('사진은 올라갔는데 목록 저장에 실패했어요: ' + e.message);
           }).then(function(){
@@ -1010,7 +1010,7 @@ textarea.input{min-height:78px;resize:vertical;line-height:1.55;}
       return true;
     });
     saveJson('디자인 사진 ' + gone.length + '장 삭제').then(function(){
-      toast(gone.length + '장을 삭제했어요. 1분 안에 홈페이지에서도 사라져요.');
+      toast(gone.length + '장을 삭제했어요. 1~2분 안에 홈페이지에서도 사라져요.');
       var i = 0;
       function unlink(){
         if (i >= gone.length) { return; }
