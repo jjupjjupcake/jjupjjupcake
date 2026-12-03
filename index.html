@@ -1239,7 +1239,7 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
               <span class="part-line"><span class="part-no">2.</span><span class="part-title">앞면 꾸미기</span><span class="part-sub">사진 추가, 타는 종이 덮기</span></span>
               <span class="part-tag">선택 사항, 안 하셔도 돼요</span>
             </div>
-            <p class="hint" id="frontLead">앞면은 그냥 두셔도 돼요. 사진을 한 장 더 넣고 싶으실 때만 골라 주세요.</p>
+            <p class="hint" id="frontLead">사진을 한 장 더 넣고 싶으실 때만 골라 주세요.</p>
             <div class="chips" id="frontChips">
               <button type="button" class="chip" data-front="none" aria-pressed="true">안 함 (기본)</button>
               <button type="button" class="chip" data-front="photo" aria-pressed="false">앞면 포토 추가 (+3,000원)</button>
@@ -2500,7 +2500,7 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
     if ($('frontPhotoGuide')) { $('frontPhotoGuide').hidden = (f !== 'photo'); }
     if ($('frontHint')) {
       $('frontHint').innerHTML = f === 'none'
-        ? '안 하셔도 되는 선택 사항이에요. 윗면에 넣을 사진은 그대로 보내주세요.'
+        ? '윗면에 올릴 사진은 그대로 보내주세요.'
         : '사진은 윗면용과 앞면용을 따로 보내주세요. 어느 쪽에 쓰는 사진인지도 적어 주시면 좋아요.';
     }
   }
