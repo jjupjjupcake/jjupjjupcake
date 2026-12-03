@@ -2632,7 +2632,7 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
       if (state.sheet === '초코') { xp += 3000; r.lines.push({l:'초코시트', v:'+ 3,000원'}); }
       if (xi.kind === 'flame' && state.flamePaper !== 'none') {
         /* 크리스마스 더블 불꽃은 시즌 할인가에 타는 종이 손글씨가 포함돼 있어요 */
-        r.lines.push({l:'타는 종이 손글씨', v:'시즌 가격에 포함'});
+        r.lines.push({l: state.flamePaper === 'calendar' ? '타는 종이 달력 그리기' : '타는 종이 손글씨', v:'시즌 가격에 포함'});
       }
       if (state.straw && !xi.straw) {
         xp += 10000;
