@@ -403,16 +403,18 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon,body[data-tab="design
   box-shadow:0 -6px 18px rgba(198,40,40,.06);
   padding:6px 8px calc(6px + env(safe-area-inset-bottom));
 }
-.tabbar-inner{display:flex;gap:6px;max-width:540px;margin:0 auto;}
+.tabbar-inner{display:flex;gap:5px;max-width:540px;margin:0 auto;}
 @media (min-width:620px){
   .tabbar{left:50%;right:auto;transform:translateX(-50%);width:540px;border:1px solid #F3DDE4;border-bottom:0;border-radius:18px 18px 0 0;padding:6px 8px 8px;}
 }
 .tab{
   flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-  padding:7px 4px;border-radius:13px;background:none;border:0;cursor:pointer;
-  font-size:11.5px;font-weight:800;color:#9C898E;line-height:1.2;
+  min-height:52px;padding:6px 2px;border-radius:13px;background:none;border:0;cursor:pointer;
+  font-size:10.6px;font-weight:800;color:#9C898E;line-height:1.2;letter-spacing:-.03em;
+  word-break:keep-all;text-align:center;
 }
-.tab .ico{font-size:18px;line-height:1.1;}
+.tab>span:last-child{display:block;}
+.tab .ico{font-size:17px;line-height:1.05;}
 .tab.is-active{color:var(--red);background:var(--pink);}
 
 /* ---------- 토스트 ---------- */
@@ -844,6 +846,133 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
 }
 .option-note b{color:#274869;font-weight:900;}
 
+/* ---------- 시즌 공지 배너 ---------- */
+.notice-banner{
+  margin:14px 0 0;padding:14px 15px 16px;border-radius:18px;position:relative;
+  background:linear-gradient(158deg,#FFF6E2 0%,#FFE9EF 100%);
+  border:1px solid #F3D3AE;box-shadow:0 8px 20px rgba(198,40,40,.10);
+}
+.notice-banner[hidden]{display:none !important;}
+body:not([data-tab="order"]) .notice-banner{display:none;}
+.notice-kicker{
+  display:inline-block;font-size:10.5px;font-weight:900;letter-spacing:.02em;color:#A8434A;
+  background:rgba(255,255,255,.86);border:1px solid #F6DCC4;border-radius:999px;padding:3px 10px;margin-bottom:8px;
+}
+.notice-title{margin:0;font-size:15.5px;font-weight:900;color:#5A2A33;line-height:1.4;letter-spacing:-.02em;}
+.notice-body{margin:5px 0 0;font-size:12.5px;color:#7A4B54;line-height:1.65;font-weight:600;white-space:pre-line;}
+.notice-img{display:block;width:100%;height:148px;object-fit:cover;border-radius:13px;margin-top:11px;border:1px solid rgba(255,255,255,.9);}
+
+/* ---------- 참고 디자인 카드 ---------- */
+.ref-card{
+  display:flex;align-items:center;gap:11px;background:#FFF2F5;border:1px solid var(--pink-deep);
+  border-radius:14px;padding:10px 12px;margin:0 0 14px;
+}
+.ref-card[hidden]{display:none !important;}
+.ref-card img{width:54px;height:54px;border-radius:11px;object-fit:cover;flex:0 0 auto;background:#fff;border:1px solid var(--pink-line);}
+.ref-card .rt{flex:1;min-width:0;}
+.ref-card b{display:block;font-size:12.5px;font-weight:900;color:#8A2B33;line-height:1.4;}
+.ref-card span{display:block;font-size:11.5px;color:#8A5B65;font-weight:700;margin-top:2px;line-height:1.45;}
+.ref-card .ref-note{display:block;font-style:normal;font-size:10.5px;color:#A8545C;font-weight:800;margin-top:3px;}
+.ref-x{flex:0 0 auto;border:1px solid var(--pink-line);background:#fff;color:#B04246;border-radius:999px;font-family:inherit;font-size:11px;font-weight:900;padding:7px 10px;cursor:pointer;}
+
+/* ---------- 디자인 모아보기 ---------- */
+.folder-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px;}
+.folder{
+  display:flex;flex-direction:column;align-items:flex-start;gap:3px;font-family:inherit;
+  background:var(--cream);border:1px solid var(--pink-line);border-radius:15px;
+  padding:11px 12px;cursor:pointer;text-align:left;min-height:70px;
+  box-shadow:0 4px 12px rgba(198,40,40,.05);
+}
+.folder .fico{font-size:15px;line-height:1;}
+.folder .fname{font-size:13px;font-weight:900;color:#4A3136;line-height:1.32;letter-spacing:-.02em;word-break:keep-all;}
+.folder .fcount{font-size:10.5px;font-weight:800;color:#B08189;margin-top:auto;}
+.folder[aria-pressed="true"]{background:var(--pink);border-color:var(--pink-deep);}
+.folder[aria-pressed="true"] .fname{color:var(--red);}
+.gallery-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 10px;}
+.gallery-back{border:0;background:none;font-family:inherit;font-size:12.5px;font-weight:900;color:var(--red);padding:7px 0;cursor:pointer;}
+.gallery-where{font-size:11.5px;font-weight:800;color:var(--muted);text-align:right;line-height:1.4;}
+.dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:6px;}
+.dcell{
+  position:relative;display:block;width:100%;padding:0;border:0;background:#FDF1F5;
+  cursor:pointer;border-radius:8px;overflow:hidden;aspect-ratio:1 / 1;
+}
+.dcell img{display:block;width:100%;height:100%;object-fit:cover;}
+.dcell .dno{
+  position:absolute;left:5px;bottom:5px;background:rgba(58,43,46,.62);color:#fff;
+  font-size:9.5px;font-weight:900;padding:1px 6px;border-radius:7px;font-style:normal;
+}
+.dgrid-empty{text-align:center;padding:28px 14px;color:var(--ink-soft);font-size:13px;line-height:1.65;}
+.gallery-more{margin:14px 0 4px;text-align:center;}
+.gallery-more a{
+  display:inline-flex;align-items:center;gap:5px;background:#fff;border:1px solid var(--pink-line);
+  border-radius:999px;padding:9px 16px;font-size:12.5px;font-weight:900;color:#7A4B54;text-decoration:none;
+}
+
+/* ---------- 디자인 크게 보기 ---------- */
+.dlb{position:fixed;inset:0;z-index:70;background:#1F1418;display:flex;flex-direction:column;}
+.dlb[hidden]{display:none !important;}
+.dlb-head{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 6px;color:#fff;}
+.dlb-head b{font-size:12.5px;font-weight:800;letter-spacing:-.01em;}
+.dlb-close{width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:16px;line-height:1;cursor:pointer;}
+.dlb-stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;padding:4px 8px 8px;}
+.dlb-stage img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;background:#FDF1F5;}
+.dlb-prev,.dlb-next{
+  position:absolute;top:50%;transform:translateY(-50%);width:40px;height:60px;border:0;border-radius:13px;
+  background:rgba(255,255,255,.18);color:#fff;font-size:22px;line-height:1;cursor:pointer;font-family:inherit;
+}
+.dlb-prev{left:4px;}
+.dlb-next{right:4px;}
+.dlb-prev[disabled],.dlb-next[disabled]{opacity:.25;}
+.dlb-foot{flex:0 0 auto;background:#fff;border-radius:20px 20px 0 0;padding:14px 16px calc(14px + env(safe-area-inset-bottom));}
+.dlb-cap{margin:0 0 11px;font-size:12.5px;color:var(--ink-soft);line-height:1.6;font-weight:600;}
+.dlb-cap b{color:#8A2B33;font-weight:900;}
+.dlb-btns{display:flex;gap:8px;}
+.dlb-btns .btn{flex:1;min-height:48px;font-size:14.5px;}
+.dlb-copy{margin-top:8px;}
+body.lb-open{overflow:hidden;}
+
+/* ---------- 쩝쩝박사 이야기 ---------- */
+.story{
+  margin:8px 0 18px;padding:22px 18px 20px;border-radius:22px;
+  background:linear-gradient(175deg,#FFF8FA 0%,#FCEDF1 100%);
+  border:1px solid #F2D6DF;box-shadow:0 10px 24px rgba(198,40,40,.07);
+}
+.story-head{text-align:center;}
+.story-kicker{
+  display:inline-block;font-size:10.5px;font-weight:900;letter-spacing:.09em;color:#B04246;
+  background:#fff;border:1px solid var(--pink-deep);border-radius:999px;padding:4px 11px;
+}
+.story-title{margin:12px 0 7px;font-size:21px;font-weight:900;color:#4A2E34;letter-spacing:-.03em;line-height:1.34;}
+.story-lead{margin:0;font-size:13px;color:#7A4B54;line-height:1.75;font-weight:600;}
+.story-sec{margin-top:20px;padding-top:17px;border-top:1px dashed #EFD2DA;}
+.story-sec h4{margin:0 0 8px;font-size:14px;font-weight:900;color:#8A2B33;letter-spacing:-.01em;line-height:1.45;}
+.story-sec h4 i{font-style:normal;color:var(--red);margin-right:6px;font-size:11.5px;}
+.story-sec p{margin:0 0 8px;font-size:13px;color:#5D4449;line-height:1.82;}
+.story-sec p:last-child{margin-bottom:0;}
+.story-quote{
+  margin:11px 0 0;padding:11px 13px;border-left:3px solid var(--pink-deep);
+  background:#fff;border-radius:0 12px 12px 0;font-size:12.5px;font-weight:800;color:#8A2B33;line-height:1.7;
+}
+.story-sign{margin:20px 0 0;padding-top:15px;border-top:1px dashed #EFD2DA;font-size:12px;color:#8A5B65;line-height:1.75;font-weight:700;text-align:center;}
+.story-sign b{color:#8A2B33;}
+
+/* ---------- 미리보기 전환 (타는 종이 / 불 탄 뒤 사진) ---------- */
+.flame-view{margin:0;padding:10px 2px 0;border-top:1px dashed var(--pink-line);}
+.flame-view[hidden]{display:none !important;}
+.flame-view .chips{display:flex;gap:6px;margin:8px 0 7px;}
+.flame-view .chip{flex:1;text-align:center;padding:9px 8px;}
+.flame-view .hint{margin:0;font-size:11.5px;line-height:1.55;}
+
+/* ---------- 탭별 헤더 (디자인 모아보기) ---------- */
+body[data-tab="gallery"] .hero{padding:15px 18px 14px;}
+body[data-tab="gallery"] .hero-tags,body[data-tab="gallery"] .hero-photo,body[data-tab="gallery"] .infostrip{display:none;}
+body[data-tab="gallery"] .brand-badge{width:58px;height:58px;border-radius:18px;}
+body[data-tab="gallery"] .brand-badge img{width:44px;}
+body[data-tab="gallery"] .brand h1{font-size:17px;}
+body[data-tab="gallery"] .brand .sub{font-size:11.5px;}
+body[data-tab="gallery"] .ribbon{margin-top:11px;font-size:11px;padding:5px 13px;}
+body[data-tab="gallery"] .easy-chat{display:none;}
+
 </style>
 </head>
 <body>
@@ -863,6 +992,13 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
       <span>카카오톡 채널 상담</span>
       <span>매장 앞 주차</span>
     </div>
+    <div class="notice-banner" id="noticeBanner" hidden>
+      <span class="notice-kicker" id="noticeKicker">시즌 안내</span>
+      <h2 class="notice-title" id="noticeTitle"></h2>
+      <p class="notice-body" id="noticeBody"></p>
+      <img class="notice-img" id="noticeImg" alt="" hidden>
+    </div>
+
     <div class="easy-chat" id="easyChat">
       <p class="easy-chat-lead">
         입력이 어려우신가요?
@@ -899,6 +1035,16 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
       <div class="panel-head">
         <h2 class="panel-title">주문서 쓰기</h2>
         <p class="panel-sub">케이크 종류를 고르고 아래 순서대로 적으면 예상 금액이 항목별로 바로 계산돼요. 정확한 금액과 결제 방법은 상담에서 확정해요.</p>
+      </div>
+
+      <div class="ref-card" id="refCard" hidden>
+        <img id="refThumb" src="" alt="">
+        <span class="rt">
+          <b id="refLabel">참고 디자인</b>
+          <span id="refDesc"></span>
+          <i class="ref-note">복사되는 주문서 글에 함께 들어가요</i>
+        </span>
+        <button type="button" class="ref-x" id="refRemove">빼기</button>
       </div>
 
       <div class="minilabel" style="font-size:13.5px;font-weight:900;color:#4A3136;margin:0 2px 8px">어떤 케이크를 주문하시나요?</div>
@@ -1157,17 +1303,7 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
                 <text x="180" y="86" text-anchor="middle" font-size="9" fill="#D8BFA6">글씨 없이 그대로</text>
               </g>
 
-              <g id="diaPaperCal">
-                <rect x="150" y="54" width="60" height="42" rx="3" fill="#FFFFFF" stroke="#C9A87C" stroke-width="1.3"></rect>
-                <path d="M150 64 H210" stroke="#E6C6A4" stroke-width="1.2"></path>
-                <text id="diaCalMonth" x="180" y="59.8" text-anchor="middle" font-size="7.6" font-weight="900" fill="#B4342F">12월</text>
-                <g stroke="#EFE3D4" stroke-width=".9">
-                  <path d="M165 64 V93 M180 64 V93 M195 64 V93"></path>
-                  <path d="M150 73.7 H210 M150 83.3 H210"></path>
-                </g>
-                <rect x="172.6" y="73.7" width="14.8" height="9.6" fill="#F8C9CE"></rect>
-                <text id="diaCalDay" x="180" y="81.1" text-anchor="middle" font-size="8.4" font-weight="900" fill="#B4342F">25</text>
-              </g>
+              <g id="diaPaperCal"></g>
 
               <g id="diaPaperText">
                 <path d="M157 68 q9 -8 18 0 t18 0" fill="none" stroke="#8A5B65" stroke-width="2.2" stroke-linecap="round"></path>
@@ -1420,10 +1556,6 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
             <p class="hint" id="occHint">상황을 고르면 어울리는 문구가 바로 나와요.</p>
 
             <div class="rec-list" id="recList"></div>
-
-            <div class="case-cap" id="caseCap">지금까지 만든 케이크 사진</div>
-            <div class="case-strip" id="caseList"></div>
-            <p class="hint">사진을 누르면 그 느낌으로 주문서가 채워져요. 실제 제작은 상담에서 가능 여부를 확인해요.</p>
           </div>
 
           <div class="field">
@@ -1495,6 +1627,7 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
         </div>
         <div class="option-note"><b>선택 사항이에요!</b> 안 하셔도 주문할 수 있고, 미리 그려보실 분만 편하게 써 보세요.</div>
         <button type="button" class="btn btn-ghost" id="goDesignBtn">사진 넣어보기 열어 보기</button>
+        <button type="button" class="btn btn-ghost" id="toGalleryLink">디자인 모아보기에서 케이크 사진 보기</button>
         <p class="hint">사진을 올려 케이크 느낌을 미리 확인할 수 있어요. 만든 그림은 저장만 되니 카카오톡 채팅방에서 직접 보내 주세요.</p>
       </div>
 
@@ -1551,6 +1684,13 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
             <canvas id="topCanvas" width="720" height="720" tabindex="0" aria-label="케이크 윗면 정면 그림"></canvas>
           </div>
           <p class="stage-cap" id="dCap">윗면 정면</p>
+          <div class="flame-view" id="dFlameViewRow" hidden>
+            <div class="chips" id="dFlameViewChips">
+              <button type="button" class="chip" data-flameview="paper" aria-pressed="false">타는 종이</button>
+              <button type="button" class="chip" data-flameview="burned" aria-pressed="true">불 탄 뒤 사진</button>
+            </div>
+            <p class="hint" id="dFlameViewNote">지금은 불이 타서 사진이 드러난 모습이에요. 사진을 올려 바로 확인해 보세요. 타기 전 종이를 보려면 타는 종이를 누르면 돼요.</p>
+          </div>
         </div>
 
         <div class="card">
@@ -1636,7 +1776,7 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
 
         <div class="card">
           <div class="card-head">
-            <h3 class="card-title">윗면 꾸미기</h3>
+            <h3 class="card-title">1. 윗면 꾸미기</h3>
             <span class="step">위에서 본 정면</span>
           </div>
           <div class="minilabel">테두리</div>
@@ -1645,7 +1785,10 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
           <p class="hint" id="dTopHint">쉘(조개) 테두리는 매장에서 가장 많이 만드는 방식이에요.</p>
 
           <div class="field" id="dFlamePaperField" hidden style="margin-top:14px">
-            <div class="label">윗면 타는 종이 (달력 그리기, 손글씨 메모) <span class="opt">선택 사항</span></div>
+            <div class="label part-head">
+              <span class="part-line"><span class="part-title">윗면 타는 종이</span><span class="part-sub">달력 그리기, 손글씨 메모</span></span>
+              <span class="part-tag">선택 사항, 안 하셔도 돼요</span>
+            </div>
             <div class="chips" id="dFlamePaperChips">
               <button type="button" class="chip" data-paper="none" aria-pressed="true">불타는 종이 민무늬 (+0원)</button>
               <button type="button" class="chip" data-paper="text" aria-pressed="false">손글씨 메모 (+1,000원)</button>
@@ -1653,10 +1796,6 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
             </div>
             <input type="text" class="input" id="dFlameTextInput" maxlength="24" placeholder="예: 생일 축하해 ♥" aria-label="타는 종이에 쓸 메모">
             <input type="date" class="input" id="dFlameDateInput" aria-label="타는 종이에 쓸 날짜" hidden>
-            <div class="chips" id="dFlameViewChips" style="margin-top:10px">
-              <button type="button" class="chip" data-flameview="paper" aria-pressed="true">타는 종이</button>
-              <button type="button" class="chip" data-flameview="burned" aria-pressed="false">불 탄 뒤 사진</button>
-            </div>
             <p class="hint" id="dFlamePaperHint"></p>
           </div>
           <div class="photo-warn" id="dFlamePhotoWarn" hidden>
@@ -1695,6 +1834,15 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
             <textarea class="input" id="dMsgInput" rows="2" placeholder="예: 생일 축하해 ♥" aria-label="판에 넣을 문구"></textarea>
             <p class="hint" id="dMsgHint"><b>0 / 17자</b></p>
           </div>
+        </div>
+
+        <div class="card" id="dFrontCard" hidden>
+          <div class="card-head">
+            <h3 class="card-title">2. 앞면 꾸미기</h3>
+            <span class="step">선택 사항</span>
+          </div>
+          <p class="hint" style="margin:0 0 12px">불이 다 탄 뒤 앞면에 사진을 한 장 더 넣을 수 있어요. 가로 12cm, 세로 6cm이고 3,000원이 추가돼요. 사진 위를 타는 종이로 한 번 더 덮는 것도 고를 수 있어요.</p>
+          <button type="button" class="btn btn-ghost" id="dFrontGo">주문서에서 앞면 꾸미기 고르기</button>
         </div>
 
         <div class="card">
@@ -2042,6 +2190,84 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
         <button type="button" class="btn btn-outline" data-pick="out" style="margin-top:14px">출강 문의 주문서 쓰기</button>
         </div>
       </details>
+
+      <div class="story" id="brandStory">
+        <div class="story-head">
+          <span class="story-kicker">쩝쩝박사 이야기</span>
+          <h3 class="story-title">케이크보다 오래 남는 마음</h3>
+          <p class="story-lead">쩝쩝박사케이크는 케이크를 파는 가게이기 전에, 누군가의 하루를 온전히 축하해 주고 싶은 마음에서 시작했어요.</p>
+        </div>
+
+        <div class="story-sec">
+          <h4><i>01</i>이름, 쩝쩝박사와 JJUP</h4>
+          <p>맛있는 걸 먹고 나면 누구나 “쩝” 하고 감탄하죠. 그 귀여운 소리에 브랜드 이름을 담았어요.</p>
+          <p>처음 본 사람도 한 번에 기억할 수 있는 이름이기를 바랐어요. 그래서 “쩝”을 영어로 옮긴 JJUP도 함께 만들었어요.</p>
+        </div>
+
+        <div class="story-sec">
+          <h4><i>02</i>로고에 숨긴 세 가지</h4>
+          <p>JJUP 로고 맨 위의 체리는 자세히 보면 살짝 하트 모양이에요. 예쁜 장식이 아니라, 마음을 담아 케이크를 선물했으면 하는 바람이에요.</p>
+          <p>체리 줄기에는 J, J, U, P가 숨어 있고, 그 아래에는 케이크가 있어요. 위로는 마음, 줄기에는 이름, 아래에는 케이크. 이 조합이 곧 쩝쩝박사의 진심이 담긴 케이크예요.</p>
+          <p>모든 디자인을 라인드로잉으로 정리한 것도 같은 이유예요. 복잡하지 않지만 기억에 남고, 단순하지만 디테일이 살아 있는 것. 이름과 로고는 상표출원을 마친 소중한 약속이에요.</p>
+        </div>
+
+        <div class="story-sec">
+          <h4><i>03</i>선물 상자에서 시작되는 하루</h4>
+          <p>매장은 커다란 선물 상자예요. 빨간 리본이 달린 분홍 상자 간판을 보고 문을 열면, 화이트 톤의 차분한 공간과 샹들리에가 기다려요.</p>
+          <p>밖에서는 선물 상자, 안에서는 고급스러운 케이크 상자. 그 반전 사이에서 케이크가 진짜 주인공이 되도록 공간을 설계했어요.</p>
+          <p>24시간 무인 픽업이라 가능한 연출이에요. 언제 오셔도 상자에서 케이크를 꺼내 파티를 여는 것처럼요.</p>
+        </div>
+
+        <div class="story-sec">
+          <h4><i>04</i>12월 26일, 남은 조각이 아니라 온전한 하루</h4>
+          <p>제 생일은 크리스마스 다음 날이에요. 어릴 때는 크리스마스 파티가 끝나고 남은 케이크 한 조각을 생일 케이크로 받곤 했어요.</p>
+          <p>그래서 생일을 유난히 중요하게 여기는 사람이 됐어요. 가게를 시작하고 가장 어려웠던 일도 남의 생일을 진심으로 축하하는 일이었어요. 한 번도 제대로 받아 보지 못한 마음을 누군가에게 건네는 일은 쉽지 않았어요.</p>
+          <p>그런데 케이크를 만들면서 알게 됐어요. 마음은 그대로 케이크에 담긴다는 걸요.</p>
+          <p class="story-quote">“누군가의 생일을 남은 조각이 아니라 온전한 하루로 만들어 드리고 싶어요.”</p>
+        </div>
+
+        <div class="story-sec">
+          <h4><i>05</i>손맛의 정성은 클래스로, 완성도는 주문 케이크로</h4>
+          <p>케이크를 찾는 마음은 두 갈래예요. 손으로 만든 정성을 보여주고 싶은 마음, 그리고 상대만을 위한 디자인을 가장 예쁜 모양으로 만들고 싶은 마음.</p>
+          <p>그래서 손맛이 필요한 순간은 원데이 클래스에서 직접 만들어 가실 수 있게 했어요.</p>
+          <p>주문 케이크는 다릅니다. 삐뚤빼뚤한 손맛이 아니라, 최대한 완벽한 모양으로 완성해요. 손으로 만든 느낌을 원하실 때는 그 손맛도 의도된 디자인으로 살려 드려요.</p>
+        </div>
+
+        <p class="story-sign">오늘도 누군가의 하루를 온전히 축하해 드리려고 케이크를 만들어요.<br><b>대구 두류동 쩝쩝박사케이크</b></p>
+      </div>
+    </section>
+
+    <!-- ================= 디자인 모아보기 ================= -->
+    <section class="panel" id="panel-gallery" aria-label="디자인 모아보기">
+      <div class="panel-head">
+        <h2 class="panel-title">디자인 모아보기</h2>
+        <p class="panel-sub">지금까지 만든 케이크를 종류별로 모았어요. 폴더를 누르면 그 디자인만 보여요.</p>
+      </div>
+
+      <div class="card empty-box" id="galleryEmpty" hidden>
+        <b>곰 예쁜 케이크 디자인이 채워질 예정이에요</b>
+        궁금한 디자인은 카카오톡 채널로 편하게 물어보세요.
+        <a class="btn btn-kakao" href="http://pf.kakao.com/_hxfYxjb/chat" target="_blank" rel="noopener" style="margin-top:14px">카카오톡 채널로 물어보기</a>
+      </div>
+
+      <div id="galleryFolders">
+        <div class="minilabel" style="margin:2px 2px 9px;font-size:12.5px">어떤 케이크를 찾으세요?</div>
+        <div class="folder-grid" id="folderGrid"></div>
+        <p class="hint" id="galleryLoading">디자인을 불러오고 있어요.</p>
+      </div>
+
+      <div id="galleryView" hidden>
+        <div class="gallery-top">
+          <button type="button" class="gallery-back" id="galleryBack">← 다른 분류 보기</button>
+          <span class="gallery-where" id="galleryWhere"></span>
+        </div>
+        <div class="dgrid" id="dgrid"></div>
+        <p class="hint" id="galleryHint" style="text-align:center;margin:8px 0 0">사진을 누르면 크게 볼 수 있어요.</p>
+      </div>
+
+      <div class="gallery-more">
+        <a href="#brandStory" id="storyLink">쩝쩝박사 이야기 읽어보기</a>
+      </div>
     </section>
   </main>
 
@@ -2082,10 +2308,32 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
     <button type="button" class="tab" data-tab="menu" aria-selected="false">
       <span class="ico" aria-hidden="true">🍰</span><span>메뉴와 가격</span>
     </button>
+    <button type="button" class="tab" data-tab="gallery" aria-selected="false">
+      <span class="ico" aria-hidden="true">📁</span><span>디자인 모아보기</span>
+    </button>
   </div>
 </nav>
 
 <div id="toast" role="status" aria-live="polite"></div>
+
+<div class="dlb" id="designLb" hidden role="dialog" aria-modal="true" aria-labelledby="dlbTitle">
+  <div class="dlb-head">
+    <b id="dlbTitle">디자인 크게 보기</b>
+    <button type="button" class="dlb-close" id="dlbClose" aria-label="닫기">✕</button>
+  </div>
+  <div class="dlb-stage">
+    <button type="button" class="dlb-prev" id="dlbPrev" aria-label="이전 사진">‹</button>
+    <img id="dlbImg" src="" alt="">
+    <button type="button" class="dlb-next" id="dlbNext" aria-label="다음 사진">›</button>
+  </div>
+  <div class="dlb-foot">
+    <p class="dlb-cap" id="dlbCap"></p>
+    <div class="dlb-btns">
+      <button type="button" class="btn btn-primary" id="dlbOrder">이 디자인으로 주문서 쓰기</button>
+    </div>
+    <button type="button" class="btn btn-ghost dlb-copy" id="dlbCopy">이 사진 링크 복사</button>
+  </div>
+</div>
 
 <div class="photo-guide" id="photoGuide" hidden role="dialog" aria-modal="true" aria-labelledby="photoGuideTitle">
   <div class="pg-box">
@@ -2443,8 +2691,7 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
     setDiaShow('diaCoverGroup', frontPhoto && !!state.frontCover);
 
     var d = parseISO(flameDateValue());
-    if ($('diaCalMonth')) { $('diaCalMonth').textContent = (d.getMonth()+1) + '월'; }
-    if ($('diaCalDay')) { $('diaCalDay').textContent = String(d.getDate()); }
+    dDiaCalendar();
 
     var topTxt = paper === 'calendar'
       ? '<b>달력 그리기</b> (+1,000원)'
@@ -2551,6 +2798,12 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
       vchips[v].setAttribute('aria-pressed', vchips[v].getAttribute('data-flameview') === want ? 'true' : 'false');
     }
     if ($('dFlamePhotoWarn')) { $('dFlamePhotoWarn').hidden = !isFlame; }
+    if ($('dFlameViewRow')) { $('dFlameViewRow').hidden = !isFlame; }
+    if ($('dFlameViewNote')) {
+      $('dFlameViewNote').textContent = design.flameBurned
+        ? '지금은 불이 타서 사진이 드러난 모습이에요. 사진을 올려 바로 확인해 보세요. 타기 전 종이를 보려면 타는 종이를 누르면 돼요.'
+        : '지금은 불이 타기 전, 타는 종이 모습이에요. 불이 타면 아래 사진이 나타나요. 사진을 올릴 때는 불 탄 뒤 사진을 눌러 주세요.';
+    }
   }
   /* 하트와 그림까지 한 글자로 세기 (서로게이트 문자 묶기) */
   function toChars(s){ return s.match(/[\uD800-\uDBFF][\uDC00-\uDFFF]|[\s\S]/g) || []; }
@@ -3417,6 +3670,10 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
       out.push('4. 희망 날짜 / 시간: ' + (state.date ? korDate(state.date) : '미정') + ' ' + (state.time ? state.time : ''));
       out.push('5. 추가 요청사항: ' + (state.extra ? state.extra : '없음'));
     }
+    if (refDesign) {
+      out.push('');
+      out.push('[참고 디자인: ' + refDesign.name + ' #' + refDesign.no + '] 바로보기 ' + pfUrl({ id: refDesign.id }));
+    }
     out.push('');
     out.push('---');
     out.push('예약 안내');
@@ -3615,6 +3872,7 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
   function caseKinds(cs){ return cs.kinds || [cs.kind]; }
   function renderCases(){
     var box = $('caseList');
+    if (!box) { return; }
     box.innerHTML = '';
     var kind = state.kind;
     var key = state.occ;
@@ -4136,7 +4394,7 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
       tabs[i].classList.toggle('is-active', on);
       tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
     }
-    var panels = ['order','design','faq','menu'];
+    var panels = ['order','design','faq','menu','gallery'];
     for (var j = 0; j < panels.length; j++) {
       var el = $('panel-' + panels[j]);
       if (panels[j] === name) { el.classList.add('is-active'); } else { el.classList.remove('is-active'); }
@@ -4439,13 +4697,6 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
         renderCases();
       }
     });
-    $('caseList').addEventListener('click', function(e){
-      var t = e.target;
-      while (t && t !== this && !t.getAttribute('data-case')) { t = t.parentNode; }
-      if (t && t.getAttribute && t.getAttribute('data-case')) {
-        applyCase(t.getAttribute('data-case'));
-      }
-    });
     $('recList').addEventListener('click', function(e){
       var t = e.target;
       while (t && t !== this && !t.getAttribute('data-phrase')) { t = t.parentNode; }
@@ -4591,7 +4842,7 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
   ];
   var design = {
     top:'plain', style:'none', logo:'logo',
-    img:null, zoom:1, ox:0, oy:0, applied:false, flameBurned:false
+    img:null, zoom:1, ox:0, oy:0, applied:false, flameBurned:true
   };
   var D_ZOOM_MIN = 1.0, D_ZOOM_MAX = 4.0;
   var D_ZOOM_START = 1.12;
@@ -4922,87 +5173,117 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
     ctx.restore();
   }
 
-  /* 달력은 직접 펜으로 그린 손그림 느낌으로 보여 드려요 */
+  /* 달력은 실제 케이크처럼 타는 종이 위에 얇은 펜으로 그린 모양으로 보여 드려요
+     네모 테두리나 격자선 없이, 영어 달 이름, 요일 줄, 날짜 숫자, 고른 날짜에 빨간 하트만 있어요 */
+  function dSpacedText(ctx, text, cx, cy, gap){
+    var chars = String(text).split(''), total = 0, i, w;
+    var widths = [];
+    for (i = 0; i < chars.length; i++) {
+      w = ctx.measureText(chars[i]).width;
+      widths.push(w);
+      total += w + (i ? gap : 0);
+    }
+    var x = cx - total / 2;
+    var align = ctx.textAlign;
+    ctx.textAlign = 'left';
+    for (i = 0; i < chars.length; i++) {
+      ctx.fillText(chars[i], x, cy);
+      x += widths[i] + gap;
+    }
+    ctx.textAlign = align;
+  }
+
   function dFlameCalendar(ctx, cx, cy, r){
     var d = parseISO(flameDateValue());
-    var month = d.getMonth() + 1, day = d.getDate();
-    var w = r*1.40, h = r*1.04, x = -w/2, y = -h/2;
+    var m = d.getMonth();
+    var day = d.getDate();
+    var startCol = new Date(d.getFullYear(), m, 1).getDay();
+    var days = new Date(d.getFullYear(), m + 1, 0).getDate();
+    var colW = r * 0.205;
+    var x0 = -colW * 3;
+    var rowH = r * 0.122;
+    var y0 = -r * 0.24;
+
     ctx.save();
     ctx.translate(cx, cy);
-    ctx.rotate(-0.035);
+    ctx.rotate(-0.015);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
     ctx.lineJoin = 'round';
     ctx.lineCap = 'round';
 
-    /* 종이 카드: 네 모서리를 살짝 흔들어 손으로 그린 느낌을 냅니다 */
-    function cardPath(){
-      ctx.beginPath();
-      ctx.moveTo(x + w*0.02, y + h*0.01);
-      ctx.quadraticCurveTo(x + w*0.45, y - h*0.010, x + w*0.99, y + h*0.02);
-      ctx.quadraticCurveTo(x + w*1.008, y + h*0.50, x + w*0.985, y + h*0.97);
-      ctx.quadraticCurveTo(x + w*0.50, y + h*1.012, x + w*0.02, y + h*0.975);
-      ctx.quadraticCurveTo(x - w*0.010, y + h*0.50, x + w*0.02, y + h*0.01);
-      ctx.closePath();
-    }
-    cardPath();
-    ctx.fillStyle = 'rgba(255,255,255,.96)';
-    ctx.fill();
-    ctx.strokeStyle = '#B98E63';
-    ctx.lineWidth = Math.max(1, r*0.012);
-    ctx.stroke();
+    /* 달 이름: 얇은 대문자, 글자 사이를 넓게 */
+    var mPx = Math.round(r * 0.112);
+    ctx.fillStyle = '#3E3A38';
+    ctx.font = '300 ' + mPx + 'px "Helvetica Neue","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
+    dSpacedText(ctx, MONTH_EN[m], 0, -r * 0.60, mPx * 0.18);
 
-    /* 달 이름 */
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillStyle = '#4A3A3C';
-    ctx.font = '800 ' + Math.round(r*0.125) + 'px "Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
-    ctx.fillText(month + '월', 0, y + h*0.125);
-    ctx.beginPath();
-    ctx.moveTo(x + w*0.12, y + h*0.232);
-    ctx.quadraticCurveTo(0, y + h*0.222, x + w*0.88, y + h*0.230);
-    ctx.strokeStyle = '#C9A87C';
-    ctx.lineWidth = Math.max(1, r*0.009);
-    ctx.stroke();
+    /* 요일 줄 */
+    var wPx = Math.round(r * 0.058);
+    ctx.font = '400 ' + wPx + 'px "Helvetica Neue","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
+    ctx.fillStyle = '#4A4442';
+    var WD = ['S','M','T','W','T','F','S'];
+    for (var w = 0; w < 7; w++) { ctx.fillText(WD[w], x0 + colW * w, -r * 0.40); }
 
-    /* 날짜 칸: 7칸씩 줄을 긋고 고른 날짜에 동그라미 */
-    var cols = 7, rows = 4;
-    var gx = x + w*0.09, gy = y + h*0.29, gw = w*0.82, gh = h*0.60;
-    var cw = gw/cols, ch = gh/rows;
-    ctx.strokeStyle = 'rgba(165,135,105,.40)';
-    ctx.lineWidth = Math.max(1, r*0.0055);
-    for (var i = 1; i < cols; i++) {
-      ctx.beginPath();
-      ctx.moveTo(gx + cw*i, gy + r*0.012);
-      ctx.quadraticCurveTo(gx + cw*i + r*0.004, gy + gh*0.5, gx + cw*i, gy + gh - r*0.012);
-      ctx.stroke();
+    /* 날짜: 요일에 맞춰 줄을 맞추고 칸 선은 그리지 않아요 */
+    var nPx = Math.round(r * 0.074);
+    ctx.font = '400 ' + nPx + 'px "Helvetica Neue","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
+    ctx.fillStyle = '#3A3533';
+    for (var n = 1; n <= days; n++) {
+      var slot = startCol + n - 1;
+      ctx.fillText(String(n), x0 + colW * (slot % 7), y0 + rowH * Math.floor(slot / 7));
     }
-    for (var j = 1; j < rows; j++) {
-      ctx.beginPath();
-      ctx.moveTo(gx + r*0.012, gy + ch*j);
-      ctx.quadraticCurveTo(gx + gw*0.5, gy + ch*j + r*0.004, gx + gw - r*0.012, gy + ch*j);
-      ctx.stroke();
-    }
-    var slot = (day - 1) % (cols*rows);
-    var scol = slot % cols, srow = Math.floor(slot / cols);
-    var sx = gx + cw*(scol + 0.5), sy = gy + ch*(srow + 0.5);
-    ctx.beginPath();
-    ctx.ellipse(sx, sy, cw*0.40, ch*0.36, -0.07, 0, D_TAU);
-    ctx.fillStyle = 'rgba(240,120,130,.20)';
-    ctx.fill();
-    ctx.strokeStyle = '#D44B5C';
-    ctx.lineWidth = Math.max(1, r*0.011);
-    ctx.stroke();
-    ctx.fillStyle = '#B4342F';
-    ctx.font = '800 ' + Math.round(r*0.098) + 'px "Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
-    ctx.fillText(String(day), sx, sy + r*0.004);
 
-    /* 아래에 짧은 펜 밑줄 */
+    /* 고른 날짜: 빨간 펜으로 그린 하트 */
+    var sIdx = startCol + day - 1;
+    var hx = x0 + colW * (sIdx % 7);
+    var hy = y0 + rowH * Math.floor(sIdx / 7);
+    var hs = rowH * 0.92;
+    ctx.save();
+    ctx.translate(hx, hy + hs * 0.02);
+    ctx.rotate(-0.10);
+    ctx.strokeStyle = '#C0392B';
+    ctx.lineWidth = Math.max(1.2, r * 0.0115);
     ctx.beginPath();
-    ctx.moveTo(x + w*0.40, y + h*0.955);
-    ctx.quadraticCurveTo(0, y + h*0.975, x + w*0.60, y + h*0.950);
-    ctx.strokeStyle = 'rgba(212,75,92,.45)';
-    ctx.lineWidth = Math.max(1, r*0.008);
+    ctx.moveTo(0, hs * 0.62);
+    ctx.bezierCurveTo(-hs * 1.12, -hs * 0.18, -hs * 0.60, -hs * 1.02, 0, -hs * 0.34);
+    ctx.bezierCurveTo(hs * 0.60, -hs * 1.02, hs * 1.12, -hs * 0.18, 0, hs * 0.62);
+    ctx.closePath();
     ctx.stroke();
     ctx.restore();
+    /* 하트 안의 날짜 숫자는 하트 선 위에 또렷하게 다시 써요 */
+    ctx.fillStyle = '#3A3533';
+    ctx.font = '400 ' + nPx + 'px "Helvetica Neue","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
+    ctx.fillText(String(day), hx, hy - hs * 0.06);
+
+    ctx.restore();
+  }
+
+  /* 위치 그림 속 작은 달력도 같은 모양으로 그려요 */
+  function dDiaCalendar(){
+    var g = $('diaPaperCal');
+    if (!g) { return; }
+    var d = parseISO(flameDateValue());
+    var m = d.getMonth(), day = d.getDate();
+    var startCol = new Date(d.getFullYear(), m, 1).getDay();
+    var days = new Date(d.getFullYear(), m + 1, 0).getDate();
+    var x0 = 152, colW = 8, y0 = 74.6, rowH = 6.1;
+    var s2 = '';
+    s2 += '<text x="180" y="61" text-anchor="middle" font-size="6.2" font-weight="400" letter-spacing="1.1" fill="#3E3A38">' + MONTH_EN[m] + '</text>';
+    s2 += '<text x="180" y="70.4" text-anchor="middle" font-size="3.6" letter-spacing="1.9" fill="#5A5250">S M T W T F S</text>';
+    for (var n = 1; n <= days; n++) {
+      var slot = startCol + n - 1;
+      s2 += '<text x="' + (x0 + colW * (slot % 7) + colW / 2).toFixed(1) + '" y="' + (y0 + rowH * Math.floor(slot / 7)).toFixed(1) +
+            '" text-anchor="middle" font-size="3.5" fill="#3A3533">' + n + '</text>';
+    }
+    var sIdx = startCol + day - 1;
+    var hx = x0 + colW * (sIdx % 7) + colW / 2;
+    var hy = y0 + rowH * Math.floor(sIdx / 7) - 1.1 + 1.1;
+    s2 += '<path d="M' + hx + ' ' + (hy + 3.1).toFixed(1) +
+          ' C' + (hx - 5.4).toFixed(1) + ' ' + (hy - 0.5).toFixed(1) + ' ' + (hx - 2.9).toFixed(1) + ' ' + (hy - 5.0).toFixed(1) + ' ' + hx + ' ' + (hy - 1.5).toFixed(1) +
+          ' C' + (hx + 2.9).toFixed(1) + ' ' + (hy - 5.0).toFixed(1) + ' ' + (hx + 5.4).toFixed(1) + ' ' + (hy - 0.5).toFixed(1) + ' ' + hx + ' ' + (hy + 3.1).toFixed(1) +
+          ' Z" fill="none" stroke="#C0392B" stroke-width="0.9" stroke-linejoin="round"></path>';
+    g.innerHTML = s2;
   }
 
   function dFlameText(ctx, cx, cy, r){
@@ -5644,6 +5925,7 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
     }
     if ($('dStyleBlock')) { $('dStyleBlock').hidden = flameKindNow; }
     if ($('dStyleFlameNote')) { $('dStyleFlameNote').hidden = !flameKindNow; }
+    if ($('dFrontCard')) { $('dFrontCard').hidden = !flameKindNow; }
     var lrow = $('dLogoRow');
     if (lrow) {
       lrow.hidden = (design.style !== 'logo');
@@ -5918,6 +6200,8 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
       while (t && t !== this && !t.getAttribute('data-kind')) { t = t.parentNode; }
       if (t && t.getAttribute && t.getAttribute('data-kind')) {
         pickKind(t.getAttribute('data-kind'));
+        if (state.kind === 'flame') { design.flameBurned = true; }
+        dRender();
         dPaint();
       }
     });
@@ -5959,6 +6243,16 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
         dRender();
         dPaint();
       }
+    });
+    $('dFrontGo').addEventListener('click', function(){
+      goTab('order');
+      openDetails();
+      render();
+      toast('주문서의 2. 앞면 꾸미기에서 앞면 사진을 고를 수 있어요.');
+      setTimeout(function(){
+        var f = $('frontField');
+        if (f && f.scrollIntoView) { f.scrollIntoView({behavior:'smooth', block:'start'}); }
+      }, 120);
     });
     $('dColorSwatches').addEventListener('click', function(e){
       var t = e.target;
@@ -6131,6 +6425,291 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
     dPaintNow();
   }
 
+  /* ---------------- 디자인 모아보기 ---------------- */
+  var SITE_BASE = 'https://jjupjjupcake.github.io/jjupjjupcake/';
+  var PF = null;
+  var galleryCat = '';
+  var lbList = [];
+  var lbIdx = 0;
+  var refDesign = null;
+
+  function pfCats(){ return (PF && PF.categories) ? PF.categories : []; }
+  function pfDesigns(){ return (PF && PF.designs) ? PF.designs : []; }
+  function pfCatName(id){
+    var c = pfCats();
+    for (var i = 0; i < c.length; i++) { if (c[i].id === id) { return c[i].name; } }
+    return '기타';
+  }
+  function pfOf(cat){
+    var all = pfDesigns(), out = [];
+    for (var i = 0; i < all.length; i++) { if (all[i].cat === cat) { out.push(all[i]); } }
+    return out;
+  }
+  function pfById(id){
+    var all = pfDesigns();
+    for (var i = 0; i < all.length; i++) { if (all[i].id === id) { return all[i]; } }
+    return null;
+  }
+  function pfNo(d){
+    var list = pfOf(d.cat);
+    for (var i = 0; i < list.length; i++) { if (list[i].id === d.id) { return i + 1; } }
+    return 1;
+  }
+  function pfUrl(d){ return SITE_BASE + '?design=' + encodeURIComponent(d.id); }
+  function escHtml(s){
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  /* 시즌 공지 배너 */
+  function renderNotice(){
+    var box = $('noticeBanner');
+    if (!box) { return; }
+    var n = PF && PF.notice;
+    var show = !!(n && n.enabled && (n.title || n.body || n.image));
+    if (show) {
+      var t = todayISO();
+      if (n.startDate && t < n.startDate) { show = false; }
+      if (n.endDate && t > n.endDate) { show = false; }
+    }
+    if (!show) { box.hidden = true; return; }
+    $('noticeTitle').textContent = n.title || '쩝쩝박사케이크 안내';
+    $('noticeBody').textContent = n.body || '';
+    $('noticeBody').hidden = !n.body;
+    if (n.image) {
+      $('noticeImg').src = n.image;
+      $('noticeImg').hidden = false;
+    } else {
+      $('noticeImg').hidden = true;
+      $('noticeImg').removeAttribute('src');
+    }
+    box.hidden = false;
+  }
+
+  /* 분류 폴더 */
+  function renderFolders(){
+    var box = $('folderGrid');
+    if (!box) { return; }
+    var cats = pfCats(), total = 0;
+    box.innerHTML = '';
+    for (var i = 0; i < cats.length; i++) {
+      var list = pfOf(cats[i].id);
+      if (!list.length) { continue; }
+      total += list.length;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'folder';
+      b.setAttribute('data-cat', cats[i].id);
+      b.setAttribute('aria-pressed', 'false');
+      b.innerHTML = '<span class="fname">' + escHtml(cats[i].name) + '</span>' +
+                    '<span class="fcount">' + list.length + '장</span>';
+      box.appendChild(b);
+    }
+    $('galleryLoading').hidden = true;
+    var empty = !total;
+    $('galleryEmpty').hidden = !empty;
+    $('galleryFolders').hidden = empty;
+    $('galleryView').hidden = true;
+  }
+
+  function showFolders(){
+    galleryCat = '';
+    $('galleryView').hidden = true;
+    $('galleryFolders').hidden = false;
+    var fs = document.querySelectorAll('#folderGrid .folder');
+    for (var i = 0; i < fs.length; i++) { fs[i].setAttribute('aria-pressed', 'false'); }
+  }
+
+  function openGalleryCat(cat){
+    var list = pfOf(cat);
+    if (!list.length) { showFolders(); return; }
+    galleryCat = cat;
+    var grid = $('dgrid');
+    grid.innerHTML = '';
+    for (var i = 0; i < list.length; i++) {
+      var d = list[i];
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'dcell';
+      b.setAttribute('data-id', d.id);
+      b.setAttribute('aria-label', pfCatName(d.cat) + ' ' + (i + 1) + '번 ' + (d.desc || '케이크 디자인') + ' 크게 보기');
+      var im = document.createElement('img');
+      im.loading = 'lazy';
+      im.src = d.src;
+      im.alt = d.desc || (pfCatName(d.cat) + ' 케이크 디자인');
+      b.appendChild(im);
+      var no = document.createElement('span');
+      no.className = 'dno';
+      no.textContent = String(i + 1);
+      b.appendChild(no);
+      grid.appendChild(b);
+    }
+    $('galleryWhere').textContent = pfCatName(cat) + ' ' + list.length + '장';
+    $('galleryFolders').hidden = true;
+    $('galleryEmpty').hidden = true;
+    $('galleryView').hidden = false;
+    var fs = document.querySelectorAll('#folderGrid .folder');
+    for (var j = 0; j < fs.length; j++) {
+      fs[j].setAttribute('aria-pressed', fs[j].getAttribute('data-cat') === cat ? 'true' : 'false');
+    }
+    window.scrollTo(0, 0);
+  }
+
+  /* 크게 보기 */
+  function paintLightbox(){
+    var d = lbList[lbIdx];
+    if (!d) { return; }
+    $('dlbImg').src = d.src;
+    $('dlbImg').alt = d.desc || '케이크 디자인';
+    var cap = '<b>' + escHtml(pfCatName(d.cat)) + ' #' + (lbIdx + 1) + '</b>';
+    if (d.desc) { cap += ' ' + escHtml(d.desc); }
+    $('dlbCap').innerHTML = cap;
+    $('dlbTitle').textContent = pfCatName(d.cat) + ' 디자인 ' + (lbIdx + 1) + ' / ' + lbList.length;
+    $('dlbPrev').disabled = (lbIdx <= 0);
+    $('dlbNext').disabled = (lbIdx >= lbList.length - 1);
+    if (history.replaceState) { history.replaceState(null, '', '?design=' + encodeURIComponent(d.id)); }
+  }
+
+  function openLightbox(list, idx){
+    lbList = list;
+    lbIdx = idx;
+    paintLightbox();
+    $('designLb').hidden = false;
+    document.body.classList.add('lb-open');
+  }
+
+  function closeLightbox(){
+    $('designLb').hidden = true;
+    document.body.classList.remove('lb-open');
+    if (history.replaceState) { history.replaceState(null, '', location.pathname); }
+  }
+
+  function useGalleryDesign(d){
+    refDesign = {
+      id: d.id, cat: d.cat, no: pfNo(d), src: d.src,
+      desc: d.desc || '', name: pfCatName(d.cat)
+    };
+    paintRefCard();
+    closeLightbox();
+    goTab('order');
+    render();
+    toast('참고 디자인을 주문서에 담았어요.');
+    setTimeout(function(){
+      var c = $('refCard');
+      if (c && c.scrollIntoView) { c.scrollIntoView({behavior:'smooth', block:'center'}); }
+    }, 240);
+  }
+
+  function paintRefCard(){
+    var box = $('refCard');
+    if (!box) { return; }
+    if (!refDesign) { box.hidden = true; return; }
+    $('refThumb').src = refDesign.src;
+    $('refThumb').alt = refDesign.desc || '참고 디자인';
+    $('refLabel').textContent = refDesign.name + ' #' + refDesign.no + ' 참고 디자인';
+    $('refDesc').textContent = refDesign.desc || '이 디자인을 참고해 주문서를 써요.';
+    box.hidden = false;
+  }
+
+  function jumpFromUrl(){
+    var m = /(?:^|[?&#])design=([^&]+)/.exec(location.search + location.hash);
+    if (!m) { return; }
+    var d = pfById(decodeURIComponent(m[1]));
+    if (!d) { return; }
+    var list = pfOf(d.cat);
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].id === d.id) {
+        goTab('gallery');
+        openGalleryCat(d.cat);
+        openLightbox(list, i);
+        break;
+      }
+    }
+  }
+
+  function loadPortfolio(){
+    var req;
+    try { req = fetch('portfolio.json', {cache:'no-store'}); }
+    catch (e) { pfFail(); return; }
+    req.then(function(r){
+      if (!r.ok) { throw new Error('HTTP ' + r.status); }
+      return r.json();
+    }).then(function(j){
+      PF = j || {};
+      renderFolders();
+      renderNotice();
+      jumpFromUrl();
+    }).catch(function(){ pfFail(); });
+  }
+
+  function pfFail(){
+    PF = null;
+    if ($('galleryLoading')) { $('galleryLoading').hidden = true; }
+    if ($('galleryFolders')) { $('galleryFolders').hidden = true; }
+    if ($('galleryEmpty')) { $('galleryEmpty').hidden = false; }
+  }
+
+  function copyLink(url){
+    function done(){ toast('이 사진 링크를 복사했어요. 카카오톡에 붙여넣기 해 보세요.'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, function(){ if (legacyCopy(url)) { done(); } else { toast('링크를 복사하지 못했어요.'); } });
+    } else if (legacyCopy(url)) { done(); } else { toast('링크를 복사하지 못했어요.'); }
+  }
+
+  function initGallery(){
+    var grid = $('folderGrid');
+    if (!grid) { return; }
+    grid.addEventListener('click', function(e){
+      var t = e.target;
+      while (t && t !== grid && !t.getAttribute('data-cat')) { t = t.parentNode; }
+      if (t && t.getAttribute && t.getAttribute('data-cat')) { openGalleryCat(t.getAttribute('data-cat')); }
+    });
+    $('galleryBack').addEventListener('click', showFolders);
+    $('dgrid').addEventListener('click', function(e){
+      var t = e.target;
+      while (t && t !== this && !t.getAttribute('data-id')) { t = t.parentNode; }
+      if (!t || !t.getAttribute) { return; }
+      var id = t.getAttribute('data-id');
+      if (!id) { return; }
+      var list = pfOf(galleryCat);
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].id === id) { openLightbox(list, i); break; }
+      }
+    });
+    $('dlbClose').addEventListener('click', closeLightbox);
+    $('dlbPrev').addEventListener('click', function(){ if (lbIdx > 0) { lbIdx--; paintLightbox(); } });
+    $('dlbNext').addEventListener('click', function(){ if (lbIdx < lbList.length - 1) { lbIdx++; paintLightbox(); } });
+    $('dlbOrder').addEventListener('click', function(){ var d = lbList[lbIdx]; if (d) { useGalleryDesign(d); } });
+    $('dlbCopy').addEventListener('click', function(){ var d = lbList[lbIdx]; if (d) { copyLink(pfUrl(d)); } });
+    $('refRemove').addEventListener('click', function(){
+      refDesign = null;
+      paintRefCard();
+      render();
+      toast('참고 디자인을 뺐어요.');
+    });
+    if ($('toGalleryLink')) {
+      $('toGalleryLink').addEventListener('click', function(){ goTab('gallery'); });
+    }
+    if ($('storyLink')) {
+      $('storyLink').addEventListener('click', function(e){
+        e.preventDefault();
+        goTab('menu');
+        var s = $('brandStory');
+        if (s && s.scrollIntoView) {
+          setTimeout(function(){ s.scrollIntoView({behavior:'smooth', block:'start'}); }, 80);
+        }
+      });
+    }
+    document.addEventListener('keydown', function(e){
+      if (!$('designLb') || $('designLb').hidden) { return; }
+      if (e.key === 'Escape') { closeLightbox(); }
+      else if (e.key === 'ArrowLeft' && lbIdx > 0) { lbIdx--; paintLightbox(); }
+      else if (e.key === 'ArrowRight' && lbIdx < lbList.length - 1) { lbIdx++; paintLightbox(); }
+    });
+    paintRefCard();
+    loadPortfolio();
+  }
+
   /* ---------------- 시작 ---------------- */
   function init(){
     $('pickupDate').min = todayISO();
@@ -6150,6 +6729,7 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
     syncColorChips();
     renderXmas();
     renderFaq();
+    initGallery();
     dInit();
     render();
     syncSumBar();
@@ -6210,7 +6790,17 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
     designApply: dApply,
     designCap: function(){ return $('dCap').textContent; },
     openDetails: openDetails,
-    detailsOpen: function(){ return !$('detailWrap').hidden; }
+    detailsOpen: function(){ return !$('detailWrap').hidden; },
+    gallery: {
+      portfolio: function(){ return PF; },
+      cats: pfCats,
+      designs: pfOf,
+      openCat: openGalleryCat,
+      open: openLightbox,
+      use: useGalleryDesign,
+      ref: function(){ return refDesign; },
+      notice: function(){ return $('noticeBanner') && !$('noticeBanner').hidden; }
+    }
   };
 })();
 
