@@ -623,9 +623,15 @@ select.input:focus{
 .palette-head{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin:0 0 10px;}
 .palette-head b{font-size:13.5px;font-weight:900;color:#4A3136;}
 .palette-head span{font-size:11.5px;font-weight:700;color:var(--muted);}
-.swatches.sm{gap:26px 12px;margin-bottom:30px;}
+.swatches.sm{display:grid;grid-template-columns:repeat(5,1fr);gap:30px 6px;justify-items:center;margin-bottom:34px;}
 .swatches.sm .swatch{width:46px;height:46px;}
 .swatches.sm .swatch span{bottom:-16px;font-size:10px;}
+/* 흰색은 배경과 구분되게 테두리를 또렷하게 */
+.swatch.sw-white{box-shadow:0 0 0 1.5px #C9B2AC,0 4px 10px rgba(198,40,40,.10);}
+/* 검정, 빨강, 진한초록, 진한파랑은 안쪽에 밝은 선을 둬 모양이 보이게 */
+.swatch.sw-dark{box-shadow:inset 0 0 0 2px rgba(255,255,255,.38),0 0 0 1px rgba(90,60,64,.20),0 4px 10px rgba(198,40,40,.12);}
+/* 진한 색을 골라도 선택 표시가 보이도록 흰 테두리를 한 겹 둠 */
+.swatch.sw-white[aria-pressed="true"],.swatch.sw-dark[aria-pressed="true"]{box-shadow:0 0 0 2px #fff,0 0 0 4.5px var(--red),0 4px 12px rgba(198,40,40,.22);}
 .color-note{
   margin:0;padding:11px 13px;border-radius:12px;background:#FFF6DE;border:1px solid #F2DFA6;
   color:#6E5210;font-size:12px;line-height:1.6;font-weight:600;
@@ -1179,7 +1185,7 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
                 <path d="M120 163 Q124 166 128 163 Q135 169.5 142 163 Q149 169.5 156 163 Q163 169.5 170 163 Q177 169.5 184 163 Q191 169.5 198 163 Q205 169.5 212 163 Q219 169.5 226 163 Q233 169.5 240 163" fill="none" stroke="url(#diaFlameEdge)" stroke-width="3" stroke-linecap="round"></path>
                 <path d="M168 163 q3 -8 6 0 q3 -5.5 5 0" fill="none" stroke="#FF9A3C" stroke-width="1.7" stroke-linecap="round"></path>
                 <path d="M188 163 q3 -8 6 0 q3 -5.5 5 0" fill="none" stroke="#FF9A3C" stroke-width="1.7" stroke-linecap="round"></path>
-                <text x="180" y="134" text-anchor="middle" font-size="8.2" font-weight="800" fill="#B4793A">불꽃 종이로 한 번 더 가림</text>
+                <text x="180" y="134" text-anchor="middle" font-size="8.2" font-weight="800" fill="#B4793A">타는 종이로 앞면 덮기</text>
               </g>
 
               <text x="16" y="62" font-size="11.5" font-weight="900" fill="#B4342F">윗면</text>
@@ -1203,7 +1209,7 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
           <div class="field" id="flameTopField">
             <div class="label">윗면 타는 종이 (달력 그리기, 손글씨 메모) <span class="opt optional">선택 사항이에요, 안 하셔도 됩니다</span></div>
             <div class="chips" id="flamePaperChips">
-              <button type="button" class="chip" data-paper="none" aria-pressed="true">그냥 종이만 (+0원)</button>
+              <button type="button" class="chip" data-paper="none" aria-pressed="true">불타는 종이 민무늬 (+0원)</button>
               <button type="button" class="chip" data-paper="text" aria-pressed="false">손글씨 메모 (+1,000원)</button>
               <button type="button" class="chip" data-paper="calendar" aria-pressed="false">달력 그리기 (+1,000원)</button>
             </div>
@@ -1227,9 +1233,9 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
               <div class="minilabel">앞면 사진 위를 어떻게 할까요?</div>
               <div class="chips" id="frontCoverChips">
                 <button type="button" class="chip" data-frontcover="none" aria-pressed="true">앞면 사진만 바로 보이게 (+0원)</button>
-                <button type="button" class="chip" data-frontcover="flame" aria-pressed="false">앞면도 불꽃으로 가리기 (+1,000원)</button>
+                <button type="button" class="chip" data-frontcover="flame" aria-pressed="false">앞면 사진도 타는 종이로 덮기 (+1,000원)</button>
               </div>
-              <p class="hint" id="frontCoverHint">그냥 두면 불꽃이 다 탄 뒤 앞면 사진이 바로 보여요. 더블 불꽃처럼 앞면 사진 위도 불에 타는 종이로 한 번 더 가리면 1,000원이 추가돼요.</p>
+              <p class="hint" id="frontCoverHint">앞면 사진 위를 불에 타는 종이로 한 번 더 덮어서, 불을 붙이면 앞면 사진도 깜짝 등장해요. 1,000원이 추가돼요.</p>
             </div>
             <div class="tape-warn" id="frontPhotoGuide" hidden>
               <b>앞면 포토 추가 3,000원</b>
@@ -1244,30 +1250,34 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
             <div class="label">케이크 색 <span class="opt">(바탕색, 꾸밈색)</span></div>
 
             <div class="palette-block">
-              <div class="palette-head"><b>바탕색</b><span>케이크 몸통 색, 기본 화이트</span></div>
+              <div class="palette-head"><b>바탕색</b><span>케이크 몸통 색, 기본 흰색</span></div>
               <div class="swatches sm" id="bodySwatches">
-                <button type="button" class="swatch" data-body="white" aria-pressed="true" aria-label="화이트" style="background:#FFFFFF"><span>화이트</span></button>
-                <button type="button" class="swatch" data-body="ivory" aria-pressed="false" aria-label="아이보리" style="background:#FFFDF5"><span>아이보리</span></button>
-                <button type="button" class="swatch" data-body="yellow" aria-pressed="false" aria-label="연노랑" style="background:#FFF4C4"><span>연노랑</span></button>
-                <button type="button" class="swatch" data-body="peach" aria-pressed="false" aria-label="살구" style="background:#FFE2CC"><span>살구</span></button>
+                <button type="button" class="swatch sw-white" data-body="white" aria-pressed="true" aria-label="흰색" style="background:#FFFFFF"><span>흰색</span></button>
+                <button type="button" class="swatch" data-body="yellow" aria-pressed="false" aria-label="연노랑" style="background:#FFF3B0"><span>연노랑</span></button>
                 <button type="button" class="swatch" data-body="pink" aria-pressed="false" aria-label="연분홍" style="background:#FFD6E0"><span>연분홍</span></button>
-                <button type="button" class="swatch" data-body="sky" aria-pressed="false" aria-label="연하늘" style="background:#CFE8FF"><span>연하늘</span></button>
-                <button type="button" class="swatch" data-body="lavender" aria-pressed="false" aria-label="연보라" style="background:#E6D6F5"><span>연보라</span></button>
-                <button type="button" class="swatch" data-body="mint" aria-pressed="false" aria-label="연민트" style="background:#CFF2E4"><span>연민트</span></button>
+                <button type="button" class="swatch" data-body="sky" aria-pressed="false" aria-label="연하늘" style="background:#CBE8FF"><span>연하늘</span></button>
+                <button type="button" class="swatch sw-dark" data-body="black" aria-pressed="false" aria-label="검정" style="background:#222222"><span>검정</span></button>
+                <button type="button" class="swatch sw-dark" data-body="red" aria-pressed="false" aria-label="빨강" style="background:#D63344"><span>빨강</span></button>
+                <button type="button" class="swatch" data-body="green" aria-pressed="false" aria-label="연두" style="background:#CDE8A0"><span>연두</span></button>
+                <button type="button" class="swatch" data-body="lavender" aria-pressed="false" aria-label="연보라" style="background:#DFD0F8"><span>연보라</span></button>
+                <button type="button" class="swatch sw-dark" data-body="deepgreen" aria-pressed="false" aria-label="진한초록" style="background:#1E6B43"><span>진한초록</span></button>
+                <button type="button" class="swatch sw-dark" data-body="deepblue" aria-pressed="false" aria-label="진한파랑" style="background:#1E4D9B"><span>진한파랑</span></button>
               </div>
             </div>
 
             <div class="palette-block">
               <div class="palette-head"><b>테두리와 꾸밈색</b><span>크림 테두리, 꽃과 리본</span></div>
               <div class="swatches sm" id="colorSwatches">
-                <button type="button" class="swatch" data-color="white" aria-pressed="true" aria-label="화이트" style="background:#FFFFFF"><span>화이트</span></button>
-                <button type="button" class="swatch" data-color="ivory" aria-pressed="false" aria-label="아이보리" style="background:#FFFDF5"><span>아이보리</span></button>
-                <button type="button" class="swatch" data-color="yellow" aria-pressed="false" aria-label="연노랑" style="background:#FFF4C4"><span>연노랑</span></button>
-                <button type="button" class="swatch" data-color="peach" aria-pressed="false" aria-label="살구" style="background:#FFE2CC"><span>살구</span></button>
+                <button type="button" class="swatch sw-white" data-color="white" aria-pressed="true" aria-label="흰색" style="background:#FFFFFF"><span>흰색</span></button>
+                <button type="button" class="swatch" data-color="yellow" aria-pressed="false" aria-label="연노랑" style="background:#FFF3B0"><span>연노랑</span></button>
                 <button type="button" class="swatch" data-color="pink" aria-pressed="false" aria-label="연분홍" style="background:#FFD6E0"><span>연분홍</span></button>
-                <button type="button" class="swatch" data-color="sky" aria-pressed="false" aria-label="연하늘" style="background:#CFE8FF"><span>연하늘</span></button>
-                <button type="button" class="swatch" data-color="lavender" aria-pressed="false" aria-label="연보라" style="background:#E6D6F5"><span>연보라</span></button>
-                <button type="button" class="swatch" data-color="mint" aria-pressed="false" aria-label="연민트" style="background:#CFF2E4"><span>연민트</span></button>
+                <button type="button" class="swatch" data-color="sky" aria-pressed="false" aria-label="연하늘" style="background:#CBE8FF"><span>연하늘</span></button>
+                <button type="button" class="swatch sw-dark" data-color="black" aria-pressed="false" aria-label="검정" style="background:#222222"><span>검정</span></button>
+                <button type="button" class="swatch sw-dark" data-color="red" aria-pressed="false" aria-label="빨강" style="background:#D63344"><span>빨강</span></button>
+                <button type="button" class="swatch" data-color="green" aria-pressed="false" aria-label="연두" style="background:#CDE8A0"><span>연두</span></button>
+                <button type="button" class="swatch" data-color="lavender" aria-pressed="false" aria-label="연보라" style="background:#DFD0F8"><span>연보라</span></button>
+                <button type="button" class="swatch sw-dark" data-color="deepgreen" aria-pressed="false" aria-label="진한초록" style="background:#1E6B43"><span>진한초록</span></button>
+                <button type="button" class="swatch sw-dark" data-color="deepblue" aria-pressed="false" aria-label="진한파랑" style="background:#1E4D9B"><span>진한파랑</span></button>
               </div>
             </div>
 
@@ -1573,29 +1583,33 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
             <span class="switch" id="dPlateSwitch" aria-checked="false"></span>
           </button>
           <div class="palette-block" style="margin:2px 0 16px">
-            <div class="palette-head"><b>바탕색</b><span>케이크 몸통, 기본 화이트</span></div>
+            <div class="palette-head"><b>바탕색</b><span>케이크 몸통, 기본 흰색</span></div>
             <div class="swatches sm" id="dBodySwatches">
-              <button type="button" class="swatch" data-body="white" aria-pressed="true" aria-label="화이트" style="background:#FFFFFF"><span>화이트</span></button>
-              <button type="button" class="swatch" data-body="ivory" aria-pressed="false" aria-label="아이보리" style="background:#FFFDF5"><span>아이보리</span></button>
-              <button type="button" class="swatch" data-body="yellow" aria-pressed="false" aria-label="연노랑" style="background:#FFF4C4"><span>연노랑</span></button>
-              <button type="button" class="swatch" data-body="peach" aria-pressed="false" aria-label="살구" style="background:#FFE2CC"><span>살구</span></button>
+              <button type="button" class="swatch sw-white" data-body="white" aria-pressed="true" aria-label="흰색" style="background:#FFFFFF"><span>흰색</span></button>
+              <button type="button" class="swatch" data-body="yellow" aria-pressed="false" aria-label="연노랑" style="background:#FFF3B0"><span>연노랑</span></button>
               <button type="button" class="swatch" data-body="pink" aria-pressed="false" aria-label="연분홍" style="background:#FFD6E0"><span>연분홍</span></button>
-              <button type="button" class="swatch" data-body="sky" aria-pressed="false" aria-label="연하늘" style="background:#CFE8FF"><span>연하늘</span></button>
-              <button type="button" class="swatch" data-body="lavender" aria-pressed="false" aria-label="연보라" style="background:#E6D6F5"><span>연보라</span></button>
-              <button type="button" class="swatch" data-body="mint" aria-pressed="false" aria-label="연민트" style="background:#CFF2E4"><span>연민트</span></button>
+              <button type="button" class="swatch" data-body="sky" aria-pressed="false" aria-label="연하늘" style="background:#CBE8FF"><span>연하늘</span></button>
+              <button type="button" class="swatch sw-dark" data-body="black" aria-pressed="false" aria-label="검정" style="background:#222222"><span>검정</span></button>
+              <button type="button" class="swatch sw-dark" data-body="red" aria-pressed="false" aria-label="빨강" style="background:#D63344"><span>빨강</span></button>
+              <button type="button" class="swatch" data-body="green" aria-pressed="false" aria-label="연두" style="background:#CDE8A0"><span>연두</span></button>
+              <button type="button" class="swatch" data-body="lavender" aria-pressed="false" aria-label="연보라" style="background:#DFD0F8"><span>연보라</span></button>
+              <button type="button" class="swatch sw-dark" data-body="deepgreen" aria-pressed="false" aria-label="진한초록" style="background:#1E6B43"><span>진한초록</span></button>
+              <button type="button" class="swatch sw-dark" data-body="deepblue" aria-pressed="false" aria-label="진한파랑" style="background:#1E4D9B"><span>진한파랑</span></button>
             </div>
           </div>
           <div class="palette-block">
             <div class="palette-head"><b>테두리와 꾸밈색</b><span>크림 테두리, 꽃과 리본</span></div>
             <div class="swatches sm" id="dColorSwatches">
-              <button type="button" class="swatch" data-color="white" aria-pressed="true" aria-label="화이트" style="background:#FFFFFF"><span>화이트</span></button>
-              <button type="button" class="swatch" data-color="ivory" aria-pressed="false" aria-label="아이보리" style="background:#FFFDF5"><span>아이보리</span></button>
-              <button type="button" class="swatch" data-color="yellow" aria-pressed="false" aria-label="연노랑" style="background:#FFF4C4"><span>연노랑</span></button>
-              <button type="button" class="swatch" data-color="peach" aria-pressed="false" aria-label="살구" style="background:#FFE2CC"><span>살구</span></button>
+              <button type="button" class="swatch sw-white" data-color="white" aria-pressed="true" aria-label="흰색" style="background:#FFFFFF"><span>흰색</span></button>
+              <button type="button" class="swatch" data-color="yellow" aria-pressed="false" aria-label="연노랑" style="background:#FFF3B0"><span>연노랑</span></button>
               <button type="button" class="swatch" data-color="pink" aria-pressed="false" aria-label="연분홍" style="background:#FFD6E0"><span>연분홍</span></button>
-              <button type="button" class="swatch" data-color="sky" aria-pressed="false" aria-label="연하늘" style="background:#CFE8FF"><span>연하늘</span></button>
-              <button type="button" class="swatch" data-color="lavender" aria-pressed="false" aria-label="연보라" style="background:#E6D6F5"><span>연보라</span></button>
-              <button type="button" class="swatch" data-color="mint" aria-pressed="false" aria-label="연민트" style="background:#CFF2E4"><span>연민트</span></button>
+              <button type="button" class="swatch" data-color="sky" aria-pressed="false" aria-label="연하늘" style="background:#CBE8FF"><span>연하늘</span></button>
+              <button type="button" class="swatch sw-dark" data-color="black" aria-pressed="false" aria-label="검정" style="background:#222222"><span>검정</span></button>
+              <button type="button" class="swatch sw-dark" data-color="red" aria-pressed="false" aria-label="빨강" style="background:#D63344"><span>빨강</span></button>
+              <button type="button" class="swatch" data-color="green" aria-pressed="false" aria-label="연두" style="background:#CDE8A0"><span>연두</span></button>
+              <button type="button" class="swatch" data-color="lavender" aria-pressed="false" aria-label="연보라" style="background:#DFD0F8"><span>연보라</span></button>
+              <button type="button" class="swatch sw-dark" data-color="deepgreen" aria-pressed="false" aria-label="진한초록" style="background:#1E6B43"><span>진한초록</span></button>
+              <button type="button" class="swatch sw-dark" data-color="deepblue" aria-pressed="false" aria-label="진한파랑" style="background:#1E4D9B"><span>진한파랑</span></button>
             </div>
           </div>
           <p class="color-note"><b>2색까지는 기본</b>이에요. 3가지 이상 색을 쓰거나 부분별로 색을 다르게 원하시면 1컬러당 +1,000원(3호 제외)이 추가돼요.</p>
@@ -1618,7 +1632,7 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
           <div class="field" id="dFlamePaperField" hidden style="margin-top:14px">
             <div class="label">윗면 타는 종이 (달력 그리기, 손글씨 메모) <span class="opt">선택 사항</span></div>
             <div class="chips" id="dFlamePaperChips">
-              <button type="button" class="chip" data-paper="none" aria-pressed="true">그냥 종이만 (+0원)</button>
+              <button type="button" class="chip" data-paper="none" aria-pressed="true">불타는 종이 민무늬 (+0원)</button>
               <button type="button" class="chip" data-paper="text" aria-pressed="false">손글씨 메모 (+1,000원)</button>
               <button type="button" class="chip" data-paper="calendar" aria-pressed="false">달력 그리기 (+1,000원)</button>
             </div>
@@ -1729,7 +1743,7 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
             <span class="menu-tap">자세히 <i class="chev" aria-hidden="true">▾</i></span>
           </summary>
           <div class="menu-body">
-            <p class="menu-desc">케이크 위 종이에 불을 붙이면 타면서 아래에 인쇄된 사진이 나타나요. 윗면 타는 종이는 메모나 달력만 넣을 수 있고, 그을음이 남지 않는 번어웨이 방식이라 케이크를 그대로 드실 수 있어요. 1호부터 가능하고 미니 사이즈는 없어요. 타는 종이에 메모를 쓰거나 달력을 얇은 펜으로 그려 드리면 1,000원이 추가되고, 아무것도 쓰지 않고 종이만 올리는 것도 고를 수 있어요.</p>
+            <p class="menu-desc">케이크 위 종이에 불을 붙이면 타면서 아래에 인쇄된 사진이 나타나요. 윗면 타는 종이는 메모나 달력만 넣을 수 있고, 그을음이 남지 않는 번어웨이 방식이라 케이크를 그대로 드실 수 있어요. 1호부터 가능하고 미니 사이즈는 없어요. 타는 종이에 메모를 쓰거나 달력을 얇은 펜으로 그려 드리면 1,000원이 추가되고, 불타는 종이 민무늬로 올리는 것도 고를 수 있어요.</p>
             <button type="button" class="menu-pick" data-pick="flame">이 메뉴로 주문서 쓰기</button>
           </div>
         </details>
@@ -1908,7 +1922,7 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
             <tr><td>불꽃 포토케이크<small>불에 타면 사진이 나타나는 시트</small></td><td>+15,000원</td></tr>
             <tr><td>윗면 타는 종이 손글씨, 달력 그리기<small>윗면 종이에 메모를 쓰거나 12월 25일 같은 달력을 얇은 펜으로 직접 그려 드릴 때, 쓰지 않으면 +0원. 크리스마스 더블 불꽃은 시즌가에 포함</small></td><td>+1,000원</td></tr>
             <tr><td>앞면 포토 추가<small>불꽃이 탄 뒤 앞면에 가로 12cm × 세로 6cm로 사진 한 장을 더 넣어 드려요</small></td><td>+3,000원</td></tr>
-            <tr><td>앞면 불꽃 가림<small>앞면 포토를 넣을 때 사진 위도 불에 타는 종이로 한 번 더 가려요. 더블 불꽃처럼 사진이 늦게 드러나요</small></td><td>+1,000원</td></tr>
+            <tr><td>앞면 사진도 타는 종이로 덮기<small>앞면 포토를 넣을 때 사진 위를 불에 타는 종이로 한 번 더 덮어요. 불을 붙이면 앞면 사진도 깜짝 등장해요</small></td><td>+1,000원</td></tr>
             <tr><td>캐릭터 1개당<small>난이도별</small></td><td>+5,000원부터</td></tr>
             <tr><td>사진 그림화(캐리커처) 1명당</td><td>+10,000원부터</td></tr>
             <tr><td>명품 로고</td><td>+5,000원부터</td></tr>
@@ -2098,15 +2112,20 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
     tier2: {label:'2단',  cm:'상담',  base:null,  limit:19, quote:true, up:null}
   };
 
+  /* 실제로 만들 수 있는 10가지 색만 넣어요. top은 선택지와 미리보기에 그대로 쓰는 색이고,
+     side와 edge는 미리보기 그림의 그늘과 테두리라서 같은 색 계열로 조금씩만 다르게 잡았어요.
+     진한 색은 edge를 밝게 둬서 어두운 바탕에서도 테두리와 꾸밈이 보이게 했어요. */
   var COLORS = {
-    white:    {name:'화이트',  top:'#FFFFFF', side:'#F4EFE8', edge:'#E3D9CE'},
-    ivory:    {name:'아이보리', top:'#FFFDF5', side:'#F6F1E2', edge:'#E6DDCB'},
-    yellow:   {name:'연노랑',   top:'#FFF4C4', side:'#F7E7A8', edge:'#E5D28A'},
-    peach:    {name:'살구',     top:'#FFE4CE', side:'#F8CFB2', edge:'#E5AF8D'},
-    pink:     {name:'연분홍',   top:'#FFD6E0', side:'#F8C3D0', edge:'#E7ACBD'},
-    sky:      {name:'연하늘',   top:'#CFE8FF', side:'#B9D9F5', edge:'#9CC3E3'},
-    lavender: {name:'연보라',   top:'#E6D6F5', side:'#D8C4EC', edge:'#C2ACDA'},
-    mint:     {name:'연민트',   top:'#CFF2E4', side:'#B7E5D3', edge:'#9ACEB8'}
+    white:    {name:'흰색',     top:'#FFFFFF', side:'#F4EFE8', edge:'#E3D9CE'},
+    yellow:   {name:'연노랑',   top:'#FFF3B0', side:'#F2E28E', edge:'#DCC56A'},
+    pink:     {name:'연분홍',   top:'#FFD6E0', side:'#F6BDCB', edge:'#E39FB1'},
+    sky:      {name:'연하늘',   top:'#CBE8FF', side:'#B0D6F5', edge:'#8FBEDF'},
+    black:    {name:'검정',     top:'#222222', side:'#3A3A3A', edge:'#7A7A7A'},
+    red:      {name:'빨강',     top:'#D63344', side:'#B92436', edge:'#F08A96'},
+    green:    {name:'연두',     top:'#CDE8A0', side:'#B4D583', edge:'#93B964'},
+    lavender: {name:'연보라',   top:'#DFD0F8', side:'#CBB6EE', edge:'#AE95D9'},
+    deepgreen:{name:'진한초록', top:'#1E6B43', side:'#14502F', edge:'#63B48C'},
+    deepblue: {name:'진한파랑', top:'#1E4D9B', side:'#163C7A', edge:'#6E9BD8'}
   };
 
   var REC = [
@@ -2157,7 +2176,7 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
      request:'불꽃 포토케이크를 네이비 테두리로, 타는 종이에 달력을 그려 주세요',
      look:'불꽃 포토케이크에 달력 날짜로 (테두리 색은 사진 참고)', paper:'calendar'},
     {id:'flame-gold-parents', title:'골드 테두리 환갑 불꽃', alt:'골드 장식에 부모님 문구를 넣은 불꽃 포토케이크',
-     tags:['parents','birth'], kinds:['flame'], kind:'flame', color:'ivory', ribbon:false, straw:false,
+     tags:['parents','birth'], kinds:['flame'], kind:'flame', color:'white', ribbon:false, straw:false,
      request:'불꽃 포토케이크를 골드 느낌 테두리로, 부모님 문구와 함께 해주세요',
      look:'불꽃 포토케이크에 골드 느낌 테두리로, 부모님 문구와 함께'},
     {id:'flame-white-love', title:'화이트에 작은 리본 불꽃', alt:'화이트 크림에 작은 리본을 단 불꽃 포토케이크',
@@ -2169,7 +2188,7 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
      request:'불꽃 포토케이크를 핑크 크림과 핑크 리본으로 해주세요',
      look:'불꽃 포토케이크에 리본으로'},
     {id:'flame-mint', title:'민트 테두리 불꽃', alt:'민트 테두리와 작은 장식을 넣은 불꽃 포토케이크',
-     tags:['friend','grad'], kinds:['flame'], kind:'flame', color:'mint', ribbon:false, straw:false,
+     tags:['friend','grad'], kinds:['flame'], kind:'flame', color:'green', ribbon:false, straw:false,
      request:'불꽃 포토케이크를 민트 느낌 테두리로 해주세요',
      look:'불꽃 포토케이크에 작은 장식과 테두리로'},
     {id:'flame-white-gift', title:'화이트 리본 선물 불꽃', alt:'화이트 리본을 두른 선물 느낌 불꽃 포토케이크',
@@ -2378,13 +2397,13 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
   function flamePaperLabel(){
     if (state.flamePaper === 'calendar') { return '달력 그리기 ' + flameDateLabel(); }
     if (state.flamePaper === 'text') { return '손글씨 메모 "' + (flameTextValue() || '미정') + '"'; }
-    return '그냥 종이만 (글씨 없음)';
+    return '불타는 종이 민무늬 (글씨 없음)';
   }
   /* 앞면 꾸미기는 앞면 포토 하나만 골라요 (기본은 안 함) */
   function frontLabel(){
     if (state.front === 'photo') {
       return '앞면 포토 추가 (가로 12cm × 세로 6cm, +3,000원)' +
-        (state.frontCover ? ' / 앞면도 불꽃으로 가리기 (+1,000원)' : ' / 앞면 사진만 바로 보이게 (+0원)');
+        (state.frontCover ? ' / 앞면 사진도 타는 종이로 덮기 (+1,000원)' : ' / 앞면 사진만 바로 보이게 (+0원)');
     }
     return '안 함 (기본)';
   }
@@ -2414,16 +2433,16 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
 
     var topTxt = paper === 'calendar'
       ? '<b>달력 그리기</b> (+1,000원)'
-      : (paper === 'text' ? '<b>손글씨 메모</b> (+1,000원)' : '<b>그냥 종이만</b> (+0원)');
+      : (paper === 'text' ? '<b>손글씨 메모</b> (+1,000원)' : '<b>불타는 종이 민무늬</b> (+0원)');
     var frontTxt = frontPhoto
-      ? '<b>사진 넣음</b> (+3,000원)' + (state.frontCover ? ' + <b>불꽃 가림</b> (+1,000원)' : '')
+      ? '<b>사진 넣음</b> (+3,000원)' + (state.frontCover ? ' + <b>앞면 타는 종이 덮기</b> (+1,000원)' : '')
       : '<b>안 함</b> (+0원)';
     if ($('diaSum')) { $('diaSum').innerHTML = '윗면 ' + topTxt + '<br>앞면 ' + frontTxt; }
 
     var topHit = $('diaTopHit');
-    if (topHit) { topHit.setAttribute('aria-label', '윗면 지금 ' + (paper === 'calendar' ? '달력 그리기' : paper === 'text' ? '손글씨 메모' : '그냥 종이만') + ', 윗면 선택지로 이동'); }
+    if (topHit) { topHit.setAttribute('aria-label', '윗면 지금 ' + (paper === 'calendar' ? '달력 그리기' : paper === 'text' ? '손글씨 메모' : '불타는 종이 민무늬') + ', 윗면 선택지로 이동'); }
     var frontHit = $('diaFrontHit');
-    if (frontHit) { frontHit.setAttribute('aria-label', '앞면 지금 ' + (frontPhoto ? (state.frontCover ? '사진과 불꽃 가림' : '사진') : '안 함') + ', 앞면 선택지로 이동'); }
+    if (frontHit) { frontHit.setAttribute('aria-label', '앞면 지금 ' + (frontPhoto ? (state.frontCover ? '사진과 앞면 타는 종이 덮기' : '사진') : '안 함') + ', 앞면 선택지로 이동'); }
   }
   function diaGo(which){
     var target = which === 'top' ? $('flameTopField') : $('frontField');
@@ -2460,8 +2479,8 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
     }
     if ($('frontCoverHint')) {
       $('frontCoverHint').innerHTML = coverOn
-        ? '앞면 사진 위도 불에 타는 종이로 한 번 더 가려요. 불이 다 타면 앞면 사진이 나타나고, 1,000원이 추가돼요.'
-        : '그냥 두면 불꽃이 다 탄 뒤 앞면 사진이 바로 보여요. 더블 불꽃처럼 앞면 사진 위도 불에 타는 종이로 한 번 더 가리면 1,000원이 추가돼요.';
+        ? '앞면 사진 위를 불에 타는 종이로 한 번 더 덮었어요. 불이 다 타면 앞면 사진이 깜짝 등장하고, 1,000원이 추가돼요.'
+        : '앞면 사진 위를 불에 타는 종이로 한 번 더 덮어서, 불을 붙이면 앞면 사진도 깜짝 등장해요. 1,000원이 추가돼요.';
     }
     if ($('frontPhotoGuide')) { $('frontPhotoGuide').hidden = (f !== 'photo'); }
     if ($('frontHint')) {
@@ -2482,7 +2501,7 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
       for (var c = 0; c < chips.length; c++) {
         var dp = chips[c].getAttribute('data-paper');
         chips[c].setAttribute('aria-pressed', dp === paper ? 'true' : 'false');
-        chips[c].textContent = (dp === 'text' ? '손글씨 메모' : (dp === 'calendar' ? '달력 그리기' : '그냥 종이만')) +
+        chips[c].textContent = (dp === 'text' ? '손글씨 메모' : (dp === 'calendar' ? '달력 그리기' : '불타는 종이 민무늬')) +
           (dp === 'none' ? ' (+0원)' : (xmasPaper ? ' (시즌 포함)' : ' (+1,000원)'));
       }
       if ($(pre + 'TextInput')) {
@@ -2500,13 +2519,13 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
           ? '타는 종이에 그릴 달력을 골라 주세요. 12월 25일처럼 얇은 펜으로 직접 그린 손그림 달력으로 넣어 드려요. 1,000원이 추가되고, 불이 타서 종이가 사라진 뒤 아래에 사진이 나타나요.'
           : (paper === 'text'
               ? '타는 종이에 쓸 짧은 메모를 적어 주세요. 얇은 펜으로 직접 써 드리고, 두꺼운 글씨나 사진 인쇄는 어려워요. 1,000원이 추가되고, 불이 타서 종이가 사라진 뒤 아래에 사진이 나타나요.'
-              : '타는 종이에 아무것도 쓰지 않고 종이만 올려요. 메모를 쓰거나 달력을 그리시려면 골라 주시면 1,000원이 추가돼요. 불이 타서 종이가 사라진 뒤 아래에 사진이 나타나요.');
+              : '타는 종이는 불타는 종이 민무늬로 올려요. 메모를 쓰거나 달력을 그리시려면 골라 주시면 1,000원이 추가돼요. 불이 타서 종이가 사라진 뒤 아래에 사진이 나타나요.');
         if (xmasPaper) {
           ph = paper === 'calendar'
             ? '타는 종이에 그릴 달력을 골라 주세요. 12월 25일처럼 얇은 펜으로 직접 그린 손그림 달력으로 넣어 드려요. 시즌 할인가에 포함돼 있어 금액은 그대로예요. 불이 타서 종이가 사라진 뒤 아래에 사진이 나타나요.'
             : (paper === 'text'
                 ? '타는 종이에 쓸 짧은 메모를 적어 주세요. 얇은 펜으로 직접 써 드리고, 두꺼운 글씨나 사진 인쇄는 어려워요. 시즌 할인가에 포함돼 있어 금액은 그대로예요. 불이 타서 종이가 사라진 뒤 아래에 사진이 나타나요.'
-                : '타는 종이에 아무것도 쓰지 않고 종이만 올려요. 시즌 할인가에 타는 종이 손글씨가 포함돼 있어 메모나 달력을 골라도 금액은 그대로예요. 불이 타서 종이가 사라진 뒤 아래에 사진이 나타나요.');
+                : '타는 종이는 불타는 종이 민무늬로 올려요. 시즌 할인가에 타는 종이 손글씨가 포함돼 있어 메모나 달력을 골라도 금액은 그대로예요. 불이 타서 종이가 사라진 뒤 아래에 사진이 나타나요.');
         }
         $(pre + 'PaperHint').innerHTML = ph;
       }
@@ -2722,10 +2741,10 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
     if (state.kind === 'flame' && state.flamePaper !== 'none') {
       addItem(state.flamePaper === 'calendar' ? '윗면 타는 종이 달력 그리기' : '윗면 타는 종이 손글씨 메모', PAPER_ADD);
     }
-    /* 앞면 꾸미기는 앞면 포토와, 앞면 불꽃 가림을 골랐을 때만 더해요 (기본 안 함은 0원) */
+    /* 앞면 꾸미기는 앞면 포토와, 앞면 사진을 타는 종이로 덮기를 골랐을 때만 더해요 (기본 안 함은 0원) */
     if (state.kind === 'flame' && state.sheetMode === 'flame') {
       if (state.front === 'photo') { addItem('앞면 포토 추가', 3000); }
-      if (state.front === 'photo' && state.frontCover) { addItem('앞면 불꽃 가림', 1000); }
+      if (state.front === 'photo' && state.frontCover) { addItem('앞면 타는 종이 덮기', 1000); }
     }
 
     /* 얼음소주는 정해진 시작 금액이 있어요 */
@@ -3727,10 +3746,10 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
      a:'케이크 안쪽 필링은 동물성 생크림으로 채우고, 겉을 감싸는 크림은 이탈리안 머랭 버터크림이에요. 그래서 겉크림 색상과 케이크 맛은 서로 달라도 괜찮아요.',
      t:'생크림 버터크림 이탈리안 머랭 겉크림 차이'},
     {c:'mat', q:'진한 색 크림은 어떤 점을 주의해야 하나요?',
-     a:'지금은 부드러운 파스텔 톤 위주로 제작하고 있어요. 진한 색은 색소가 많이 들어가서 입술이나 혀에 잠깐 묻을 수 있고 손이나 옷에 이염될 수 있어요. 같은 느낌을 원하시면 파스텔 톤 중에서 가장 가까운 색으로 추천드리고 있어요.',
+     a:'검정, 빨강, 진한초록, 진한파랑처럼 진한 색은 색소가 많이 들어가서 입술이나 혀에 잠깐 묻을 수 있고 손이나 옷에 이염될 수 있어요. 부드러운 느낌을 원하시면 연노랑, 연분홍, 연하늘, 연두, 연보라 중에서 추천드려요.',
      t:'진한 색 색소 착색 이염 레이어 컬러 크림 빨강 검정 파스텔'},
     {c:'mat', q:'크림 색은 어떻게 정하나요?',
-     a:'주문서와 사진 넣어보기에서 바탕색과 테두리, 꾸밈색을 따로 고를 수 있어요. 바탕색은 기본 화이트에 파스텔 7색, 테두리와 꾸밈색은 파스텔 7색이에요. 2색까지는 기본이고 3가지 이상 색을 쓰거나 부분별로 색을 다르게 하시면 1컬러당 +1,000원(3호 제외)이에요. 고른 색은 주문서에 그대로 적혀서 상담이 빨라지고, 화면 색과 실제 크림 색은 조금 다를 수 있어요.',
+     a:'주문서와 사진 넣어보기에서 바탕색과 테두리, 꾸밈색을 따로 고를 수 있어요. 바탕색과 테두리, 꾸밈색 모두 흰색, 연노랑, 연분홍, 연하늘, 검정, 빨강, 연두, 연보라, 진한초록, 진한파랑 10가지 중에서 고를 수 있어요. 2색까지는 기본이고 3가지 이상 색을 쓰거나 부분별로 색을 다르게 하시면 1컬러당 +1,000원(3호 제외)이에요. 고른 색은 주문서에 그대로 적혀서 상담이 빨라지고, 화면 색과 실제 크림 색은 조금 다를 수 있어요.',
      t:'크림 색 색상 바탕색 테두리 컬러 변경 파스텔 흰색 추가금'},
     {c:'size', q:'사이즈는 어떤 게 있나요?',
      a:'미니 12cm 35,000원부터, 1호 16cm 50,000원부터, 2호 19cm 75,000원부터, 3호 21cm 90,000원부터이고 2단 케이크도 상담으로 진행해요. 몇 분이 드실지 알려주시면 사이즈를 추천해 드려요. 미니나 1호처럼 작은 사이즈에 많은 인원이 들어가면 선이 뭉개져서 2호 이상으로 안내되거나 제작이 어려울 수 있어요.',
@@ -3796,10 +3815,10 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
      a:'네, 메뉴와 가격의 <b>생딸기 케이크 실제 사진과 후기</b>에서 매장에서 만든 생딸기 케이크 사진을 볼 수 있어요. 네이버 블로그에도 생딸기 케이크 글이 올라가 있어서 사진과 후기를 함께 보실 수 있어요.',
      t:'생딸기 후기 사진 실제 블로그 볼 수 있어'},
     {c:'price', q:'예상 금액은 어떻게 계산되나요?',
-     a:'기본가(미니 35,000원, 1호 50,000원, 2호 75,000원, 3호 90,000원)에 정해진 단가만 더해요. 포토 인쇄 +5,000원, 불꽃 포토 +15,000원, 타는 종이 손글씨나 달력 그리기 +1,000원(쓰지 않으면 +0원, 크리스마스 더블 불꽃은 시즌 할인가에 포함), 앞면 포토 +3,000원, 앞면 불꽃 가림 +1,000원, 초코시트 +3,000원, 생딸기 +10,000원, 더 큰 판 +1,000원, 전날 +10,000원, 당일 +30,000원, 티아라 왕관 +5,000원, 골드바 초콜릿 +10,000원, 리본 1개 +1,000원, 데이지 1송이 +500원, 장미 1송이 +1,000원, 파츠 1개 +1,000원부터예요.<br>인물 그림(1명당 10,000원부터), 캐릭터(1개당 5,000원부터), 명품 로고(5,000원부터), 3색 이상 컬러처럼 사진과 난이도를 봐야 하는 항목은 금액을 임의로 넣지 않고 <b>디자인과 그림 확인 후 추가금 확정</b>으로 표시해요. 그래서 주문서에는 기본 내역과 함께 확정이 필요한 항목이 같이 적혀요.',
+     a:'기본가(미니 35,000원, 1호 50,000원, 2호 75,000원, 3호 90,000원)에 정해진 단가만 더해요. 포토 인쇄 +5,000원, 불꽃 포토 +15,000원, 타는 종이 손글씨나 달력 그리기 +1,000원(쓰지 않으면 +0원, 크리스마스 더블 불꽃은 시즌 할인가에 포함), 앞면 포토 +3,000원, 앞면 사진도 타는 종이로 덮기 +1,000원, 초코시트 +3,000원, 생딸기 +10,000원, 더 큰 판 +1,000원, 전날 +10,000원, 당일 +30,000원, 티아라 왕관 +5,000원, 골드바 초콜릿 +10,000원, 리본 1개 +1,000원, 데이지 1송이 +500원, 장미 1송이 +1,000원, 파츠 1개 +1,000원부터예요.<br>인물 그림(1명당 10,000원부터), 캐릭터(1개당 5,000원부터), 명품 로고(5,000원부터), 3색 이상 컬러처럼 사진과 난이도를 봐야 하는 항목은 금액을 임의로 넣지 않고 <b>디자인과 그림 확인 후 추가금 확정</b>으로 표시해요. 그래서 주문서에는 기본 내역과 함께 확정이 필요한 항목이 같이 적혀요.',
      t:'예상 금액 계산 기본가 항목별 내역 추가금 확정 사진 확인 타는 종이 손글씨 리본 데이지 장미 파츠'},
     {c:'price', q:'추가금은 어떤 항목이 있나요?',
-     a:'<b>포토와 그림</b> 포토케이크 +5,000원, 불꽃 포토케이크 +15,000원, 타는 종이 손글씨나 달력 그리기 +1,000원(쓰지 않으면 +0원, 크리스마스 더블 불꽃은 시즌 할인가에 포함), 앞면 포토 +3,000원, 앞면 불꽃 가림 +1,000원, 캐릭터 1개당 +5,000원부터, 사진 그림화(캐리커처) 1명당 +10,000원부터, 명품 로고 +5,000원부터예요.<br><b>꽃과 테두리</b> 데이지 꽃(작은 꽃) 1송이 +500원, 장미 꽃(큰 꽃) 1송이 +1,000원, 테두리 한 줄당 +1,000원, 스프링클 1종류당 +1,000원, 불꽃 줄 형태 한 줄당 +3,000원이에요.<br><b>리본과 파츠</b> 끈 리본 개당 +1,000원, 파츠 +1,000원부터, 용돈케이크 제작비 +5,000원, 높은 투명 케이크상자 +5,000원이에요. 리본과 꽃, 파츠는 주문서의 추가 꾸미기 (데코)에서 개수를 고르면 예상 금액에 바로 더해져요.<br><b>시트와 판</b> 하트 시트(미니, 1호) +3,000원, 직사각형(1호) +3,000원이고, 바닥판 레터링은 17자까지 무료이고, 더 큰 판으로 바꿔 두 줄로 넣으면 +1,000원이에요.<br><b>컬러</b> 3색 이상일 때 1컬러당 +1,000원이고 3호는 컬러 추가금이 없어요. 도시락케이크와 케이크 만들기 키트는 이 홈페이지에서 주문하지 않아 빠졌어요.',
+     a:'<b>포토와 그림</b> 포토케이크 +5,000원, 불꽃 포토케이크 +15,000원, 타는 종이 손글씨나 달력 그리기 +1,000원(쓰지 않으면 +0원, 크리스마스 더블 불꽃은 시즌 할인가에 포함), 앞면 포토 +3,000원, 앞면 사진도 타는 종이로 덮기 +1,000원, 캐릭터 1개당 +5,000원부터, 사진 그림화(캐리커처) 1명당 +10,000원부터, 명품 로고 +5,000원부터예요.<br><b>꽃과 테두리</b> 데이지 꽃(작은 꽃) 1송이 +500원, 장미 꽃(큰 꽃) 1송이 +1,000원, 테두리 한 줄당 +1,000원, 스프링클 1종류당 +1,000원, 불꽃 줄 형태 한 줄당 +3,000원이에요.<br><b>리본과 파츠</b> 끈 리본 개당 +1,000원, 파츠 +1,000원부터, 용돈케이크 제작비 +5,000원, 높은 투명 케이크상자 +5,000원이에요. 리본과 꽃, 파츠는 주문서의 추가 꾸미기 (데코)에서 개수를 고르면 예상 금액에 바로 더해져요.<br><b>시트와 판</b> 하트 시트(미니, 1호) +3,000원, 직사각형(1호) +3,000원이고, 바닥판 레터링은 17자까지 무료이고, 더 큰 판으로 바꿔 두 줄로 넣으면 +1,000원이에요.<br><b>컬러</b> 3색 이상일 때 1컬러당 +1,000원이고 3호는 컬러 추가금이 없어요. 도시락케이크와 케이크 만들기 키트는 이 홈페이지에서 주문하지 않아 빠졌어요.',
      t:'추가금 옵션 단가 포토 불꽃 타는 종이 손글씨 캐릭터 캐리커처 로고 데이지 장미 테두리 스프링클 리본 파츠 용돈 상자 하트 시트 직사각형 컬러 3색 판 데코'},
     {c:'price', q:'색을 여러 개 쓰면 추가금이 있나요?',
      a:'2색까지는 기본이에요. 3가지 이상 색을 쓰거나 부분별로 색을 다르게 하시면 1컬러당 +1,000원이 추가되고, 3호는 컬러 추가금이 없어요. 주문서에서 바탕색과 테두리, 꾸밈색을 고르시고 더 쓰고 싶은 색은 요청사항에 적어 주세요.',
@@ -3895,8 +3914,8 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
      a:'불에 타는 시트지에 인쇄해서 흰 바탕으로 제작하고, 그을음이 케이크 위로 떨어지거나 탄내가 날 수 있어요. 영상에서 보시는 것보다 불이 천천히 타고, 식용종이도 약간 얼룩진 느낌이 날 수 있어요. 식용색소 입자가 굵어서 가장자리가 약간 번지듯 노란끼가 돌 수 있고, 일반 사진 출력이 아니라서 색감과 화질이 조금 다르게 나와요.',
      t:'불꽃 그을음 재 탄내 천천히 식용종이 노란끼 화질'},
     {c:'photo', q:'불꽃 케이크에 글씨를 써 줄 수 있나요?',
-     a:'네. 타는 종이에는 주문서에서 짧은 메모를 적어 주시거나 달력(12월 25일처럼)을 골라 주시면 얇은 펜으로 직접 그려 드려요. 달력은 직접 펜으로 그린 손그림 달력으로 넣어 드려요. 두꺼운 글씨나 사진 인쇄는 어려워요. 메모나 달력을 넣으면 1,000원이 추가되고, 아무것도 쓰지 않고 종이만 올리는 것도 고를 수 있어요. 크리스마스 더블 불꽃은 시즌 할인가에 타는 종이 손글씨가 포함되어 있어 추가금이 없어요. 불꽃 포토케이크는 불꽃이 다 탄 뒤 앞면에 가로 12cm × 세로 6cm 크기로 일반 사진을 한 장 더 넣는 것(3,000원 추가)도 선택 사항으로 있고, 그 앞면 사진 위도 불꽃 종이로 한 번 더 가리는 것(1,000원 추가)을 고를 수 있어요. 사진 위에 얹는 글씨는 포토샵 파일로 보내주시면 사진과 함께 인쇄돼요.',
-     t:'불꽃 메모 손글씨 레터링 포토샵 타는 종이 1000 달력 12월 25일 앞면 포토 3000 불꽃 가림 1000 12cm 6cm'},
+     a:'네. 타는 종이에는 주문서에서 짧은 메모를 적어 주시거나 달력(12월 25일처럼)을 골라 주시면 얇은 펜으로 직접 그려 드려요. 달력은 직접 펜으로 그린 손그림 달력으로 넣어 드려요. 두꺼운 글씨나 사진 인쇄는 어려워요. 메모나 달력을 넣으면 1,000원이 추가되고, 불타는 종이 민무늬로 고를 수도 있어요. 크리스마스 더블 불꽃은 시즌 할인가에 타는 종이 손글씨가 포함되어 있어 추가금이 없어요. 불꽃 포토케이크는 불꽃이 다 탄 뒤 앞면에 가로 12cm × 세로 6cm 크기로 일반 사진을 한 장 더 넣는 것(3,000원 추가)도 선택 사항으로 있고, 그 앞면 사진 위도 타는 종이로 한 번 더 덮는 것(1,000원 추가)을 고를 수 있어요. 사진 위에 얹는 글씨는 포토샵 파일로 보내주시면 사진과 함께 인쇄돼요.',
+     t:'불꽃 메모 손글씨 레터링 포토샵 타는 종이 1000 달력 12월 25일 앞면 포토 3000 앞면 타는 종이 덮기 1000 12cm 6cm 민무늬 불타는 종이'},
     {c:'photo', q:'사진은 어떻게 보내면 되나요?',
      a:'주문서를 보낸 뒤 카카오톡 채널 대화창에 사진을 그대로 보내주세요. 케이크가 원형이라 동그라미 안에 들어가는지 한 번 확인하시면 좋아요. 사진이 판 밖으로 나가면 흰 바탕으로 나오고, 제작 전까지는 사진을 바꿀 수 있어요.',
      t:'사진 전송 첨부 보내는 방법 잘림 흰바탕 교체'},
@@ -4310,7 +4329,7 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
       }
     });
 
-    /* 앞면 불꽃 가림은 앞면 포토를 골랐을 때만 보여요 */
+    /* 앞면 사진을 타는 종이로 덮기는 앞면 포토를 골랐을 때만 보여요 */
     $('frontCoverChips').addEventListener('click', function(e){
       var t = e.target;
       while (t && t !== this && !t.getAttribute('data-frontcover')) { t = t.parentNode; }
@@ -4583,6 +4602,24 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
     return 'rgb(' + Math.round(A[0]+(B[0]-A[0])*t) + ',' +
                     Math.round(A[1]+(B[1]-A[1])*t) + ',' +
                     Math.round(A[2]+(B[2]-A[2])*t) + ')';
+  }
+  /* 배경 밝기: 0이면 검정, 1이면 흰색 */
+  function dLum(h){
+    var c = dHx(h), v = [], i, x;
+    for (i = 0; i < 3; i++) {
+      x = c[i]/255;
+      v.push(x <= 0.03928 ? x/12.92 : Math.pow((x+0.055)/1.055, 2.4));
+    }
+    return 0.2126*v[0] + 0.7152*v[1] + 0.0722*v[2];
+  }
+  /* 배경 위에 올릴 글씨 색: 어두운 배경이면 흰 글씨, 밝은 배경이면 진한 글씨 */
+  function dInkOn(h){
+    return dLum(h) < 0.34 ? '#FFFFFF' : 'rgba(46,36,40,.88)';
+  }
+  /* 미리보기 윗면의 밝은 부분: 진한 색은 흰색을 덜 섞어야 고른 색 그대로 보여요 */
+  function dHi(h){
+    var l = dLum(h);
+    return l < 0.22 ? 0.16 : (l < 0.50 ? 0.34 : 0.60);
   }
   function dCol(){
     var c = COLORS[state.color] || COLORS.white;
@@ -5278,7 +5315,7 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
     return w;
   }
 
-  function dTextLine(ctx, text, cx, y, fs, weight){
+  function dTextLine(ctx, text, cx, y, fs, weight, ink){
     var chars = toChars(text);
     ctx.font = (weight || 900) + ' ' + fs + 'px "Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
     ctx.textAlign = 'left';
@@ -5290,7 +5327,7 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
     }
     var x = cx - total/2;
     for (i = 0; i < chars.length; i++) {
-      ctx.fillStyle = (chars[i] === '♥') ? '#C62828' : 'rgba(46,36,40,.88)';
+      ctx.fillStyle = (chars[i] === '♥') ? (ink === '#FFFFFF' ? ink : '#C62828') : (ink || 'rgba(46,36,40,.88)');
       ctx.fillText(chars[i], x, y);
       x += widths[i];
     }
@@ -5323,6 +5360,8 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
       }
     }
     var y1 = by + bw*(lines.length > 1 ? 0.795 : 0.845);
+    /* 판 바탕이 어두워도 글씨가 보이도록 밝기에 맞춰 색을 골라요 */
+    var ink = dInkOn('#FCF7F1');
     if (placeholder) {
       ctx.fillStyle = 'rgba(200,176,172,.90)';
       ctx.font = '700 ' + Math.round(bw*0.040) + 'px "Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
@@ -5332,7 +5371,7 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
       return;
     }
     for (i = 0; i < lines.length; i++) {
-      dTextLine(ctx, lines[i], cx, y1 + i*bw*0.098, fs);
+      dTextLine(ctx, lines[i], cx, y1 + i*bw*0.098, fs, 900, ink);
     }
   }
 
@@ -5398,9 +5437,10 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
 
     /* 케이크 윗면 */
     var bd = dBodyCol();
+    var hi = dHi(bd.top);
     var cg = ctx.createRadialGradient(cx - cakeR*0.30, cy - cakeR*0.34, cakeR*0.05, cx, cy, cakeR*1.03);
-    cg.addColorStop(0, dMix(bd.top, '#FFFFFF', 0.60));
-    cg.addColorStop(0.55, dMix(bd.top, '#FFFFFF', 0.18));
+    cg.addColorStop(0, dMix(bd.top, '#FFFFFF', hi));
+    cg.addColorStop(0.55, dMix(bd.top, '#FFFFFF', hi*0.30));
     cg.addColorStop(0.86, dMix(bd.top, bd.side, 0.55));
     cg.addColorStop(1, bd.side);
     ctx.beginPath();
@@ -5511,7 +5551,7 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
              (design.style === 'logo' ? ' (' + dName(D_LOGO, design.logo) + ')' : '');
     }
     if (state.kind === 'flame') {
-      txt += ', 타는 종이 ' + flamePaperLabel();
+      txt += ', ' + (state.flamePaper === 'none' ? flamePaperLabel() : '타는 종이 ' + flamePaperLabel());
     }
     txt += ', ' + msg;
     el.innerHTML = txt;
@@ -5731,7 +5771,7 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
     if (state.kind === 'flame') {
       sub2 += (state.flamePaper === 'calendar')
         ? '   타는 종이 달력 그리기 ' + flameDateLabel().replace(/^\d+년 /, '')
-        : (state.flamePaper === 'text' ? '   타는 종이 손글씨 메모' : '   타는 종이 그냥 종이만');
+        : (state.flamePaper === 'text' ? '   타는 종이 손글씨 메모' : '   불타는 종이 민무늬');
     }
     g.fillStyle = '#8A5B65';
     dHeaderLine(g, sub, pad, 120, 24, topW);
