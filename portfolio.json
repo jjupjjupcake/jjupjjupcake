@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-04T02:03:15.118Z",
+  "version": "2026-12-04T02:03:40.903Z",
   "site": "https://jjupjjupcake.github.io/jjupjjupcake/",
   "notice": {
     "enabled": false,
@@ -139,6 +139,12 @@
       "desc": "크림으로 덮어 생딸기가 겉으로 안 보이게"
     },
     {
+      "id": "st05",
+      "cat": "flame",
+      "src": "images/real-straw-ring.jpg",
+      "desc": "옆면에 딸기 링을 두른 디자인"
+    },
+    {
       "id": "pt01",
       "cat": "photo",
       "src": "images/real-photo.jpg",
@@ -167,12 +173,6 @@
       "cat": "straw",
       "src": "images/straw-basket-pink.jpg",
       "desc": "미니 바구니 생딸기 디자인"
-    },
-    {
-      "id": "st05",
-      "cat": "straw",
-      "src": "images/real-straw-ring.jpg",
-      "desc": "옆면에 딸기 링을 두른 디자인"
     },
     {
       "id": "fw01",
