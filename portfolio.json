@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-04T04:06:16.124Z",
+  "version": "2026-12-04T21:08:08.000Z",
   "site": "https://jjupjjupcake.github.io/jjupjjupcake/",
   "notice": {
     "enabled": false,
@@ -322,6 +322,120 @@
       "id": "undefinedmx8goha",
       "cat": "photo",
       "src": "images/portfolio/undefinedmx8goha.jpg",
+      "desc": ""
+    },
+    {
+      "id": "undefinedmx8fklu",
+      "cat": "photo",
+      "src": "images/portfolio/undefinedmx8fklu.jpg",
+      "desc": ""
+    },
+    {
+      "id": "undefinedmx8fkoi",
+      "cat": "photo",
+      "src": "images/portfolio/undefinedmx8fkoi.jpg",
+      "desc": ""
+    },
+    {
+      "id": "undefinedmx8fkqe",
+      "cat": "photo",
+      "src": "images/portfolio/undefinedmx8fkqe.jpg",
+      "desc": ""
+    },
+    {
+      "id": "undefinedmx8fkss",
+      "cat": "photo",
+      "src": "images/portfolio/undefinedmx8fkss.jpg",
+      "desc": ""
+    },
+    {
+      "id": "undefinedmx8fkvr",
+      "cat": "photo",
+      "src": "images/portfolio/undefinedmx8fkvr.jpg",
+      "desc": ""
+    },
+    {
+      "id": "undefinedmx8fkxz",
+      "cat": "photo",
+      "src": "images/portfolio/undefinedmx8fkxz.jpg",
+      "desc": ""
+    },
+    {
+      "id": "undefinedmx8fl07",
+      "cat": "photo",
+      "src": "images/portfolio/undefinedmx8fl07.jpg",
+      "desc": ""
+    },
+    {
+      "id": "undefinedmx8fl2k",
+      "cat": "photo",
+      "src": "images/portfolio/undefinedmx8fl2k.jpg",
+      "desc": ""
+    },
+    {
+      "id": "undefinedmx8fl4u",
+      "cat": "photo",
+      "src": "images/portfolio/undefinedmx8fl4u.jpg",
+      "desc": ""
+    },
+    {
+      "id": "undefinedmx8fl72",
+      "cat": "photo",
+      "src": "images/portfolio/undefinedmx8fl72.jpg",
+      "desc": ""
+    },
+    {
+      "id": "undefinedmx8fl9o",
+      "cat": "photo",
+      "src": "images/portfolio/undefinedmx8fl9o.jpg",
+      "desc": ""
+    },
+    {
+      "id": "undefinedmx8flby",
+      "cat": "photo",
+      "src": "images/portfolio/undefinedmx8flby.jpg",
+      "desc": ""
+    },
+    {
+      "id": "undefinedmx8fle3",
+      "cat": "photo",
+      "src": "images/portfolio/undefinedmx8fle3.jpg",
+      "desc": ""
+    },
+    {
+      "id": "undefinedmx8flg2",
+      "cat": "photo",
+      "src": "images/portfolio/undefinedmx8flg2.jpg",
+      "desc": ""
+    },
+    {
+      "id": "undefinedmx8fm1z",
+      "cat": "photo",
+      "src": "images/portfolio/undefinedmx8fm1z.jpg",
+      "desc": ""
+    },
+    {
+      "id": "undefinedmx8fm3p",
+      "cat": "photo",
+      "src": "images/portfolio/undefinedmx8fm3p.jpg",
+      "desc": ""
+    },
+    {
+      "id": "undefinedmx8fm5m",
+      "cat": "photo",
+      "src": "images/portfolio/undefinedmx8fm5m.jpg",
+      "desc": ""
+    },
+    {
+      "id": "undefinedmx8fm7c",
+      "cat": "photo",
+      "src": "images/portfolio/undefinedmx8fm7c.jpg",
+      "desc": ""
+    },
+    {
+      "id": "undefinedmx8fn6t",
+      "cat": "photo",
+      "src": "images/portfolio/undefinedmx8fn6t.jpg",
       "desc": ""
     }
   ]
