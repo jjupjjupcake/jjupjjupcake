@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-04T02:02:37.567Z",
+  "version": "2026-12-04T02:03:12.378Z",
   "site": "https://jjupjjupcake.github.io/jjupjjupcake/",
   "notice": {
     "enabled": false,
@@ -133,6 +133,12 @@
       "desc": "엄마 생신을 축하드려요, 골드와 화이트 디자인"
     },
     {
+      "id": "st02",
+      "cat": "flame",
+      "src": "images/straw-covered.jpg",
+      "desc": "크림으로 덮어 생딸기가 겉으로 안 보이게"
+    },
+    {
       "id": "pt01",
       "cat": "photo",
       "src": "images/real-photo.jpg",
@@ -149,12 +155,6 @@
       "cat": "straw",
       "src": "images/straw-visible.jpg",
       "desc": "옆면 투명 띠지로 생딸기가 보이게"
-    },
-    {
-      "id": "st02",
-      "cat": "straw",
-      "src": "images/straw-covered.jpg",
-      "desc": "크림으로 덮어 생딸기가 겉으로 안 보이게"
     },
     {
       "id": "st03",
