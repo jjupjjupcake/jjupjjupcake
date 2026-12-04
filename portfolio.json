@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-04T02:01:55.545Z",
+  "version": "2026-12-04T02:02:02.085Z",
   "site": "https://jjupjjupcake.github.io/jjupjjupcake/",
   "notice": {
     "enabled": false,
@@ -73,12 +73,6 @@
   ],
   "designs": [
     {
-      "id": "bd05",
-      "cat": "birthday",
-      "src": "images/flame-mint.jpg",
-      "desc": "사랑하는 나의 소중한 사람, 민트 디자인"
-    },
-    {
       "id": "bd06",
       "cat": "birthday",
       "src": "images/pigeon-birthday.jpg",
@@ -131,6 +125,12 @@
       "cat": "flame",
       "src": "images/flame-white-gift.jpg",
       "desc": "사랑하는 나의 소중한 사람에게, 선물 같은 화이트 디자인"
+    },
+    {
+      "id": "bd05",
+      "cat": "flame",
+      "src": "images/flame-mint.jpg",
+      "desc": "사랑하는 나의 소중한 사람, 민트 디자인"
     },
     {
       "id": "pt01",
