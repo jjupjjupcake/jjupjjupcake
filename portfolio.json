@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-04T02:03:54.514Z",
+  "version": "2026-12-04T02:04:05.411Z",
   "site": "https://jjupjjupcake.github.io/jjupjjupcake/",
   "notice": {
     "enabled": false,
@@ -151,6 +151,12 @@
       "desc": "큰 쉬폰 리본을 묶은 디자인"
     },
     {
+      "id": "cp01",
+      "cat": "flame",
+      "src": "images/flame-blue-valentine.jpg",
+      "desc": "해피 발렌타인데이, 블루 디자인"
+    },
+    {
       "id": "pt01",
       "cat": "photo",
       "src": "images/real-photo.jpg",
@@ -197,12 +203,6 @@
       "cat": "ice",
       "src": "images/ice-father.jpg",
       "desc": "소주병과 얼음을 올린 얼음소주 케이크, 아빠 은퇴 축하"
-    },
-    {
-      "id": "cp01",
-      "cat": "couple",
-      "src": "images/flame-blue-valentine.jpg",
-      "desc": "해피 발렌타인데이, 블루 디자인"
     },
     {
       "id": "cp02",
