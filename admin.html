@@ -153,6 +153,30 @@ textarea.input{min-height:78px;resize:vertical;line-height:1.55;}
 .foot{text-align:center;color:var(--muted);font-size:11px;line-height:1.7;padding:22px 18px 10px;}
 .foot a{color:#8A5B65;font-weight:800;text-decoration:none;border-bottom:1px solid #E7C6CF;}
 .cover{display:block;width:100%;height:110px;object-fit:cover;border-radius:11px;border:1px solid var(--pink-line);margin-top:8px;}
+
+/* 사진 확인과 모자이크 */
+.hint.warnhint{color:#6E5210;background:#FFF6DE;border:1px solid #F2DFA6;padding:8px 10px;border-radius:10px;font-weight:700;}
+.pend .tap{position:absolute;inset:0;border:0;background:none;cursor:pointer;padding:0;}
+.pend .faceflag{position:absolute;left:4px;top:4px;z-index:2;background:rgba(255,255,255,.92);color:#8A2B33;
+  font-size:8.5px;font-weight:900;padding:1px 5px;border-radius:6px;max-width:calc(100% - 32px);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.pend .px{z-index:3;}
+.pend .pz{z-index:2;}
+.ed{position:fixed;inset:0;z-index:70;background:#241A1D;display:flex;flex-direction:column;}
+.ed-top{display:flex;align-items:center;gap:9px;padding:11px 13px;background:#2E2226;color:#fff;flex:0 0 auto;}
+.ed-top b{flex:1;min-width:0;font-size:13.5px;font-weight:900;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.ed-top .cnt{font-size:11.5px;color:#E8CDD3;font-weight:800;}
+.ed-top button{border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.12);color:#fff;
+  font-size:12px;font-weight:900;border-radius:999px;padding:7px 12px;cursor:pointer;}
+.ed-stage{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;padding:8px 6px;overflow:hidden;}
+.ed-stage canvas{display:block;max-width:100%;max-height:100%;touch-action:none;border-radius:8px;background:#120C0E;}
+.ed-tip{margin:0;padding:7px 14px 1px;color:#F0DCE1;font-size:11.5px;line-height:1.5;text-align:center;flex:0 0 auto;}
+.ed-tip.warn{color:#FFD98A;}
+.ed-bar{display:flex;gap:6px;padding:8px 10px 0;flex:0 0 auto;}
+.ed-bar .btn{flex:1;margin:0;min-height:42px;font-size:12px;}
+.ed-bar .btn.ghost{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3);color:#fff;}
+.ed-last{padding:0 10px calc(10px + env(safe-area-inset-bottom));flex:0 0 auto;}
+.ed-last .btn{min-height:48px;margin-top:8px;}
 </style>
 </head>
 <body>
@@ -240,7 +264,7 @@ textarea.input{min-height:78px;resize:vertical;line-height:1.55;}
     <!-- 3. 사진 올리기 -->
     <section class="card" id="uploadCard">
       <h2><span class="num">3</span>사진 올리기</h2>
-      <p class="sub">분류를 고르고 사진을 여러 장 골라 한 번에 올려요. 폰에서 자동으로 줄이고 압축해서 올라가요.</p>
+      <p class="sub">분류를 고르고 사진을 여러 장 골라 한 번에 올려요. 올리기 전에 사람 얼굴을 자동으로 가리고, 가릴 곳을 손으로 더 덧붙일 수 있어요.</p>
 
       <div class="field">
         <label for="catSelect">분류 폴더</label>
@@ -253,11 +277,12 @@ textarea.input{min-height:78px;resize:vertical;line-height:1.55;}
 
       <div class="drop">
         <b>사진 고르기</b>
-        <span>한 번에 여러 장을 골라도 돼요. 설명은 비워 두어도 괜찮아요.</span>
+        <span>고른 뒤 얼굴을 자동으로 가리고, 올리기 전에 손으로 더 가릴 수 있어요.</span>
         <button type="button" class="btn outline sm" id="pickFiles" style="margin-top:10px">내 폰에서 사진 고르기</button>
         <input type="file" id="fileInput" accept="image/*" multiple hidden>
       </div>
 
+      <p class="hint" id="faceState" style="margin-top:10px" hidden></p>
       <div class="pending" id="pendingGrid"></div>
       <div class="progress" id="upProgress" hidden><i id="upBar"></i></div>
       <p class="hint" id="pendingHint" hidden></p>
@@ -290,6 +315,24 @@ textarea.input{min-height:78px;resize:vertical;line-height:1.55;}
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="ed" id="ed" hidden>
+    <div class="ed-top">
+      <b id="edTitle">사진 확인</b>
+      <span class="cnt" id="edCount"></span>
+      <button type="button" id="edClose">닫기</button>
+    </div>
+    <div class="ed-stage" id="edStage"><canvas id="edCanvas"></canvas></div>
+    <p class="ed-tip" id="edTip">얼굴은 자동으로 가려요. 더 가릴 곳을 손으로 문지르면 돼요.</p>
+    <div class="ed-bar">
+      <button type="button" class="btn ghost" id="edUndo">마지막 모자이크 빼기</button>
+      <button type="button" class="btn ghost" id="edAuto">자동 모자이크 끄기</button>
+    </div>
+    <div class="ed-bar ed-last">
+      <button type="button" class="btn ghost" id="edPrev">이전 사진</button>
+      <button type="button" class="btn primary" id="edNext">이 사진 확인</button>
+    </div>
+  </div>
 
   <div class="sheet" id="sheet" hidden>
     <div class="sheet-box">
@@ -394,6 +437,7 @@ textarea.input{min-height:78px;resize:vertical;line-height:1.55;}
     token = localStorage.getItem(TOKEN_KEY) || '';
     bindApp();
     loadAll();
+    setTimeout(function(){ loadFace().catch(function(){}); }, 1200);
   }
 
   $('pinGo').addEventListener('click', function(){
@@ -733,22 +777,276 @@ textarea.input{min-height:78px;resize:vertical;line-height:1.55;}
     addPending(list);
   });
 
-  function addPending(files){
-    var jobs = files.map(function(f){
-      return compress(f).then(function(item){
-        return item;
-      }).catch(function(){
-        return null;
+  /* ---------------- 사진 확인과 얼굴 모자이크 ---------------- */
+  var FACE_CDN = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/';
+  var FACE_MODEL = 'https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite';
+  var face = { state: 'idle', det: null, promise: null, error: '' };
+  var autoRunning = false;
+  var ed = { idx: -1, w: 0, h: 0, dpr: 1, drag: null };
+
+  function faceMsg(text, bad){
+    var el = $('faceState');
+    if (!text) { el.hidden = true; el.textContent = ''; return; }
+    el.hidden = false;
+    el.className = bad ? 'hint warnhint' : 'hint';
+    el.textContent = text;
+  }
+
+  function loadFace(){
+    if (face.state === 'ready') { return Promise.resolve(face.det); }
+    if (face.state === 'failed') { return Promise.reject(new Error(face.error || 'model')); }
+    if (face.promise) { return face.promise; }
+    face.state = 'loading';
+    faceMsg('얼굴 자동 가리기를 준비하는 중이에요.', false);
+    face.promise = new Promise(function(resolve, reject){
+      var done = false;
+      var timer = setTimeout(function(){
+        if (done) { return; }
+        done = true;
+        face.state = 'failed';
+        face.error = '시간이 오래 걸려요';
+        faceMsg('자동 얼굴 가리기를 준비하지 못했어요. 사진은 그대로 올라가고, 가릴 곳은 손으로 문질러 주세요.', true);
+        reject(new Error('timeout'));
+      }, 25000);
+      function end(fn, v){
+        if (done) { return; }
+        done = true;
+        clearTimeout(timer);
+        fn(v);
+      }
+      import(FACE_CDN + 'vision_bundle.mjs').then(function(mod){
+        if (!mod || !mod.FaceDetector || !mod.FilesetResolver) { throw new Error('라이브러리를 못 읽었어요'); }
+        return mod.FilesetResolver.forVisionTasks(FACE_CDN + 'wasm').then(function(files){
+          return mod.FaceDetector.createFromOptions(files, {
+            baseOptions: { modelAssetPath: FACE_MODEL, delegate: 'CPU' },
+            runningMode: 'IMAGE',
+            minDetectionConfidence: 0.4
+          });
+        });
+      }).then(function(det){
+        face.det = det;
+        face.state = 'ready';
+        faceMsg('', false);
+        end(resolve, det);
+      }).catch(function(e){
+        face.state = 'failed';
+        face.error = (e && e.message) || '연결 문제';
+        faceMsg('자동 얼굴 가리기를 준비하지 못했어요. 사진은 그대로 올라가고, 가릴 곳은 손으로 문질러 주세요.', true);
+        end(reject, e);
       });
     });
-    toast('사진을 줄이는 중이에요.');
+    return face.promise;
+  }
+
+  function clamp01(v){ return v < 0 ? 0 : (v > 1 ? 1 : v); }
+
+  function withTimeout(p, ms){
+    return new Promise(function(res, rej){
+      var t = setTimeout(function(){ rej(new Error('시간이 오래 걸려요')); }, ms);
+      p.then(function(v){ clearTimeout(t); res(v); }, function(e){ clearTimeout(t); rej(e); });
+    });
+  }
+
+  /* 사진의 한 부분(전체 또는 나누어진 칸)에서 얼굴을 찾아 전체 사진 기준 좌표로 돌려줘요 */
+  function detectPass(det, it, t, minScore){
+    var cut = minScore || 0.35;
+    var W = it.w0, H = it.h0;
+    var x0 = t ? t[0] * W : 0;
+    var y0 = t ? t[1] * H : 0;
+    var tw = t ? t[2] * W : W;
+    var th = t ? t[3] * H : H;
+    var sc = Math.min(1, 1024 / Math.max(tw, th));
+    var c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(tw * sc));
+    c.height = Math.max(1, Math.round(th * sc));
+    c.getContext('2d').drawImage(it.can, x0, y0, tw, th, 0, 0, c.width, c.height);
+    var res = det.detect(c);
+    var list = (res && res.detections) || [];
+    var out = [];
+    for (var i = 0; i < list.length; i++) {
+      var d = list[i];
+      var score = (d.categories && d.categories[0] && d.categories[0].score) || 0;
+      if (score < cut) { continue; }
+      var bb = d.boundingBox || {};
+      var ox = (bb.originX != null) ? bb.originX : (bb.x || 0);
+      var oy = (bb.originY != null) ? bb.originY : (bb.y || 0);
+      var nw = (bb.width || 0) / c.width * (tw / W);
+      var nh = (bb.height || 0) / c.height * (th / H);
+      if (nw <= 0 || nh <= 0) { continue; }
+      var nx = (ox / c.width) * (tw / W) + x0 / W;
+      var ny = (oy / c.height) * (th / H) + y0 / H;
+      out.push({ x: nx, y: ny, w: nw, h: nh, s: score });
+    }
+    return out;
+  }
+
+  function overlap(a, b){
+    var ix = Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x));
+    var iy = Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
+    var inter = ix * iy;
+    var uni = a.w * a.h + b.w * b.h - inter;
+    return uni > 0 ? inter / uni : 0;
+  }
+
+  /* 같은 얼굴을 여러 번 잡은 것을 합치고, 테두리를 조금 넓혀요 */
+  function mergeBoxes(list){
+    list.sort(function(a, b){ return b.s - a.s; });
+    var keep = [];
+    for (var i = 0; i < list.length; i++) {
+      var dup = false;
+      for (var j = 0; j < keep.length; j++) {
+        if (overlap(keep[j], list[i]) > 0.3) { dup = true; break; }
+      }
+      if (!dup) { keep.push(list[i]); }
+    }
+    var out = [];
+    for (var k = 0; k < keep.length; k++) {
+      var b = keep[k];
+      var nw = Math.min(1, b.w * 1.18 + 0.012);
+      var nh = Math.min(1, b.h * 1.18 + 0.012);
+      var cx = b.x + b.w / 2;
+      var cy = b.y + b.h / 2;
+      out.push({ x: clamp01(cx - nw / 2), y: clamp01(cy - nh / 2), w: nw, h: nh });
+    }
+    return out;
+  }
+
+  function detectFaces(it){
+    return loadFace().then(function(det){
+      var first = detectPass(det, it, null);
+      if (first.length) { return mergeBoxes(first); }
+      /* 전체에서 못 찾으면 네 칸으로 나눠 한 번 더 봐요. 케이크 위에 인쇄된 작은 얼굴을 위한 거예요. */
+      var tiles = [[0, 0, 0.6, 0.6], [0.4, 0, 0.6, 0.6], [0, 0.4, 0.6, 0.6], [0.4, 0.4, 0.6, 0.6]];
+      var all = first;
+      for (var i = 0; i < tiles.length; i++) {
+        all = all.concat(detectPass(det, it, tiles[i], 0.65));
+      }
+      return mergeBoxes(all);
+    });
+  }
+
+  function runAuto(){
+    if (autoRunning) { return; }
+    var todo = pending.filter(function(it){ return it.face === 'waiting'; });
+    if (!todo.length) { return; }
+    autoRunning = true;
+    loadFace().then(function(){
+      var i = 0;
+      function one(){
+        if (i >= todo.length) { autoRunning = false; runAuto(); return; }
+        var it = todo[i++];
+        if (pending.indexOf(it) === -1) { one(); return; }
+        withTimeout(detectFaces(it), 15000).then(function(boxes){
+          it.auto = boxes;
+          it.face = boxes.length ? 'found' : 'none';
+        }).catch(function(){
+          it.face = 'fail';
+        }).then(function(){
+          it.dirty = true;
+          renderPending();
+          if (ed.idx >= 0 && pending[ed.idx] === it) { redrawEditor(); updateEd(); }
+          setTimeout(one, 20);
+        });
+      }
+      one();
+    }).catch(function(){
+      autoRunning = false;
+      for (var i = 0; i < pending.length; i++) {
+        if (pending[i].face === 'waiting') { pending[i].face = 'fail'; pending[i].dirty = true; }
+      }
+      renderPending();
+      if (ed.idx >= 0) { updateEd(); }
+    });
+  }
+
+  function mosaicAt(ctx, x, y, w, h){
+    x = Math.round(x); y = Math.round(y); w = Math.round(w); h = Math.round(h);
+    if (w < 3 || h < 3) { return; }
+    var block = Math.max(3, Math.round(Math.min(w, h) / 8));
+    var tw = Math.max(1, Math.round(w / block));
+    var th = Math.max(1, Math.round(h / block));
+    var t = document.createElement('canvas');
+    t.width = tw; t.height = th;
+    t.getContext('2d').drawImage(ctx.canvas, x, y, w, h, 0, 0, tw, th);
+    ctx.save();
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(t, 0, 0, tw, th, x, y, w, h);
+    ctx.restore();
+  }
+
+  function paintBoxes(ctx, it, W, H){
+    var i;
+    if (it.autoOn && it.auto) {
+      for (i = 0; i < it.auto.length; i++) {
+        var a = it.auto[i];
+        mosaicAt(ctx, a.x * W, a.y * H, a.w * W, a.h * H);
+      }
+    }
+    if (it.boxes) {
+      for (i = 0; i < it.boxes.length; i++) {
+        var b = it.boxes[i];
+        mosaicAt(ctx, b.x * W, b.y * H, b.w * W, b.h * H);
+      }
+    }
+  }
+
+  function itemURL(it){
+    if (!it._url || it.dirty) {
+      var max = 420;
+      var sc = Math.min(1, max / Math.max(it.w0, it.h0));
+      var w = Math.max(1, Math.round(it.w0 * sc));
+      var h = Math.max(1, Math.round(it.h0 * sc));
+      var c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      var ctx = c.getContext('2d');
+      ctx.drawImage(it.can, 0, 0, w, h);
+      paintBoxes(ctx, it, w, h);
+      try { it._url = c.toDataURL('image/jpeg', 0.8); } catch (e) { it._url = ''; }
+      it.dirty = false;
+    }
+    return it._url;
+  }
+
+  function faceLabel(it){
+    var s;
+    if (it.face === 'waiting') { s = '얼굴 확인 중'; }
+    else if (it.face === 'fail') { s = '손으로 가리기'; }
+    else if (it.auto && it.auto.length) { s = it.autoOn ? ('얼굴 ' + it.auto.length + '곳 자동') : '자동 끔'; }
+    else { s = '얼굴 없음'; }
+    if (it.boxes && it.boxes.length) { s += ' 손 ' + it.boxes.length; }
+    return s;
+  }
+
+  function makeItem(file){
+    return loadBitmap(file).then(function(bmp){
+      var max = 1600;
+      var w0 = bmp.width || bmp.naturalWidth;
+      var h0 = bmp.height || bmp.naturalHeight;
+      var sc = Math.min(1, max / Math.max(w0, h0));
+      var w = Math.max(1, Math.round(w0 * sc));
+      var h = Math.max(1, Math.round(h0 * sc));
+      var c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      c.getContext('2d').drawImage(bmp, 0, 0, w, h);
+      if (bmp.close) { try { bmp.close(); } catch (e) {} }
+      return { can: c, w0: w, h0: h, name: file.name || 'photo', auto: [], boxes: [], autoOn: true, face: 'waiting', dirty: true, _url: '' };
+    });
+  }
+
+  function addPending(files){
+    var jobs = files.map(function(f){
+      return makeItem(f).catch(function(){ return null; });
+    });
+    toast('사진을 준비하는 중이에요.');
     Promise.all(jobs).then(function(items){
       var ok = 0;
       for (var i = 0; i < items.length; i++) {
-        if (items[i] && items[i].blob) { pending.push(items[i]); ok++; }
+        if (items[i]) { pending.push(items[i]); ok++; }
       }
       renderPending();
-      toast(ok ? ok + '장을 준비했어요. 설명은 비워 두어도 돼요.' : '사진을 읽지 못했어요. 다른 사진으로 해 보세요.');
+      if (!ok) { toast('사진을 읽지 못했어요. 다른 사진으로 해 보세요.'); return; }
+      toast(ok + '장을 준비했어요. 얼굴을 확인하는 중이에요.');
+      runAuto();
     });
   }
 
@@ -761,30 +1059,215 @@ textarea.input{min-height:78px;resize:vertical;line-height:1.55;}
         var d = document.createElement('div');
         d.className = 'pend';
         var im = document.createElement('img');
-        im.src = URL.createObjectURL(it.blob);
+        im.className = 'pv';
+        im.src = itemURL(it);
         im.alt = '';
+        var tap = document.createElement('button');
+        tap.type = 'button';
+        tap.className = 'tap';
+        tap.setAttribute('aria-label', '이 사진 확인하고 더 가리기');
+        tap.addEventListener('click', function(){ openEditor(idx); });
+        var flag = document.createElement('span');
+        flag.className = 'faceflag';
+        flag.textContent = faceLabel(it);
         var x = document.createElement('button');
         x.type = 'button';
         x.className = 'px';
         x.textContent = '✕';
         x.setAttribute('aria-label', '이 사진 빼기');
-        x.addEventListener('click', function(){ pending.splice(idx, 1); renderPending(); });
+        x.addEventListener('click', function(){
+          pending.splice(idx, 1);
+          if (ed.idx === idx) { closeEditor(); }
+          else if (ed.idx > idx) { ed.idx--; }
+          renderPending();
+        });
         var z = document.createElement('span');
         z.className = 'pz';
-        z.textContent = it.w + '×' + it.h + ' ' + kb(it.blob.size);
-        d.appendChild(im); d.appendChild(x); d.appendChild(z);
+        z.textContent = it.w0 + '×' + it.h0;
+        d.appendChild(im); d.appendChild(tap); d.appendChild(flag); d.appendChild(x); d.appendChild(z);
         box.appendChild(d);
       })(i);
     }
     var has = pending.length > 0;
+    var waiting = false;
+    for (var w = 0; w < pending.length; w++) { if (pending[w].face === 'waiting') { waiting = true; } }
     $('pendingHint').hidden = !has;
-    $('pendingHint').textContent = has ? pending.length + '장을 올릴 준비가 됐어요. 분류를 확인하고 아래 버튼을 눌러 주세요.' : '';
+    $('pendingHint').textContent = has ? (waiting
+      ? '얼굴을 확인하는 중이에요. 끝나면 사진을 눌러 더 가릴 수 있어요.'
+      : pending.length + '장을 확인해 주세요. 사진을 누르면 더 가릴 곳을 손으로 문지를 수 있어요.') : '';
     $('uploadGo').hidden = !has;
     $('pendingClear').hidden = !has;
-    $('uploadGo').textContent = has ? pending.length + '장 올리기' : '사진 올리기';
-    $('uploadGo').disabled = busy;
+    if (has) {
+      $('uploadGo').textContent = waiting ? '얼굴 확인 중…' : '모두 확인, 올리기 (' + pending.length + '장)';
+    } else {
+      $('uploadGo').textContent = '모두 확인, 올리기';
+    }
+    $('uploadGo').disabled = busy || waiting;
   }
-  $('pendingClear').addEventListener('click', function(){ pending = []; renderPending(); });
+
+  function openEditor(i){
+    if (!pending[i]) { return; }
+    ed.idx = i;
+    $('ed').hidden = false;
+    document.body.style.overflow = 'hidden';
+    setTimeout(function(){
+      layoutEditor();
+      redrawEditor();
+      updateEd();
+    }, 30);
+  }
+
+  function closeEditor(){
+    ed.idx = -1;
+    ed.drag = null;
+    $('ed').hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  function layoutEditor(){
+    var it = pending[ed.idx];
+    if (!it) { return; }
+    var stage = $('edStage');
+    var availW = Math.max(120, stage.clientWidth - 12);
+    var availH = Math.max(120, stage.clientHeight - 12);
+    var sc = Math.min(availW / it.w0, availH / it.h0);
+    var cssW = Math.max(60, Math.round(it.w0 * sc));
+    var cssH = Math.max(60, Math.round(it.h0 * sc));
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    var cv = $('edCanvas');
+    cv.style.width = cssW + 'px';
+    cv.style.height = cssH + 'px';
+    cv.width = Math.round(cssW * dpr);
+    cv.height = Math.round(cssH * dpr);
+    ed.w = cv.width; ed.h = cv.height; ed.dpr = dpr;
+  }
+
+  function redrawEditor(){
+    var it = pending[ed.idx];
+    if (!it) { return; }
+    var cv = $('edCanvas');
+    var ctx = cv.getContext('2d');
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.drawImage(it.can, 0, 0, cv.width, cv.height);
+    paintBoxes(ctx, it, cv.width, cv.height);
+    if (ed.drag) {
+      var g = ed.drag;
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255,255,255,.95)';
+      ctx.lineWidth = Math.max(2, Math.round(2 * ed.dpr));
+      ctx.setLineDash([7 * ed.dpr, 5 * ed.dpr]);
+      ctx.strokeRect(Math.min(g.x0, g.x1), Math.min(g.y0, g.y1), Math.abs(g.x1 - g.x0), Math.abs(g.y1 - g.y0));
+      ctx.restore();
+    }
+  }
+
+  function updateEd(){
+    var it = pending[ed.idx];
+    if (!it) { return; }
+    $('edCount').textContent = (ed.idx + 1) + ' / ' + pending.length;
+    $('edTitle').textContent = it.name ? String(it.name).slice(0, 24) : '사진 확인';
+    var autoN = it.auto ? it.auto.length : 0;
+    $('edAuto').textContent = it.autoOn ? '자동 모자이크 끄기' : '자동 모자이크 켜기';
+    $('edAuto').disabled = !autoN;
+    $('edUndo').disabled = !(it.boxes && it.boxes.length);
+    $('edPrev').disabled = ed.idx <= 0;
+    $('edNext').textContent = ed.idx < pending.length - 1 ? '이 사진 확인' : '확인하고 닫기';
+    var tip = $('edTip');
+    var msg;
+    if (it.face === 'waiting') { msg = '얼굴을 찾는 중이에요. 기다리는 동안 손으로 가려도 돼요.'; }
+    else if (it.face === 'fail') { msg = '자동으로 얼굴을 찾지 못했어요. 가릴 곳을 손으로 문질러 주세요.'; }
+    else if (autoN) { msg = '얼굴 ' + autoN + '곳을 자동으로 가렸어요. 더 가릴 곳은 손으로 문질러 주세요.'; }
+    else { msg = '얼굴을 찾지 못했어요. 가릴 곳이 있으면 손으로 문질러 주세요.'; }
+    if (it.boxes && it.boxes.length) { msg += ' (손으로 ' + it.boxes.length + '곳 추가)'; }
+    tip.textContent = msg;
+    tip.className = 'ed-tip' + (it.face === 'fail' ? ' warn' : '');
+  }
+
+  function cvPoint(e){
+    var cv = $('edCanvas');
+    var r = cv.getBoundingClientRect();
+    return {
+      x: (e.clientX - r.left) * (cv.width / (r.width || 1)),
+      y: (e.clientY - r.top) * (cv.height / (r.height || 1))
+    };
+  }
+
+  $('edCanvas').addEventListener('pointerdown', function(e){
+    if (!pending[ed.idx]) { return; }
+    e.preventDefault();
+    var p = cvPoint(e);
+    ed.drag = { x0: p.x, y0: p.y, x1: p.x, y1: p.y };
+    try { this.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  $('edCanvas').addEventListener('pointermove', function(e){
+    if (!ed.drag) { return; }
+    e.preventDefault();
+    var p = cvPoint(e);
+    ed.drag.x1 = p.x; ed.drag.y1 = p.y;
+    redrawEditor();
+  });
+  function finishDrag(){
+    if (!ed.drag) { return; }
+    var it = pending[ed.idx];
+    var g = ed.drag;
+    ed.drag = null;
+    if (!it) { return; }
+    var W = ed.w, H = ed.h;
+    var x1 = Math.min(g.x0, g.x1), y1 = Math.min(g.y0, g.y1);
+    var w = Math.abs(g.x1 - g.x0), h = Math.abs(g.y1 - g.y0);
+    var minPx = 12 * ed.dpr;
+    if (w < minPx && h < minPx) {
+      var s = Math.min(W, H) * 0.2;
+      x1 = Math.max(0, Math.min(W - s, g.x0 - s / 2));
+      y1 = Math.max(0, Math.min(H - s, g.y0 - s / 2));
+      w = s; h = s;
+    }
+    if (w < 2 || h < 2) { redrawEditor(); return; }
+    it.boxes.push({ x: x1 / W, y: y1 / H, w: w / W, h: h / H });
+    it.dirty = true;
+    redrawEditor();
+    updateEd();
+    renderPending();
+  }
+  $('edCanvas').addEventListener('pointerup', finishDrag);
+  $('edCanvas').addEventListener('pointercancel', function(){ ed.drag = null; redrawEditor(); });
+
+  $('edClose').addEventListener('click', function(){ closeEditor(); });
+  $('edUndo').addEventListener('click', function(){
+    var it = pending[ed.idx];
+    if (!it) { return; }
+    if (!it.boxes.length) { toast('손으로 추가한 모자이크가 없어요. 자동은 위 버튼으로 끌 수 있어요.'); return; }
+    it.boxes.pop();
+    it.dirty = true;
+    redrawEditor();
+    updateEd();
+    renderPending();
+  });
+  $('edAuto').addEventListener('click', function(){
+    var it = pending[ed.idx];
+    if (!it) { return; }
+    it.autoOn = !it.autoOn;
+    it.dirty = true;
+    redrawEditor();
+    updateEd();
+    renderPending();
+    toast(it.autoOn ? '자동 모자이크를 켰어요.' : '자동 모자이크를 껐어요. 손으로 가린 곳은 그대로예요.');
+  });
+  $('edPrev').addEventListener('click', function(){
+    if (ed.idx > 0) { ed.idx--; layoutEditor(); redrawEditor(); updateEd(); }
+  });
+  $('edNext').addEventListener('click', function(){
+    if (ed.idx < 0) { return; }
+    if (ed.idx < pending.length - 1) { ed.idx++; layoutEditor(); redrawEditor(); updateEd(); return; }
+    closeEditor();
+    toast('사진 확인을 마쳤어요. 모두 확인, 올리기를 눌러 주세요.');
+  });
+  window.addEventListener('resize', function(){
+    if (!$('ed').hidden && pending[ed.idx]) { layoutEditor(); redrawEditor(); }
+  });
+
+  $('pendingClear').addEventListener('click', function(){ pending = []; closeEditor(); renderPending(); });
 
   /* ---------------- 분류 ---------------- */
   function fillCatSelects(){
@@ -836,12 +1319,37 @@ textarea.input{min-height:78px;resize:vertical;line-height:1.55;}
   });
 
   /* ---------------- 업로드 ---------------- */
+  function bakeItem(it){
+    return new Promise(function(res, rej){
+      var maxSide = 1400;
+      var sc = Math.min(1, maxSide / Math.max(it.w0, it.h0));
+      var w = Math.max(1, Math.round(it.w0 * sc));
+      var h = Math.max(1, Math.round(it.h0 * sc));
+      var c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      var ctx = c.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(it.can, 0, 0, w, h);
+      paintBoxes(ctx, it, w, h);
+      var type = webpOk ? 'image/webp' : 'image/jpeg';
+      c.toBlob(function(blob){
+        if (!blob) { rej(new Error('사진을 만들지 못했어요')); return; }
+        res({ blob: blob, w: w, h: h, type: type, name: it.name || 'photo' });
+      }, type, 0.82);
+    });
+  }
+
   $('uploadGo').addEventListener('click', function(){
     if (busy) { return; }
     if (!token) { toast('먼저 GitHub 열쇠를 저장해 주세요. (1번 항목)'); return; }
     if (!pending.length) { return; }
     var cat = $('catSelect').value;
     if (!cat) { toast('분류를 먼저 골라 주세요.'); return; }
+    if (pending.some(function(it){ return it.face === 'waiting'; })) {
+      toast('얼굴을 확인하는 중이에요. 금방 끝나요.');
+      return;
+    }
 
     busy = true;
     var total = pending.length;
@@ -878,11 +1386,15 @@ textarea.input{min-height:78px;resize:vertical;line-height:1.55;}
       }
       var it = queue.shift();
       var id = newId();
-      var ext = (it.type === 'image/webp') ? 'webp' : 'jpg';
-      var path = 'images/portfolio/' + id + '.' + ext;
-      blobB64(it.blob).then(function(b64d){
-        return ghPut(path, b64d, '디자인 사진 추가: ' + id);
-      }).then(function(){
+      bakeItem(it).then(function(baked){
+        var ext = (baked.type === 'image/webp') ? 'webp' : 'jpg';
+        var path = 'images/portfolio/' + id + '.' + ext;
+        return blobB64(baked.blob).then(function(b64d){
+          return ghPut(path, b64d, '디자인 사진 추가: ' + id);
+        }).then(function(){
+          return path;
+        });
+      }).then(function(path){
         pf.designs.push({ id: id, cat: cat, src: path, desc: '' });
         done++;
       }).catch(function(e){
@@ -1222,7 +1734,27 @@ textarea.input{min-height:78px;resize:vertical;line-height:1.55;}
 
   /* 검증용 (화면에는 영향 없음) */
   window.__admin = {
-    state: function(){ return { pf: pf, sha: pfSha, filter: filter, sel: sel, pending: pending.length, token: !!token }; },
+    state: function(){
+      return {
+        pf: pf, sha: pfSha, filter: filter, sel: sel, token: !!token,
+        face: face.state,
+        pending: pending.map(function(it){
+          return { name: it.name, w: it.w0, h: it.h0, face: it.face, autoOn: it.autoOn, auto: it.auto.slice(), boxes: it.boxes.slice() };
+        })
+      };
+    },
+    items: function(){ return pending; },
+    addFiles: function(files){ addPending(files); },
+    openEditor: openEditor,
+    closeEditor: closeEditor,
+    bake: function(i){ return bakeItem(pending[i]).then(function(b){
+      return new Promise(function(res){
+        var fr = new FileReader();
+        fr.onload = function(){ res({ w: b.w, h: b.h, type: b.type, size: b.blob.size, url: String(fr.result) }); };
+        fr.readAsDataURL(b.blob);
+      });
+    }); },
+    redraw: function(){ redrawEditor(); updateEd(); },
     saveNotice: saveNotice,
     setToken: function(v){ token = v; $('tokenInput').value = v; },
     reload: loadAll,
