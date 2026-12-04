@@ -219,6 +219,57 @@ textarea.input{min-height:78px;resize:vertical;line-height:1.55;}
 .totline{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:11px;
   background:#FFF2F5;border:1px solid var(--pink-line);margin:0 0 12px;font-size:12.5px;font-weight:900;color:#7A4B54;}
 .totline b{font-size:16px;color:#B0232A;}
+
+/* 재료 원가와 레시피 */
+.statrow{display:flex;gap:6px;}
+.statrow span{flex:1;min-width:0;background:#FFF2F5;border:1px solid var(--pink-line);border-radius:10px;
+  padding:8px 9px;font-size:11px;font-weight:800;color:#8A5B65;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.statrow b{font-size:12.5px;font-weight:900;color:#4A3136;}
+.statrow span.hot{background:#FFF6DE;border-color:#F2DFA6;color:#8A6512;}
+.ingrow .sinfo,.rcrow .sinfo{flex:1;min-width:0;}
+.ingrow .sname,.rcrow .sname{display:block;font-size:13.5px;font-weight:900;color:#3A2B2E;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.ingrow .smeta,.rcrow .smeta{display:flex;align-items:center;gap:5px;margin-top:4px;min-width:0;flex-wrap:wrap;}
+.ingrow .scount,.rcrow .scount{flex:0 0 auto;font-size:10px;font-weight:900;color:#8A5B65;background:#F7EAEE;border-radius:6px;padding:2px 5px;}
+.ingrow .smemo,.rcrow .smemo{font-size:10.5px;color:var(--muted);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.ingrow .samt,.rcrow .samt{flex:0 0 auto;text-align:right;max-width:50%;}
+.ingrow .samt b,.rcrow .samt b{display:block;font-size:13.5px;font-weight:900;color:#B0232A;white-space:nowrap;}
+.ingrow .samt small,.rcrow .samt small{display:block;font-size:10px;color:var(--muted);font-weight:800;margin-top:2px;white-space:nowrap;}
+.ingrow,.rcrow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:1px solid var(--pink-line);
+  border-radius:12px;padding:10px 11px;margin:0 0 6px;cursor:pointer;font-family:inherit;}
+.ingrow.need{border-color:#E9C46A;background:#FFFDF4;}
+.ingrow:active,.rcrow:active{background:#FFF7F9;}
+.inglist,.rclist{margin:10px 0 0;}
+.sparkwrap{display:block;margin-top:3px;}
+.spark{display:block;margin-left:auto;}
+.scount.warnb{background:#FFF6DE;color:#8A6512;}
+.histlist{border:1px solid var(--pink-line);border-radius:11px;overflow:hidden;background:#fff;}
+.histrow{display:flex;align-items:center;gap:6px;padding:7px 10px;font-size:11px;color:#6E5A5F;border-bottom:1px solid #F6E7EB;}
+.histrow:last-child{border-bottom:0;}
+.histrow span:first-child{flex:0 0 76px;color:var(--muted);font-weight:800;}
+.histrow span:nth-child(2){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.histrow b{flex:0 0 auto;color:#B0232A;font-weight:900;}
+.rclines{margin:0 0 8px;}
+.rcline{display:flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--pink-line);border-radius:10px;
+  padding:8px 9px;margin:0 0 5px;font-size:12.5px;}
+.rcline .rcname{flex:1;min-width:0;font-weight:900;color:#3A2B2E;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.rcline .rcqty{flex:0 0 auto;font-size:11px;font-weight:800;color:var(--muted);}
+.rcline b{flex:0 0 auto;font-size:11.5px;color:#B0232A;font-weight:900;}
+.rcx{flex:0 0 auto;width:24px;height:24px;border-radius:50%;border:0;background:#F6E7EB;color:#8A5B65;font-size:11px;cursor:pointer;}
+.lineadd{margin-top:6px;}
+.lineadd select{margin-bottom:6px;}
+.lineqty{display:flex;gap:6px;align-items:center;}
+.lineqty input{flex:1;min-width:0;}
+.lineqty .btn{flex:0 0 64px;margin:0;}
+.calcbox{background:#FFF2F5;border:1px solid var(--pink-line);border-radius:12px;padding:9px 12px;margin:0 0 12px;}
+.totrow{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:800;color:#7A4B54;padding:2px 0;}
+.totrow b{font-size:13px;color:#B0232A;font-weight:900;}
+.inlineunit{display:flex;align-items:center;gap:6px;}
+.inlineunit input{flex:1;min-width:0;}
+.inlineunit span{flex:0 0 auto;font-size:12px;font-weight:900;color:#8A5B65;min-width:22px;text-align:center;}
+.sheet-box .row2{margin-bottom:12px;}
+select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23A98289' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 13px center;background-size:12px 8px;padding-right:34px;}
+
 </style>
 </head>
 <body>
@@ -352,7 +403,7 @@ textarea.input{min-height:78px;resize:vertical;line-height:1.55;}
     <!-- 5. 주문 내역과 월간 매출 -->
     <section class="card" id="salesCard">
       <h2><span class="num">5</span>주문 내역과 월간 매출</h2>
-      <p class="sub">들어온 주문을 날짜와 금액으로 적어 두면 달마다 매출이 한눈에 보여요. 고객 이름과 연락처는 적지 않아요.</p>
+      <p class="sub">들어온 주문을 날짜와 금액으로 적어 두면 달마다 매출이 한눈에 보여요. 고객 이름과 연락처는 적지 않고, 적은 내용은 비밀번호로 잠가 암호문으로만 올라가요.</p>
 
       <div class="monthbar">
         <button type="button" class="mnav" id="salesPrev" aria-label="이전 달">‹</button>
@@ -378,6 +429,29 @@ textarea.input{min-height:78px;resize:vertical;line-height:1.55;}
 
       <div class="saleslist" id="salesList"></div>
       <div class="emptyhint" id="salesEmpty" hidden>이 달에 적어 둔 주문이 없어요.<br>위의 주문 추가로 하나씩 적어 보세요.</div>
+    </section>
+
+
+    <!-- 6. 재료 원가 -->
+    <section class="card" id="ingCard">
+      <h2><span class="num">6</span>재료 원가</h2>
+      <p class="sub">산 양과 금액, 버리는 양을 적으면 1g이나 1개에 얼마인지 바로 계산해요. 산 금액이 바뀌면 기록이 쌓여 그래프로 보여요. 적은 내용은 비밀번호로 잠가 암호문으로만 올라가요.</p>
+
+      <div class="statrow" id="ingSummary"></div>
+      <button type="button" class="btn primary" id="ingAdd" style="margin-top:10px">+ 재료 추가</button>
+      <div class="inglist" id="ingList"></div>
+      <div class="emptyhint" id="ingEmpty" hidden>아직 적어 둔 재료가 없어요.<br>생크림부터 하나씩 적어 보세요.</div>
+    </section>
+
+    <!-- 7. 반제품과 레시피 마진 -->
+    <section class="card" id="rcCard">
+      <h2><span class="num">7</span>반제품과 레시피 마진</h2>
+      <p class="sub">버터크림 같은 반제품을 먼저 만들고 케이크 레시피에 넣으면 원가와 마진이 저절로 계산돼요. 판매가를 넣으면 원가율과 마진율이 나와요. 적은 내용은 비밀번호로 잠가 암호문으로만 올라가요.</p>
+
+      <div class="statrow" id="rcSummary"></div>
+      <button type="button" class="btn primary" id="rcAdd" style="margin-top:10px">+ 레시피 추가</button>
+      <div class="rclist" id="rcList"></div>
+      <div class="emptyhint" id="rcEmpty" hidden>아직 적어 둔 레시피가 없어요.<br>반제품부터 하나 적어 보세요.</div>
     </section>
 
     <p class="foot">
@@ -478,6 +552,103 @@ textarea.input{min-height:78px;resize:vertical;line-height:1.55;}
       <button type="button" class="btn outline" id="soDelete" hidden style="border-color:#B04246;color:#B04246">이 주문 지우기</button>
     </div>
   </div>
+
+  <div class="sheet" id="igSheet" hidden>
+    <div class="sheet-box">
+      <div class="sheet-head">
+        <span style="flex:1">
+          <b id="igTitle">재료 추가</b>
+          <span>산 양과 금액, 버리는 양을 적으면 1단위 원가를 계산해요.</span>
+        </span>
+        <button type="button" class="sheet-x" id="igClose" aria-label="닫기">✕</button>
+      </div>
+
+      <div class="field">
+        <label for="igName">재료 이름</label>
+        <input type="text" class="input" id="igName" maxlength="30" placeholder="예: 생크림">
+      </div>
+      <div class="row2">
+        <div class="field"><label for="igPackQty">산 양</label><input type="text" class="input" id="igPackQty" inputmode="decimal" autocomplete="off" placeholder="예: 1000"></div>
+        <div class="field"><label for="igUnit">단위</label><select class="input" id="igUnit"></select></div>
+      </div>
+      <div class="field">
+        <label for="igPackPrice">산 금액</label>
+        <input type="text" class="input" id="igPackPrice" inputmode="numeric" autocomplete="off" placeholder="예: 12000">
+      </div>
+      <div class="field">
+        <label for="igLoss">버리는 양 (%)</label>
+        <input type="text" class="input" id="igLoss" inputmode="decimal" autocomplete="off" placeholder="없으면 비워 두세요">
+      </div>
+
+      <button type="button" class="switch" id="igOrder" role="switch" aria-checked="false" style="margin-bottom:12px">
+        <span><strong>발주 필요</strong></span>
+        <span class="knob"></span>
+      </button>
+
+      <div class="totline"><span>1단위 원가</span><b id="igUnitCost">0원</b></div>
+
+      <div id="igHistBox" hidden>
+        <div class="field">
+          <label>가격 기록</label>
+          <div class="histlist" id="igHist"></div>
+        </div>
+      </div>
+
+      <button type="button" class="btn primary" id="igSave">저장하기</button>
+      <button type="button" class="btn outline" id="igDelete" hidden style="border-color:#B04246;color:#B04246">이 재료 지우기</button>
+    </div>
+  </div>
+
+  <div class="sheet" id="rcSheet" hidden>
+    <div class="sheet-box">
+      <div class="sheet-head">
+        <span style="flex:1">
+          <b id="rcTitle">레시피 추가</b>
+          <span>반제품은 1배치 생산량을, 파는 케이크는 판매가를 적어 주세요.</span>
+        </span>
+        <button type="button" class="sheet-x" id="rcClose" aria-label="닫기">✕</button>
+      </div>
+
+      <div class="field">
+        <label for="rcName">이름</label>
+        <input type="text" class="input" id="rcName" maxlength="30" placeholder="예: 버터크림, 생딸기 1호">
+      </div>
+      <div class="field">
+        <label for="rcKind">종류</label>
+        <select class="input" id="rcKind">
+          <option value="semi">반제품 (다른 레시피에 넣어요)</option>
+          <option value="cake">파는 케이크</option>
+        </select>
+      </div>
+      <div class="row2">
+        <div class="field" id="rcYieldWrap">
+          <label for="rcYield" id="rcYieldLabel">1배치 생산량 (g)</label>
+          <div class="inlineunit"><input type="text" class="input" id="rcYield" inputmode="decimal" autocomplete="off" placeholder="예: 300"><span id="rcYieldUnitTxt">g</span></div>
+        </div>
+        <div class="field" id="rcPriceWrap">
+          <label for="rcPrice">판매가</label>
+          <input type="text" class="input" id="rcPrice" inputmode="numeric" autocomplete="off" placeholder="예: 65000">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>들어가는 재료</label>
+        <div class="rclines" id="rcLines"></div>
+        <div class="lineadd">
+          <select class="input" id="rcPick"></select>
+          <div class="lineqty">
+            <input type="text" class="input" id="rcQty" inputmode="decimal" autocomplete="off" placeholder="쓰는 양">
+            <button type="button" class="btn ghost sm" id="rcLineAdd">넣기</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="calcbox" id="rcCalc"></div>
+
+      <button type="button" class="btn primary" id="rcSave">저장하기</button>
+      <button type="button" class="btn outline" id="rcDelete" hidden style="border-color:#B04246;color:#B04246">이 레시피 지우기</button>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -492,13 +663,16 @@ textarea.input{min-height:78px;resize:vertical;line-height:1.55;}
   var TOKEN_KEY = 'jjup_admin_token';
   var UNLOCK_KEY = 'jjup_admin_unlocked';
   var PIN_HASH = 'c240585bf5a51a50d9a0f53689fb3f0369767ee32433b44fb4776cdc61e61b0e';
+  var VAULT_PATH = 'data/vault.enc.json';
+  var VAULT_SALT = 'jjupjjupcake-ledger-v1';
+  var VAULT_ITER = 150000;
+  var PIN_STORE = 'jjup_admin_pin';
+  var vKey = null;
   var PAGE = 60;
 
   var token = '';
   var pf = null;
   var pfSha = null;
-  var sf = null;
-  var sfSha = null;
   var filter = 'all';
   var shown = PAGE;
   var sel = {};
@@ -542,13 +716,24 @@ textarea.input{min-height:78px;resize:vertical;line-height:1.55;}
     return Promise.resolve(b64(v) === 'MDExMQ==');
   }
 
-  function enterApp(){
+  function enterApp(pin){
     $('lock').hidden = true;
     $('app').hidden = false;
     document.body.style.background = '#FFF5F7';
     token = localStorage.getItem(TOKEN_KEY) || '';
+    var p = pin || '';
+    if (!p) { try { p = sessionStorage.getItem(PIN_STORE) || ''; } catch (e) {} }
+    var ready;
+    if (p && cryptoOk()) {
+      ready = deriveKey(p).then(function(k){
+        vKey = k;
+        try { sessionStorage.setItem(PIN_STORE, p); } catch (e) {}
+      }).catch(function(){ vKey = null; });
+    } else {
+      ready = Promise.resolve();
+    }
     bindApp();
-    loadAll();
+    ready.then(function(){ loadAll(); });
     setTimeout(function(){ loadFace().catch(function(){}); }, 1200);
   }
 
@@ -559,7 +744,7 @@ textarea.input{min-height:78px;resize:vertical;line-height:1.55;}
       if (ok) {
         try { sessionStorage.setItem(UNLOCK_KEY, '1'); } catch (e) {}
         $('pinErr').hidden = true;
-        enterApp();
+        enterApp(v);
       } else {
         $('pinErr').hidden = false;
         $('pin').value = '';
@@ -569,7 +754,7 @@ textarea.input{min-height:78px;resize:vertical;line-height:1.55;}
   });
   $('pin').addEventListener('keydown', function(e){ if (e.key === 'Enter') { $('pinGo').click(); } });
 
-  if (sessionStorage.getItem(UNLOCK_KEY) === '1') {
+  if (sessionStorage.getItem(UNLOCK_KEY) === '1' && sessionStorage.getItem(PIN_STORE)) {
     enterApp();
   } else {
     setTimeout(function(){ $('pin').focus(); }, 200);
@@ -740,7 +925,7 @@ textarea.input{min-height:78px;resize:vertical;line-height:1.55;}
     renderFilters();
     renderGrid();
     renderPending();
-    loadSales();
+    loadVault();
   }
 
   function catName(id){
@@ -1805,7 +1990,52 @@ textarea.input{min-height:78px;resize:vertical;line-height:1.55;}
   $('shUp').addEventListener('click', function(){ if (sheetId) { moveIn(sheetId, 'up'); } });
   $('shDown').addEventListener('click', function(){ if (sheetId) { moveIn(sheetId, 'down'); } });
 
-  /* ---------------- 주문 내역과 월간 매출 ---------------- */
+  /* ---------------- 장부 암호화 ---------------- */
+  // 열쇠 이름과 장부 경로는 위쪽 상수(VAULT_PATH 등)에 있다.
+
+  function bytesOf(str){ return new TextEncoder().encode(String(str)); }
+  function bufB64(buf){
+    var arr = new Uint8Array(buf), out = '', i;
+    for (i = 0; i < arr.length; i += 0x8000) {
+      out += String.fromCharCode.apply(null, arr.subarray(i, i + 0x8000));
+    }
+    return btoa(out);
+  }
+  function b64Buf(s){
+    var bin = atob(String(s || '')), out = new Uint8Array(bin.length), i;
+    for (i = 0; i < bin.length; i++) { out[i] = bin.charCodeAt(i); }
+    return out;
+  }
+  function cryptoOk(){ return !!(window.crypto && window.crypto.subtle && window.TextEncoder); }
+
+  function deriveKey(pin){
+    if (!cryptoOk()) { return Promise.reject(new Error('이 브라우저에서는 잠금을 풀 수 없어요.')); }
+    return window.crypto.subtle.importKey('raw', bytesOf(pin), 'PBKDF2', false, ['deriveKey']).then(function(base){
+      return window.crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt: bytesOf(VAULT_SALT), iterations: VAULT_ITER, hash: 'SHA-256' },
+        base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+    });
+  }
+  function encryptVault(obj){
+    if (!vKey) { return Promise.reject(new Error('잠금이 풀리지 않았어요.')); }
+    var iv = window.crypto.getRandomValues(new Uint8Array(12));
+    return window.crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, vKey, bytesOf(JSON.stringify(obj))).then(function(ct){
+      return JSON.stringify({
+        v: 1, alg: 'AES-256-GCM', kdf: 'PBKDF2-SHA256', iter: VAULT_ITER,
+        salt: btoa(VAULT_SALT), iv: bufB64(iv), ct: bufB64(ct)
+      }, null, 2) + '\n';
+    });
+  }
+  function decryptVault(text){
+    var doc;
+    try { doc = JSON.parse(text); } catch (e) { return Promise.reject(new Error('장부 파일을 읽지 못했어요.')); }
+    if (!doc || !doc.iv || !doc.ct) { return Promise.reject(new Error('장부 파일 형식이 달라요.')); }
+    return window.crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64Buf(doc.iv) }, vKey, b64Buf(doc.ct)).then(function(buf){
+      return JSON.parse(new TextDecoder('utf-8').decode(new Uint8Array(buf)));
+    });
+  }
+
+  /* ---------------- 장부 데이터 ---------------- */
   var CHANNELS = [
     { id: 'kakao', name: '카카오' },
     { id: 'ably', name: '에이블리' },
@@ -1813,18 +2043,19 @@ textarea.input{min-height:78px;resize:vertical;line-height:1.55;}
     { id: 'home', name: '홈페이지' },
     { id: 'etc', name: '기타' }
   ];
+  var UNITS = ['g', 'ml', '개'];
+  var vt = null;
+  var vtSha = null;
+  var vtBusy = false;
   var salesMonth = (function(){
     var d = new Date();
-    return d.getFullYear() + '-' + ((d.getMonth() + 1 < 10 ? '0' : '') + (d.getMonth() + 1));
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1);
   })();
   var salesEditing = null;
-  var salesBusy = false;
-  var SALES_README = '쩝쩝박사케이크 주문 매출 장부. 주문 한 건은 id, date(YYYY-MM-DD), channel(kakao, ably, naver, home, etc), item(케이크 종류와 사이즈), cake(케이크 금액), extra(초와 추가금), count(한 줄로 묶은 건수, 보통 1), memo(이름과 연락처를 뺀 짧은 메모), source(admin 또는 pickle), createdAt, updatedAt 이다. 고객 실명, 전화번호, 상담 원문은 절대 넣지 않는다. 지운 주문의 id는 deleted에 남겨 두어 다시 합칠 때 되살아나지 않게 한다.';
+  var igEditing = null;
+  var rcEditing = null;
+  var rcLinesDraft = [];
 
-  function chanOf(id){
-    for (var i = 0; i < CHANNELS.length; i++) { if (CHANNELS[i].id === id) { return CHANNELS[i]; } }
-    return CHANNELS[CHANNELS.length - 1];
-  }
   function won(n){
     n = Math.round(Number(n) || 0);
     return n.toLocaleString('ko-KR') + '원';
@@ -1833,7 +2064,26 @@ textarea.input{min-height:78px;resize:vertical;line-height:1.55;}
     var n = parseInt(String(v == null ? '' : v).replace(/[^0-9]/g, ''), 10);
     return (isNaN(n) || n < 0) ? 0 : n;
   }
+  function numOf(v){
+    var n = parseFloat(String(v == null ? '' : v).replace(/[^0-9.]/g, ''));
+    return (isNaN(n) || n < 0) ? 0 : n;
+  }
+  function wonUnit(v){
+    if (!isFinite(v) || v <= 0) { return '0원'; }
+    if (v >= 1000) { return Math.round(v).toLocaleString('ko-KR') + '원'; }
+    var s = (Math.round(v * 10) / 10).toFixed(1);
+    if (s.slice(-2) === '.0') { s = s.slice(0, -2); }
+    return s + '원';
+  }
+  function qtyText(n){
+    n = Math.round((Number(n) || 0) * 1000) / 1000;
+    return n.toLocaleString('ko-KR');
+  }
   function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function chanOf(id){
+    for (var i = 0; i < CHANNELS.length; i++) { if (CHANNELS[i].id === id) { return CHANNELS[i]; } }
+    return CHANNELS[CHANNELS.length - 1];
+  }
   function shiftMonth(m, delta){
     var y = parseInt(m.slice(0, 4), 10), mo = parseInt(m.slice(5, 7), 10);
     var d = new Date(y, mo - 1 + delta, 1);
@@ -1849,116 +2099,287 @@ textarea.input{min-height:78px;resize:vertical;line-height:1.55;}
     return parseInt(p[1], 10) + '월 ' + parseInt(p[2], 10) + '일 (' + wd + ')';
   }
   function isDateStr(s){ return /^\d{4}-\d{2}-\d{2}$/.test(String(s || '')); }
-  function salesId(){
-    return ('s' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5)).replace(/[^a-z0-9]/gi, '').slice(0, 16);
+  function slimId(v){ return String(v || '').replace(/[^a-z0-9]/gi, '').slice(0, 16); }
+  function newId(prefix){
+    return (prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 5)).replace(/[^a-z0-9]/gi, '').slice(0, 16);
   }
 
-  function normSales(j){
-    j = (j && typeof j === 'object') ? j : {};
-    var out = { schema: 1, readme: SALES_README, updatedAt: j.updatedAt || null, orders: [], deleted: [] };
-    if (typeof j.readme === 'string' && j.readme.length > 20) { out.readme = j.readme.slice(0, 600); }
-    if (Object.prototype.toString.call(j.deleted) === '[object Array]') {
-      out.deleted = j.deleted.map(function(x){ return String(x); });
+  function normOrder(o){
+    o = o || {};
+    return {
+      id: slimId(o.id),
+      date: isDateStr(o.date) ? String(o.date) : todayISO(),
+      channel: chanOf(String(o.channel || 'etc')).id,
+      item: String(o.item == null ? '' : o.item).slice(0, 40),
+      cake: wonNum(o.cake),
+      extra: wonNum(o.extra),
+      count: Math.max(1, Math.min(999, parseInt(o.count, 10) || 1)),
+      memo: String(o.memo == null ? '' : o.memo).slice(0, 60),
+      source: (o.source === 'pickle') ? 'pickle' : 'admin',
+      createdAt: o.createdAt || null,
+      updatedAt: o.updatedAt || null
+    };
+  }
+
+  function normIngredient(o){
+    o = o || {};
+    var hist = [];
+    if (Object.prototype.toString.call(o.history) === '[object Array]') {
+      for (var i = 0; i < o.history.length && hist.length < 24; i++) {
+        var h = o.history[i] || {};
+        hist.push({
+          date: isDateStr(h.date) ? String(h.date) : todayISO(),
+          packPrice: wonNum(h.packPrice),
+          packQty: Math.round(numOf(h.packQty) * 1000) / 1000,
+          loss: Math.max(0, Math.min(90, numOf(h.loss)))
+        });
+      }
     }
-    var list = Object.prototype.toString.call(j.orders) === '[object Array]' ? j.orders : [];
+    return {
+      id: slimId(o.id),
+      name: String(o.name == null ? '' : o.name).slice(0, 30),
+      unit: (UNITS.indexOf(String(o.unit)) !== -1) ? String(o.unit) : 'g',
+      packQty: Math.round(numOf(o.packQty) * 1000) / 1000,
+      packPrice: wonNum(o.packPrice),
+      loss: Math.max(0, Math.min(90, numOf(o.loss))),
+      order: !!o.order,
+      history: hist,
+      createdAt: o.createdAt || null,
+      updatedAt: o.updatedAt || null
+    };
+  }
+
+  function normRecipe(o){
+    o = o || {};
+    var kind = (o.kind === 'cake') ? 'cake' : 'semi';
+    var lines = [];
+    if (Object.prototype.toString.call(o.lines) === '[object Array]') {
+      for (var i = 0; i < o.lines.length && lines.length < 40; i++) {
+        var l = o.lines[i] || {};
+        var ref = slimId(l.ref);
+        if (!ref) { continue; }
+        lines.push({
+          kind: (l.kind === 'semi') ? 'semi' : 'ing',
+          ref: ref,
+          qty: Math.round(numOf(l.qty) * 1000) / 1000
+        });
+      }
+    }
+    var y = Math.round(numOf(o.batchYield) * 1000) / 1000;
+    if (kind === 'cake' && !y) { y = 1; }
+    return {
+      id: slimId(o.id),
+      name: String(o.name == null ? '' : o.name).slice(0, 30),
+      kind: kind,
+      batchYield: y,
+      yieldUnit: (kind === 'cake' || o.yieldUnit === '개') ? '개' : 'g',
+      price: wonNum(o.price),
+      lines: lines,
+      createdAt: o.createdAt || null,
+      updatedAt: o.updatedAt || null
+    };
+  }
+
+  function normVault(j){
+    j = (j && typeof j === 'object') ? j : {};
+    var out = { schema: 1, updatedAt: j.updatedAt || null, orders: [], deleted: [], ingredients: [], recipes: [], meta: { shop: '쩝쩝박사케이크' } };
+    var i;
+    if (Object.prototype.toString.call(j.deleted) === '[object Array]') {
+      for (i = 0; i < j.deleted.length && out.deleted.length < 600; i++) {
+        var d = slimId(j.deleted[i]);
+        if (d) { out.deleted.push(d); }
+      }
+    }
     var seen = {};
-    for (var i = 0; i < list.length; i++) {
-      var o = list[i] || {};
-      var id = String(o.id || '').replace(/[^a-z0-9]/gi, '').slice(0, 16);
-      if (!id || seen[id] || out.deleted.indexOf(id) !== -1) { continue; }
-      seen[id] = 1;
-      out.orders.push({
-        id: id,
-        date: isDateStr(o.date) ? String(o.date) : todayISO(),
-        channel: chanOf(String(o.channel || 'etc')).id,
-        item: String(o.item == null ? '' : o.item).slice(0, 40),
-        cake: wonNum(o.cake),
-        extra: wonNum(o.extra),
-        count: Math.max(1, Math.min(999, parseInt(o.count, 10) || 1)),
-        memo: String(o.memo == null ? '' : o.memo).slice(0, 60),
-        source: (o.source === 'pickle') ? 'pickle' : 'admin',
-        createdAt: o.createdAt || null,
-        updatedAt: o.updatedAt || null
-      });
+    var push = function(arr, item, list){
+      if (!item.id || seen[item.id] || out.deleted.indexOf(item.id) !== -1) { return; }
+      seen[item.id] = 1;
+      arr.push(item);
+    };
+    if (Object.prototype.toString.call(j.orders) === '[object Array]') {
+      for (i = 0; i < j.orders.length; i++) { push(out.orders, normOrder(j.orders[i])); }
+    }
+    if (Object.prototype.toString.call(j.ingredients) === '[object Array]') {
+      for (i = 0; i < j.ingredients.length; i++) { push(out.ingredients, normIngredient(j.ingredients[i])); }
+    }
+    if (Object.prototype.toString.call(j.recipes) === '[object Array]') {
+      for (i = 0; i < j.recipes.length; i++) { push(out.recipes, normRecipe(j.recipes[i])); }
+    }
+    if (j.meta && typeof j.meta === 'object') {
+      out.meta.shop = String(j.meta.shop || out.meta.shop).slice(0, 30);
     }
     return out;
   }
 
-  function loadSales(){
-    if (!token) {
-      fetch('sales.json', {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(j){
-        sf = normSales(j);
-        sfSha = null;
-        renderSales();
-      }).catch(function(){
-        sf = normSales(null);
-        sfSha = null;
-        renderSales();
-      });
+  function loadVault(){
+    if (!vKey) {
+      vt = normVault(null);
+      renderSales();
+      renderIngredients();
+      renderRecipes();
       return;
     }
-    ghInfo('sales.json').then(function(cur){
-      sfSha = cur ? cur.sha : null;
-      var j = null;
-      if (cur) {
-        try { j = JSON.parse(decodeB64(cur.content || '')); } catch (e) { j = null; }
-      }
-      sf = normSales(j);
+    var got;
+    if (token) {
+      got = ghInfo(VAULT_PATH).then(function(cur){
+        vtSha = cur ? cur.sha : null;
+        if (!cur) { return null; }
+        return decryptVault(decodeB64(cur.content || ''));
+      });
+    } else {
+      got = fetch(VAULT_PATH, {cache:'no-store'}).then(function(r){
+        if (!r.ok) { return null; }
+        return r.text().then(decryptVault);
+      }).then(function(v){ vtSha = null; return v; });
+    }
+    got.then(function(v){
+      vt = normVault(v);
       renderSales();
+      renderIngredients();
+      renderRecipes();
     }).catch(function(e){
-      toast('매출 장부를 못 읽었어요: ' + e.message);
-      sf = normSales(null);
+      vt = normVault(null);
       renderSales();
+      renderIngredients();
+      renderRecipes();
+      toast('장부를 못 열었어요: ' + (e && e.message ? e.message : '알 수 없는 오류'));
     });
   }
 
-  function mergeSales(remote){
-    if (!remote || !sf) { return; }
-    var i;
-    for (i = 0; i < remote.deleted.length; i++) {
-      if (sf.deleted.indexOf(remote.deleted[i]) === -1) { sf.deleted.push(remote.deleted[i]); }
-    }
-    var known = {};
-    for (i = 0; i < sf.orders.length; i++) { known[sf.orders[i].id] = 1; }
-    for (i = 0; i < remote.orders.length; i++) {
-      var o = remote.orders[i];
-      if (!known[o.id] && sf.deleted.indexOf(o.id) === -1) {
-        sf.orders.push(o);
-        known[o.id] = 1;
-      }
+  function mergeList(local, remote){
+    var known = {}, i;
+    for (i = 0; i < local.length; i++) { known[local[i].id] = 1; }
+    for (i = 0; i < remote.length; i++) {
+      var o = remote[i];
+      if (!known[o.id] && vt.deleted.indexOf(o.id) === -1) { local.push(o); known[o.id] = 1; }
     }
   }
 
-  function saveSales(message, retried){
-    if (!sf) { return Promise.reject(new Error('no_data')); }
-    return ghInfo('sales.json').then(function(cur){
+  function mergeVault(remote){
+    if (!remote || !vt) { return; }
+    var i;
+    for (i = 0; i < remote.deleted.length; i++) {
+      if (vt.deleted.indexOf(remote.deleted[i]) === -1) { vt.deleted.push(remote.deleted[i]); }
+    }
+    mergeList(vt.orders, remote.orders);
+    mergeList(vt.ingredients, remote.ingredients);
+    mergeList(vt.recipes, remote.recipes);
+    var keep = function(list){ return list.filter(function(x){ return vt.deleted.indexOf(x.id) === -1; }); };
+    vt.orders = keep(vt.orders);
+    vt.ingredients = keep(vt.ingredients);
+    vt.recipes = keep(vt.recipes);
+  }
+
+  function saveVault(message, retried){
+    if (!vt || !vKey) { return Promise.reject(new Error('잠금을 먼저 풀어 주세요.')); }
+    return ghInfo(VAULT_PATH).then(function(cur){
       if (cur) {
-        sfSha = cur.sha;
-        try { mergeSales(normSales(JSON.parse(decodeB64(cur.content || '')))); } catch (e) {}
-      } else {
-        sfSha = null;
+        vtSha = cur.sha;
+        return decryptVault(decodeB64(cur.content || '')).then(function(remote){
+          mergeVault(normVault(remote));
+        }, function(){});
       }
-      sf.updatedAt = new Date().toISOString();
-      var body = { message: message, content: b64(JSON.stringify(sf, null, 2) + '\n'), branch: BRANCH };
-      if (sfSha) { body.sha = sfSha; }
-      return gh('/repos/' + OWNER + '/' + REPO + '/contents/sales.json', {
+      vtSha = null;
+      return null;
+    }).then(function(){
+      vt.updatedAt = new Date().toISOString();
+      return encryptVault(vt);
+    }).then(function(text){
+      var body = { message: message, content: b64(text), branch: BRANCH };
+      if (vtSha) { body.sha = vtSha; }
+      return gh('/repos/' + OWNER + '/' + REPO + '/contents/' + VAULT_PATH, {
         method: 'PUT', body: JSON.stringify(body)
       });
     }).then(function(j){
-      if (j && j.content) { sfSha = j.content.sha; }
-      renderSales();
+      if (j && j.content) { vtSha = j.content.sha; }
       return j;
     }).catch(function(e){
-      if (e.status === 409 && !retried) { return saveSales(message, true); }
+      if (e.status === 409 && !retried) { return saveVault(message, true); }
       throw e;
     });
   }
 
+  function touch(list, id){
+    var o = null, i;
+    for (i = 0; i < list.length; i++) { if (list[i].id === id) { return list[i]; } }
+    return o;
+  }
+  function ingById(id){ return vt ? touch(vt.ingredients, id) : null; }
+  function recipeById(id){ return vt ? touch(vt.recipes, id) : null; }
+
+  /* ---------------- 재료 원가 계산 ---------------- */
+  function ingCost(g){
+    if (!g) { return 0; }
+    var usable = (Number(g.packQty) || 0) * (1 - (Number(g.loss) || 0) / 100);
+    return usable > 0 ? (Number(g.packPrice) || 0) / usable : 0;
+  }
+  function histCost(h){
+    var usable = (Number(h.packQty) || 0) * (1 - (Number(h.loss) || 0) / 100);
+    return usable > 0 ? (Number(h.packPrice) || 0) / usable : 0;
+  }
+  function spark(vals, w, h){
+    if (!vals.length) { return ''; }
+    var min = vals[0], max = vals[0], i;
+    for (i = 1; i < vals.length; i++) { if (vals[i] < min) { min = vals[i]; } if (vals[i] > max) { max = vals[i]; } }
+    var span = (max - min) || 1;
+    if (vals.length === 1) {
+      return '<svg class="spark" viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" aria-hidden="true">' +
+        '<line x1="2" y1="' + (h / 2) + '" x2="' + (w - 2) + '" y2="' + (h / 2) + '" stroke="#D9A6B2" stroke-width="1.6" stroke-linecap="round"/>' +
+        '<circle cx="' + (w / 2) + '" cy="' + (h / 2) + '" r="2" fill="#C62828"/></svg>';
+    }
+    var pts = '';
+    for (i = 0; i < vals.length; i++) {
+      var x = 1 + (i * (w - 2)) / (vals.length - 1);
+      var y = h - 2 - ((vals[i] - min) / span) * (h - 4);
+      pts += (Math.round(x * 10) / 10) + ',' + (Math.round(y * 10) / 10) + ' ';
+    }
+    return '<svg class="spark" viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" aria-hidden="true">' +
+      '<polyline points="' + pts.replace(/ $/, '') + '" fill="none" stroke="#C62828" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  }
+
+  /* ---------------- 레시피 원가 계산 ---------------- */
+  function lineCost(line, depth){
+    if (!line || depth > 4) { return 0; }
+    var qty = Number(line.qty) || 0;
+    if (line.kind === 'ing') {
+      var g = ingById(line.ref);
+      return g ? ingCost(g) * qty : 0;
+    }
+    var r = recipeById(line.ref);
+    return r ? recipeUnitCost(r, depth + 1) * qty : 0;
+  }
+  function recipeBatchCost(r, depth){
+    if (!r) { return 0; }
+    depth = depth || 0;
+    var sum = 0;
+    for (var i = 0; i < r.lines.length; i++) { sum += lineCost(r.lines[i], depth); }
+    return sum;
+  }
+  function recipeUnitCost(r, depth){
+    var b = Number(r && r.batchYield) || 0;
+    if (b <= 0) { return 0; }
+    return recipeBatchCost(r, depth) / b;
+  }
+  function marginOf(r){
+    var cost = recipeBatchCost(r, 0);
+    var price = Number(r.price) || 0;
+    var margin = price - cost;
+    return {
+      cost: cost,
+      price: price,
+      margin: margin,
+      costRate: price > 0 ? (cost / price) * 100 : 0,
+      marginRate: price > 0 ? (margin / price) * 100 : 0
+    };
+  }
+  function pct(v){ return (Math.round(v * 10) / 10) + '%'; }
+
+  /* ---------------- 매출 장부 그리기 ---------------- */
   function salesOfMonth(){
     var out = [];
-    if (!sf) { return out; }
-    for (var i = 0; i < sf.orders.length; i++) {
-      if (String(sf.orders[i].date).slice(0, 7) === salesMonth) { out.push(sf.orders[i]); }
+    if (!vt) { return out; }
+    for (var i = 0; i < vt.orders.length; i++) {
+      if (String(vt.orders[i].date).slice(0, 7) === salesMonth) { out.push(vt.orders[i]); }
     }
     out.sort(function(a, b){
       if (a.date !== b.date) { return a.date < b.date ? 1 : -1; }
@@ -1968,15 +2389,10 @@ textarea.input{min-height:78px;resize:vertical;line-height:1.55;}
     });
     return out;
   }
-
-  function salesById(id){
-    if (!sf) { return null; }
-    for (var i = 0; i < sf.orders.length; i++) { if (sf.orders[i].id === id) { return sf.orders[i]; } }
-    return null;
-  }
+  function orderById(id){ return vt ? touch(vt.orders, id) : null; }
 
   function renderSales(){
-    if (!sf) { return; }
+    if (!vt) { return; }
     $('salesMonth').textContent = monthLabel(salesMonth);
     $('salesHint').hidden = !!token;
 
@@ -2025,8 +2441,6 @@ textarea.input{min-height:78px;resize:vertical;line-height:1.55;}
       box.appendChild(salesRow(o));
     }
     $('salesEmpty').hidden = list.length > 0;
-    $('salesPrev').disabled = false;
-    $('salesNext').disabled = false;
   }
 
   function salesRow(o){
@@ -2068,27 +2482,26 @@ textarea.input{min-height:78px;resize:vertical;line-height:1.55;}
   }
 
   function fillChannelSelect(){
-    var s = $('soChannel');
-    var html = '';
-    for (var i = 0; i < CHANNELS.length; i++) {
+    var html = '', i;
+    for (i = 0; i < CHANNELS.length; i++) {
       html += '<option value="' + CHANNELS[i].id + '">' + esc(CHANNELS[i].name) + '</option>';
     }
-    s.innerHTML = html;
+    $('soChannel').innerHTML = html;
   }
-
   function updateSalesTotal(){
     $('soTotal').textContent = won(wonNum($('soCake').value) + wonNum($('soExtra').value));
   }
 
   function openSalesForm(id){
-    if (!sf) { return; }
+    if (!vt) { return; }
     salesEditing = id || null;
     fillChannelSelect();
     if (id) {
-      var o = salesById(id);
+      var o = orderById(id);
       if (!o) { return; }
       $('soTitle').textContent = '주문 수정';
-      $('soSub').textContent = '저장하면 이 달 매출에 바로 반영돼요. 이름과 연락처는 적지 않아요.';      $('soDate').value = o.date;
+      $('soSub').textContent = '저장하면 이 달 매출에 바로 반영돼요. 이름과 연락처는 적지 않아요.';
+      $('soDate').value = o.date;
       $('soChannel').value = o.channel;
       $('soItem').value = o.item;
       $('soCake').value = o.cake ? o.cake.toLocaleString('ko-KR') : '';
@@ -2112,15 +2525,13 @@ textarea.input{min-height:78px;resize:vertical;line-height:1.55;}
     updateSalesTotal();
     $('soSheet').hidden = false;
   }
-
   function closeSalesForm(){
     $('soSheet').hidden = true;
     salesEditing = null;
   }
-
   function saveSalesForm(){
     if (!token) { toast('먼저 1번에서 GitHub 열쇠를 연결해 주세요.'); return; }
-    if (salesBusy) { return; }
+    if (!vt || vtBusy) { return; }
     var date = $('soDate').value;
     if (!isDateStr(date)) { toast('날짜를 골라 주세요.'); return; }
     var item = $('soItem').value.trim().slice(0, 40);
@@ -2135,25 +2546,25 @@ textarea.input{min-height:78px;resize:vertical;line-height:1.55;}
     var msg;
 
     if (id) {
-      var o = salesById(id);
+      var o = orderById(id);
       if (!o) { toast('이 주문을 찾지 못했어요.'); return; }
       o.date = date; o.channel = channel; o.item = item;
       o.cake = cake; o.extra = extra; o.memo = memo; o.updatedAt = now;
       msg = '매출 장부 수정: ' + date;
     } else {
-      id = salesId();
-      sf.orders.push({
+      id = newId('s');
+      vt.orders.push({
         id: id, date: date, channel: channel, item: item, cake: cake, extra: extra,
         count: 1, memo: memo, source: 'admin', createdAt: now, updatedAt: now
       });
       msg = '매출 장부 주문 추가: ' + date;
     }
 
-    salesBusy = true;
+    vtBusy = true;
     $('soSave').disabled = true;
     $('soSave').textContent = '저장하는 중...';
 
-    saveSales(msg).then(function(){
+    saveVault(msg).then(function(){
       salesMonth = date.slice(0, 7);
       renderSales();
       toast('저장했어요. 이 달 매출에 바로 반영했어요.');
@@ -2161,52 +2572,566 @@ textarea.input{min-height:78px;resize:vertical;line-height:1.55;}
     }).catch(function(e){
       toast('저장하지 못했어요: ' + e.message);
     }).then(function(){
-      salesBusy = false;
+      vtBusy = false;
       $('soSave').disabled = false;
       $('soSave').textContent = id ? '수정 내용 저장하기' : '저장하기';
     });
   }
-
-  function deleteSales(){
+  function deleteOrder(){
     if (!token) { toast('먼저 1번에서 GitHub 열쇠를 연결해 주세요.'); return; }
-    if (salesBusy) { return; }
+    if (!vt || vtBusy) { return; }
     var id = salesEditing;
-    var o = id ? salesById(id) : null;
+    var o = id ? orderById(id) : null;
     if (!o) { return; }
     if (!confirm('이 주문을 지울까요? 이 달 매출에서도 빠져요.')) { return; }
 
-    sf.orders = sf.orders.filter(function(x){ return x.id !== id; });
-    if (sf.deleted.indexOf(id) === -1) { sf.deleted.push(id); }
-    if (sf.deleted.length > 400) { sf.deleted = sf.deleted.slice(-400); }
+    vt.orders = vt.orders.filter(function(x){ return x.id !== id; });
+    if (vt.deleted.indexOf(id) === -1) { vt.deleted.push(id); }
+    if (vt.deleted.length > 600) { vt.deleted = vt.deleted.slice(-600); }
 
-    salesBusy = true;
+    vtBusy = true;
     $('soDelete').disabled = true;
     $('soSave').disabled = true;
     renderSales();
 
-    saveSales('매출 장부 주문 삭제: ' + o.date).then(function(){
+    saveVault('매출 장부 주문 삭제: ' + o.date).then(function(){
       toast('지웠어요. 이 달 매출에서도 빠졌어요.');
       closeSalesForm();
     }).catch(function(e){
-      sf.orders.push(o);
-      sf.deleted = sf.deleted.filter(function(x){ return x !== id; });
+      vt.orders.push(o);
+      vt.deleted = vt.deleted.filter(function(x){ return x !== id; });
       renderSales();
       toast('지우지 못했어요: ' + e.message);
     }).then(function(){
-      salesBusy = false;
+      vtBusy = false;
       $('soDelete').disabled = false;
       $('soSave').disabled = false;
     });
   }
 
-  $('salesPrev').addEventListener('click', function(){
-    salesMonth = shiftMonth(salesMonth, -1);
-    renderSales();
-  });
-  $('salesNext').addEventListener('click', function(){
-    salesMonth = shiftMonth(salesMonth, 1);
-    renderSales();
-  });
+  /* ---------------- 재료 원가 그리기 ---------------- */
+  function renderIngredients(){
+    if (!vt) { return; }
+    var list = vt.ingredients;
+    var need = 0, i;
+    for (i = 0; i < list.length; i++) { if (list[i].order) { need++; } }
+    $('ingSummary').innerHTML =
+      '<span>재료 <b>' + list.length + '개</b></span>' +
+      '<span class="' + (need ? 'hot' : '') + '">발주 필요 <b>' + need + '개</b></span>';
+
+    var box = $('ingList');
+    box.innerHTML = '';
+    for (i = 0; i < list.length; i++) { box.appendChild(ingRow(list[i])); }
+    $('ingEmpty').hidden = list.length > 0;
+  }
+
+  function ingRow(g){
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ingrow' + (g.order ? ' need' : '');
+    btn.setAttribute('data-ing', g.id);
+
+    var info = document.createElement('span');
+    info.className = 'sinfo';
+    var name = document.createElement('span');
+    name.className = 'sname';
+    name.textContent = g.name || '재료';
+    info.appendChild(name);
+    var meta = document.createElement('span');
+    meta.className = 'smeta';
+    meta.innerHTML = '<span class="scount">' + qtyText(g.packQty) + g.unit + ' ' + won(g.packPrice) + '</span>' +
+      (g.loss ? '<span class="scount">버림 ' + pct(g.loss) + '</span>' : '') +
+      (g.order ? '<span class="scount warnb">발주 필요</span>' : '');
+    info.appendChild(meta);
+    btn.appendChild(info);
+
+    var right = document.createElement('span');
+    right.className = 'samt';
+    var b = document.createElement('b');
+    b.textContent = wonUnit(ingCost(g));
+    right.appendChild(b);
+    var sm = document.createElement('small');
+    sm.textContent = '1' + g.unit + '당';
+    right.appendChild(sm);
+    var sp = document.createElement('span');
+    sp.className = 'sparkwrap';
+    sp.innerHTML = ingSpark(g);
+    right.appendChild(sp);
+    btn.appendChild(right);
+    return btn;
+  }
+
+  function ingSpark(g){
+    var vals = [], i, c;
+    for (i = 0; i < g.history.length; i++) {
+      c = histCost(g.history[i]);
+      if (c > 0) { vals.push(c); }
+    }
+    if (!vals.length) {
+      c = ingCost(g);
+      if (c > 0) { vals.push(c); }
+    }
+    return spark(vals.slice(-8), 52, 18);
+  }
+
+  function fillUnitSelect(){
+    var html = '', i;
+    for (i = 0; i < UNITS.length; i++) {
+      html += '<option value="' + UNITS[i] + '">' + UNITS[i] + '</option>';
+    }
+    $('igUnit').innerHTML = html;
+  }
+  function updateIgPreview(){
+    var g = {
+      packQty: numOf($('igPackQty').value),
+      packPrice: wonNum($('igPackPrice').value),
+      loss: numOf($('igLoss').value)
+    };
+    var unit = $('igUnit').value || 'g';
+    $('igUnitCost').textContent = wonUnit(ingCost(g)) + ' / ' + unit;
+  }
+
+  function openIngredientForm(id){
+    if (!vt) { return; }
+    igEditing = id || null;
+    fillUnitSelect();
+    var g = id ? ingById(id) : null;
+    if (id && !g) { return; }
+    if (g) {
+      $('igTitle').textContent = '재료 수정';
+      $('igName').value = g.name;
+      $('igUnit').value = g.unit;
+      $('igPackQty').value = g.packQty ? qtyText(g.packQty) : '';
+      $('igPackPrice').value = g.packPrice ? g.packPrice.toLocaleString('ko-KR') : '';
+      $('igLoss').value = g.loss ? g.loss : '';
+      $('igOrder').setAttribute('aria-checked', g.order ? 'true' : 'false');
+      $('igDelete').hidden = false;
+      $('igSave').textContent = '수정 내용 저장하기';
+      $('igHistBox').hidden = g.history.length < 2;
+      renderIgHist(g);
+    } else {
+      $('igTitle').textContent = '재료 추가';
+      $('igName').value = '';
+      $('igUnit').value = 'g';
+      $('igPackQty').value = '';
+      $('igPackPrice').value = '';
+      $('igLoss').value = '';
+      $('igOrder').setAttribute('aria-checked', 'false');
+      $('igDelete').hidden = true;
+      $('igSave').textContent = '저장하기';
+      $('igHistBox').hidden = true;
+      $('igHist').innerHTML = '';
+    }
+    updateIgPreview();
+    $('igSheet').hidden = false;
+  }
+  function closeIngredientForm(){
+    $('igSheet').hidden = true;
+    igEditing = null;
+  }
+  function renderIgHist(g){
+    var html = '', i, h, shown = 0;
+    for (i = g.history.length - 1; i >= 0 && shown < 6; i--, shown++) {
+      h = g.history[i];
+      html += '<div class="histrow"><span>' + esc(h.date) + '</span>' +
+        '<span>' + won(h.packPrice) + ' / ' + qtyText(h.packQty) + g.unit + '</span>' +
+        '<b>' + wonUnit(histCost(h)) + '</b></div>';
+    }
+    $('igHist').innerHTML = html;
+  }
+  function saveIngredientForm(){
+    if (!token) { toast('먼저 1번에서 GitHub 열쇠를 연결해 주세요.'); return; }
+    if (!vt || vtBusy) { return; }
+    var name = $('igName').value.trim().slice(0, 30);
+    if (!name) { toast('재료 이름을 적어 주세요.'); return; }
+    var packQty = Math.round(numOf($('igPackQty').value) * 1000) / 1000;
+    if (!packQty) { toast('산 양을 적어 주세요.'); return; }
+    var packPrice = wonNum($('igPackPrice').value);
+    if (!packPrice) { toast('산 금액을 적어 주세요.'); return; }
+    var loss = Math.max(0, Math.min(90, numOf($('igLoss').value)));
+    var now = new Date().toISOString();
+    var g = igEditing ? ingById(igEditing) : null;
+    var msg;
+
+    if (g) {
+      g.name = name; g.unit = $('igUnit').value || 'g';
+      g.packQty = packQty; g.packPrice = packPrice; g.loss = loss;
+      g.order = $('igOrder').getAttribute('aria-checked') === 'true';
+      g.updatedAt = now;
+      msg = '재료 원가 수정: ' + name;
+      pushHist(g, now);
+    } else {
+      g = {
+        id: newId('i'), name: name, unit: $('igUnit').value || 'g',
+        packQty: packQty, packPrice: packPrice, loss: loss,
+        order: $('igOrder').getAttribute('aria-checked') === 'true',
+        history: [], createdAt: now, updatedAt: now
+      };
+      pushHist(g, now);
+      vt.ingredients.push(g);
+      msg = '재료 원가 추가: ' + name;
+    }
+
+    vtBusy = true;
+    $('igSave').disabled = true;
+    $('igSave').textContent = '저장하는 중...';
+    saveVault(msg).then(function(){
+      renderIngredients();
+      renderRecipes();
+      toast('저장했어요. 1' + g.unit + '당 ' + wonUnit(ingCost(g)) + '이에요.');
+      closeIngredientForm();
+    }).catch(function(e){
+      toast('저장하지 못했어요: ' + e.message);
+    }).then(function(){
+      vtBusy = false;
+      $('igSave').disabled = false;
+      $('igSave').textContent = igEditing ? '수정 내용 저장하기' : '저장하기';
+    });
+  }
+  function pushHist(g, now){
+    var last = g.history.length ? g.history[g.history.length - 1] : null;
+    if (last && last.packPrice === g.packPrice && last.packQty === g.packQty && last.loss === g.loss) { return; }
+    g.history.push({ date: todayISO(), packPrice: g.packPrice, packQty: g.packQty, loss: g.loss });
+    if (g.history.length > 24) { g.history = g.history.slice(-24); }
+  }
+  function deleteIngredient(){
+    if (!token) { toast('먼저 1번에서 GitHub 열쇠를 연결해 주세요.'); return; }
+    if (!vt || vtBusy) { return; }
+    var id = igEditing;
+    var g = id ? ingById(id) : null;
+    if (!g) { return; }
+    var used = false, i, j;
+    for (i = 0; i < vt.recipes.length; i++) {
+      for (j = 0; j < vt.recipes[i].lines.length; j++) {
+        if (vt.recipes[i].lines[j].kind === 'ing' && vt.recipes[i].lines[j].ref === id) { used = true; }
+      }
+    }
+    var msg = '이 재료를 지울까요?' + (used ? '\n이 재료를 쓰는 레시피에서는 원가가 0원으로 계산돼요.' : '');
+    if (!confirm(msg)) { return; }
+
+    vt.ingredients = vt.ingredients.filter(function(x){ return x.id !== id; });
+    if (vt.deleted.indexOf(id) === -1) { vt.deleted.push(id); }
+
+    vtBusy = true;
+    $('igDelete').disabled = true;
+    $('igSave').disabled = true;
+    saveVault('재료 원가 삭제: ' + g.name).then(function(){
+      renderIngredients();
+      renderRecipes();
+      toast('지웠어요.');
+      closeIngredientForm();
+    }).catch(function(e){
+      vt.ingredients.push(g);
+      vt.deleted = vt.deleted.filter(function(x){ return x !== id; });
+      renderIngredients();
+      toast('지우지 못했어요: ' + e.message);
+    }).then(function(){
+      vtBusy = false;
+      $('igDelete').disabled = false;
+      $('igSave').disabled = false;
+    });
+  }
+
+  /* ---------------- 레시피 그리기 ---------------- */
+  function renderRecipes(){
+    if (!vt) { return; }
+    var box = $('rcList');
+    box.innerHTML = '';
+    var semis = [], cakes = [], i;
+    for (i = 0; i < vt.recipes.length; i++) {
+      if (vt.recipes[i].kind === 'semi') { semis.push(vt.recipes[i]); } else { cakes.push(vt.recipes[i]); }
+    }
+    if (semis.length) {
+      box.appendChild(rcHead('반제품', semis.length));
+      for (i = 0; i < semis.length; i++) { box.appendChild(recipeCard(semis[i])); }
+    }
+    if (cakes.length) {
+      box.appendChild(rcHead('파는 케이크', cakes.length));
+      for (i = 0; i < cakes.length; i++) { box.appendChild(recipeCard(cakes[i])); }
+    }
+    $('rcEmpty').hidden = vt.recipes.length > 0;
+    $('rcSummary').innerHTML = '<span>반제품 <b>' + semis.length + '개</b></span>' +
+      '<span>파는 케이크 <b>' + cakes.length + '개</b></span>';
+  }
+  function rcHead(title, n){
+    var d = document.createElement('div');
+    d.className = 'sday';
+    d.innerHTML = '<b>' + esc(title) + '</b><span>' + n + '개</span>';
+    return d;
+  }
+  function recipeCard(r){
+    var m = marginOf(r);
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'rcrow';
+    btn.setAttribute('data-recipe', r.id);
+
+    var info = document.createElement('span');
+    info.className = 'sinfo';
+    var name = document.createElement('span');
+    name.className = 'sname';
+    name.textContent = r.name || '레시피';
+    info.appendChild(name);
+    var meta = document.createElement('span');
+    meta.className = 'smeta';
+    if (r.kind === 'semi') {
+      meta.innerHTML = '<span class="scount">1배치 ' + qtyText(r.batchYield) + r.yieldUnit + '</span>' +
+        '<span class="smemo">1' + r.yieldUnit + '당 ' + wonUnit(recipeUnitCost(r, 0)) + '</span>';
+    } else {
+      meta.innerHTML = '<span class="scount">원가 ' + won(m.cost) + '</span>' +
+        '<span class="smemo">' + (r.price ? '판매가 ' + won(r.price) : '판매가 없음') + '</span>';
+    }
+    info.appendChild(meta);
+    btn.appendChild(info);
+
+    var right = document.createElement('span');
+    right.className = 'samt';
+    if (r.kind === 'cake' && r.price) {
+      right.innerHTML = '<b>' + pct(m.marginRate) + '</b><small>마진 ' + won(m.margin) + '</small>';
+    } else if (r.kind === 'semi') {
+      right.innerHTML = '<b>' + won(recipeBatchCost(r, 0)) + '</b><small>배치 원가</small>';
+    } else {
+      right.innerHTML = '<b>' + won(m.cost) + '</b><small>원가</small>';
+    }
+    btn.appendChild(right);
+    return btn;
+  }
+
+  function fillRecipePickers(){
+    var ing = vt.ingredients, rc = vt.recipes, html = '', i;
+    if (ing.length) {
+      html += '<optgroup label="재료">';
+      for (i = 0; i < ing.length; i++) {
+        html += '<option value="ing:' + ing[i].id + '">' + esc(ing[i].name) + ' (' + esc(ing[i].unit) + ')</option>';
+      }
+      html += '</optgroup>';
+    }
+    var semis = [];
+    for (i = 0; i < rc.length; i++) {
+      if (rc[i].kind === 'semi' && rc[i].id !== rcEditing) { semis.push(rc[i]); }
+    }
+    if (semis.length) {
+      html += '<optgroup label="반제품">';
+      for (i = 0; i < semis.length; i++) {
+        html += '<option value="semi:' + semis[i].id + '">' + esc(semis[i].name) + ' (g)</option>';
+      }
+      html += '</optgroup>';
+    }
+    $('rcPick').innerHTML = html || '<option value="">먼저 재료를 추가해 주세요</option>';
+  }
+
+  function lineName(line){
+    if (line.kind === 'ing') {
+      var g = ingById(line.ref);
+      return g ? g.name : '(지운 재료)';
+    }
+    var r = recipeById(line.ref);
+    return r ? r.name : '(지운 반제품)';
+  }
+  function lineUnit(line){
+    if (line.kind === 'ing') {
+      var g = ingById(line.ref);
+      return g ? g.unit : 'g';
+    }
+    return 'g';
+  }
+  function renderRcLines(){
+    var box = $('rcLines');
+    box.innerHTML = '';
+    if (!rcLinesDraft.length) {
+      var p = document.createElement('p');
+      p.className = 'hint';
+      p.style.margin = '0 0 8px';
+      p.textContent = '아직 넣은 재료가 없어요. 아래에서 골라 넣어 주세요.';
+      box.appendChild(p);
+    }
+    for (var i = 0; i < rcLinesDraft.length; i++) {
+      var line = rcLinesDraft[i];
+      var row = document.createElement('div');
+      row.className = 'rcline';
+      var nm = document.createElement('span');
+      nm.className = 'rcname';
+      nm.textContent = lineName(line);
+      row.appendChild(nm);
+      var q = document.createElement('span');
+      q.className = 'rcqty';
+      q.textContent = qtyText(line.qty) + lineUnit(line);
+      row.appendChild(q);
+      var c = document.createElement('b');
+      c.textContent = won(lineCost(line, 0));
+      row.appendChild(c);
+      var x = document.createElement('button');
+      x.type = 'button';
+      x.className = 'rcx';
+      x.setAttribute('data-line', String(i));
+      x.setAttribute('aria-label', '이 재료 빼기');
+      x.textContent = '✕';
+      row.appendChild(x);
+      box.appendChild(row);
+    }
+    updateRcCalc();
+  }
+
+  function draftRecipe(){
+    return {
+      kind: $('rcKind').value === 'cake' ? 'cake' : 'semi',
+      batchYield: $('rcKind').value === 'cake' ? 1 : numOf($('rcYield').value),
+      lines: rcLinesDraft,
+      price: wonNum($('rcPrice').value)
+    };
+  }
+  function updateRcCalc(){
+    var r = draftRecipe();
+    var m = marginOf(r);
+    var html = '<div class="totrow"><span>1배치 원가</span><b>' + won(m.cost) + '</b></div>' +
+      '<div class="totrow"><span>' + (r.kind === 'cake' ? '1개당' : ('1g당 (1배치 ' + qtyText(r.batchYield) + 'g)')) + '</span><b>' +
+      wonUnit(recipeUnitCost(r, 0)) + '</b></div>';
+    if (m.price > 0) {
+      html += '<div class="totrow"><span>원가율</span><b>' + pct(m.costRate) + '</b></div>' +
+        '<div class="totrow"><span>마진</span><b>' + won(m.margin) + ' (' + pct(m.marginRate) + ')</b></div>';
+    }
+    $('rcCalc').innerHTML = html;
+    $('rcYieldWrap').hidden = (r.kind === 'cake');
+    $('rcPriceWrap').hidden = false;
+    if (r.kind === 'cake') {
+      $('rcYield').value = '1';
+      $('rcYieldUnitTxt').textContent = '개';
+    } else {
+      $('rcYieldUnitTxt').textContent = 'g';
+    }
+  }
+
+  function openRecipeForm(id){
+    if (!vt) { return; }
+    rcEditing = id || null;
+    var r = id ? recipeById(id) : null;
+    if (id && !r) { return; }
+    if (r) {
+      $('rcTitle').textContent = '레시피 수정';
+      $('rcName').value = r.name;
+      $('rcKind').value = r.kind;
+      $('rcYield').value = r.batchYield ? qtyText(r.batchYield) : '';
+      $('rcPrice').value = r.price ? r.price.toLocaleString('ko-KR') : '';
+      rcLinesDraft = r.lines.map(function(l){ return { kind: l.kind, ref: l.ref, qty: l.qty }; });
+      $('rcDelete').hidden = false;
+      $('rcSave').textContent = '수정 내용 저장하기';
+    } else {
+      $('rcTitle').textContent = '레시피 추가';
+      $('rcName').value = '';
+      $('rcKind').value = 'semi';
+      $('rcYield').value = '';
+      $('rcPrice').value = '';
+      rcLinesDraft = [];
+      $('rcDelete').hidden = true;
+      $('rcSave').textContent = '저장하기';
+    }
+    $('rcQty').value = '';
+    fillRecipePickers();
+    renderRcLines();
+    $('rcSheet').hidden = false;
+  }
+  function closeRecipeForm(){
+    $('rcSheet').hidden = true;
+    rcEditing = null;
+    rcLinesDraft = [];
+  }
+  function addRecipeLine(){
+    var v = $('rcPick').value;
+    var qty = Math.round(numOf($('rcQty').value) * 1000) / 1000;
+    if (!v) { toast('넣을 재료나 반제품을 골라 주세요.'); return; }
+    if (!qty) { toast('쓰는 양을 적어 주세요.'); return; }
+    var parts = v.split(':');
+    if (rcLinesDraft.length >= 40) { toast('재료는 40개까지만 넣을 수 있어요.'); return; }
+    rcLinesDraft.push({ kind: parts[0] === 'semi' ? 'semi' : 'ing', ref: slimId(parts[1]), qty: qty });
+    $('rcQty').value = '';
+    renderRcLines();
+  }
+  function saveRecipeForm(){
+    if (!token) { toast('먼저 1번에서 GitHub 열쇠를 연결해 주세요.'); return; }
+    if (!vt || vtBusy) { return; }
+    var name = $('rcName').value.trim().slice(0, 30);
+    if (!name) { toast('레시피 이름을 적어 주세요.'); return; }
+    var kind = $('rcKind').value === 'cake' ? 'cake' : 'semi';
+    var batchYield = kind === 'cake' ? 1 : Math.round(numOf($('rcYield').value) * 1000) / 1000;
+    if (kind === 'semi' && !batchYield) { toast('1배치 생산량을 적어 주세요.'); return; }
+    var price = wonNum($('rcPrice').value);
+    if (kind === 'cake' && !price) { toast('판매가를 적어 주세요.'); return; }
+    var now = new Date().toISOString();
+    var r = rcEditing ? recipeById(rcEditing) : null;
+    var msg;
+
+    if (r) {
+      r.name = name; r.kind = kind; r.batchYield = batchYield;
+      r.yieldUnit = kind === 'cake' ? '개' : 'g';
+      r.price = price;
+      r.lines = rcLinesDraft.slice();
+      r.updatedAt = now;
+      msg = '레시피 수정: ' + name;
+    } else {
+      r = {
+        id: newId('r'), name: name, kind: kind, batchYield: batchYield,
+        yieldUnit: kind === 'cake' ? '개' : 'g', price: price,
+        lines: rcLinesDraft.slice(), createdAt: now, updatedAt: now
+      };
+      vt.recipes.push(r);
+      msg = '레시피 추가: ' + name;
+    }
+
+    vtBusy = true;
+    $('rcSave').disabled = true;
+    $('rcSave').textContent = '저장하는 중...';
+    saveVault(msg).then(function(){
+      renderRecipes();
+      toast(kind === 'cake' ? ('저장했어요. 마진 ' + won(marginOf(r).margin) + '이에요.') : '저장했어요.');
+      closeRecipeForm();
+    }).catch(function(e){
+      toast('저장하지 못했어요: ' + e.message);
+    }).then(function(){
+      vtBusy = false;
+      $('rcSave').disabled = false;
+      $('rcSave').textContent = rcEditing ? '수정 내용 저장하기' : '저장하기';
+    });
+  }
+  function deleteRecipe(){
+    if (!token) { toast('먼저 1번에서 GitHub 열쇠를 연결해 주세요.'); return; }
+    if (!vt || vtBusy) { return; }
+    var id = rcEditing;
+    var r = id ? recipeById(id) : null;
+    if (!r) { return; }
+    var used = false, i, j;
+    for (i = 0; i < vt.recipes.length; i++) {
+      for (j = 0; j < vt.recipes[i].lines.length; j++) {
+        if (vt.recipes[i].lines[j].kind === 'semi' && vt.recipes[i].lines[j].ref === id) { used = true; }
+      }
+    }
+    if (!confirm('이 레시피를 지울까요?' + (used ? '\n이 반제품을 쓰는 레시피에서는 원가가 0원으로 계산돼요.' : ''))) { return; }
+
+    vt.recipes = vt.recipes.filter(function(x){ return x.id !== id; });
+    if (vt.deleted.indexOf(id) === -1) { vt.deleted.push(id); }
+
+    vtBusy = true;
+    $('rcDelete').disabled = true;
+    $('rcSave').disabled = true;
+    saveVault('레시피 삭제: ' + r.name).then(function(){
+      renderRecipes();
+      renderIngredients();
+      toast('지웠어요.');
+      closeRecipeForm();
+    }).catch(function(e){
+      vt.recipes.push(r);
+      vt.deleted = vt.deleted.filter(function(x){ return x !== id; });
+      renderRecipes();
+      toast('지우지 못했어요: ' + e.message);
+    }).then(function(){
+      vtBusy = false;
+      $('rcDelete').disabled = false;
+      $('rcSave').disabled = false;
+    });
+  }
+
+  /* ---------------- 장부 화면 연결 ---------------- */
+  $('salesPrev').addEventListener('click', function(){ salesMonth = shiftMonth(salesMonth, -1); renderSales(); });
+  $('salesNext').addEventListener('click', function(){ salesMonth = shiftMonth(salesMonth, 1); renderSales(); });
   $('salesAdd').addEventListener('click', function(){ openSalesForm(null); });
   $('salesList').addEventListener('click', function(e){
     var t = e.target;
@@ -2225,7 +3150,58 @@ textarea.input{min-height:78px;resize:vertical;line-height:1.55;}
   $('soCake').addEventListener('blur', function(){ tidyAmount(this); });
   $('soExtra').addEventListener('blur', function(){ tidyAmount(this); });
   $('soSave').addEventListener('click', saveSalesForm);
-  $('soDelete').addEventListener('click', deleteSales);
+  $('soDelete').addEventListener('click', deleteOrder);
+
+  $('ingAdd').addEventListener('click', function(){ openIngredientForm(null); });
+  $('ingList').addEventListener('click', function(e){
+    var t = e.target;
+    while (t && t !== this && !t.getAttribute('data-ing')) { t = t.parentNode; }
+    if (t && t.getAttribute && t.getAttribute('data-ing')) { openIngredientForm(t.getAttribute('data-ing')); }
+  });
+  $('igClose').addEventListener('click', closeIngredientForm);
+  $('igSheet').addEventListener('click', function(e){ if (e.target === this) { closeIngredientForm(); } });
+  $('igOrder').addEventListener('click', function(){
+    var on = this.getAttribute('aria-checked') === 'true';
+    this.setAttribute('aria-checked', on ? 'false' : 'true');
+  });
+  $('igUnit').addEventListener('change', updateIgPreview);
+  $('igPackQty').addEventListener('input', updateIgPreview);
+  $('igPackPrice').addEventListener('input', updateIgPreview);
+  $('igLoss').addEventListener('input', updateIgPreview);
+  $('igPackPrice').addEventListener('blur', function(){
+    var n = wonNum(this.value);
+    this.value = n ? n.toLocaleString('ko-KR') : '';
+    updateIgPreview();
+  });
+  $('igSave').addEventListener('click', saveIngredientForm);
+  $('igDelete').addEventListener('click', deleteIngredient);
+
+  $('rcAdd').addEventListener('click', function(){ openRecipeForm(null); });
+  $('rcList').addEventListener('click', function(e){
+    var t = e.target;
+    while (t && t !== this && !t.getAttribute('data-recipe')) { t = t.parentNode; }
+    if (t && t.getAttribute && t.getAttribute('data-recipe')) { openRecipeForm(t.getAttribute('data-recipe')); }
+  });
+  $('rcClose').addEventListener('click', closeRecipeForm);
+  $('rcSheet').addEventListener('click', function(e){ if (e.target === this) { closeRecipeForm(); } });
+  $('rcKind').addEventListener('change', updateRcCalc);
+  $('rcYield').addEventListener('input', updateRcCalc);
+  $('rcPrice').addEventListener('input', updateRcCalc);
+  $('rcPrice').addEventListener('blur', function(){
+    var n = wonNum(this.value);
+    this.value = n ? n.toLocaleString('ko-KR') : '';
+    updateRcCalc();
+  });
+  $('rcLineAdd').addEventListener('click', addRecipeLine);
+  $('rcLines').addEventListener('click', function(e){
+    var t = e.target;
+    if (t && t.getAttribute && t.getAttribute('data-line') !== null && t.getAttribute('data-line') !== undefined) {
+      var i = parseInt(t.getAttribute('data-line'), 10);
+      if (!isNaN(i)) { rcLinesDraft.splice(i, 1); renderRcLines(); }
+    }
+  });
+  $('rcSave').addEventListener('click', saveRecipeForm);
+  $('rcDelete').addEventListener('click', deleteRecipe);
 
   /* ---------------- 연결 설정 ---------------- */
   $('tokenSave').addEventListener('click', function(){
@@ -2263,7 +3239,8 @@ textarea.input{min-height:78px;resize:vertical;line-height:1.55;}
   });
 
   $('lockNow').addEventListener('click', function(){
-    try { sessionStorage.removeItem(UNLOCK_KEY); } catch (e) {}
+    try { sessionStorage.removeItem(UNLOCK_KEY); sessionStorage.removeItem(PIN_STORE); } catch (e) {}
+    vKey = null;
     location.reload();
   });
 
@@ -2326,11 +3303,13 @@ textarea.input{min-height:78px;resize:vertical;line-height:1.55;}
     redraw: function(){ redrawEditor(); updateEd(); },
     saveNotice: saveNotice,
     salesState: function(){
-      return { month: salesMonth, sf: sf, sha: sfSha, editing: salesEditing, busy: salesBusy };
+      return { month: salesMonth, vault: vt, sha: vtSha, editing: salesEditing, busy: vtBusy, key: !!vKey };
     },
     setMonth: function(m){ salesMonth = m; renderSales(); },
     openSalesForm: openSalesForm,
-    reloadSales: loadSales,
+    openIngredientForm: openIngredientForm,
+    openRecipeForm: openRecipeForm,
+    reloadVault: loadVault,
     setToken: function(v){ token = v; $('tokenInput').value = v; },
     reload: loadAll,
     pinOk: pinOk

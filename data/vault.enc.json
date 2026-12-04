@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "alg": "AES-256-GCM",
+  "kdf": "PBKDF2-SHA256",
+  "iter": 150000,
+  "salt": "amp1cGpqdXBjYWtlLWxlZGdlci12MQ==",
+  "iv": "ZHkReTbWPF4uMBfX",
+  "ct": "65eHlvmLiePlg16VdSAyI+yXCwUT29zEGKKpKCCZQpCLKuSEq0+5z7a/GLZGfgz/CZEYURGWRA93wgzKRktYyl11EuTWHa9+g+j/DioabHHSWE6qunjJc0ZChzBtH0NIbHhEf7k2LK0VyXfzAcVNO1VHBPYQMxnRB6JUPwfRltCAwjSnfyJOC4UZivYjOvhdevPP4HBBcS4sRg=="
+}
