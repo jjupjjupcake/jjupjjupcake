@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-04T02:01:26.606Z",
+  "version": "2026-12-04T02:01:29.339Z",
   "site": "https://jjupjjupcake.github.io/jjupjjupcake/",
   "notice": {
     "enabled": false,
@@ -115,16 +115,16 @@
       "desc": "불이 타오르면 사진이 나타나는 불꽃 포토케이크"
     },
     {
-      "id": "fl02",
-      "cat": "flame",
-      "src": "images/flame-navy-calendar.jpg",
-      "desc": "달력 그리기를 넣은 네이비 디자인"
-    },
-    {
       "id": "fl03",
       "cat": "flame",
       "src": "images/flame-pink-calendar.jpg",
       "desc": "달력 그리기를 넣은 핑크 디자인"
+    },
+    {
+      "id": "fl02",
+      "cat": "flame",
+      "src": "images/flame-navy-calendar.jpg",
+      "desc": "달력 그리기를 넣은 네이비 디자인"
     },
     {
       "id": "fl04",
