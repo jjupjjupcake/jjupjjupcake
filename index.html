@@ -226,6 +226,14 @@ input[type="number"]{max-width:130px;}
   font-size:12.5px;font-weight:700;line-height:1.55;
 }
 .tape-warn b{display:block;font-size:13px;font-weight:900;color:#B4342F;margin-bottom:3px;}
+.care-warn{
+  margin:14px 0 0;padding:12px 13px;border-radius:12px;
+  background:#FFF1F1;border:1px solid #F0C2C2;color:#8A2A2A;
+  font-size:12.5px;font-weight:700;line-height:1.6;
+}
+.care-warn b{display:block;font-size:13px;font-weight:900;color:#B02E3A;margin-bottom:4px;}
+.care-warn p{margin:0;}
+.menu-body .care-warn{margin:10px 0 0;}
 
 /* ---------- 불꽃 케이크 위치 그림 ---------- */
 .dia-card{
@@ -836,7 +844,7 @@ body[data-tab="design"] .easy-chat,body[data-tab="faq"] .easy-chat,body[data-tab
 .pic-choice img{display:block;width:100%;height:112px;object-fit:contain;background:#FBF3F5;}
 .pic-choice span{display:block;font-size:11.5px;font-weight:800;color:#4A3136;padding:7px 8px 8px;line-height:1.4;}
 .pic-choice button[aria-pressed="true"] span{color:var(--red);}
-#xmasSizeChips[hidden],#xmasStrawChips[hidden]{display:none;}
+#xmasSizeChips[hidden]{display:none;}
 
 /* ---------- 선택 사항 안내 ---------- */
 .option-note{
@@ -1196,7 +1204,6 @@ body[data-tab="gallery"] .easy-chat{display:none;}
           <div class="lineup" id="xmasList"></div>
           <div class="xmas-detail" id="xmasDetail" hidden></div>
           <div class="chips" id="xmasSizeChips" hidden style="margin-top:10px"></div>
-          <div class="chips" id="xmasStrawChips" hidden style="margin-top:10px"></div>
           <p class="hint" id="xmasHint">시즌 한정 라인업이에요. 12월 25일 앞뒤 픽업은 일찍 마감되니 날짜를 먼저 정해 주세요.</p>
           <div class="field" id="topperField" style="margin-top:16px" hidden>
             <div class="label">앞면 메리 크리스마스 토퍼 <span class="opt">선택</span></div>
@@ -1204,7 +1211,7 @@ body[data-tab="gallery"] .easy-chat{display:none;}
               <button type="button" class="chip" data-topper="none" aria-pressed="true">넣지 않음</button>
               <button type="button" class="chip" data-topper="merry" aria-pressed="false">메리 크리스마스 넣기</button>
             </div>
-            <p class="hint" id="topperHint">불꽃이 다 탄 뒤 앞면에 세우는 기성품 토퍼예요. 기성품은 메리 크리스마스 1종뿐이라, 다른 토퍼를 원하시면 픽업 이틀 전까지 매장으로 가져다주시면 꽂아 드려요.</p>
+            <p class="hint" id="topperHint">불꽃이 다 탄 뒤 앞면에 세우는 기성품 토퍼예요. 메리 크리스마스 기성품 1종은 매장에서 준비해 드리고, 다른 아크릴 토퍼를 원하시면 필요하신 날 3일 전까지 매장으로 아크릴 토퍼를 전달해 주셔야 해요. 사이즈는 가로 12cm, 세로 6cm(6×12)로 제작하시면 되고, 불에 타지 않는 재질이거나 불에 타지 않도록 직접 처리해서 가져오시면 돼요.</p>
           </div>
           <div class="xmas-note" id="xmasNote">
             <b>초 안내</b>
@@ -1393,6 +1400,12 @@ body[data-tab="gallery"] .easy-chat{display:none;}
               불꽃이 다 탄 뒤 앞면에 일반 사진을 가로 12cm × 세로 6cm 크기로 넣어 드려요. 크리스마스 케이크에서 메리 크리스마스 토퍼가 꽂히던 자리예요. 앞면에 넣을 사진은 카카오톡 채팅방으로 따로 보내주세요.
             </div>
             <p class="hint" id="frontHint">사진은 윗면용과 앞면용을 따로 보내주셔야 해요.</p>
+            <p class="hint" id="frontTopperHint">앞면에 토퍼를 원하시면 필요하신 날 3일 전까지 매장으로 아크릴 토퍼를 전달해 주셔야 해요. 사이즈는 가로 12cm, 세로 6cm(6×12)로 제작하시면 되고, 불에 타지 않는 재질이거나 불에 타지 않도록 직접 처리해서 가져오시면 돼요.</p>
+          </div>
+
+          <div class="care-warn" id="flameCareNote">
+            <b>드시기 전에 꼭 확인해 주세요</b>
+            불꽃 포토케이크를 드실 때는 테두리와 테두리 사이에 종이가 끼어 있으니 반드시 걷어내고 드세요(드시면 안 돼요). 불꽃 종이가 닿는 부분의 크림 테두리를 걷어내시고, 만약 아랫면 크림 위에 떨어진 종이 재가 있다면 살짝 걷어낸 뒤 드세요.
           </div>
 
         </div>
@@ -1604,19 +1617,18 @@ body[data-tab="gallery"] .easy-chat{display:none;}
 
           <div class="cta-hint" style="margin-top:14px">
             <span aria-hidden="true">📋</span>
-            <span>아래 버튼을 누르면 주문서 <b>글만</b> 복사돼요. 카카오톡 채널 대화창에 붙여넣고, 그림과 사진은 채팅방에서 + 버튼을 눌러 직접 보내주세요.</span>
+            <span>버튼을 누르면 <b>주문서가 복사되고 카톡 채널로 넘어가요.</b> 채팅방에 붙여넣기 하시고, 그림은 <b>+ 버튼</b>으로 함께 보내주세요.</span>
           </div>
 
           <div class="photo-warn">
-            <b>주문서 글만 복사돼요. 사진은 자동으로 따라가지 않아요.</b><br>
-            방금 저장한 그림이나 디자인 사진은 카카오톡 채팅방에서 <b>+ 버튼</b>을 눌러 꼭 함께 보내주세요!
+            <b>그림과 사진은 자동으로 따라가지 않아요.</b><br>
+            방금 저장한 그림은 카카오톡 채팅방에서 <b>+ 버튼</b>을 눌러 꼭 함께 보내주세요!
           </div>
 
-          <button type="button" class="btn btn-primary" id="copyBtn">주문서 복사하고 카톡 보내기</button>
-          <a class="btn btn-kakao" id="kakaoBtn" href="http://pf.kakao.com/_hxfYxjb/chat" target="_blank" rel="noopener">카카오톡 채널 열기</a>
+          <button type="button" class="btn btn-primary" id="copyBtn">주문서 복사하고 카톡 열기</button>
           <p class="btn-note">
-            <b>복사한 주문서를 카카오톡 채널 채팅창에 붙여넣어 보내 주세요.</b><br>
-            예상 금액은 시작 금액이라, 사진과 디자인을 확인한 뒤 정확한 금액과 계좌를 안내드려요.
+            <b>복사된 주문서를 카톡 채팅방에 붙여넣으면 전달 끝이에요.</b><br>
+            예상 금액은 시작 금액이라, 사진과 디자인을 확인한 뒤 정확한 금액과 계좌를 안내드려요. 주문서 없이 상담만 먼저 하시려면 <a href="http://pf.kakao.com/_hxfYxjb/chat" target="_blank" rel="noopener" style="white-space:nowrap">카카오톡 채널 열기</a>를 눌러 주세요.
           </p>
         </div>
 
@@ -1628,7 +1640,7 @@ body[data-tab="gallery"] .easy-chat{display:none;}
         <div class="option-note"><b>선택 사항이에요!</b> 안 하셔도 주문할 수 있고, 미리 그려보실 분만 편하게 써 보세요.</div>
         <button type="button" class="btn btn-ghost" id="goDesignBtn">사진 넣어보기 열어 보기</button>
         <button type="button" class="btn btn-ghost" id="toGalleryLink">디자인 모아보기에서 케이크 사진 보기</button>
-        <p class="hint">사진을 올려 케이크 느낌을 미리 확인할 수 있어요. 만든 그림은 저장만 되니 카카오톡 채팅방에서 직접 보내 주세요.</p>
+        <p class="hint">사진을 올려 케이크 느낌을 미리 확인할 수 있어요. 1번으로 그림을 저장하고 2번으로 주문서에 넣은 뒤, 카톡 채팅방에서 그림도 + 버튼으로 함께 보내 주세요.</p>
       </div>
 
       <details class="acc">
@@ -1846,11 +1858,15 @@ body[data-tab="gallery"] .easy-chat{display:none;}
         </div>
 
         <div class="card">
-          <div class="cta-hint">마음에 들면 저장해서 보내주시고, 그대로 주문서로 넘길 수도 있어요. 그림은 저장만 되고, 카톡으로는 직접 보내주셔야 해요.</div>
-          <button type="button" class="btn btn-primary" id="dApply">이 그림으로 주문서 쓰기</button>
-          <button type="button" class="btn btn-ghost" id="dSave" style="margin-top:9px">만든 그림 저장하기</button>
+          <div class="card-head">
+            <h3 class="card-title">그림 저장하고 주문서로</h3>
+            <span class="step">1 → 2 → 3</span>
+          </div>
+          <div class="cta-hint"><span>그림이 마음에 들면 <b>1번으로 저장</b>하고, <b>2번</b>을 누르면 지금 그림의 사이즈, 색, 테두리, 타는 종이 옵션이 그대로 담긴 주문서로 넘어가요.</span></div>
+          <button type="button" class="btn btn-ghost" id="dSave">1. 만든 그림 저장하기</button>
+          <button type="button" class="btn btn-primary" id="dApply" style="margin-top:9px">2. 이 그림으로 주문서 쓰기</button>
           <div class="photo-warn" style="text-align:left">
-            <b>그림은 저장까지만 돼요.</b> 카카오톡 채팅방에서 <b>+ 버튼</b>을 눌러 방금 저장한 그림을 꼭 함께 보내주세요!
+            <b>3. 주문서 복사하고 카톡 열기까지 이어서 해주세요.</b> 주문서 탭에서 <b>주문서 복사하고 카톡 열기</b>를 누르고, 카톡방에 붙여넣은 뒤 <b>+ 버튼</b>으로 저장한 그림도 함께 보내주세요.
           </div>
           <p class="btn-note" id="dPriceNote">지금 그림 기준 예상 금액을 계산하고 있어요.</p>
         </div>
@@ -1907,6 +1923,10 @@ body[data-tab="gallery"] .easy-chat{display:none;}
           </summary>
           <div class="menu-body">
             <p class="menu-desc">케이크 위 종이에 불을 붙이면 타면서 아래에 인쇄된 사진이 나타나요. 윗면 타는 종이는 메모나 달력만 넣을 수 있고, 그을음이 남지 않는 번어웨이 방식이라 케이크를 그대로 드실 수 있어요. 1호부터 가능하고 미니 사이즈는 없어요. 타는 종이에 메모를 쓰거나 달력을 얇은 펜으로 그려 드리면 1,000원이 추가되고, 불타는 종이 민무늬로 올리는 것도 고를 수 있어요.</p>
+            <div class="care-warn">
+              <b>드시기 전에 꼭 확인해 주세요</b>
+              불꽃 포토케이크를 드실 때는 테두리와 테두리 사이에 종이가 끼어 있으니 반드시 걷어내고 드세요(드시면 안 돼요). 불꽃 종이가 닿는 부분의 크림 테두리를 걷어내시고, 만약 아랫면 크림 위에 떨어진 종이 재가 있다면 살짝 걷어낸 뒤 드세요.
+            </div>
             <button type="button" class="menu-pick" data-pick="flame">이 메뉴로 주문서 쓰기</button>
           </div>
         </details>
@@ -2052,7 +2072,7 @@ body[data-tab="gallery"] .easy-chat{display:none;}
           <figure><video src="videos/xmas-1.mp4" poster="images/xmas-1-video-poster.jpg" controls playsinline muted preload="none"></video><figcaption>와인잔 케이크 클래스 영상</figcaption></figure>
           <figure><video src="videos/xmas-2.mp4" poster="images/xmas-2-video-poster.jpg" controls playsinline muted preload="none"></video><figcaption>더블 불꽃 타는 모습</figcaption></figure>
         </div>
-        <p class="hint">불꽃 앞면에는 메리 크리스마스 기성품 토퍼를 세울 수 있어요. 사진 속 별 모양초와 미니초는 촬영 연출용이라 기본 제공되지 않고, 시즌 케이크도 픽업 이틀 전까지 주문서를 주셔야 해요.</p>
+        <p class="hint">불꽃 앞면에는 메리 크리스마스 기성품 토퍼를 세울 수 있어요. 다른 아크릴 토퍼를 원하시면 필요하신 날 3일 전까지 매장으로 아크릴 토퍼를 전달해 주셔야 하고, 사이즈는 가로 12cm, 세로 6cm(6×12), 불에 타지 않는 재질이거나 불에 타지 않도록 직접 처리한 것이어야 해요. 사진 속 별 모양초와 미니초는 촬영 연출용이라 기본 제공되지 않고, 시즌 케이크도 픽업 이틀 전까지 주문서를 주셔야 해요.</p>
         <button type="button" class="btn btn-outline" id="menuXmasBtn" style="margin-top:14px">크리스마스 주문서 쓰기</button>
       </div>
 
@@ -2337,12 +2357,12 @@ body[data-tab="gallery"] .easy-chat{display:none;}
 
 <div class="photo-guide" id="photoGuide" hidden role="dialog" aria-modal="true" aria-labelledby="photoGuideTitle">
   <div class="pg-box">
-    <span class="pg-k">카톡으로 보낼 때 꼭 확인해 주세요</span>
+    <span class="pg-k" id="photoGuideKick">카톡으로 보낼 때 꼭 확인해 주세요</span>
     <strong class="pg-title" id="photoGuideTitle">사진은 따로 보내주셔야 해요</strong>
     <p class="pg-text" id="photoGuideText">주문서 글만 복사됩니다. 방금 저장한 그림(또는 참고 사진)은 카카오톡 채팅방에서 + 버튼을 눌러 꼭 함께 보내주세요!</p>
     <div class="pg-btns">
       <a class="btn btn-kakao" id="photoGuideKakao" href="http://pf.kakao.com/_hxfYxjb/chat" target="_blank" rel="noopener">카카오톡 채널 열고 사진 보내기</a>
-      <button type="button" class="btn btn-ghost" id="photoGuideClose">확인했어요</button>
+      <button type="button" class="btn btn-ghost" id="photoGuideClose">닫기</button>
     </div>
   </div>
 </div>
@@ -3112,12 +3132,21 @@ body[data-tab="gallery"] .easy-chat{display:none;}
     var xiNow = isXmas ? (xmasById(state.xmas) || XMAS[0]) : null;
     if ($('topperField')) { $('topperField').hidden = !(isXmas && xiNow && xiNow.topper); }
     if ($('letterDesignNote')) { $('letterDesignNote').hidden = (mode !== 'letter'); }
-    if ($('strawHint')) { $('strawHint').style.display = (!isXmas || (xiNow && xiNow.straw)) ? '' : 'none'; }
-    $('strawLookField').hidden = !(isCake && state.straw && !(isXmas && xiNow && xiNow.straw));
+    if ($('strawHint')) { $('strawHint').style.display = ''; }
+    var strawBuiltIn = !!(isXmas && xiNow && xiNow.straw);
+    $('strawLookField').hidden = !(isCake && state.straw && !strawBuiltIn);
     if ($('strawTapeWarn')) {
       $('strawTapeWarn').hidden = !(state.straw && state.strawLook === 'show' && !$('strawLookField').hidden);
     }
-    if ($('strawChip')) { $('strawChip').style.display = isXmas ? 'none' : ''; }
+    if ($('strawChip')) { $('strawChip').style.display = strawBuiltIn ? 'none' : ''; }
+    if ($('strawHint') && isXmas) {
+      $('strawHint').className = (state.straw || strawBuiltIn) ? 'hint ok' : 'hint';
+      $('strawHint').textContent = strawBuiltIn
+        ? '이 라인업은 생딸기가 기본으로 들어가요. 금액에 이미 포함되어 있어요.'
+        : (state.straw
+            ? '생딸기 변경을 골랐어요. 라인업 금액에 10,000원이 더해졌어요. 끄시려면 한 번 더 누르면 돼요.'
+            : '생딸기 변경은 필링과 따로 골라 주세요. 고른 라인업 금액에 10,000원이 더해지고, 예상 금액에 바로 반영돼요.');
+    }
     $('flameOpts').hidden = !(isCake && (mode === 'flame' || (isXmas && xmasIsFlame())));
     $('colorField').hidden = !isCake;
     $('plateBlock').hidden = !isCake || isXmas;
@@ -3197,12 +3226,6 @@ body[data-tab="gallery"] .easy-chat{display:none;}
     } else {
       szBox.hidden = true;
       szBox.innerHTML = '';
-    }
-    var strawBox = $('xmasStrawChips');
-    if (strawBox) {
-      strawBox.hidden = !!xi.straw;
-      strawBox.innerHTML = xi.straw ? '' :
-        '<button type="button" class="chip chip-straw" data-xmasstraw="1" aria-pressed="' + (state.straw ? 'true' : 'false') + '">생딸기 변경 (+10,000원)</button>';
     }
     $('xmasHint').innerHTML = xi.straw
       ? '이 라인업은 <b>생딸기가 기본</b>으로 들어가요. 딸기 케이크는 요거트생크림으로 제작해요.'
@@ -3473,7 +3496,7 @@ body[data-tab="gallery"] .easy-chat{display:none;}
     }
 
     /* 복사 버튼 문구 */
-    var copyLabel = c.needKind ? '케이크 종류를 먼저 골라 주세요' : (c.blocked ? '날짜를 다시 골라 주세요' : '주문서 복사하고 카톡 보내기');
+    var copyLabel = c.needKind ? '케이크 종류를 먼저 골라 주세요' : (c.blocked ? '날짜를 다시 골라 주세요' : '주문서 복사하고 카톡 열기');
     $('copyBtn').textContent = copyLabel;
     /* 픽업 날짜와 급행 추가금을 계산 칸 맨 위에 한 줄로 */
     var ed = $('estDate');
@@ -3706,18 +3729,35 @@ body[data-tab="gallery"] .easy-chat{display:none;}
   function showPhotoGuide(mode){
     var box = $('photoGuide');
     if (!box) { return; }
-    var text;
-    if (mode === 'save') {
-      text = '<b>그림은 이 기기에 저장만 됐어요.</b> 주문서 글만 복사되고 사진은 자동으로 붙지 않아요. ' +
+    var kick, title, text, btn;
+    if (mode === 'copy') {
+      kick = '다음은 카톡으로 보내기';
+      title = '주문서가 복사됐어요!';
+      text = '카톡방에 붙여넣기 하시고, 저장한 그림도 <b>+ 버튼</b>으로 함께 보내주세요.';
+      btn = '카카오톡 열고 붙여넣기';
+    } else if (mode === 'save') {
+      kick = '카톡으로 보낼 때 꼭 확인해 주세요';
+      title = '그림은 이 기기에 저장됐어요';
+      text = '<b>그림은 저장만 됐어요.</b> 주문서 글만 복사되고 사진은 자동으로 붙지 않아요. ' +
              '방금 저장한 그림(또는 참고 사진)은 카카오톡 채팅방에서 + 버튼을 눌러 꼭 함께 보내주세요!';
+      btn = '카카오톡 채널 열고 사진 보내기';
     } else if (mode === 'apply') {
+      kick = '카톡으로 보낼 때 꼭 확인해 주세요';
+      title = '그림을 주문서에 넣었어요';
       text = '그림 설정은 주문서에 넣었어요. <b>주문서 글만 복사되고 사진은 자동으로 붙지 않아요.</b> ' +
              '방금 저장한 그림(또는 참고 사진)은 카카오톡 채팅방에서 + 버튼을 눌러 꼭 함께 보내주세요!';
+      btn = '카카오톡 채널 열고 사진 보내기';
     } else {
+      kick = '카톡으로 보낼 때 꼭 확인해 주세요';
+      title = '사진은 따로 보내주셔야 해요';
       text = '<b>주문서 글만 복사됐어요.</b> 방금 저장한 그림(또는 참고 사진)은 ' +
              '카카오톡 채팅방에서 + 버튼을 눌러 꼭 함께 보내주세요!';
+      btn = '카카오톡 채널 열고 사진 보내기';
     }
+    if ($('photoGuideKick')) { $('photoGuideKick').textContent = kick; }
+    if ($('photoGuideTitle')) { $('photoGuideTitle').textContent = title; }
     $('photoGuideText').innerHTML = text;
+    if ($('photoGuideKakao')) { $('photoGuideKakao').textContent = btn; }
     box.hidden = false;
   }
 
@@ -3804,13 +3844,10 @@ body[data-tab="gallery"] .easy-chat{display:none;}
     var text = orderText();
     var done = function(ok){
       if (ok) {
-        toast('주문서 글만 복사됐어요. 사진은 카톡 채팅방에서 + 버튼으로 직접 보내주세요.');
-        $('kakaoBtn').style.boxShadow = '0 0 0 3px rgba(254,229,0,.55), 0 8px 18px rgba(240,200,0,.35)';
-        setTimeout(function(){ $('kakaoBtn').style.boxShadow = ''; }, 2600);
+        showPhotoGuide('copy');
       } else {
         showFallback(text);
       }
-      showPhotoGuide('copy');
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(legacyCopy(text)); });
@@ -4174,8 +4211,8 @@ body[data-tab="gallery"] .easy-chat{display:none;}
      a:'초는 꽂지 않고 따로 준비해 드려요. 기본 초는 매장에 비치되어 있고 성냥은 칼 뒤쪽에 있어요.',
      t:'초 꽂기 성냥 기본초'},
     {c:'candle', q:'토퍼나 파츠를 케이크에 올릴 수 있나요?',
-     a:'네, 토퍼는 픽업 3일 전까지 매장으로 전달해 주시면 소독한 뒤 제작할 때 함께 올려 드려요. 무거운 토퍼는 세울 수 없어서 미리 확인이 필요하고, 2단에 올리는 조합은 상담에서 함께 안내드려요. 피규어는 여유 있게 일주일 전까지 지퍼백에 담아 전달해 주세요.',
-     t:'토퍼 파츠 올리기 반입 3일 소독 무게 피규어'},
+     a:'네, 토퍼는 필요하신 날 3일 전까지 매장으로 전달해 주시면 소독한 뒤 제작할 때 함께 올려 드려요. 불꽃 케이크 앞면에 꽂는 아크릴 토퍼는 가로 12cm, 세로 6cm(6×12)로 제작하시고, 불에 타지 않는 재질이거나 불에 타지 않도록 직접 처리해서 가져와 주세요. 무거운 토퍼는 세울 수 없어서 미리 확인이 필요하고, 2단에 올리는 조합은 상담에서 함께 안내드려요. 피규어는 여유 있게 일주일 전까지 지퍼백에 담아 전달해 주세요.',
+     t:'토퍼 파츠 올리기 반입 3일 소독 아크릴 6x12 12cm 6cm 불에 타지 않는 재질 무게 피규어'},
 
     {c:'photo', q:'포토케이크는 미니도 되나요?',
      a:'네, 일반 포토케이크는 미니 사이즈도 고르실 수 있어요. 다만 미니는 들어가는 디자인이 적어서 사진을 보내주시면 가능 여부를 먼저 확인하고 금액을 함께 안내드려요. 1호 포토케이크는 55,000원부터예요.',
@@ -4184,8 +4221,11 @@ body[data-tab="gallery"] .easy-chat{display:none;}
      a:'케이크 위에 올린 종이에 불을 붙이면 타면서 아래에 인쇄된 사진이 나타나는 케이크예요. 윗면 타는 종이에는 메모나 달력만 넣을 수 있고, 불이 타서 종이가 사라진 뒤에 보내주신 사진이 드러나요. 저희 불꽃 포토케이크는 흰 바탕으로 제작하고, 타고 난 뒤에도 케이크를 그대로 드실 수 있는 방식이에요.',
      t:'불꽃 포토 번어웨이 burnaway 사진 나타나는'},
     {c:'photo', q:'불꽃이 타고 나서 재나 그을음이 케이크에 떨어지지 않나요?',
-     a:'불에 타는 시트지에 인쇄해서 흰 바탕으로 제작하고, 그을음이 케이크 위로 떨어지거나 탄내가 날 수 있어요. 영상에서 보시는 것보다 불이 천천히 타고, 식용종이도 약간 얼룩진 느낌이 날 수 있어요. 식용색소 입자가 굵어서 가장자리가 약간 번지듯 노란끼가 돌 수 있고, 일반 사진 출력이 아니라서 색감과 화질이 조금 다르게 나와요.',
-     t:'불꽃 그을음 재 탄내 천천히 식용종이 노란끼 화질'},
+     a:'불에 타는 시트지에 인쇄해서 흰 바탕으로 제작하고, 그을음이 케이크 위로 떨어지거나 탄내가 날 수 있어요. 영상에서 보시는 것보다 불이 천천히 타고, 식용종이도 약간 얼룩진 느낌이 날 수 있어요. 식용색소 입자가 굵어서 가장자리가 약간 번지듯 노란끼가 돌 수 있고, 일반 사진 출력이 아니라서 색감과 화질이 조금 다르게 나와요. 드시기 전에 테두리 사이에 끼어 있는 종이는 반드시 걷어내 주세요.',
+     t:'불꽃 그을음 재 탄내 천천히 식용종이 노란끼 화질 종이 걷어내기'},
+    {c:'photo', q:'불꽃 케이크를 먹을 때 종이가 끼어 있지는 않나요?',
+     a:'불꽃 포토케이크를 드실 때는 테두리와 테두리 사이에 종이가 끼어 있으니 반드시 걷어내고 드세요(드시면 안 돼요). 불꽃 종이가 닿는 부분의 크림 테두리를 걷어내시고, 만약 아랫면 크림 위에 떨어진 종이 재가 있다면 살짝 걷어낸 뒤 드세요.',
+     t:'불꽃 섭취 먹는 방법 종이 테두리 끼어 재 걷어내기 주의'},
     {c:'photo', q:'불꽃 케이크에 글씨를 써 줄 수 있나요?',
      a:'네. 타는 종이에는 주문서에서 짧은 메모를 적어 주시거나 달력(12월 25일처럼)을 골라 주시면 얇은 펜으로 직접 그려 드려요. 달력은 직접 펜으로 그린 손그림 달력으로 넣어 드려요. 두꺼운 글씨나 사진 인쇄는 어려워요. 메모나 달력을 넣으면 1,000원이 추가되고, 불타는 종이 민무늬로 고를 수도 있어요. 크리스마스 더블 불꽃은 시즌 할인가에 타는 종이 손글씨가 포함되어 있어 추가금이 없어요. 불꽃 포토케이크는 불꽃이 다 탄 뒤 앞면에 가로 12cm × 세로 6cm 크기로 일반 사진을 한 장 더 넣는 것(3,000원 추가)도 선택 사항으로 있고, 그 앞면 사진 위도 타는 종이로 한 번 더 덮는 것(1,000원 추가)을 고를 수 있어요. 사진 위에 얹는 글씨는 포토샵 파일로 보내주시면 사진과 함께 인쇄돼요.',
      t:'불꽃 메모 손글씨 레터링 포토샵 타는 종이 1000 달력 12월 25일 앞면 포토 3000 앞면 타는 종이 덮기 1000 12cm 6cm 민무늬 불타는 종이'},
@@ -4500,15 +4540,6 @@ body[data-tab="gallery"] .easy-chat{display:none;}
       if (t && t.getAttribute && t.getAttribute('data-xmassize')) {
         state.xmasSize = t.getAttribute('data-xmassize');
         applyXmasState();
-        render();
-        dPaint();
-      }
-    });
-    $('xmasStrawChips').addEventListener('click', function(e){
-      var t = e.target;
-      while (t && t !== this && !t.getAttribute('data-xmasstraw')) { t = t.parentNode; }
-      if (t && t.getAttribute && t.getAttribute('data-xmasstraw')) {
-        state.straw = !state.straw;
         render();
         dPaint();
       }
@@ -5977,6 +6008,7 @@ body[data-tab="gallery"] .easy-chat{display:none;}
     var c = calc();
     var note;
     if (c.blocked) { note = '지금 픽업 날짜에는 이 종류로 주문할 수 없어요.'; }
+    else if (c.needKind || c.amount === null) { note = '케이크 종류를 고르면 지금 그림 기준 예상 금액이 바로 나와요.'; }
     else if (c.quote || c.quoteSize) { note = '이 사이즈는 상담에서 금액을 안내해요.'; }
     else {
       note = '지금 그림 기준 ' + won(c.amount) + '원부터예요.';
@@ -6143,7 +6175,7 @@ body[data-tab="gallery"] .easy-chat{display:none;}
     goTab('order');
     openDetails();
     render();
-    toast('그림을 주문서에 넣었어요. 바탕색과 테두리 색은 3번 색에 그대로 적혔어요.');
+    toast('그림을 주문서에 넣었어요. 사이즈, 색, 테두리, 타는 종이 옵션이 그대로 담겼어요. 이제 주문서 복사하고 카톡 열기를 눌러 주세요.');
     showPhotoGuide('apply');
     setTimeout(function(){
       var card = $('estimateCard');
