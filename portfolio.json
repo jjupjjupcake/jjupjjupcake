@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-04T02:02:02.085Z",
+  "version": "2026-12-04T02:02:37.567Z",
   "site": "https://jjupjjupcake.github.io/jjupjjupcake/",
   "notice": {
     "enabled": false,
@@ -79,12 +79,6 @@
       "desc": "생일 축하해요, 비둘기 토퍼를 올린 디자인"
     },
     {
-      "id": "gh01",
-      "cat": "gahun",
-      "src": "images/flame-gold-parents.jpg",
-      "desc": "엄마 생신을 축하드려요, 골드와 화이트 디자인"
-    },
-    {
       "id": "fl01",
       "cat": "flame",
       "src": "images/flame-burning.jpg",
@@ -131,6 +125,12 @@
       "cat": "flame",
       "src": "images/flame-mint.jpg",
       "desc": "사랑하는 나의 소중한 사람, 민트 디자인"
+    },
+    {
+      "id": "gh01",
+      "cat": "flame",
+      "src": "images/flame-gold-parents.jpg",
+      "desc": "엄마 생신을 축하드려요, 골드와 화이트 디자인"
     },
     {
       "id": "pt01",
