@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-04T02:01:37.078Z",
+  "version": "2026-12-04T02:01:48.516Z",
   "site": "https://jjupjjupcake.github.io/jjupjjupcake/",
   "notice": {
     "enabled": false,
@@ -72,12 +72,6 @@
     }
   ],
   "designs": [
-    {
-      "id": "bd02",
-      "cat": "birthday",
-      "src": "images/flame-white-birthday.jpg",
-      "desc": "사랑하는 엄마 생일 축하드려요, 화이트 디자인"
-    },
     {
       "id": "bd04",
       "cat": "birthday",
@@ -257,6 +251,12 @@
       "cat": "season",
       "src": "images/straw-bottle-christmas.jpg",
       "desc": "병 모양에 크리스마스 장식을 올린 디자인"
+    },
+    {
+      "id": "bd02",
+      "cat": "season",
+      "src": "images/flame-white-birthday.jpg",
+      "desc": "사랑하는 엄마 생일 축하드려요, 화이트 디자인"
     }
   ]
 }
