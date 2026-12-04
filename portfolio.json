@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-03T22:45:00+09:00",
+  "version": "2026-12-04T02:01:19.283Z",
   "site": "https://jjupjjupcake.github.io/jjupjjupcake/",
   "notice": {
     "enabled": false,
@@ -10,53 +10,253 @@
     "endDate": ""
   },
   "categories": [
-    { "id": "birthday", "name": "생일" },
-    { "id": "gahun", "name": "환갑, 칠순, 팔순" },
-    { "id": "flame", "name": "불꽃 디자인" },
-    { "id": "photo", "name": "포토 케이크" },
-    { "id": "job", "name": "입사, 퇴사, 승진" },
-    { "id": "straw", "name": "생딸기" },
-    { "id": "flower", "name": "꽃, 리본, 티아라" },
-    { "id": "money", "name": "용돈 케이크" },
-    { "id": "ice", "name": "얼음소주" },
-    { "id": "couple", "name": "커플, 기념일" },
-    { "id": "heart", "name": "하트 케이크" },
-    { "id": "large", "name": "2단, 대형" },
-    { "id": "army", "name": "전역, 임관, 합격" },
-    { "id": "kids", "name": "어린이, 캐릭터" },
-    { "id": "season", "name": "크리스마스, 시즌" }
+    {
+      "id": "birthday",
+      "name": "생일"
+    },
+    {
+      "id": "gahun",
+      "name": "환갑, 칠순, 팔순"
+    },
+    {
+      "id": "flame",
+      "name": "불꽃 디자인"
+    },
+    {
+      "id": "photo",
+      "name": "포토 케이크"
+    },
+    {
+      "id": "job",
+      "name": "입사, 퇴사, 승진"
+    },
+    {
+      "id": "straw",
+      "name": "생딸기"
+    },
+    {
+      "id": "flower",
+      "name": "꽃, 리본, 티아라"
+    },
+    {
+      "id": "money",
+      "name": "용돈 케이크"
+    },
+    {
+      "id": "ice",
+      "name": "얼음소주"
+    },
+    {
+      "id": "couple",
+      "name": "커플, 기념일"
+    },
+    {
+      "id": "heart",
+      "name": "하트 케이크"
+    },
+    {
+      "id": "large",
+      "name": "2단, 대형"
+    },
+    {
+      "id": "army",
+      "name": "전역, 임관, 합격"
+    },
+    {
+      "id": "kids",
+      "name": "어린이, 캐릭터"
+    },
+    {
+      "id": "season",
+      "name": "크리스마스, 시즌"
+    }
   ],
   "designs": [
-    { "id": "bd01", "cat": "birthday", "src": "images/flame-red-birthday.jpg", "desc": "생일을 진심으로 축하해! 문구를 넣은 불꽃 포토케이크" },
-    { "id": "bd02", "cat": "birthday", "src": "images/flame-white-birthday.jpg", "desc": "사랑하는 엄마 생일 축하드려요, 화이트 디자인" },
-    { "id": "bd03", "cat": "birthday", "src": "images/flame-pink-sister.jpg", "desc": "언니 생일 축하해, 리본을 묶은 핑크 디자인" },
-    { "id": "bd04", "cat": "birthday", "src": "images/flame-white-gift.jpg", "desc": "사랑하는 나의 소중한 사람에게, 선물 같은 화이트 디자인" },
-    { "id": "bd05", "cat": "birthday", "src": "images/flame-mint.jpg", "desc": "사랑하는 나의 소중한 사람, 민트 디자인" },
-    { "id": "bd06", "cat": "birthday", "src": "images/pigeon-birthday.jpg", "desc": "생일 축하해요, 비둘기 토퍼를 올린 디자인" },
-    { "id": "gh01", "cat": "gahun", "src": "images/flame-gold-parents.jpg", "desc": "엄마 생신을 축하드려요, 골드와 화이트 디자인" },
-    { "id": "fl01", "cat": "flame", "src": "images/flame-burning.jpg", "desc": "불이 타오르면 사진이 나타나는 불꽃 포토케이크" },
-    { "id": "fl02", "cat": "flame", "src": "images/flame-navy-calendar.jpg", "desc": "달력 그리기를 넣은 네이비 디자인" },
-    { "id": "fl03", "cat": "flame", "src": "images/flame-pink-calendar.jpg", "desc": "달력 그리기를 넣은 핑크 디자인" },
-    { "id": "fl04", "cat": "flame", "src": "images/real-calendar.jpg", "desc": "윗면에 달력 문구를 인쇄한 디자인" },
-    { "id": "pt01", "cat": "photo", "src": "images/real-photo.jpg", "desc": "보내주신 사진을 원형으로 올린 포토케이크" },
-    { "id": "jb01", "cat": "job", "src": "images/real-plaque.jpg", "desc": "감사패 모양으로 만든 케이크" },
-    { "id": "st01", "cat": "straw", "src": "images/straw-visible.jpg", "desc": "옆면 투명 띠지로 생딸기가 보이게" },
-    { "id": "st02", "cat": "straw", "src": "images/straw-covered.jpg", "desc": "크림으로 덮어 생딸기가 겉으로 안 보이게" },
-    { "id": "st03", "cat": "straw", "src": "images/straw-basket.jpg", "desc": "바구니에 생딸기를 가득 채운 디자인" },
-    { "id": "st04", "cat": "straw", "src": "images/straw-basket-pink.jpg", "desc": "미니 바구니 생딸기 디자인" },
-    { "id": "st05", "cat": "straw", "src": "images/real-straw-ring.jpg", "desc": "옆면에 딸기 링을 두른 디자인" },
-    { "id": "fw01", "cat": "flower", "src": "images/real-tiara.jpg", "desc": "크림으로 만든 티아라 왕관" },
-    { "id": "fw02", "cat": "flower", "src": "images/real-pearl.jpg", "desc": "진주를 콕콕 박은 디자인" },
-    { "id": "fw03", "cat": "flower", "src": "images/real-chiffon.jpg", "desc": "큰 쉬폰 리본을 묶은 디자인" },
-    { "id": "ic01", "cat": "ice", "src": "images/ice-father.jpg", "desc": "소주병과 얼음을 올린 얼음소주 케이크, 아빠 은퇴 축하" },
-    { "id": "cp01", "cat": "couple", "src": "images/flame-blue-valentine.jpg", "desc": "해피 발렌타인데이, 블루 디자인" },
-    { "id": "cp02", "cat": "couple", "src": "images/flame-white-love.jpg", "desc": "사랑하는 나의 소중한 사람에게, 화이트 디자인" },
-    { "id": "ht01", "cat": "heart", "src": "images/heart-1000days.jpg", "desc": "하트 모양 판에 1000일 축하 문구" },
-    { "id": "sn01", "cat": "season", "src": "images/xmas-1-after.jpg", "desc": "더블 불꽃 포토케이크, 불이 타서 사진이 나타난 모습" },
-    { "id": "sn02", "cat": "season", "src": "images/xmas-2-straw-full.jpg", "desc": "생딸기가 위쪽과 안쪽에 가득한 시즌 케이크" },
-    { "id": "sn03", "cat": "season", "src": "images/xmas-3-basket.jpg", "desc": "미니 딸기 바구니 시즌 디자인" },
-    { "id": "sn04", "cat": "season", "src": "images/xmas-4-dosa.jpg", "desc": "산타 도시락 케이크" },
-    { "id": "sn05", "cat": "season", "src": "images/christmas-lineup-2026-thumb.jpg", "desc": "2026 크리스마스 라인업 5종" },
-    { "id": "sn06", "cat": "season", "src": "images/straw-bottle-christmas.jpg", "desc": "병 모양에 크리스마스 장식을 올린 디자인" }
+    {
+      "id": "bd02",
+      "cat": "birthday",
+      "src": "images/flame-white-birthday.jpg",
+      "desc": "사랑하는 엄마 생일 축하드려요, 화이트 디자인"
+    },
+    {
+      "id": "bd03",
+      "cat": "birthday",
+      "src": "images/flame-pink-sister.jpg",
+      "desc": "언니 생일 축하해, 리본을 묶은 핑크 디자인"
+    },
+    {
+      "id": "bd04",
+      "cat": "birthday",
+      "src": "images/flame-white-gift.jpg",
+      "desc": "사랑하는 나의 소중한 사람에게, 선물 같은 화이트 디자인"
+    },
+    {
+      "id": "bd05",
+      "cat": "birthday",
+      "src": "images/flame-mint.jpg",
+      "desc": "사랑하는 나의 소중한 사람, 민트 디자인"
+    },
+    {
+      "id": "bd06",
+      "cat": "birthday",
+      "src": "images/pigeon-birthday.jpg",
+      "desc": "생일 축하해요, 비둘기 토퍼를 올린 디자인"
+    },
+    {
+      "id": "gh01",
+      "cat": "gahun",
+      "src": "images/flame-gold-parents.jpg",
+      "desc": "엄마 생신을 축하드려요, 골드와 화이트 디자인"
+    },
+    {
+      "id": "fl01",
+      "cat": "flame",
+      "src": "images/flame-burning.jpg",
+      "desc": "불이 타오르면 사진이 나타나는 불꽃 포토케이크"
+    },
+    {
+      "id": "fl02",
+      "cat": "flame",
+      "src": "images/flame-navy-calendar.jpg",
+      "desc": "달력 그리기를 넣은 네이비 디자인"
+    },
+    {
+      "id": "fl03",
+      "cat": "flame",
+      "src": "images/flame-pink-calendar.jpg",
+      "desc": "달력 그리기를 넣은 핑크 디자인"
+    },
+    {
+      "id": "fl04",
+      "cat": "flame",
+      "src": "images/real-calendar.jpg",
+      "desc": "윗면에 달력 문구를 인쇄한 디자인"
+    },
+    {
+      "id": "bd01",
+      "cat": "flame",
+      "src": "images/flame-red-birthday.jpg",
+      "desc": "생일을 진심으로 축하해! 문구를 넣은 불꽃 포토케이크"
+    },
+    {
+      "id": "pt01",
+      "cat": "photo",
+      "src": "images/real-photo.jpg",
+      "desc": "보내주신 사진을 원형으로 올린 포토케이크"
+    },
+    {
+      "id": "jb01",
+      "cat": "job",
+      "src": "images/real-plaque.jpg",
+      "desc": "감사패 모양으로 만든 케이크"
+    },
+    {
+      "id": "st01",
+      "cat": "straw",
+      "src": "images/straw-visible.jpg",
+      "desc": "옆면 투명 띠지로 생딸기가 보이게"
+    },
+    {
+      "id": "st02",
+      "cat": "straw",
+      "src": "images/straw-covered.jpg",
+      "desc": "크림으로 덮어 생딸기가 겉으로 안 보이게"
+    },
+    {
+      "id": "st03",
+      "cat": "straw",
+      "src": "images/straw-basket.jpg",
+      "desc": "바구니에 생딸기를 가득 채운 디자인"
+    },
+    {
+      "id": "st04",
+      "cat": "straw",
+      "src": "images/straw-basket-pink.jpg",
+      "desc": "미니 바구니 생딸기 디자인"
+    },
+    {
+      "id": "st05",
+      "cat": "straw",
+      "src": "images/real-straw-ring.jpg",
+      "desc": "옆면에 딸기 링을 두른 디자인"
+    },
+    {
+      "id": "fw01",
+      "cat": "flower",
+      "src": "images/real-tiara.jpg",
+      "desc": "크림으로 만든 티아라 왕관"
+    },
+    {
+      "id": "fw02",
+      "cat": "flower",
+      "src": "images/real-pearl.jpg",
+      "desc": "진주를 콕콕 박은 디자인"
+    },
+    {
+      "id": "fw03",
+      "cat": "flower",
+      "src": "images/real-chiffon.jpg",
+      "desc": "큰 쉬폰 리본을 묶은 디자인"
+    },
+    {
+      "id": "ic01",
+      "cat": "ice",
+      "src": "images/ice-father.jpg",
+      "desc": "소주병과 얼음을 올린 얼음소주 케이크, 아빠 은퇴 축하"
+    },
+    {
+      "id": "cp01",
+      "cat": "couple",
+      "src": "images/flame-blue-valentine.jpg",
+      "desc": "해피 발렌타인데이, 블루 디자인"
+    },
+    {
+      "id": "cp02",
+      "cat": "couple",
+      "src": "images/flame-white-love.jpg",
+      "desc": "사랑하는 나의 소중한 사람에게, 화이트 디자인"
+    },
+    {
+      "id": "ht01",
+      "cat": "heart",
+      "src": "images/heart-1000days.jpg",
+      "desc": "하트 모양 판에 1000일 축하 문구"
+    },
+    {
+      "id": "sn01",
+      "cat": "season",
+      "src": "images/xmas-1-after.jpg",
+      "desc": "더블 불꽃 포토케이크, 불이 타서 사진이 나타난 모습"
+    },
+    {
+      "id": "sn02",
+      "cat": "season",
+      "src": "images/xmas-2-straw-full.jpg",
+      "desc": "생딸기가 위쪽과 안쪽에 가득한 시즌 케이크"
+    },
+    {
+      "id": "sn03",
+      "cat": "season",
+      "src": "images/xmas-3-basket.jpg",
+      "desc": "미니 딸기 바구니 시즌 디자인"
+    },
+    {
+      "id": "sn04",
+      "cat": "season",
+      "src": "images/xmas-4-dosa.jpg",
+      "desc": "산타 도시락 케이크"
+    },
+    {
+      "id": "sn05",
+      "cat": "season",
+      "src": "images/christmas-lineup-2026-thumb.jpg",
+      "desc": "2026 크리스마스 라인업 5종"
+    },
+    {
+      "id": "sn06",
+      "cat": "season",
+      "src": "images/straw-bottle-christmas.jpg",
+      "desc": "병 모양에 크리스마스 장식을 올린 디자인"
+    }
   ]
 }
