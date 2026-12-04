@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-04T02:01:29.339Z",
+  "version": "2026-12-04T02:01:37.078Z",
   "site": "https://jjupjjupcake.github.io/jjupjjupcake/",
   "notice": {
     "enabled": false,
@@ -79,12 +79,6 @@
       "desc": "사랑하는 엄마 생일 축하드려요, 화이트 디자인"
     },
     {
-      "id": "bd03",
-      "cat": "birthday",
-      "src": "images/flame-pink-sister.jpg",
-      "desc": "언니 생일 축하해, 리본을 묶은 핑크 디자인"
-    },
-    {
       "id": "bd04",
       "cat": "birthday",
       "src": "images/flame-white-gift.jpg",
@@ -137,6 +131,12 @@
       "cat": "flame",
       "src": "images/flame-red-birthday.jpg",
       "desc": "생일을 진심으로 축하해! 문구를 넣은 불꽃 포토케이크"
+    },
+    {
+      "id": "bd03",
+      "cat": "flame",
+      "src": "images/flame-pink-sister.jpg",
+      "desc": "언니 생일 축하해, 리본을 묶은 핑크 디자인"
     },
     {
       "id": "pt01",
