@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-04T02:03:40.903Z",
+  "version": "2026-12-04T02:03:54.514Z",
   "site": "https://jjupjjupcake.github.io/jjupjjupcake/",
   "notice": {
     "enabled": false,
@@ -145,6 +145,12 @@
       "desc": "옆면에 딸기 링을 두른 디자인"
     },
     {
+      "id": "fw03",
+      "cat": "flame",
+      "src": "images/real-chiffon.jpg",
+      "desc": "큰 쉬폰 리본을 묶은 디자인"
+    },
+    {
       "id": "pt01",
       "cat": "photo",
       "src": "images/real-photo.jpg",
@@ -185,12 +191,6 @@
       "cat": "flower",
       "src": "images/real-pearl.jpg",
       "desc": "진주를 콕콕 박은 디자인"
-    },
-    {
-      "id": "fw03",
-      "cat": "flower",
-      "src": "images/real-chiffon.jpg",
-      "desc": "큰 쉬폰 리본을 묶은 디자인"
     },
     {
       "id": "ic01",
