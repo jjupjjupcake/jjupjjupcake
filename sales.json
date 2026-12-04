@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "readme": "쩝쩝박사케이크 주문 매출 장부. 주문 한 건은 id, date(YYYY-MM-DD), channel(kakao, ably, naver, home, etc), item(케이크 종류와 사이즈), cake(케이크 금액), extra(초와 추가금), count(한 줄로 묶은 건수, 보통 1), memo(이름과 연락처를 뺀 짧은 메모), source(admin 또는 pickle), createdAt, updatedAt 이다. 고객 실명, 전화번호, 상담 원문은 절대 넣지 않는다. 지운 주문의 id는 deleted에 남겨 두어 다시 합칠 때 되살아나지 않게 한다.",
+  "updatedAt": null,
+  "orders": [],
+  "deleted": []
+}

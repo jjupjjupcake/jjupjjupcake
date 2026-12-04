@@ -177,6 +177,48 @@ textarea.input{min-height:78px;resize:vertical;line-height:1.55;}
 .ed-bar .btn.ghost{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3);color:#fff;}
 .ed-last{padding:0 10px calc(10px + env(safe-area-inset-bottom));flex:0 0 auto;max-width:560px;width:100%;align-self:center;}
 .ed-last .btn{min-height:48px;margin-top:8px;}
+
+/* 주문 내역과 월간 매출 */
+.monthbar{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:4px;border-radius:13px;background:#FFF2F5;border:1px solid var(--pink-line);}
+.monthbar b{flex:1;min-width:0;text-align:center;font-size:14.5px;font-weight:900;color:#4A3136;letter-spacing:-.01em;}
+.mnav{flex:0 0 auto;width:38px;height:38px;border-radius:11px;border:1px solid var(--pink-line);background:#fff;
+  color:#A94A50;font-size:19px;font-weight:900;line-height:1;cursor:pointer;}
+.mnav:disabled{opacity:.35;cursor:default;}
+.sumcard{border-radius:14px;background:linear-gradient(168deg,#FFF7F9,#FDEDF2);border:1px solid var(--pink-line);padding:13px 13px 11px;}
+.sumtop{display:flex;align-items:baseline;justify-content:space-between;gap:8px;}
+.sumtop span{font-size:12px;font-weight:900;color:#8A5B65;}
+.sumtop strong{font-size:23px;font-weight:900;color:#B0232A;letter-spacing:-.02em;}
+.sumrow{display:flex;gap:6px;margin:9px 0 0;}
+.sumrow>div{flex:1;min-width:0;background:#fff;border:1px solid #F6DEE5;border-radius:10px;padding:7px 8px;}
+.sumrow span{display:block;font-size:10.5px;font-weight:800;color:var(--muted);}
+.sumrow b{display:block;font-size:12.5px;font-weight:900;color:#4A3136;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.chanrow{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0 0;}
+.chanrow .none{font-size:10.5px;font-weight:800;color:var(--muted);}
+.chan{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:900;padding:2px 7px;
+  border-radius:999px;background:#fff;border:1px solid var(--pink-line);color:#7A4B54;white-space:nowrap;}
+.chan.kakao{background:#FEF3B2;border-color:#F2DF7E;color:#5C4708;}
+.chan.ably{background:#FFE7EE;border-color:#F7C9D8;color:#B42A55;}
+.chan.naver{background:#E7F6EC;border-color:#C4E6CF;color:#1B7A3D;}
+.chan.home{background:#EAF0FB;border-color:#CBD8F0;color:#2C4B8A;}
+.chan.etc{background:#F3EEF0;border-color:#E3D6DA;color:#6E5A5F;}
+.saleslist{margin:4px 0 0;}
+.sday{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:12px 0 6px;padding:0 2px;}
+.sday b{font-size:12.5px;font-weight:900;color:#4A3136;}
+.sday span{font-size:11px;font-weight:800;color:var(--muted);white-space:nowrap;}
+.srow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:1px solid var(--pink-line);
+  border-radius:12px;padding:10px 11px;margin:0 0 6px;cursor:pointer;font-family:inherit;}
+.srow:active{background:#FFF7F9;}
+.srow .sinfo{flex:1;min-width:0;}
+.srow .sname{display:block;font-size:13.5px;font-weight:900;color:#3A2B2E;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.srow .smeta{display:flex;align-items:center;gap:5px;margin-top:3px;min-width:0;}
+.srow .smemo{font-size:10.5px;color:var(--muted);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;}
+.srow .scount{flex:0 0 auto;font-size:10px;font-weight:900;color:#8A5B65;background:#F7EAEE;border-radius:6px;padding:2px 5px;}
+.srow .samt{flex:0 0 auto;text-align:right;max-width:44%;}
+.srow .samt b{display:block;font-size:13.5px;font-weight:900;color:#B0232A;white-space:nowrap;}
+.srow .samt small{display:block;font-size:10px;color:var(--muted);font-weight:800;margin-top:2px;white-space:nowrap;}
+.totline{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:11px;
+  background:#FFF2F5;border:1px solid var(--pink-line);margin:0 0 12px;font-size:12.5px;font-weight:900;color:#7A4B54;}
+.totline b{font-size:16px;color:#B0232A;}
 </style>
 </head>
 <body>
@@ -307,6 +349,37 @@ textarea.input{min-height:78px;resize:vertical;line-height:1.55;}
       <button type="button" class="btn ghost" id="moreBtn" style="margin-top:10px" hidden>더 보기</button>
     </section>
 
+    <!-- 5. 주문 내역과 월간 매출 -->
+    <section class="card" id="salesCard">
+      <h2><span class="num">5</span>주문 내역과 월간 매출</h2>
+      <p class="sub">들어온 주문을 날짜와 금액으로 적어 두면 달마다 매출이 한눈에 보여요. 고객 이름과 연락처는 적지 않아요.</p>
+
+      <div class="monthbar">
+        <button type="button" class="mnav" id="salesPrev" aria-label="이전 달">‹</button>
+        <b id="salesMonth">이번 달</b>
+        <button type="button" class="mnav" id="salesNext" aria-label="다음 달">›</button>
+      </div>
+
+      <div class="sumcard">
+        <div class="sumtop">
+          <span>이 달 매출</span>
+          <strong id="sumTotal">0원</strong>
+        </div>
+        <div class="sumrow">
+          <div><span>주문</span><b id="sumCount">0건</b></div>
+          <div><span>케이크</span><b id="sumCake">0원</b></div>
+          <div><span>초/추가금</span><b id="sumExtra">0원</b></div>
+        </div>
+        <div class="chanrow" id="sumChannels"></div>
+      </div>
+
+      <button type="button" class="btn primary" id="salesAdd" style="margin-top:10px">+ 주문 추가</button>
+      <p class="hint" id="salesHint" hidden>지금은 보기만 돼요. 주문을 적고 고치려면 위 1번에서 GitHub 열쇠를 연결해 주세요.</p>
+
+      <div class="saleslist" id="salesList"></div>
+      <div class="emptyhint" id="salesEmpty" hidden>이 달에 적어 둔 주문이 없어요.<br>위의 주문 추가로 하나씩 적어 보세요.</div>
+    </section>
+
     <p class="foot">
       쩝쩝박사케이크 관리 페이지<br>
       이 주소는 고객 화면에 나오지 않아요. 다른 사람에게 보내지 마세요.<br>
@@ -368,6 +441,43 @@ textarea.input{min-height:78px;resize:vertical;line-height:1.55;}
       <button type="button" class="btn outline" id="shDelete" style="border-color:#B04246;color:#B04246">이 사진 삭제</button>
     </div>
   </div>
+
+  <div class="sheet" id="soSheet" hidden>
+    <div class="sheet-box">
+      <div class="sheet-head">
+        <span style="flex:1">
+          <b id="soTitle">주문 추가</b>
+          <span id="soSub">금액은 케이크와 초/추가금을 나눠 적어요. 이름과 연락처는 적지 않아요.</span>
+        </span>
+        <button type="button" class="sheet-x" id="soClose" aria-label="닫기">✕</button>
+      </div>
+
+      <div class="field">
+        <label for="soDate">날짜</label>
+        <input type="date" class="input" id="soDate">
+      </div>
+      <div class="field">
+        <label for="soChannel">채널</label>
+        <select class="input" id="soChannel"></select>
+      </div>
+      <div class="field">
+        <label for="soItem">케이크 종류와 사이즈</label>
+        <input type="text" class="input" id="soItem" maxlength="40" placeholder="예: 산타 도시락, 불꽃 1호">
+      </div>
+      <div class="row2">
+        <div class="field"><label for="soCake">케이크 금액</label><input type="text" class="input" id="soCake" inputmode="numeric" autocomplete="off" placeholder="0"></div>
+        <div class="field"><label for="soExtra">초/추가금</label><input type="text" class="input" id="soExtra" inputmode="numeric" autocomplete="off" placeholder="0"></div>
+      </div>
+      <div class="totline"><span>합계</span><b id="soTotal">0원</b></div>
+      <div class="field">
+        <label for="soMemo">메모 (선택)</label>
+        <input type="text" class="input" id="soMemo" maxlength="60" placeholder="예: 생딸기 변경, 판 추가">
+      </div>
+
+      <button type="button" class="btn primary" id="soSave">저장하기</button>
+      <button type="button" class="btn outline" id="soDelete" hidden style="border-color:#B04246;color:#B04246">이 주문 지우기</button>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -387,6 +497,8 @@ textarea.input{min-height:78px;resize:vertical;line-height:1.55;}
   var token = '';
   var pf = null;
   var pfSha = null;
+  var sf = null;
+  var sfSha = null;
   var filter = 'all';
   var shown = PAGE;
   var sel = {};
@@ -628,6 +740,7 @@ textarea.input{min-height:78px;resize:vertical;line-height:1.55;}
     renderFilters();
     renderGrid();
     renderPending();
+    loadSales();
   }
 
   function catName(id){
@@ -1692,6 +1805,428 @@ textarea.input{min-height:78px;resize:vertical;line-height:1.55;}
   $('shUp').addEventListener('click', function(){ if (sheetId) { moveIn(sheetId, 'up'); } });
   $('shDown').addEventListener('click', function(){ if (sheetId) { moveIn(sheetId, 'down'); } });
 
+  /* ---------------- 주문 내역과 월간 매출 ---------------- */
+  var CHANNELS = [
+    { id: 'kakao', name: '카카오' },
+    { id: 'ably', name: '에이블리' },
+    { id: 'naver', name: '네이버' },
+    { id: 'home', name: '홈페이지' },
+    { id: 'etc', name: '기타' }
+  ];
+  var salesMonth = (function(){
+    var d = new Date();
+    return d.getFullYear() + '-' + ((d.getMonth() + 1 < 10 ? '0' : '') + (d.getMonth() + 1));
+  })();
+  var salesEditing = null;
+  var salesBusy = false;
+  var SALES_README = '쩝쩝박사케이크 주문 매출 장부. 주문 한 건은 id, date(YYYY-MM-DD), channel(kakao, ably, naver, home, etc), item(케이크 종류와 사이즈), cake(케이크 금액), extra(초와 추가금), count(한 줄로 묶은 건수, 보통 1), memo(이름과 연락처를 뺀 짧은 메모), source(admin 또는 pickle), createdAt, updatedAt 이다. 고객 실명, 전화번호, 상담 원문은 절대 넣지 않는다. 지운 주문의 id는 deleted에 남겨 두어 다시 합칠 때 되살아나지 않게 한다.';
+
+  function chanOf(id){
+    for (var i = 0; i < CHANNELS.length; i++) { if (CHANNELS[i].id === id) { return CHANNELS[i]; } }
+    return CHANNELS[CHANNELS.length - 1];
+  }
+  function won(n){
+    n = Math.round(Number(n) || 0);
+    return n.toLocaleString('ko-KR') + '원';
+  }
+  function wonNum(v){
+    var n = parseInt(String(v == null ? '' : v).replace(/[^0-9]/g, ''), 10);
+    return (isNaN(n) || n < 0) ? 0 : n;
+  }
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function shiftMonth(m, delta){
+    var y = parseInt(m.slice(0, 4), 10), mo = parseInt(m.slice(5, 7), 10);
+    var d = new Date(y, mo - 1 + delta, 1);
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1);
+  }
+  function monthLabel(m){
+    return parseInt(m.slice(0, 4), 10) + '년 ' + parseInt(m.slice(5, 7), 10) + '월';
+  }
+  function dayLabel(ds){
+    var p = String(ds).split('-');
+    var d = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+    var wd = ['일', '월', '화', '수', '목', '금', '토'][d.getDay()];
+    return parseInt(p[1], 10) + '월 ' + parseInt(p[2], 10) + '일 (' + wd + ')';
+  }
+  function isDateStr(s){ return /^\d{4}-\d{2}-\d{2}$/.test(String(s || '')); }
+  function salesId(){
+    return ('s' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5)).replace(/[^a-z0-9]/gi, '').slice(0, 16);
+  }
+
+  function normSales(j){
+    j = (j && typeof j === 'object') ? j : {};
+    var out = { schema: 1, readme: SALES_README, updatedAt: j.updatedAt || null, orders: [], deleted: [] };
+    if (typeof j.readme === 'string' && j.readme.length > 20) { out.readme = j.readme.slice(0, 600); }
+    if (Object.prototype.toString.call(j.deleted) === '[object Array]') {
+      out.deleted = j.deleted.map(function(x){ return String(x); });
+    }
+    var list = Object.prototype.toString.call(j.orders) === '[object Array]' ? j.orders : [];
+    var seen = {};
+    for (var i = 0; i < list.length; i++) {
+      var o = list[i] || {};
+      var id = String(o.id || '').replace(/[^a-z0-9]/gi, '').slice(0, 16);
+      if (!id || seen[id] || out.deleted.indexOf(id) !== -1) { continue; }
+      seen[id] = 1;
+      out.orders.push({
+        id: id,
+        date: isDateStr(o.date) ? String(o.date) : todayISO(),
+        channel: chanOf(String(o.channel || 'etc')).id,
+        item: String(o.item == null ? '' : o.item).slice(0, 40),
+        cake: wonNum(o.cake),
+        extra: wonNum(o.extra),
+        count: Math.max(1, Math.min(999, parseInt(o.count, 10) || 1)),
+        memo: String(o.memo == null ? '' : o.memo).slice(0, 60),
+        source: (o.source === 'pickle') ? 'pickle' : 'admin',
+        createdAt: o.createdAt || null,
+        updatedAt: o.updatedAt || null
+      });
+    }
+    return out;
+  }
+
+  function loadSales(){
+    if (!token) {
+      fetch('sales.json', {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(j){
+        sf = normSales(j);
+        sfSha = null;
+        renderSales();
+      }).catch(function(){
+        sf = normSales(null);
+        sfSha = null;
+        renderSales();
+      });
+      return;
+    }
+    ghInfo('sales.json').then(function(cur){
+      sfSha = cur ? cur.sha : null;
+      var j = null;
+      if (cur) {
+        try { j = JSON.parse(decodeB64(cur.content || '')); } catch (e) { j = null; }
+      }
+      sf = normSales(j);
+      renderSales();
+    }).catch(function(e){
+      toast('매출 장부를 못 읽었어요: ' + e.message);
+      sf = normSales(null);
+      renderSales();
+    });
+  }
+
+  function mergeSales(remote){
+    if (!remote || !sf) { return; }
+    var i;
+    for (i = 0; i < remote.deleted.length; i++) {
+      if (sf.deleted.indexOf(remote.deleted[i]) === -1) { sf.deleted.push(remote.deleted[i]); }
+    }
+    var known = {};
+    for (i = 0; i < sf.orders.length; i++) { known[sf.orders[i].id] = 1; }
+    for (i = 0; i < remote.orders.length; i++) {
+      var o = remote.orders[i];
+      if (!known[o.id] && sf.deleted.indexOf(o.id) === -1) {
+        sf.orders.push(o);
+        known[o.id] = 1;
+      }
+    }
+  }
+
+  function saveSales(message, retried){
+    if (!sf) { return Promise.reject(new Error('no_data')); }
+    return ghInfo('sales.json').then(function(cur){
+      if (cur) {
+        sfSha = cur.sha;
+        try { mergeSales(normSales(JSON.parse(decodeB64(cur.content || '')))); } catch (e) {}
+      } else {
+        sfSha = null;
+      }
+      sf.updatedAt = new Date().toISOString();
+      var body = { message: message, content: b64(JSON.stringify(sf, null, 2) + '\n'), branch: BRANCH };
+      if (sfSha) { body.sha = sfSha; }
+      return gh('/repos/' + OWNER + '/' + REPO + '/contents/sales.json', {
+        method: 'PUT', body: JSON.stringify(body)
+      });
+    }).then(function(j){
+      if (j && j.content) { sfSha = j.content.sha; }
+      renderSales();
+      return j;
+    }).catch(function(e){
+      if (e.status === 409 && !retried) { return saveSales(message, true); }
+      throw e;
+    });
+  }
+
+  function salesOfMonth(){
+    var out = [];
+    if (!sf) { return out; }
+    for (var i = 0; i < sf.orders.length; i++) {
+      if (String(sf.orders[i].date).slice(0, 7) === salesMonth) { out.push(sf.orders[i]); }
+    }
+    out.sort(function(a, b){
+      if (a.date !== b.date) { return a.date < b.date ? 1 : -1; }
+      var ac = a.createdAt || '', bc = b.createdAt || '';
+      if (ac === bc) { return 0; }
+      return ac < bc ? 1 : -1;
+    });
+    return out;
+  }
+
+  function salesById(id){
+    if (!sf) { return null; }
+    for (var i = 0; i < sf.orders.length; i++) { if (sf.orders[i].id === id) { return sf.orders[i]; } }
+    return null;
+  }
+
+  function renderSales(){
+    if (!sf) { return; }
+    $('salesMonth').textContent = monthLabel(salesMonth);
+    $('salesHint').hidden = !!token;
+
+    var list = salesOfMonth();
+    var i, o, total = 0, cake = 0, extra = 0, cnt = 0, chans = {};
+    for (i = 0; i < list.length; i++) {
+      o = list[i];
+      var c = o.count || 1;
+      total += o.cake + o.extra;
+      cake += o.cake;
+      extra += o.extra;
+      cnt += c;
+      chans[o.channel] = (chans[o.channel] || 0) + c;
+    }
+    $('sumTotal').textContent = won(total);
+    $('sumCount').textContent = cnt + '건';
+    $('sumCake').textContent = won(cake);
+    $('sumExtra').textContent = won(extra);
+
+    var chips = '';
+    for (i = 0; i < CHANNELS.length; i++) {
+      var id = CHANNELS[i].id;
+      if (chans[id]) {
+        chips += '<span class="chan ' + id + '">' + esc(CHANNELS[i].name) + ' <b>' + chans[id] + '</b></span>';
+      }
+    }
+    $('sumChannels').innerHTML = chips || '<span class="none">이 달에는 아직 채널별 주문이 없어요.</span>';
+
+    var box = $('salesList');
+    box.innerHTML = '';
+    var lastDay = '';
+    for (i = 0; i < list.length; i++) {
+      o = list[i];
+      if (o.date !== lastDay) {
+        lastDay = o.date;
+        var daySum = 0, dayCnt = 0;
+        for (var k = i; k < list.length && list[k].date === o.date; k++) {
+          daySum += list[k].cake + list[k].extra;
+          dayCnt += list[k].count || 1;
+        }
+        var hd = document.createElement('div');
+        hd.className = 'sday';
+        hd.innerHTML = '<b>' + esc(dayLabel(o.date)) + '</b><span>' + dayCnt + '건 ' + won(daySum) + '</span>';
+        box.appendChild(hd);
+      }
+      box.appendChild(salesRow(o));
+    }
+    $('salesEmpty').hidden = list.length > 0;
+    $('salesPrev').disabled = false;
+    $('salesNext').disabled = false;
+  }
+
+  function salesRow(o){
+    var ch = chanOf(o.channel);
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'srow';
+    btn.setAttribute('data-order', o.id);
+
+    var info = document.createElement('span');
+    info.className = 'sinfo';
+    var name = document.createElement('span');
+    name.className = 'sname';
+    name.textContent = o.item || '케이크';
+    info.appendChild(name);
+
+    var meta = document.createElement('span');
+    meta.className = 'smeta';
+    var mhtml = '<span class="chan ' + ch.id + '">' + esc(ch.name) + '</span>';
+    if ((o.count || 1) > 1) { mhtml += '<span class="scount">' + o.count + '건</span>'; }
+    if (o.source === 'pickle') { mhtml += '<span class="scount">자동</span>'; }
+    if (o.memo) { mhtml += '<span class="smemo">' + esc(o.memo) + '</span>'; }
+    meta.innerHTML = mhtml;
+    info.appendChild(meta);
+    btn.appendChild(info);
+
+    var amt = document.createElement('span');
+    amt.className = 'samt';
+    var b = document.createElement('b');
+    b.textContent = won(o.cake + o.extra);
+    amt.appendChild(b);
+    if (o.extra) {
+      var sm = document.createElement('small');
+      sm.textContent = '케이크 ' + (o.cake || 0).toLocaleString('ko-KR') + ' + ' + o.extra.toLocaleString('ko-KR');
+      amt.appendChild(sm);
+    }
+    btn.appendChild(amt);
+    return btn;
+  }
+
+  function fillChannelSelect(){
+    var s = $('soChannel');
+    var html = '';
+    for (var i = 0; i < CHANNELS.length; i++) {
+      html += '<option value="' + CHANNELS[i].id + '">' + esc(CHANNELS[i].name) + '</option>';
+    }
+    s.innerHTML = html;
+  }
+
+  function updateSalesTotal(){
+    $('soTotal').textContent = won(wonNum($('soCake').value) + wonNum($('soExtra').value));
+  }
+
+  function openSalesForm(id){
+    if (!sf) { return; }
+    salesEditing = id || null;
+    fillChannelSelect();
+    if (id) {
+      var o = salesById(id);
+      if (!o) { return; }
+      $('soTitle').textContent = '주문 수정';
+      $('soSub').textContent = '저장하면 이 달 매출에 바로 반영돼요. 이름과 연락처는 적지 않아요.';      $('soDate').value = o.date;
+      $('soChannel').value = o.channel;
+      $('soItem').value = o.item;
+      $('soCake').value = o.cake ? o.cake.toLocaleString('ko-KR') : '';
+      $('soExtra').value = o.extra ? o.extra.toLocaleString('ko-KR') : '';
+      $('soMemo').value = o.memo || '';
+      $('soDelete').hidden = false;
+      $('soSave').textContent = '수정 내용 저장하기';
+    } else {
+      $('soTitle').textContent = '주문 추가';
+      $('soSub').textContent = '금액은 케이크와 초/추가금을 나눠 적어요. 이름과 연락처는 적지 않아요.';
+      var thisM = todayISO().slice(0, 7);
+      $('soDate').value = (salesMonth === thisM) ? todayISO() : (salesMonth + '-01');
+      $('soChannel').value = 'kakao';
+      $('soItem').value = '';
+      $('soCake').value = '';
+      $('soExtra').value = '';
+      $('soMemo').value = '';
+      $('soDelete').hidden = true;
+      $('soSave').textContent = '저장하기';
+    }
+    updateSalesTotal();
+    $('soSheet').hidden = false;
+  }
+
+  function closeSalesForm(){
+    $('soSheet').hidden = true;
+    salesEditing = null;
+  }
+
+  function saveSalesForm(){
+    if (!token) { toast('먼저 1번에서 GitHub 열쇠를 연결해 주세요.'); return; }
+    if (salesBusy) { return; }
+    var date = $('soDate').value;
+    if (!isDateStr(date)) { toast('날짜를 골라 주세요.'); return; }
+    var item = $('soItem').value.trim().slice(0, 40);
+    if (!item) { toast('케이크 종류를 적어 주세요.'); return; }
+    var cake = wonNum($('soCake').value);
+    var extra = wonNum($('soExtra').value);
+    if (!cake && !extra) { toast('금액을 적어 주세요.'); return; }
+    var channel = $('soChannel').value || 'etc';
+    var memo = $('soMemo').value.trim().slice(0, 60);
+    var now = new Date().toISOString();
+    var id = salesEditing;
+    var msg;
+
+    if (id) {
+      var o = salesById(id);
+      if (!o) { toast('이 주문을 찾지 못했어요.'); return; }
+      o.date = date; o.channel = channel; o.item = item;
+      o.cake = cake; o.extra = extra; o.memo = memo; o.updatedAt = now;
+      msg = '매출 장부 수정: ' + date;
+    } else {
+      id = salesId();
+      sf.orders.push({
+        id: id, date: date, channel: channel, item: item, cake: cake, extra: extra,
+        count: 1, memo: memo, source: 'admin', createdAt: now, updatedAt: now
+      });
+      msg = '매출 장부 주문 추가: ' + date;
+    }
+
+    salesBusy = true;
+    $('soSave').disabled = true;
+    $('soSave').textContent = '저장하는 중...';
+
+    saveSales(msg).then(function(){
+      salesMonth = date.slice(0, 7);
+      renderSales();
+      toast('저장했어요. 이 달 매출에 바로 반영했어요.');
+      closeSalesForm();
+    }).catch(function(e){
+      toast('저장하지 못했어요: ' + e.message);
+    }).then(function(){
+      salesBusy = false;
+      $('soSave').disabled = false;
+      $('soSave').textContent = id ? '수정 내용 저장하기' : '저장하기';
+    });
+  }
+
+  function deleteSales(){
+    if (!token) { toast('먼저 1번에서 GitHub 열쇠를 연결해 주세요.'); return; }
+    if (salesBusy) { return; }
+    var id = salesEditing;
+    var o = id ? salesById(id) : null;
+    if (!o) { return; }
+    if (!confirm('이 주문을 지울까요? 이 달 매출에서도 빠져요.')) { return; }
+
+    sf.orders = sf.orders.filter(function(x){ return x.id !== id; });
+    if (sf.deleted.indexOf(id) === -1) { sf.deleted.push(id); }
+    if (sf.deleted.length > 400) { sf.deleted = sf.deleted.slice(-400); }
+
+    salesBusy = true;
+    $('soDelete').disabled = true;
+    $('soSave').disabled = true;
+    renderSales();
+
+    saveSales('매출 장부 주문 삭제: ' + o.date).then(function(){
+      toast('지웠어요. 이 달 매출에서도 빠졌어요.');
+      closeSalesForm();
+    }).catch(function(e){
+      sf.orders.push(o);
+      sf.deleted = sf.deleted.filter(function(x){ return x !== id; });
+      renderSales();
+      toast('지우지 못했어요: ' + e.message);
+    }).then(function(){
+      salesBusy = false;
+      $('soDelete').disabled = false;
+      $('soSave').disabled = false;
+    });
+  }
+
+  $('salesPrev').addEventListener('click', function(){
+    salesMonth = shiftMonth(salesMonth, -1);
+    renderSales();
+  });
+  $('salesNext').addEventListener('click', function(){
+    salesMonth = shiftMonth(salesMonth, 1);
+    renderSales();
+  });
+  $('salesAdd').addEventListener('click', function(){ openSalesForm(null); });
+  $('salesList').addEventListener('click', function(e){
+    var t = e.target;
+    while (t && t !== this && !t.getAttribute('data-order')) { t = t.parentNode; }
+    if (t && t.getAttribute && t.getAttribute('data-order')) { openSalesForm(t.getAttribute('data-order')); }
+  });
+  $('soClose').addEventListener('click', closeSalesForm);
+  $('soSheet').addEventListener('click', function(e){ if (e.target === this) { closeSalesForm(); } });
+  $('soCake').addEventListener('input', updateSalesTotal);
+  $('soExtra').addEventListener('input', updateSalesTotal);
+  function tidyAmount(el){
+    var n = wonNum(el.value);
+    el.value = n ? n.toLocaleString('ko-KR') : '';
+    updateSalesTotal();
+  }
+  $('soCake').addEventListener('blur', function(){ tidyAmount(this); });
+  $('soExtra').addEventListener('blur', function(){ tidyAmount(this); });
+  $('soSave').addEventListener('click', saveSalesForm);
+  $('soDelete').addEventListener('click', deleteSales);
+
   /* ---------------- 연결 설정 ---------------- */
   $('tokenSave').addEventListener('click', function(){
     var v = $('tokenInput').value.trim();
@@ -1790,6 +2325,12 @@ textarea.input{min-height:78px;resize:vertical;line-height:1.55;}
     }); },
     redraw: function(){ redrawEditor(); updateEd(); },
     saveNotice: saveNotice,
+    salesState: function(){
+      return { month: salesMonth, sf: sf, sha: sfSha, editing: salesEditing, busy: salesBusy };
+    },
+    setMonth: function(m){ salesMonth = m; renderSales(); },
+    openSalesForm: openSalesForm,
+    reloadSales: loadSales,
     setToken: function(v){ token = v; $('tokenInput').value = v; },
     reload: loadAll,
     pinOk: pinOk
