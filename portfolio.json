@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-04T02:04:30.380Z",
+  "version": "2026-12-04T02:11:33.613Z",
   "site": "https://jjupjjupcake.github.io/jjupjjupcake/",
   "notice": {
     "enabled": false,
@@ -251,6 +251,72 @@
       "cat": "season",
       "src": "images/flame-white-birthday.jpg",
       "desc": "사랑하는 엄마 생일 축하드려요, 화이트 디자인"
+    },
+    {
+      "id": "dmx8ciw3puc0",
+      "cat": "birthday",
+      "src": "images/portfolio/dmx8ciw3puc0.jpg",
+      "desc": ""
+    },
+    {
+      "id": "dmx8cixyeu35",
+      "cat": "birthday",
+      "src": "images/portfolio/dmx8cixyeu35.jpg",
+      "desc": ""
+    },
+    {
+      "id": "dmx8cizmgzjy",
+      "cat": "birthday",
+      "src": "images/portfolio/dmx8cizmgzjy.jpg",
+      "desc": ""
+    },
+    {
+      "id": "dmx8cj1ijn3h",
+      "cat": "birthday",
+      "src": "images/portfolio/dmx8cj1ijn3h.jpg",
+      "desc": ""
+    },
+    {
+      "id": "dmx8cj3ndfl9",
+      "cat": "birthday",
+      "src": "images/portfolio/dmx8cj3ndfl9.jpg",
+      "desc": ""
+    },
+    {
+      "id": "dmx8cj5v2w8v",
+      "cat": "birthday",
+      "src": "images/portfolio/dmx8cj5v2w8v.jpg",
+      "desc": ""
+    },
+    {
+      "id": "dmx8ckpk2gst",
+      "cat": "birthday",
+      "src": "images/portfolio/dmx8ckpk2gst.jpg",
+      "desc": ""
+    },
+    {
+      "id": "dmx8ckrunzl1",
+      "cat": "birthday",
+      "src": "images/portfolio/dmx8ckrunzl1.jpg",
+      "desc": ""
+    },
+    {
+      "id": "dmx8cku81r0k",
+      "cat": "birthday",
+      "src": "images/portfolio/dmx8cku81r0k.jpg",
+      "desc": ""
+    },
+    {
+      "id": "dmx8ckwlcz04",
+      "cat": "birthday",
+      "src": "images/portfolio/dmx8ckwlcz04.jpg",
+      "desc": ""
+    },
+    {
+      "id": "dmx8ckz1sqzn",
+      "cat": "birthday",
+      "src": "images/portfolio/dmx8ckz1sqzn.jpg",
+      "desc": ""
     }
   ]
 }
