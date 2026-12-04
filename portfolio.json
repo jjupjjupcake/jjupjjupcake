@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-04T02:04:16.850Z",
+  "version": "2026-12-04T02:04:30.380Z",
   "site": "https://jjupjjupcake.github.io/jjupjjupcake/",
   "notice": {
     "enabled": false,
@@ -245,12 +245,6 @@
       "cat": "season",
       "src": "images/christmas-lineup-2026-thumb.jpg",
       "desc": "2026 크리스마스 라인업 5종"
-    },
-    {
-      "id": "sn06",
-      "cat": "season",
-      "src": "images/straw-bottle-christmas.jpg",
-      "desc": "병 모양에 크리스마스 장식을 올린 디자인"
     },
     {
       "id": "bd02",
