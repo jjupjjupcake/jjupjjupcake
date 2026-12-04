@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-04T02:04:05.411Z",
+  "version": "2026-12-04T02:04:16.850Z",
   "site": "https://jjupjjupcake.github.io/jjupjjupcake/",
   "notice": {
     "enabled": false,
@@ -157,6 +157,12 @@
       "desc": "해피 발렌타인데이, 블루 디자인"
     },
     {
+      "id": "cp02",
+      "cat": "flame",
+      "src": "images/flame-white-love.jpg",
+      "desc": "사랑하는 나의 소중한 사람에게, 화이트 디자인"
+    },
+    {
       "id": "pt01",
       "cat": "photo",
       "src": "images/real-photo.jpg",
@@ -203,12 +209,6 @@
       "cat": "ice",
       "src": "images/ice-father.jpg",
       "desc": "소주병과 얼음을 올린 얼음소주 케이크, 아빠 은퇴 축하"
-    },
-    {
-      "id": "cp02",
-      "cat": "couple",
-      "src": "images/flame-white-love.jpg",
-      "desc": "사랑하는 나의 소중한 사람에게, 화이트 디자인"
     },
     {
       "id": "ht01",
