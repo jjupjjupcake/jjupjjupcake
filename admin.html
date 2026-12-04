@@ -849,7 +849,7 @@ textarea.input{min-height:78px;resize:vertical;line-height:1.55;}
 
   /* 사진의 한 부분(전체 또는 나누어진 칸)에서 얼굴을 찾아 전체 사진 기준 좌표로 돌려줘요 */
   function detectPass(det, it, t, minScore){
-    var cut = minScore || 0.35;
+    var cut = minScore || 0.5;
     var W = it.w0, H = it.h0;
     var x0 = t ? t[0] * W : 0;
     var y0 = t ? t[1] * H : 0;
@@ -888,8 +888,8 @@ textarea.input{min-height:78px;resize:vertical;line-height:1.55;}
     return uni > 0 ? inter / uni : 0;
   }
 
-  /* 같은 얼굴을 여러 번 잡은 것을 합치고, 테두리를 조금 넓혀요 */
-  function mergeBoxes(list){
+  /* 같은 얼굴을 여러 번 잡은 것을 합쳐요 */
+  function mergeRaw(list){
     list.sort(function(a, b){ return b.s - a.s; });
     var keep = [];
     for (var i = 0; i < list.length; i++) {
@@ -899,9 +899,38 @@ textarea.input{min-height:78px;resize:vertical;line-height:1.55;}
       }
       if (!dup) { keep.push(list[i]); }
     }
+    return keep;
+  }
+
+  /* 잡힌 곳을 조금 확대해 한 번 더 확인해요. 무늬를 얼굴로 잘못 잡은 것을 걸러 내기 위해서예요. */
+  function verifyFace(det, it, b){
+    var W = it.w0, H = it.h0;
+    var pad = 0.25;
+    var x = Math.max(0, (b.x - b.w * pad) * W);
+    var y = Math.max(0, (b.y - b.h * pad) * H);
+    var w = Math.min(W - x, b.w * (1 + pad * 2) * W);
+    var h = Math.min(H - y, b.h * (1 + pad * 2) * H);
+    if (w < 8 || h < 8) { return false; }
+    var sc = Math.min(1, 512 / Math.max(w, h));
+    var c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(w * sc));
+    c.height = Math.max(1, Math.round(h * sc));
+    c.getContext('2d').drawImage(it.can, x, y, w, h, 0, 0, c.width, c.height);
+    var res = det.detect(c);
+    var list = (res && res.detections) || [];
+    var best = 0;
+    for (var i = 0; i < list.length; i++) {
+      var s = (list[i].categories && list[i].categories[0] && list[i].categories[0].score) || 0;
+      if (s > best) { best = s; }
+    }
+    return best >= 0.75;
+  }
+
+  /* 가릴 테두리를 조금 넓혀요 */
+  function expandBoxes(list){
     var out = [];
-    for (var k = 0; k < keep.length; k++) {
-      var b = keep[k];
+    for (var k = 0; k < list.length; k++) {
+      var b = list[k];
       var nw = Math.min(1, b.w * 1.18 + 0.012);
       var nh = Math.min(1, b.h * 1.18 + 0.012);
       var cx = b.x + b.w / 2;
@@ -913,15 +942,20 @@ textarea.input{min-height:78px;resize:vertical;line-height:1.55;}
 
   function detectFaces(it){
     return loadFace().then(function(det){
-      var first = detectPass(det, it, null);
-      if (first.length) { return mergeBoxes(first); }
-      /* 전체에서 못 찾으면 네 칸으로 나눠 한 번 더 봐요. 케이크 위에 인쇄된 작은 얼굴을 위한 거예요. */
-      var tiles = [[0, 0, 0.6, 0.6], [0.4, 0, 0.6, 0.6], [0, 0.4, 0.6, 0.6], [0.4, 0.4, 0.6, 0.6]];
-      var all = first;
-      for (var i = 0; i < tiles.length; i++) {
-        all = all.concat(detectPass(det, it, tiles[i], 0.65));
+      var raw = detectPass(det, it, null);
+      if (!raw.length) {
+        /* 전체에서 못 찾으면 네 칸으로 나눠 한 번 더 봐요. 케이크 위에 인쇄된 작은 얼굴을 위한 거예요. */
+        var tiles = [[0, 0, 0.6, 0.6], [0.4, 0, 0.6, 0.6], [0, 0.4, 0.6, 0.6], [0.4, 0.4, 0.6, 0.6]];
+        for (var i = 0; i < tiles.length; i++) {
+          raw = raw.concat(detectPass(det, it, tiles[i], 0.65));
+        }
       }
-      return mergeBoxes(all);
+      raw = mergeRaw(raw);
+      var keep = [];
+      for (var j = 0; j < raw.length; j++) {
+        if (verifyFace(det, it, raw[j])) { keep.push(raw[j]); }
+      }
+      return expandBoxes(keep);
     });
   }
 
