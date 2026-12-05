@@ -3310,7 +3310,7 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
     renderXmas();
     render();
     saveDraftNow();
-    if (!keepQuiet) { toast('입력한 내용을 모두 지웠어요. 처음부터 다시 쓰시면 돼요.'); }
+    if (!keepQuiet) { toast(T('입력한 내용을 모두 지웠어요. 처음부터 다시 쓰시면 돼요.')); }
   }
 
   /* ---------------- 옆면 꾸미기 (데코) 단가 ---------------- */
@@ -4629,24 +4629,24 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
     var fb = $('copyFallback');
     fb.hidden = false;
     $('copyText').value = text;
-    toast('아래 칸의 주문서를 길게 눌러 복사해 주세요.');
+    toast(T('아래 칸의 주문서를 길게 눌러 복사해 주세요.'));
   }
 
   function doCopy(){
     if (!state.sheetMode) {
-      toast('케이크 종류를 먼저 골라 주세요.');
+      toast(T('케이크 종류를 먼저 골라 주세요.'));
       var pick = $('sheetPick');
       if (pick && pick.scrollIntoView) { pick.scrollIntoView({behavior:'smooth', block:'center'}); }
       return;
     }
     if (!state.date) {
-      toast('픽업 날짜를 먼저 골라 주세요.');
+      toast(T('픽업 날짜를 먼저 골라 주세요.'));
       var pc1 = $('pickCal');
       if (pc1 && pc1.scrollIntoView) { pc1.scrollIntoView({behavior:'smooth', block:'center'}); }
       return;
     }
     if (dayDiff(state.date) < 0) {
-      toast('지난 날짜예요. 오늘 이후로 골라 주세요.');
+      toast(T('지난 날짜예요. 오늘 이후로 골라 주세요.'));
       var pc2 = $('pickCal');
       if (pc2 && pc2.scrollIntoView) { pc2.scrollIntoView({behavior:'smooth', block:'center'}); }
       return;
@@ -4810,7 +4810,7 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
     state.extra = (state.extra ? state.extra + ' / ' : '') + '사진처럼 ' + look;
     $('extraInput').value = state.extra;
     render();
-    toast('그 사진 느낌으로 주문서를 채웠어요. 색은 3번 색에서 바로 바꿀 수 있어요.');
+    toast(T('그 사진 느낌으로 주문서를 채웠어요. 색은 3번 색에서 바로 바꿀 수 있어요.'));
     setTimeout(function(){
       var card = $('estimateCard');
       if (card && card.scrollIntoView) { card.scrollIntoView({behavior:'smooth', block:'start'}); }
@@ -5234,7 +5234,7 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
     if (kind === 'flame' && state.size === 'mini') {
       state.size = 's1';
       state.plateUp = false;
-      toast('불꽃 포토케이크는 1호부터 가능해서 1호로 바꿨어요.');
+      toast(T('불꽃 포토케이크는 1호부터 가능해서 1호로 바꿨어요.'));
     }
     render();
     renderCases();
@@ -5242,7 +5242,7 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
 
   function pickSize(size){
     if (state.kind === 'flame' && size === 'mini') {
-      toast('불꽃 포토케이크는 1호부터 가능해요.');
+      toast(T('불꽃 포토케이크는 1호부터 가능해요.'));
       return;
     }
     if (size !== state.size) { state.plateUp = false; }
@@ -5389,7 +5389,7 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
     for (var tsi = 0; tsi < tsBtns.length; tsi++) {
       tsBtns[tsi].addEventListener('click', function(){
         setSheet(this.getAttribute('data-sheetmode'));
-        toast('종류를 바꿨어요. 위 카드와 금액이 함께 바뀌어요.');
+        toast(T('종류를 바꿨어요. 위 카드와 금액이 함께 바뀌어요.'));
       });
     }
     if ($('sumBar')) {
@@ -5678,7 +5678,7 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
         $('msgInput').value = state.msg;
         $('msgInput').focus();
         render();
-        toast('문구를 넣었어요. 필요하면 고쳐 쓰세요.');
+        toast(T('문구를 넣었어요. 필요하면 고쳐 쓰세요.'));
       }
     });
 
@@ -5737,7 +5737,7 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
     }
     if ($('saveAgain')) {
       $('saveAgain').addEventListener('click', function(){
-        if (!dDownloadNow()) { toast('자동 저장이 막혔어요. 아래 그림을 꾹 눌러 저장해 주세요.'); }
+        if (!dDownloadNow()) { toast(T('자동 저장이 막혔어요. 아래 그림을 꾹 눌러 저장해 주세요.')); }
       });
     }
     if ($('saveShare')) {
@@ -5747,7 +5747,7 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
         try {
           navigator.share({ files:[f], title:'쩝쩝박사케이크 그림', text:'쩝쩝박사케이크에서 만든 그림이에요.' })
             .catch(function(){});
-        } catch(e) { toast('공유창을 열지 못했어요. 아래 그림을 꾹 눌러 저장해 주세요.'); }
+        } catch(e) { toast(T('공유창을 열지 못했어요. 아래 그림을 꾹 눌러 저장해 주세요.')); }
       });
     }
     if ($('saveImg')) {
@@ -6882,7 +6882,7 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
 
   function dPickTop(id){
     if (state.kind === 'flame' && id !== 'shell') {
-      toast('불꽃 포토케이크는 윗면 테두리를 쉘(조개) 테두리로만 만들 수 있어요.');
+      toast(T('불꽃 포토케이크는 윗면 테두리를 쉘(조개) 테두리로만 만들 수 있어요.'));
       return;
     }
     design.top = id;
@@ -7022,7 +7022,7 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
   /* ---------- 사진 ---------- */
   function dLoadPhoto(file){
     if (!file) { return; }
-    if (!/^image\//.test(file.type)) { toast('사진 파일만 올릴 수 있어요.'); return; }
+    if (!/^image\//.test(file.type)) { toast(T('사진 파일만 올릴 수 있어요.')); return; }
     var url = URL.createObjectURL(file);
     var img = new Image();
     img.onload = function(){
@@ -7038,11 +7038,11 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
       boot();
       dRender();
       dPaint();
-      toast('사진을 케이크 위에 올렸어요. 한 손가락으로 끌어 옮기고 두 손가락으로 벌려 크기를 맞춰 보세요.');
+      toast(T('사진을 케이크 위에 올렸어요. 한 손가락으로 끌어 옮기고 두 손가락으로 벌려 크기를 맞춰 보세요.'));
     };
     img.onerror = function(){
       try { URL.revokeObjectURL(url); } catch(e){}
-      toast('사진을 읽지 못했어요. 다른 사진으로 해보세요.');
+      toast(T('사진을 읽지 못했어요. 다른 사진으로 해보세요.'));
     };
     img.src = url;
   }
@@ -7433,19 +7433,19 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
 
   function dSave(){
     if (!(KINDS[state.kind] && KINDS[state.kind].cake)) {
-      toast('케이크를 먼저 골라 주세요.');
+      toast(T('케이크를 먼저 골라 주세요.'));
       return;
     }
     var out = null;
     try { out = dSaveMake(); } catch(e) { out = null; }
     if (!out) {
-      toast('그림을 만들지 못했어요. 화면의 케이크 그림을 길게 눌러 저장해 주세요.');
+      toast(T('그림을 만들지 못했어요. 화면의 케이크 그림을 길게 눌러 저장해 주세요.'));
       return;
     }
     var name = '쩝쩝박사케이크-그림-' + iso(new Date()) + '.png';
     var url = dSaveDataURL(out);
     if (!url) {
-      toast('이 브라우저에서는 자동 저장이 안 돼요. 화면의 케이크 그림을 길게 눌러 저장해 주세요.');
+      toast(T('이 브라우저에서는 자동 저장이 안 돼요. 화면의 케이크 그림을 길게 눌러 저장해 주세요.'));
       return;
     }
     saveStuff = { url:url, name:name, blob:dDataURLBlob(url, 'image/png') };
@@ -7460,7 +7460,7 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
   /* ---------- 주문서로 ---------- */
   function dApply(){
     if (!(KINDS[state.kind] && KINDS[state.kind].cake)) {
-      toast('케이크를 먼저 골라 주세요.');
+      toast(T('케이크를 먼저 골라 주세요.'));
       return;
     }
     var mark = '사진 넣어보기에서 만든 그림 참고';
@@ -7471,7 +7471,7 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
     goTab('order');
     openDetails();
     render();
-    toast('그림을 주문서에 넣었어요. 사이즈, 색, 테두리, 타는 종이 옵션이 그대로 담겼어요. 이제 주문서 복사하고 카톡 열기를 눌러 주세요.');
+    toast(T('그림을 주문서에 넣었어요. 사이즈, 색, 테두리, 타는 종이 옵션이 그대로 담겼어요. 이제 주문서 복사하고 카톡 열기를 눌러 주세요.'));
     showPhotoGuide('apply');
     setTimeout(function(){
       var card = $('estimateCard');
@@ -7576,7 +7576,7 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
       goTab('order');
       openDetails();
       render();
-      toast('주문서의 2. 앞면 꾸미기에서 앞면 사진을 고를 수 있어요.');
+      toast(T('주문서의 2. 앞면 꾸미기에서 앞면 사진을 고를 수 있어요.'));
       setTimeout(function(){
         var f = $('frontField');
         if (f && f.scrollIntoView) { f.scrollIntoView({behavior:'smooth', block:'start'}); }
@@ -7728,7 +7728,7 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
     cv.addEventListener('click', function(e){
       if (!dPhotoSlot() || design.img) { return; }
       if (state.kind === 'flame' && !design.flameBurned) {
-        toast('불꽃 포토케이크는 [불 탄 뒤 사진]을 눌러 사진을 올릴 수 있어요.');
+        toast(T('불꽃 포토케이크는 [불 탄 뒤 사진]을 눌러 사진을 올릴 수 있어요.'));
         return;
       }
       e.preventDefault();
@@ -7921,7 +7921,7 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
     closeLightbox();
     goTab('order');
     render();
-    toast('참고 디자인을 주문서에 담았어요.');
+    toast(T('참고 디자인을 주문서에 담았어요.'));
     setTimeout(function(){
       var c = $('refCard');
       if (c && c.scrollIntoView) { c.scrollIntoView({behavior:'smooth', block:'center'}); }
@@ -7979,10 +7979,10 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
   }
 
   function copyLink(url){
-    function done(){ toast('이 사진 링크를 복사했어요. 카카오톡에 붙여넣기 해 보세요.'); }
+    function done(){ toast(T('이 사진 링크를 복사했어요. 카카오톡에 붙여넣기 해 보세요.')); }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url).then(done, function(){ if (legacyCopy(url)) { done(); } else { toast('링크를 복사하지 못했어요.'); } });
-    } else if (legacyCopy(url)) { done(); } else { toast('링크를 복사하지 못했어요.'); }
+      navigator.clipboard.writeText(url).then(done, function(){ if (legacyCopy(url)) { done(); } else { toast(T('링크를 복사하지 못했어요.')); } });
+    } else if (legacyCopy(url)) { done(); } else { toast(T('링크를 복사하지 못했어요.')); }
   }
 
   function initGallery(){
@@ -8014,7 +8014,7 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
       refDesign = null;
       paintRefCard();
       render();
-      toast('참고 디자인을 뺐어요.');
+      toast(T('참고 디자인을 뺐어요.'));
     });
     if ($('toGalleryLink')) {
       $('toGalleryLink').addEventListener('click', function(){ goTab('gallery'); });
@@ -8093,6 +8093,10 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
 
   var I18N_EXTRA7 = {"en":{"오늘 픽업은 지금 시각에서 4시간 뒤인 @@부터 고를 수 있어요. 그보다 이른 시간은 고를 수 없게 막아 두었어요.":"For today you can choose from @@, four hours from now. Earlier times are blocked."},"ja":{"오늘 픽업은 지금 시각에서 4시간 뒤인 @@부터 고를 수 있어요. 그보다 이른 시간은 고를 수 없게 막아 두었어요.":"今日の受け取りは今から4時間後の@@から選べます。それより早い時間は選べないようにしています。"},"zh":{"오늘 픽업은 지금 시각에서 4시간 뒤인 @@부터 고를 수 있어요. 그보다 이른 시간은 고를 수 없게 막아 두었어요.":"今天取货可从现在的4小时后@@开始选择。更早的时间已设置为不可选。"},"es":{"오늘 픽업은 지금 시각에서 4시간 뒤인 @@부터 고를 수 있어요. 그보다 이른 시간은 고를 수 없게 막아 두었어요.":"Para hoy puedes elegir desde las @@, cuatro horas desde ahora. Las horas anteriores están bloqueadas."}};
   for (var _tx in I18N_EXTRA7) { if (I18N[_tx]) { for (var _tk in I18N_EXTRA7[_tx]) { if (I18N[_tx][_tk] === undefined) { I18N[_tx][_tk] = I18N_EXTRA7[_tx][_tk]; } } } }
+
+  /* 화면 안내 문구(토스트) */
+  var I18N_TOAST = {"en":{"공유창을 열지 못했어요. 아래 그림을 꾹 눌러 저장해 주세요.":"Could not open the share window. Press and hold the picture below to save it.","그 사진 느낌으로 주문서를 채웠어요. 색은 3번 색에서 바로 바꿀 수 있어요.":"Filled the order form from that photo. You can change the colour with option 3.","그림을 만들지 못했어요. 화면의 케이크 그림을 길게 눌러 저장해 주세요.":"Could not make the picture. Press and hold the cake picture on screen to save it.","그림을 주문서에 넣었어요. 사이즈, 색, 테두리, 타는 종이 옵션이 그대로 담겼어요. 이제 주문서 복사하고 카톡 열기를 눌러 주세요.":"Picture added to the order. Size, colour, border and paper are as set. Now press Copy order and open KakaoTalk.","링크를 복사하지 못했어요.":"Could not copy the link.","문구를 넣었어요. 필요하면 고쳐 쓰세요.":"Message added. Edit it if you like.","불꽃 포토케이크는 1호부터 가능해서 1호로 바꿨어요.":"Flame photo cakes start from No.1, so it was switched to No.1.","불꽃 포토케이크는 1호부터 가능해요.":"Flame photo cakes start from No.1.","불꽃 포토케이크는 [불 탄 뒤 사진]을 눌러 사진을 올릴 수 있어요.":"For a flame photo cake, tap [photo after burning] to upload a photo.","불꽃 포토케이크는 윗면 테두리를 쉘(조개) 테두리로만 만들 수 있어요.":"A flame photo cake can only have a shell border on top.","사진 파일만 올릴 수 있어요.":"Only photo files can be uploaded.","사진을 읽지 못했어요. 다른 사진으로 해보세요.":"Could not read the photo. Try another one.","사진을 케이크 위에 올렸어요. 한 손가락으로 끌어 옮기고 두 손가락으로 벌려 크기를 맞춰 보세요.":"Photo placed on the cake. Drag with one finger and pinch to resize.","아래 칸의 주문서를 길게 눌러 복사해 주세요.":"Press and hold the order below to copy it.","이 브라우저에서는 자동 저장이 안 돼요. 화면의 케이크 그림을 길게 눌러 저장해 주세요.":"This browser cannot auto-save. Press and hold the cake picture on screen to save it.","이 사진 링크를 복사했어요. 카카오톡에 붙여넣기 해 보세요.":"Copied the photo link. Try pasting it on KakaoTalk.","입력한 내용을 모두 지웠어요. 처음부터 다시 쓰시면 돼요.":"Cleared everything you entered. Start again when ready.","자동 저장이 막혔어요. 아래 그림을 꾹 눌러 저장해 주세요.":"Auto-save was blocked. Press and hold the picture below to save it.","종류를 바꿨어요. 위 카드와 금액이 함께 바뀌어요.":"Type changed. The card above and the price change with it.","주문서의 2. 앞면 꾸미기에서 앞면 사진을 고를 수 있어요.":"You can choose the front photo under 2. Front decoration in the order form.","지난 날짜예요. 오늘 이후로 골라 주세요.":"That date has passed. Pick a date from today on.","참고 디자인을 뺐어요.":"Reference design removed.","참고 디자인을 주문서에 담았어요.":"Reference design added to the order.","케이크 종류를 먼저 골라 주세요.":"Please choose the cake type first.","케이크를 먼저 골라 주세요.":"Please choose a cake first.","픽업 날짜를 먼저 골라 주세요.":"Please choose a pickup date first.","픽업 날짜를 아직 고르지 않았어요. 3단계에서 다시 확인할 수 있어요.":"You have not chosen a pickup date yet. You can check again in step 3."},"ja":{"공유창을 열지 못했어요. 아래 그림을 꾹 눌러 저장해 주세요.":"共有画面を開けませんでした。下の絵を長押しして保存してください。","그 사진 느낌으로 주문서를 채웠어요. 색은 3번 색에서 바로 바꿀 수 있어요.":"その写真の雰囲気で注文書を埋めました。色は3番の色ですぐ変えられます。","그림을 만들지 못했어요. 화면의 케이크 그림을 길게 눌러 저장해 주세요.":"絵を作れませんでした。画面のケーキの絵を長押しして保存してください。","그림을 주문서에 넣었어요. 사이즈, 색, 테두리, 타는 종이 옵션이 그대로 담겼어요. 이제 주문서 복사하고 카톡 열기를 눌러 주세요.":"絵を注文書に入れました。サイズ、色、フチ、燃える紙の設定がそのまま入っています。注文書をコピーしてカカオを開くを押してください。","링크를 복사하지 못했어요.":"リンクをコピーできませんでした。","문구를 넣었어요. 필요하면 고쳐 쓰세요.":"メッセージを入れました。必要なら直してください。","불꽃 포토케이크는 1호부터 가능해서 1호로 바꿨어요.":"フレイムフォトケーキは1号からなので1号に変えました。","불꽃 포토케이크는 1호부터 가능해요.":"フレイムフォトケーキは1号からです。","불꽃 포토케이크는 [불 탄 뒤 사진]을 눌러 사진을 올릴 수 있어요.":"フレイムフォトケーキは[燃えたあとの写真]を押して写真を上げられます。","불꽃 포토케이크는 윗면 테두리를 쉘(조개) 테두리로만 만들 수 있어요.":"フレイムフォトケーキは上面のフチをシェル(貝)フチのみで作れます。","사진 파일만 올릴 수 있어요.":"写真ファイルだけ上げられます。","사진을 읽지 못했어요. 다른 사진으로 해보세요.":"写真を読み込めませんでした。別の写真でお試しください。","사진을 케이크 위에 올렸어요. 한 손가락으로 끌어 옮기고 두 손가락으로 벌려 크기를 맞춰 보세요.":"写真をケーキの上に載せました。一本指で動かし、二本指で広げて大きさを合わせてください。","아래 칸의 주문서를 길게 눌러 복사해 주세요.":"下の欄の注文書を長押ししてコピーしてください。","이 브라우저에서는 자동 저장이 안 돼요. 화면의 케이크 그림을 길게 눌러 저장해 주세요.":"このブラウザでは自動保存ができません。画面のケーキの絵を長押しして保存してください。","이 사진 링크를 복사했어요. 카카오톡에 붙여넣기 해 보세요.":"この写真リンクをコピーしました。カカオトークに貼り付けてみてください。","입력한 내용을 모두 지웠어요. 처음부터 다시 쓰시면 돼요.":"入力した内容をすべて消しました。最初から書き直してください。","자동 저장이 막혔어요. 아래 그림을 꾹 눌러 저장해 주세요.":"自動保存が止められました。下の絵を長押しして保存してください。","종류를 바꿨어요. 위 카드와 금액이 함께 바뀌어요.":"種類を変えました。上のカードと金額も一緒に変わります。","주문서의 2. 앞면 꾸미기에서 앞면 사진을 고를 수 있어요.":"注文書の2. 前面飾りで前面の写真を選べます。","지난 날짜예요. 오늘 이후로 골라 주세요.":"過ぎた日付です。今日以降で選んでください。","참고 디자인을 뺐어요.":"参考デザインを外しました。","참고 디자인을 주문서에 담았어요.":"参考デザインを注文書に入れました。","케이크 종류를 먼저 골라 주세요.":"先にケーキの種類を選んでください。","케이크를 먼저 골라 주세요.":"先にケーキを選んでください。","픽업 날짜를 먼저 골라 주세요.":"先に受け取り日を選んでください。","픽업 날짜를 아직 고르지 않았어요. 3단계에서 다시 확인할 수 있어요.":"受け取り日がまだ選ばれていません。3段階でもう一度確認できます。"},"zh":{"공유창을 열지 못했어요. 아래 그림을 꾹 눌러 저장해 주세요.":"无法打开分享窗口。请长按下面图片保存。","그 사진 느낌으로 주문서를 채웠어요. 색은 3번 색에서 바로 바꿀 수 있어요.":"已按那张照片的感觉填好订单表。颜色可在3号颜色中更改。","그림을 만들지 못했어요. 화면의 케이크 그림을 길게 눌러 저장해 주세요.":"无法生成图片。请长按屏幕上的蛋糕图片保存。","그림을 주문서에 넣었어요. 사이즈, 색, 테두리, 타는 종이 옵션이 그대로 담겼어요. 이제 주문서 복사하고 카톡 열기를 눌러 주세요.":"已把图片放入订单表，尺寸、颜色、边框、燃烧纸设置都照原样。请按复制订单并打开KakaoTalk。","링크를 복사하지 못했어요.":"无法复制链接。","문구를 넣었어요. 필요하면 고쳐 쓰세요.":"已放入文字，需要的话可以改。","불꽃 포토케이크는 1호부터 가능해서 1호로 바꿨어요.":"火焰照片蛋糕从1号开始，已改为1号。","불꽃 포토케이크는 1호부터 가능해요.":"火焰照片蛋糕从1号开始。","불꽃 포토케이크는 [불 탄 뒤 사진]을 눌러 사진을 올릴 수 있어요.":"火焰照片蛋糕请按[燃烧后的照片]上传照片。","불꽃 포토케이크는 윗면 테두리를 쉘(조개) 테두리로만 만들 수 있어요.":"火焰照片蛋糕顶部只能用贝壳边框。","사진 파일만 올릴 수 있어요.":"只能上传照片文件。","사진을 읽지 못했어요. 다른 사진으로 해보세요.":"无法读取照片，请换一张试试。","사진을 케이크 위에 올렸어요. 한 손가락으로 끌어 옮기고 두 손가락으로 벌려 크기를 맞춰 보세요.":"照片已放到蛋糕上。用一根手指拖动，两指张开放大调整大小。","아래 칸의 주문서를 길게 눌러 복사해 주세요.":"请长按下面的订单表复制。","이 브라우저에서는 자동 저장이 안 돼요. 화면의 케이크 그림을 길게 눌러 저장해 주세요.":"此浏览器无法自动保存。请长按屏幕上的蛋糕图片保存。","이 사진 링크를 복사했어요. 카카오톡에 붙여넣기 해 보세요.":"已复制照片链接，试着粘贴到KakaoTalk。","입력한 내용을 모두 지웠어요. 처음부터 다시 쓰시면 돼요.":"已清空所有输入，请从头再填。","자동 저장이 막혔어요. 아래 그림을 꾹 눌러 저장해 주세요.":"自动保存被阻止，请长按下面图片保存。","종류를 바꿨어요. 위 카드와 금액이 함께 바뀌어요.":"已更换种类，上面卡片和金额会一起变化。","주문서의 2. 앞면 꾸미기에서 앞면 사진을 고를 수 있어요.":"在订单表的2. 正面装饰中可选择正面照片。","지난 날짜예요. 오늘 이후로 골라 주세요.":"已过期的日期，请选今天以后。","참고 디자인을 뺐어요.":"已移除参考图案。","참고 디자인을 주문서에 담았어요.":"已把参考图案放入订单表。","케이크 종류를 먼저 골라 주세요.":"请先选择蛋糕种类。","케이크를 먼저 골라 주세요.":"请先选择蛋糕。","픽업 날짜를 먼저 골라 주세요.":"请先选择取货日期。","픽업 날짜를 아직 고르지 않았어요. 3단계에서 다시 확인할 수 있어요.":"还没有选择取货日期，可在第3步再确认。"},"es":{"공유창을 열지 못했어요. 아래 그림을 꾹 눌러 저장해 주세요.":"No se abrió la ventana de compartir. Mantén pulsada la imagen de abajo para guardarla.","그 사진 느낌으로 주문서를 채웠어요. 색은 3번 색에서 바로 바꿀 수 있어요.":"Rellené el pedido con esa foto. Puedes cambiar el color en la opción 3.","그림을 만들지 못했어요. 화면의 케이크 그림을 길게 눌러 저장해 주세요.":"No se pudo crear la imagen. Mantén pulsada la tarta en pantalla para guardarla.","그림을 주문서에 넣었어요. 사이즈, 색, 테두리, 타는 종이 옵션이 그대로 담겼어요. 이제 주문서 복사하고 카톡 열기를 눌러 주세요.":"Imagen añadida al pedido con tamaño, color, borde y papel tal como están. Ahora pulsa Copiar pedido y abrir KakaoTalk.","링크를 복사하지 못했어요.":"No se pudo copiar el enlace.","문구를 넣었어요. 필요하면 고쳐 쓰세요.":"Mensaje añadido. Cámbialo si quieres.","불꽃 포토케이크는 1호부터 가능해서 1호로 바꿨어요.":"La tarta de foto con llama empieza en el n.º 1, así que se cambió al n.º 1.","불꽃 포토케이크는 1호부터 가능해요.":"La tarta de foto con llama empieza en el n.º 1.","불꽃 포토케이크는 [불 탄 뒤 사진]을 눌러 사진을 올릴 수 있어요.":"En la tarta con llama, pulsa [foto tras arder] para subir una foto.","불꽃 포토케이크는 윗면 테두리를 쉘(조개) 테두리로만 만들 수 있어요.":"La tarta con llama solo admite borde de concha arriba.","사진 파일만 올릴 수 있어요.":"Solo se pueden subir archivos de foto.","사진을 읽지 못했어요. 다른 사진으로 해보세요.":"No se pudo leer la foto. Prueba con otra.","사진을 케이크 위에 올렸어요. 한 손가락으로 끌어 옮기고 두 손가락으로 벌려 크기를 맞춰 보세요.":"Foto colocada en la tarta. Arrástrala con un dedo y pellizca para ajustar el tamaño.","아래 칸의 주문서를 길게 눌러 복사해 주세요.":"Mantén pulsado el pedido de abajo para copiarlo.","이 브라우저에서는 자동 저장이 안 돼요. 화면의 케이크 그림을 길게 눌러 저장해 주세요.":"Este navegador no guarda solo. Mantén pulsada la tarta en pantalla para guardarla.","이 사진 링크를 복사했어요. 카카오톡에 붙여넣기 해 보세요.":"Enlace de la foto copiado. Prueba a pegarlo en KakaoTalk.","입력한 내용을 모두 지웠어요. 처음부터 다시 쓰시면 돼요.":"Se borró todo lo escrito. Empieza de nuevo cuando quieras.","자동 저장이 막혔어요. 아래 그림을 꾹 눌러 저장해 주세요.":"El guardado automático se bloqueó. Mantén pulsada la imagen de abajo para guardarla.","종류를 바꿨어요. 위 카드와 금액이 함께 바뀌어요.":"Tipo cambiado. La tarjeta de arriba y el importe cambian también.","주문서의 2. 앞면 꾸미기에서 앞면 사진을 고를 수 있어요.":"Puedes elegir la foto frontal en 2. Decoración frontal del pedido.","지난 날짜예요. 오늘 이후로 골라 주세요.":"Esa fecha ya pasó. Elige una desde hoy.","참고 디자인을 뺐어요.":"Diseño de referencia quitado.","참고 디자인을 주문서에 담았어요.":"Diseño de referencia añadido al pedido.","케이크 종류를 먼저 골라 주세요.":"Elige primero el tipo de tarta.","케이크를 먼저 골라 주세요.":"Elige primero una tarta.","픽업 날짜를 먼저 골라 주세요.":"Elige primero la fecha de recogida.","픽업 날짜를 아직 고르지 않았어요. 3단계에서 다시 확인할 수 있어요.":"Aún no has elegido la fecha de recogida. Puedes revisarlo en el paso 3."}};
+  for (var _ux in I18N_TOAST) { if (I18N[_ux]) { for (var _uk in I18N_TOAST[_ux]) { if (I18N[_ux][_uk] === undefined) { I18N[_ux][_uk] = I18N_TOAST[_ux][_uk]; } } } }
 
   var i18nSkip = 0;
   var i18nMo = null;
@@ -8785,13 +8789,13 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
   function stepCheck(){
     if (STEP === 1) {
       if (!state.sheetMode) {
-        toast('케이크 종류를 먼저 골라 주세요.');
+        toast(T('케이크 종류를 먼저 골라 주세요.'));
         var pick = $('sheetPick');
         if (pick && pick.scrollIntoView) { pick.scrollIntoView({ behavior:'smooth', block:'center' }); }
         return false;
       }
       if (!state.date) {
-        toast('픽업 날짜를 아직 고르지 않았어요. 3단계에서 다시 확인할 수 있어요.');
+        toast(T('픽업 날짜를 아직 고르지 않았어요. 3단계에서 다시 확인할 수 있어요.'));
       }
     }
     return true;
