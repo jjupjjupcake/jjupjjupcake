@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-05T16:54:23.246Z",
+  "version": "2026-12-05T16:54:33.474Z",
   "site": "https://jjupjjupcake.github.io/jjupjjupcake/",
   "notice": {
     "enabled": false,
@@ -682,6 +682,24 @@
       "id": "dmxank5q6vai",
       "cat": "flame",
       "src": "images/portfolio/dmxank5q6vai.jpg",
+      "desc": ""
+    },
+    {
+      "id": "dmxank91nntk",
+      "cat": "flame",
+      "src": "images/portfolio/dmxank91nntk.jpg",
+      "desc": ""
+    },
+    {
+      "id": "dmxankb0u0sw",
+      "cat": "flame",
+      "src": "images/portfolio/dmxankb0u0sw.jpg",
+      "desc": ""
+    },
+    {
+      "id": "dmxankdi6fbh",
+      "cat": "flame",
+      "src": "images/portfolio/dmxankdi6fbh.jpg",
       "desc": ""
     }
   ]
