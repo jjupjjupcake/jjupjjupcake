@@ -974,6 +974,25 @@ body:not([data-tab="order"]) .notice-banner{display:none;}
 .dcell video{width:100%;height:100%;object-fit:cover;display:block;background:#241A1D;}
 .dcell .dplay{position:absolute;right:6px;top:6px;background:rgba(32,20,24,.72);color:#fff;font-size:9px;font-weight:900;padding:2px 6px;border-radius:999px;}
 #refThumbVid{width:100%;height:100%;object-fit:cover;display:block;border-radius:10px;background:#241A1D;}
+.ref-thumbwrap{position:relative;display:block;width:54px;height:54px;flex:0 0 auto;}
+
+/* 동영상 위에 은은하게 겹치는 유리알 로고 (터치와 재생은 그대로 통과) */
+.vid-wm{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  width:100%;max-width:100%;padding:0 6%;box-sizing:border-box;
+  pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+  z-index:2;text-align:center;
+}
+.vid-wm img{
+  width:clamp(30px,26%,150px);height:auto;opacity:.17;
+  /* 유리알에 새긴 것처럼 가장자리에 얇은 빛과 그림자를 둘러 밝은 영상에서도 은은하게 보이게 해요 */
+  filter:drop-shadow(0 0 2px rgba(255,255,255,.95)) drop-shadow(0 0 1px rgba(110,45,60,.45));
+  pointer-events:none;
+}
+.dcell .vid-wm img{width:56%;opacity:.18;}
+.ref-thumbwrap .vid-wm img{width:66%;opacity:.18;}
+.dlb-stage .vid-wm img{width:clamp(110px,26%,190px);opacity:.16;}
 
 /* ---------- 디자인 모아보기 ---------- */
 .folder-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px;}
@@ -7848,6 +7867,27 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
   function pfIsVideo(d){
     return !!(d && (d.type === 'video' || /\.(mp4|mov|webm|m4v)$/i.test(String(d.src || '').split('?')[0])));
   }
+  /* 동영상 위에 은은하게 겹치는 유리알 로고 (터치는 그대로 통과해요) */
+  function vidWmNode(){
+    var box = document.createElement('div');
+    box.className = 'vid-wm';
+    box.setAttribute('aria-hidden', 'true');
+    var im = document.createElement('img');
+    im.src = 'images/wm-logo.png';
+    im.alt = '';
+    im.decoding = 'async';
+    box.appendChild(im);
+    return box;
+  }
+  function vidWmSet(host, on){
+    if (!host) { return; }
+    var found = null;
+    for (var i = 0; i < host.children.length; i++) {
+      if (host.children[i].className === 'vid-wm') { found = host.children[i]; break; }
+    }
+    if (on && !found) { host.appendChild(vidWmNode()); }
+    else if (!on && found && found.parentNode) { found.parentNode.removeChild(found); }
+  }
   function pfNo(d){
     var list = pfOf(d.cat);
     for (var i = 0; i < list.length; i++) { if (list[i].id === d.id) { return i + 1; } }
@@ -7952,6 +7992,7 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
         pb.className = 'dplay';
         pb.textContent = '▶ 영상';
         b.appendChild(pb);
+        vidWmSet(b, true);
       }
       var no = document.createElement('span');
       no.className = 'dno';
@@ -7980,11 +8021,13 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
     if (isVid) {
       if ($('dlbVid').getAttribute('src') !== d.src) { $('dlbVid').src = d.src; }
       try { $('dlbVid').currentTime = 0; } catch (e) {}
+      vidWmSet($('dlbVid').parentNode, true);
     } else {
       try { $('dlbVid').pause(); } catch (e) {}
       $('dlbVid').removeAttribute('src');
       $('dlbImg').src = d.src;
       $('dlbImg').alt = d.desc || '케이크 디자인';
+      vidWmSet($('dlbVid').parentNode, false);
     }
     var cap = '<b>' + escHtml(pfCatName(d.cat)) + ' #' + (lbIdx + 1) + '</b>';
     if (d.desc) { cap += ' ' + escHtml(d.desc); }
@@ -8031,6 +8074,16 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
     if (!box) { return; }
     if (!refDesign) { box.hidden = true; return; }
     var isVid = pfIsVideo(refDesign);
+    var thumb = $('refThumb');
+    /* 동영상이면 썸네일을 한 칸으로 모아 워터마크를 그 위에 올려요 */
+    var host = thumb.parentNode;
+    if (!host || !host.className || String(host.className).indexOf('ref-thumbwrap') === -1) {
+      var wrapEl = document.createElement('span');
+      wrapEl.className = 'ref-thumbwrap';
+      host.insertBefore(wrapEl, thumb);
+      wrapEl.appendChild(thumb);
+      host = wrapEl;
+    }
     var rv = document.getElementById('refThumbVid');
     if (isVid && !rv) {
       rv = document.createElement('video');
@@ -8039,15 +8092,16 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
       rv.playsInline = true;
       rv.setAttribute('playsinline', '');
       rv.preload = 'metadata';
-      $('refThumb').parentNode.insertBefore(rv, $('refThumb'));
+      host.insertBefore(rv, thumb);
     }
     if (rv) {
       rv.hidden = !isVid;
       if (isVid) { rv.src = refDesign.src + '#t=0.1'; } else { rv.removeAttribute('src'); }
     }
-    $('refThumb').hidden = isVid;
-    $('refThumb').src = isVid ? '' : refDesign.src;
-    $('refThumb').alt = refDesign.desc || '참고 디자인';
+    vidWmSet(host, isVid);
+    thumb.hidden = isVid;
+    thumb.src = isVid ? '' : refDesign.src;
+    thumb.alt = refDesign.desc || '참고 디자인';
     $('refLabel').textContent = refDesign.name + ' #' + refDesign.no + ' 참고 디자인';
     $('refDesc').textContent = refDesign.desc || '이 디자인을 참고해 주문서를 써요.';
     box.hidden = false;
