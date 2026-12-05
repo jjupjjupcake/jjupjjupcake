@@ -296,6 +296,24 @@ textarea.input{min-height:78px;resize:vertical;line-height:1.55;}
 select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23A98289' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-repeat:no-repeat;background-position:right 13px center;background-size:12px 8px;padding-right:34px;}
 
+/* ---------- 예약 마감 달력 ---------- */
+.scweek{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:0 0 5px;}
+.scweek span{text-align:center;font-size:10.5px;font-weight:800;color:var(--muted);}
+.scweek span:first-child{color:#C62828;}
+.scweek span:last-child{color:#1E4D9B;}
+.scgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
+.scgap{display:block;min-height:46px;}
+.scday{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:46px;padding:3px 0 4px;border-radius:11px;border:1px solid var(--pink-line);background:#fff;color:#4A3136;font-size:13.5px;font-weight:800;line-height:1.1;cursor:pointer;}
+.scday .sbd{font-size:9px;font-weight:900;letter-spacing:-.03em;color:var(--muted);}
+.scday.sun{color:#C62828;}
+.scday.sat{color:#1E4D9B;}
+.scday.past{opacity:.42;cursor:default;background:#F7F2F4;}
+.scday.closed{background:#EDE7E9;border-color:#D6C9CD;color:#7E6A6F;text-decoration:line-through;}
+.scday.closed .sbd{color:#B4342F;text-decoration:none;}
+.scday.today{box-shadow:inset 0 0 0 2px rgba(198,40,40,.16);}
+.scpicked{margin:10px 0 0;font-size:11.5px;font-weight:800;color:#8A5B65;line-height:1.6;}
+.scpicked b{color:var(--red);}
+
 </style>
 </head>
 <body>
@@ -361,9 +379,35 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
       <button type="button" class="btn primary" id="noticeSave">공지 저장하기</button>
     </section>
 
-    <!-- 2. 사진 올리기 -->
+    <!-- 2. 예약 마감 날짜 -->
+    <section class="card" id="schedCard">
+      <h2><span class="num">2</span>예약 마감 날짜 관리</h2>
+      <p class="sub">날짜를 누르면 마감이 켜지고 한 번 더 누르면 풀려요. 마감한 날은 고객 페이지 달력에서 회색 마감 배지로 보이고 고를 수 없어요.</p>
+
+      <div class="monthbar">
+        <button type="button" class="mnav" id="scPrev" aria-label="이전 달">‹</button>
+        <b id="scTitle">이번 달</b>
+        <button type="button" class="mnav" id="scNext" aria-label="다음 달">›</button>
+      </div>
+      <div class="scweek" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+      <div class="scgrid" id="scGrid"></div>
+      <p class="scpicked" id="scPicked">아직 마감한 날이 없어요.</p>
+
+      <div class="field" style="margin-top:12px">
+        <label for="scDate">날짜로 바로 마감하기</label>
+        <div class="row2">
+          <input type="date" class="input" id="scDate">
+          <button type="button" class="btn ghost sm" id="scAdd">이 날 마감</button>
+        </div>
+      </div>
+
+      <button type="button" class="btn primary" id="scSave">마감 날짜 저장하기</button>
+      <p class="hint" id="scHint">저장하면 고객 페이지 달력에 바로 반영돼요. 12월 24일과 25일처럼 일찍 끝나는 날을 눌러 두세요.</p>
+    </section>
+
+    <!-- 3. 사진 올리기 -->
     <section class="card" id="uploadCard">
-      <h2><span class="num">2</span>사진 올리기</h2>
+      <h2><span class="num">3</span>사진 올리기</h2>
       <p class="sub">분류를 고르고 사진을 여러 장 골라 한 번에 올려요. 올리기 전에 사람 얼굴을 자동으로 가리고, 가릴 곳을 손으로 더 덧붙일 수 있어요.</p>
 
       <div class="field">
@@ -400,7 +444,7 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
 
     <!-- 3. 사진 관리 -->
     <section class="card" id="manageCard">
-      <h2><span class="num">3</span>사진 관리</h2>
+      <h2><span class="num">4</span>사진 관리</h2>
       <p class="sub">분류별로 모아 보고 순서와 분류를 바꿀 수 있어요. 사진을 누르면 자세히 고칠 수 있어요.</p>
 
       <div class="chips" id="filterChips"></div>
@@ -417,7 +461,7 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
 
     <!-- 4. 주문 내역과 월간 매출 -->
     <section class="card" id="salesCard">
-      <h2><span class="num">4</span>주문 내역과 월간 매출</h2>
+      <h2><span class="num">5</span>주문 내역과 월간 매출</h2>
       <p class="sub">들어온 주문을 날짜와 금액으로 적어 두면 달마다 매출이 한눈에 보여요. 고객 이름과 연락처는 적지 않고, 적은 내용은 비밀번호로 잠가 암호문으로만 올라가요.</p>
 
       <div class="monthbar">
@@ -449,7 +493,7 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
 
     <!-- 5. 재료 원가 -->
     <section class="card" id="ingCard">
-      <h2><span class="num">5</span>재료 원가</h2>
+      <h2><span class="num">6</span>재료 원가</h2>
       <p class="sub">산 양과 금액, 버리는 양을 적으면 1g이나 1개에 얼마인지 바로 계산해요. 산 금액이 바뀌면 기록이 쌓여 그래프로 보여요. 적은 내용은 비밀번호로 잠가 암호문으로만 올라가요.</p>
 
       <div class="statrow" id="ingSummary"></div>
@@ -460,7 +504,7 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
 
     <!-- 6. 반제품과 레시피 마진 -->
     <section class="card" id="rcCard">
-      <h2><span class="num">6</span>반제품과 레시피 마진</h2>
+      <h2><span class="num">7</span>반제품과 레시피 마진</h2>
       <p class="sub">버터크림 같은 반제품을 먼저 만들고 케이크 레시피에 넣으면 원가와 마진이 저절로 계산돼요. 판매가를 넣으면 원가율과 마진율이 나와요. 적은 내용은 비밀번호로 잠가 암호문으로만 올라가요.</p>
 
       <div class="statrow" id="rcSummary"></div>
@@ -1016,6 +1060,7 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
     renderFilters();
     renderGrid();
     renderPending();
+    scLoad();
     loadVault();
   }
 
@@ -3410,6 +3455,136 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
     location.reload();
   });
 
+
+  /* ---------------- 예약 마감 날짜 ---------------- */
+  var SC = { y: 0, m: 0, list: [], sha: null, loaded: false, busy: false };
+
+  function scPad(n){ return (n < 10 ? '0' : '') + n; }
+  function scISO(y, m, d){ return y + '-' + scPad(m + 1) + '-' + scPad(d); }
+  function scToday(){ return todayISO(); }
+
+  function scInitMonth(){
+    if (SC.y) { return; }
+    var d = new Date();
+    SC.y = d.getFullYear();
+    SC.m = d.getMonth();
+  }
+
+  function scLoad(){
+    scInitMonth();
+    var fallback = function(){
+      return fetch('schedule.json', { cache:'no-store' }).then(function(r){
+        if (!r.ok) { throw new Error('no schedule'); }
+        return r.json();
+      }).then(function(j){
+        SC.list = (j && Array.isArray(j.closed)) ? j.closed.slice() : [];
+        SC.sha = null;
+        SC.loaded = true;
+        renderSc();
+      }).catch(function(){
+        SC.list = [];
+        SC.loaded = true;
+        renderSc();
+      });
+    };
+    if (!token) { return fallback(); }
+    return ghInfo('schedule.json').then(function(cur){
+      if (!cur) {
+        SC.list = [];
+        SC.sha = null;
+        SC.loaded = true;
+        renderSc();
+        return;
+      }
+      SC.sha = cur.sha;
+      var j = {};
+      try { j = JSON.parse(decodeB64(cur.content || '') || '{}'); } catch (e) { j = {}; }
+      SC.list = (j && Array.isArray(j.closed)) ? j.closed.slice() : [];
+      SC.loaded = true;
+      renderSc();
+    }).catch(function(){ return fallback(); });
+  }
+
+  function scHas(v){ return SC.list.indexOf(v) >= 0; }
+
+  function scToggle(v){
+    var i = SC.list.indexOf(v);
+    if (i >= 0) { SC.list.splice(i, 1); }
+    else { SC.list.push(v); }
+    SC.list.sort();
+    renderSc();
+    toast(i >= 0 ? korLabel(v) + ' 마감을 풀었어요. 저장을 눌러 주세요.' : korLabel(v) + '을 마감했어요. 저장을 눌러 주세요.');
+  }
+
+  function korLabel(v){
+    var p = String(v).split('-');
+    return Number(p[1]) + '월 ' + Number(p[2]) + '일';
+  }
+
+  function renderSc(){
+    var grid = $('scGrid');
+    if (!grid) { return; }
+    scInitMonth();
+    var startCol = new Date(SC.y, SC.m, 1).getDay();
+    var days = new Date(SC.y, SC.m + 1, 0).getDate();
+    $('scTitle').textContent = SC.y + '년 ' + (SC.m + 1) + '월';
+    var t0 = new Date(); t0.setHours(0,0,0,0);
+    var minM = new Date(t0.getFullYear(), t0.getMonth(), 1).getTime();
+    var maxM = new Date(t0.getFullYear(), t0.getMonth() + 6, 1).getTime();
+    var here = new Date(SC.y, SC.m, 1).getTime();
+    $('scPrev').disabled = here <= minM;
+    $('scNext').disabled = here >= maxM;
+
+    var html = '';
+    for (var g = 0; g < startCol; g++) { html += '<span class="scgap"></span>'; }
+    for (var d = 1; d <= days; d++) {
+      var v = scISO(SC.y, SC.m, d);
+      var dow = (startCol + d - 1) % 7;
+      var cls = 'scday' + (dow === 0 ? ' sun' : '') + (dow === 6 ? ' sat' : '');
+      if (v < scToday()) { cls += ' past'; }
+      if (scHas(v)) { cls += ' closed'; }
+      if (v === scToday()) { cls += ' today'; }
+      var badge = scHas(v) ? '<span class="sbd">마감</span>' : (v === scToday() ? '<span class="sbd">오늘</span>' : '');
+      html += '<button type="button" class="' + cls + '" data-scdate="' + v + '" aria-pressed="' + (scHas(v) ? 'true' : 'false') + '" aria-label="' + (SC.m + 1) + '월 ' + d + '일 ' + (scHas(v) ? '마감, 누르면 풀려요' : '누르면 마감해요') + '">' + d + badge + '</button>';
+    }
+    grid.innerHTML = html;
+
+    var list = SC.list.slice().sort();
+    var el = $('scPicked');
+    if (!list.length) {
+      el.innerHTML = '아직 마감한 날이 없어요.';
+    } else {
+      var nums = [];
+      for (var i = 0; i < list.length; i++) { nums.push(korLabel(list[i])); }
+      el.innerHTML = '마감한 날 <b>' + list.length + '일</b> ' + nums.join(', ');
+    }
+    if ($('scHint')) {
+      $('scHint').textContent = token
+        ? '저장하면 고객 페이지 달력에 바로 반영돼요. 12월 24일과 25일처럼 일찍 끝나는 날을 눌러 두세요.'
+        : '지금은 열쇠가 없어서 저장할 수 없어요. 맨 아래 GitHub 연결 설정에서 열쇠를 넣어 주세요.';
+    }
+  }
+
+  function scSave(){
+    if (SC.busy) { return; }
+    if (!token) { toast('먼저 GitHub 열쇠를 저장해 주세요.'); return; }
+    SC.busy = true;
+    var j = {
+      version: new Date().toISOString().slice(0, 10),
+      updatedAt: new Date().toISOString(),
+      closed: SC.list.slice().sort(),
+      note: '사장님 페이지의 예약 마감 날짜 관리에서 켜고 끈 날짜예요.'
+    };
+    var text = JSON.stringify(j, null, 2) + '\n';
+    ghPut('schedule.json', b64(text), '예약 마감 날짜 수정').then(function(res){
+      if (res && res.content) { SC.sha = res.content.sha; }
+      SC.busy = false;
+      toast('마감 날짜를 저장했어요. 1분쯤 뒤 고객 페이지 달력에 반영돼요.');
+    }).catch(function(e){
+      SC.busy = false;
+      toast('저장하지 못했어요: ' + e.message);
+    });
+  }
   /* ---------------- 공지 사진 올리기 ---------------- */
   $('noticeImagePick').addEventListener('click', function(){ $('noticeImageFile').click(); });
   $('noticeImageFile').addEventListener('change', function(){
@@ -3438,6 +3613,31 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
   function bindApp(){
     if (bound) { return; }
     bound = true;
+    $('scPrev').addEventListener('click', function(){
+      SC.m -= 1;
+      if (SC.m < 0) { SC.m = 11; SC.y -= 1; }
+      renderSc();
+    });
+    $('scNext').addEventListener('click', function(){
+      SC.m += 1;
+      if (SC.m > 11) { SC.m = 0; SC.y += 1; }
+      renderSc();
+    });
+    $('scGrid').addEventListener('click', function(e){
+      var t = e.target;
+      while (t && t !== this && !t.getAttribute('data-scdate')) { t = t.parentNode; }
+      if (t && t.getAttribute && t.getAttribute('data-scdate')) { scToggle(t.getAttribute('data-scdate')); }
+    });
+    $('scAdd').addEventListener('click', function(){
+      var v = $('scDate').value;
+      if (!v) { toast('마감할 날짜를 골라 주세요.'); return; }
+      if (!scHas(v)) { SC.list.push(v); SC.list.sort(); }
+      var p = v.split('-');
+      SC.y = Number(p[0]); SC.m = Number(p[1]) - 1;
+      renderSc();
+      toast(korLabel(v) + '을 마감 목록에 넣었어요. 저장을 눌러 주세요.');
+    });
+    $('scSave').addEventListener('click', scSave);
     $('noticeImage').addEventListener('change', function(){
       if (this.value) { $('noticePreview').src = this.value; $('noticePreview').hidden = false; }
       else { $('noticePreview').hidden = true; }

@@ -11,6 +11,49 @@
 <meta name="format-detection" content="telephone=no">
 <title>쩝쩝박사케이크 | 주문서 쓰기, 사진 넣어보기, 실제 케이크 사진</title>
 <meta name="description" content="대구 달서구 두류동 쩝쩝박사케이크. 성함, 픽업 날짜와 시간, 맛과 사이즈, 디자인 문구, 초 구매 다섯 가지만 적으면 주문서가 완성됩니다. 주문서를 복사해 카카오톡 채널로 보내주세요. 사진 넣어보기와 실제 매장 케이크 사진, 추가금과 취소 규정도 함께 볼 수 있어요.">
+<link rel="canonical" href="https://jjupjjupcake.github.io/jjupjjupcake/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="쩝쩝박사케이크">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="쩝쩝박사케이크 | 대구 두류동 수제 케이크 주문과 상담">
+<meta property="og:description" content="불꽃 포토케이크, 레터링 케이크, 겨울 생딸기. 성함과 픽업 날짜, 맛과 사이즈, 디자인 문구를 적으면 주문서가 완성돼요. 사진으로 미리 보고 카카오톡 채널로 주문해 주세요.">
+<meta property="og:image" content="https://jjupjjupcake.github.io/jjupjjupcake/images/og-cover.jpg">
+<meta property="og:image:secure_url" content="https://jjupjjupcake.github.io/jjupjjupcake/images/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="불꽃이 타오르는 쩝쩝박사케이크 불꽃 포토케이크">
+<meta property="og:url" content="https://jjupjjupcake.github.io/jjupjjupcake/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="쩝쩝박사케이크 | 대구 두류동 수제 케이크">
+<meta name="twitter:description" content="불꽃 포토케이크, 레터링, 겨울 생딸기. 주문서를 쓰고 카카오톡 채널로 보내 주세요.">
+<meta name="twitter:image" content="https://jjupjjupcake.github.io/jjupjjupcake/images/og-cover.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Bakery",
+  "name": "쩝쩝박사케이크",
+  "url": "https://jjupjjupcake.github.io/jjupjjupcake/",
+  "image": "https://jjupjjupcake.github.io/jjupjjupcake/images/og-cover.jpg",
+  "description": "대구 달서구 두류동 수제 케이크. 불꽃 포토케이크, 레터링 케이크, 겨울 생딸기 케이크를 주문 제작하고 24시간 무인 픽업으로 드려요.",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "밤골길 8, 1층",
+    "addressLocality": "대구광역시 달서구 두류동",
+    "addressRegion": "대구광역시",
+    "addressCountry": "KR"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+      "opens": "10:00",
+      "closes": "20:00"
+    }
+  ],
+  "priceRange": "20,000원~90,000원"
+}
+</script>
 <style>
 /* ---------- 기본 ---------- */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
@@ -1004,6 +1047,11 @@ body.lb-open{overflow:hidden;}
 }
 .story-sign{margin:20px 0 0;padding-top:15px;border-top:1px dashed #EFD2DA;font-size:12px;color:#8A5B65;line-height:1.75;font-weight:700;text-align:center;}
 .story-sign b{color:#8A2B33;}
+.story-tm{margin:16px 0 0;padding:12px 13px;border-radius:12px;background:#fff;border:1px solid var(--pink-line);text-align:center;font-size:11px;line-height:1.7;color:#9C898E;font-weight:700;}
+.nw{white-space:nowrap;}
+.story-tm b{display:block;font-size:11.5px;color:#8A2B33;font-weight:900;margin-bottom:3px;letter-spacing:-.01em;}
+.tm-note{margin:10px 0 0;font-size:11px;line-height:1.7;color:#9C898E;font-weight:700;}
+.tm-note b{display:block;color:#8A5B65;font-weight:900;font-size:11px;margin-bottom:1px;}
 
 /* ---------- 미리보기 전환 (타는 종이 / 불 탄 뒤 사진) ---------- */
 .flame-view{margin:0;padding:10px 2px 0;border-top:1px dashed var(--pink-line);}
@@ -1021,6 +1069,68 @@ body[data-tab="gallery"] .brand h1{font-size:17px;}
 body[data-tab="gallery"] .brand .sub{font-size:11.5px;}
 body[data-tab="gallery"] .ribbon{margin-top:11px;font-size:11px;padding:5px 13px;}
 body[data-tab="gallery"] .easy-chat{display:none;}
+
+/* ---------- 픽업 달력 ---------- */
+.pick-cal{border:1px solid var(--pink-line);background:#fff;border-radius:18px;padding:12px 11px 10px;box-shadow:var(--shadow);}
+.pick-cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 9px;}
+/* 오늘 픽업 시간 중 지금부터 고를 수 있는 시간만 빠르게 */
+.time-chips{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0 0;}
+.time-chips .chip{font-size:12.5px;padding:7px 12px;}
+.time-chips .lbl{width:100%;font-size:11px;font-weight:800;color:var(--muted);margin-bottom:1px;}
+.pick-cal-head b{font-size:15px;font-weight:900;color:#4A3136;letter-spacing:-.01em;}
+.cal-nav{width:40px;height:38px;border-radius:12px;border:1px solid var(--pink-line);background:#FFF7FA;color:#B04246;font-size:19px;font-weight:900;line-height:1;cursor:pointer;}
+.cal-nav:disabled{opacity:.3;cursor:default;}
+.cal-week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:5px;}
+.cal-week span{text-align:center;font-size:11px;font-weight:800;color:var(--muted);padding:1px 0;}
+.cal-week span:first-child{color:#C62828;}
+.cal-week span:last-child{color:#1E4D9B;}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
+.cal-gap{display:block;min-height:52px;}
+.cal-day{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:52px;padding:4px 0 5px;border-radius:12px;border:1px solid transparent;background:#FFF9FB;color:#4A3136;font-size:14.5px;font-weight:800;line-height:1.1;cursor:pointer;}
+.cal-day .cd{font-size:15px;}
+.cal-day .cbd{font-size:9.5px;font-weight:900;letter-spacing:-.03em;}
+.cal-day.sun .cd{color:#C62828;}
+.cal-day.sat .cd{color:#1E4D9B;}
+.cal-day.rush{background:#FFF4E3;border-color:#F2D8AC;}
+.cal-day.rush .cbd{color:#A05F14;}
+.cal-day.is-sel{background:var(--pink);border-color:var(--pink-deep);box-shadow:inset 0 0 0 2px rgba(198,40,40,.18);}
+.cal-day.is-sel .cd{color:var(--red);}
+.cal-day:disabled{background:#F3EEF0;color:#B9ABAF;cursor:default;}
+.cal-day:disabled .cd{color:#B9ABAF;}
+.cal-day.closed{background:#EDE7E9;}
+.cal-day.closed .cbd{color:#7E6A6F;}
+.cal-day.off{opacity:.62;}
+.cal-legend{display:flex;flex-wrap:wrap;gap:9px;margin:9px 2px 0;font-size:10.5px;font-weight:700;color:var(--muted);}
+.cal-legend span{display:inline-flex;align-items:center;gap:4px;}
+.cal-legend i{display:inline-block;width:11px;height:11px;border-radius:3px;border:1px solid var(--pink-line);background:#FFF9FB;}
+.cal-legend .lg-rush{background:#FFF4E3;border-color:#F2D8AC;}
+.cal-legend .lg-off{background:#EDE7E9;border-color:#DDD3D6;}
+
+/* ---------- 자동 저장 ---------- */
+.draft-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px;padding:10px 12px;border-radius:13px;background:#EFF8F1;border:1px solid #CFE6D4;font-size:11.5px;font-weight:800;color:#2E6B37;line-height:1.5;}
+.draft-bar[hidden]{display:none;}
+.draft-bar button{flex:0 0 auto;border:1px solid #BFDCC6;background:#fff;color:#2E6B37;font-size:11px;font-weight:900;border-radius:999px;padding:6px 11px;cursor:pointer;}
+.draft-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 13px;font-size:11px;font-weight:700;color:var(--muted);line-height:1.5;}
+.draft-row button{flex:0 0 auto;border:1px solid var(--pink-line);background:#FFF7FA;color:#8A5B65;font-size:11px;font-weight:900;border-radius:999px;padding:6px 11px;cursor:pointer;}
+
+/* ---------- 주문 확인 ---------- */
+.ordsum{margin:15px 0 0;padding:13px 14px 12px;border-radius:16px;background:#FFFDFA;border:1px solid var(--pink-line);}
+.ordsum-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:9px;}
+.ordsum-head b{font-size:14.5px;font-weight:900;color:#4A3136;}
+.ordsum-head span{font-size:10.5px;font-weight:700;color:var(--muted);}
+.ordsum dl{margin:0;display:grid;grid-template-columns:66px 1fr;gap:6px 10px;font-size:12.5px;}
+.ordsum dt{font-weight:800;color:var(--muted);}
+.ordsum dd{margin:0;font-weight:800;color:#3A2B2E;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere;}
+.ordsum dd.miss{color:#B29CA2;font-weight:700;}
+.ordsum dd.amount{color:var(--red);font-size:15px;font-weight:900;}
+
+/* ---------- 메뉴 알레르기 ---------- */
+.allergy{margin:9px 0 2px;padding:7px 10px;border-radius:10px;background:#FFF3F5;border:1px dashed #F0C9D2;font-size:11.5px;font-weight:800;color:#8A4B55;line-height:1.6;}
+.allergy b{display:block;color:#B4342F;margin-bottom:2px;}
+
+/* ---------- 지도 길찾기 ---------- */
+.map-link{display:inline-flex;align-items:center;gap:4px;margin-top:7px;font-size:11.5px;font-weight:900;color:#B04246;text-decoration:none;border-bottom:1px solid #E7C6CF;padding-bottom:1px;}
+.map-cta{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:12px;min-height:46px;border-radius:13px;border:1.5px solid var(--red);background:#fff;color:var(--red);font-size:13.5px;font-weight:900;text-decoration:none;}
 
 </style>
 </head>
@@ -1072,6 +1182,7 @@ body[data-tab="gallery"] .easy-chat{display:none;}
   <div class="infostrip">
     상담 <b>오전 10시 ~ 밤 8시</b> (카카오톡 채널만)<br>
     대구 달서구 두류동 밤골길 8, 1층
+    <a class="map-link" href="https://map.kakao.com/link/search/%EB%8C%80%EA%B5%AC%20%EB%8B%AC%EC%84%9C%EA%B5%AC%20%EB%B0%A4%EA%B3%A8%EA%B8%B8%208" target="_blank" rel="noopener">카카오맵 길찾기</a>
   </div>
 
   <div class="offbar" id="offBar" hidden>
@@ -1157,6 +1268,11 @@ body[data-tab="gallery"] .easy-chat{display:none;}
       </div>
 
       <div class="card">
+        <div class="draft-bar" id="draftBar" hidden>
+          <span>지난번에 쓰시던 주문서를 불러왔어요. 이어서 쓰셔도 돼요.</span>
+          <button type="button" id="draftStartNew">새로 쓰기</button>
+        </div>
+
         <div class="field">
           <div class="label"><span class="num">1</span>픽업 메모용 성함 / 연락처</div>
           <div class="row2">
@@ -1169,7 +1285,21 @@ body[data-tab="gallery"] .easy-chat{display:none;}
         <div class="field">
           <div class="label"><span class="num">2</span>픽업 날짜 / 시간 <span class="opt">24시간 무인 픽업</span></div>
           <div class="minilabel">달력에서 고르기</div>
-          <input type="date" class="input" id="pickupDate" aria-label="픽업 날짜">
+          <div class="pick-cal" id="pickCal">
+            <div class="pick-cal-head">
+              <button type="button" class="cal-nav" id="calPrev" aria-label="이전 달 보기">‹</button>
+              <b id="calTitle">픽업 달력</b>
+              <button type="button" class="cal-nav" id="calNext" aria-label="다음 달 보기">›</button>
+            </div>
+            <div class="cal-week" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+            <div class="cal-grid" id="calGrid" role="group" aria-label="픽업 날짜 달력"></div>
+            <div class="cal-legend">
+              <span><i></i>고를 수 있어요</span>
+              <span><i class="lg-rush"></i>급행으로 가능</span>
+              <span><i class="lg-off"></i>마감이거나 고를 수 없는 날</span>
+            </div>
+          </div>
+          <input type="date" class="input" id="pickupDate" aria-label="픽업 날짜" hidden>
           <p class="hint" id="dateHint">최소 이틀 전 예약이 원칙이에요. 전날(10,000원 추가)과 당일(30,000원 추가) 급행은 포토케이크 종류만 가능해요. 달력에서 픽업 날짜를 골라 주세요.</p>
           <div class="minilabel" style="margin-top:12px">빠른 선택</div>
           <div class="chips" id="dateChips">
@@ -1233,6 +1363,7 @@ body[data-tab="gallery"] .easy-chat{display:none;}
             <option value="23:30">23:30 (오후 11시 30분)</option>
             </optgroup>
           </select>
+          <div class="chips time-chips" id="timeChips" hidden></div>
           <p class="hint" id="timeHint">24시간 비대면 무인 픽업이라 원하는 시간에 받으실 수 있어요. 30분 단위로 골라 주세요. 픽업존 비밀번호는 카카오톡 채널로 개별 안내드려요.</p>
         </div>
 
@@ -1580,6 +1711,11 @@ body[data-tab="gallery"] .easy-chat{display:none;}
           </div>
         </div>
 
+        <div class="draft-row">
+          <span>입력한 내용은 이 휴대폰에만 자동 저장돼요.</span>
+          <button type="button" id="draftClear">입력 내용 초기화</button>
+        </div>
+
         <div class="notice" style="margin-top:2px">
           <strong>예약 안내</strong>
           1:1 상담 후 주문서 전달 완료 시 금액 및 결제 방법 안내드립니다. 입금 후 입금자명 확인 + 예약완료 카톡을 받으셔야 예약 완료입니다.
@@ -1659,6 +1795,14 @@ body[data-tab="gallery"] .easy-chat{display:none;}
           <div class="cta-hint" style="margin-top:14px">
             <span aria-hidden="true">📋</span>
             <span>버튼을 누르면 <b>주문서가 복사되고 카톡 채널로 넘어가요.</b> 채팅방에 붙여넣기 하시고, 그림은 <b>+ 버튼</b>으로 함께 보내주세요.</span>
+          </div>
+
+          <div class="ordsum" id="ordSum">
+            <div class="ordsum-head">
+              <b>주문 확인</b>
+              <span>복사하기 전에 한 번만 봐 주세요</span>
+            </div>
+            <dl id="ordSumList"></dl>
           </div>
 
           <div class="photo-warn">
@@ -1968,6 +2112,7 @@ body[data-tab="gallery"] .easy-chat{display:none;}
               <b>드시기 전에 꼭 확인해 주세요</b>
               불꽃 포토케이크를 드실 때는 테두리와 테두리 사이에 종이가 끼어 있으니 반드시 걷어내고 드세요(드시면 안 돼요). 불꽃 종이가 닿는 부분의 크림 테두리를 걷어내시고, 만약 아랫면 크림 위에 떨어진 종이 재가 있다면 살짝 걷어낸 뒤 드세요.
             </div>
+            <p class="allergy"><b>알레르기 유발 물질</b> 우유, 달걀, 밀 포함. 초코 시트는 대두가 들어간 초콜릿을 쓸 수 있어요.</p>
             <button type="button" class="menu-pick" data-pick="flame">이 메뉴로 주문서 쓰기</button>
           </div>
         </details>
@@ -1980,6 +2125,7 @@ body[data-tab="gallery"] .easy-chat{display:none;}
           </summary>
           <div class="menu-body">
             <p class="menu-desc">보내주신 사진을 식용으로 인쇄해 케이크 위에 올려요. 일반 포토케이크는 미니 사이즈도 고르실 수 있고, 사진은 제작 전까지 바꿀 수 있어요.</p>
+            <p class="allergy"><b>알레르기 유발 물질</b> 우유, 달걀, 밀 포함. 초코 시트는 대두가 들어간 초콜릿을 쓸 수 있어요.</p>
             <button type="button" class="menu-pick" data-pick="photo">이 메뉴로 주문서 쓰기</button>
           </div>
         </details>
@@ -1992,6 +2138,7 @@ body[data-tab="gallery"] .easy-chat{display:none;}
           </summary>
           <div class="menu-body">
             <p class="menu-desc">문구와 그림으로 만드는 기본 케이크예요. 1호는 한 줄 17자(하트 포함), 2호는 19자, 3호는 21자까지 들어가고, 더 큰 판으로 바꾸면 1호 38자, 2호 42자, 3호 48자까지 두 줄로 넣을 수 있어요. 캐릭터와 테두리 꾸밈을 더할 수 있어요.</p>
+            <p class="allergy"><b>알레르기 유발 물질</b> 우유, 달걀, 밀 포함. 초코 시트는 대두가 들어간 초콜릿을 쓸 수 있어요.</p>
             <button type="button" class="menu-pick" data-pick="letter">이 메뉴로 주문서 쓰기</button>
           </div>
         </details>
@@ -2004,6 +2151,7 @@ body[data-tab="gallery"] .easy-chat{display:none;}
           </summary>
           <div class="menu-body">
             <p class="menu-desc">무설탕 캔디 얼음과 소주를 담은 케이크예요. 환갑과 칠순, 기념일에 많이 찾으시고, 얼음이 흐려지지 않게 픽업 시간에 맞춰 제작해요.</p>
+            <p class="allergy"><b>알레르기 유발 물질</b> 우유, 달걀, 밀 포함. 초코 시트는 대두가 들어간 초콜릿을 쓸 수 있어요.</p>
             <button type="button" class="menu-pick" data-pick="ice">이 메뉴로 주문서 쓰기</button>
           </div>
         </details>
@@ -2016,6 +2164,7 @@ body[data-tab="gallery"] .easy-chat{display:none;}
           </summary>
           <div class="menu-body">
             <p class="menu-desc">3호는 21cm이고 90,000원부터예요. 2단 케이크는 2호 이상 사이즈에서 상담으로 진행하고, 디자인과 장식에 따라 금액이 달라져요.</p>
+            <p class="allergy"><b>알레르기 유발 물질</b> 우유, 달걀, 밀 포함. 초코 시트는 대두가 들어간 초콜릿을 쓸 수 있어요.</p>
             <button type="button" class="menu-pick" data-pick="letter" data-size="s3">3호로 주문서 쓰기</button>
           </div>
         </details>
@@ -2028,6 +2177,7 @@ body[data-tab="gallery"] .easy-chat{display:none;}
           </summary>
           <div class="menu-body">
             <p class="menu-desc">미니는 12cm에 35,000원부터예요. 들어가는 디자인이 적어서 사진을 보내주시면 가능한 디자인인지 먼저 확인해서 금액과 함께 안내드려요. 일반 포토케이크는 미니도 고르실 수 있고, 불꽃 포토케이크는 미니가 없어요.</p>
+            <p class="allergy"><b>알레르기 유발 물질</b> 우유, 달걀, 밀 포함. 초코 시트는 대두가 들어간 초콜릿을 쓸 수 있어요.</p>
             <button type="button" class="menu-pick" data-pick="photo" data-size="mini">미니로 주문서 쓰기</button>
           </div>
         </details>
@@ -2040,6 +2190,7 @@ body[data-tab="gallery"] .easy-chat{display:none;}
           </summary>
           <div class="menu-body">
             <p class="menu-desc">겨울 시즌에는 모든 케이크를 생딸기로 바꿀 수 있어요. 미니든 3호든 10,000원으로 같아서 큰 사이즈가 더 알찬 구성이에요.</p>
+            <p class="allergy"><b>알레르기 유발 물질</b> 우유, 달걀, 밀 포함. 초코 시트는 대두가 들어간 초콜릿을 쓸 수 있어요.</p>
             <button type="button" class="menu-pick" data-pick="photo" data-straw="1">생딸기로 주문서 쓰기</button>
           </div>
         </details>
@@ -2052,6 +2203,7 @@ body[data-tab="gallery"] .easy-chat{display:none;}
           </summary>
           <div class="menu-body">
             <p class="menu-desc">와인잔 안에 케이크를 담고 잔 위에 글씨와 그림을 그려요. 1인당 2개 제작, 약 50분, 최소 이틀 전 예약이에요.</p>
+            <p class="allergy"><b>알레르기 유발 물질</b> 우유, 달걀, 밀 포함. 초코 시트는 대두가 들어간 초콜릿을 쓸 수 있어요.</p>
             <button type="button" class="menu-pick" data-pick="cls">이 클래스로 주문서 쓰기</button>
           </div>
         </details>
@@ -2083,6 +2235,7 @@ body[data-tab="gallery"] .easy-chat{display:none;}
         </div>
         <p class="hint">사진은 매장에서 만든 실제 케이크예요. 손으로 짜서 만든 것이라 사진과 조금 다를 수 있고, 딸기 크기는 시기에 따라 달라져요.</p>
         <a class="btn btn-outline" href="https://m.blog.naver.com/jjupjjupcake?Redirect=Log" target="_blank" rel="noopener" style="margin-top:12px">네이버 블로그에서 생딸기 케이크 후기 보기</a>
+            <p class="allergy"><b>알레르기 유발 물질</b> 우유, 달걀, 밀 포함. 초코 시트는 대두가 들어간 초콜릿을 쓸 수 있어요.</p>
         <button type="button" class="menu-pick" data-pick="photo" data-straw="1">생딸기 케이크로 주문서 쓰기</button>
       </div>
 
@@ -2227,6 +2380,7 @@ body[data-tab="gallery"] .easy-chat{display:none;}
           <li><span class="k">보관</span><span class="v">받으신 뒤 30분에서 1시간 안에 냉장해 주세요. 드시기 20분 전에 실온에 두면 겉크림이 부드러워지고, <b>냉장 보관은 2일 이내</b>, 그 이상은 냉동 보관이 좋아요.</span></li>
         </ul>
         <a class="store-link" href="https://cardmelo.com/jjupjjup" target="_blank" rel="noopener">매장 안내 및 인스타, 블로그 바로가기</a>
+        <a class="map-cta" href="https://map.kakao.com/link/search/%EB%8C%80%EA%B5%AC%20%EB%8B%AC%EC%84%9C%EA%B5%AC%20%EB%B0%A4%EA%B3%A8%EA%B8%B8%208" target="_blank" rel="noopener"><span aria-hidden="true">🗺️</span>카카오맵으로 길찾기</a>
         </div>
       </details>
 
@@ -2269,7 +2423,7 @@ body[data-tab="gallery"] .easy-chat{display:none;}
           <h4><i>02</i>로고에 숨긴 세 가지</h4>
           <p>JJUP 로고 맨 위의 체리는 자세히 보면 살짝 하트 모양이에요. 예쁜 장식이 아니라, 마음을 담아 케이크를 선물했으면 하는 바람이에요.</p>
           <p>체리 줄기에는 J, J, U, P가 숨어 있고, 그 아래에는 케이크가 있어요. 위로는 마음, 줄기에는 이름, 아래에는 케이크. 이 조합이 곧 쩝쩝박사의 진심이 담긴 케이크예요.</p>
-          <p>모든 디자인을 라인드로잉으로 정리한 것도 같은 이유예요. 복잡하지 않지만 기억에 남고, 단순하지만 디테일이 살아 있는 것. 이름과 로고는 상표출원을 마친 소중한 약속이에요.</p>
+          <p>모든 디자인을 라인드로잉으로 정리한 것도 같은 이유예요. 복잡하지 않지만 기억에 남고, 단순하지만 디테일이 살아 있는 것. 이름과 로고는 상표 등록을 마친 소중한 약속이에요.</p>
         </div>
 
         <div class="story-sec">
@@ -2295,6 +2449,11 @@ body[data-tab="gallery"] .easy-chat{display:none;}
         </div>
 
         <p class="story-sign">오늘도 누군가의 하루를 온전히 축하해 드리려고 케이크를 만들어요.<br><b>대구 두류동 쩝쩝박사케이크</b></p>
+
+        <div class="story-tm">
+          <b>쩝쩝박사케이크 (JJUP) 특허청 정식 등록 상표 <span class="nw">제40-2601889호</span></b>
+          <span>매장 로고 및 케이크 사진의 무단 사용과 도용을 금합니다.</span>
+        </div>
       </div>
     </section>
 
@@ -2342,6 +2501,10 @@ body[data-tab="gallery"] .easy-chat{display:none;}
     대구 달서구 두류동 밤골길 8, 1층<br>
     사업자등록번호 412-21-01449<br>
     이 페이지의 금액은 상담을 돕기 위한 예상 시작 금액이에요.
+    <p class="tm-note">
+      <b>쩝쩝박사케이크 (JJUP) 특허청 정식 등록 상표 <span class="nw">제40-2601889호</span></b>
+      매장 로고 및 케이크 사진의 무단 사용과 도용을 금합니다.
+    </p>
   </div>
 </div>
 
@@ -2632,6 +2795,368 @@ body[data-tab="gallery"] .easy-chat{display:none;}
   };
   /* 넘은 글자를 지우면서 안내를 띄워야 할 때 한 번 쓰는 표시 */
   var msgCutNotice = false;
+
+  /* ---------------- 예약 마감과 픽업 가능 날짜 ---------------- */
+  /* schedule.json 은 사장님 페이지에서 켜고 끄는 예약 마감 날짜 목록이에요. */
+  var SCHED = { closed: [], loaded: false, failed: false };
+  var CAL = { y: 0, m: 0, inited: false };
+  var MIN_HOURS_TODAY = 4;   /* 당일 주문은 지금 시각에서 최소 4시간 뒤부터 */
+  var TIME_STEP = 30;
+  var TIME_HINT_DEFAULT = '24시간 비대면 무인 픽업이라 원하는 시간에 받으실 수 있어요. 30분 단위로 골라 주세요. 픽업존 비밀번호는 카카오톡 채널로 개별 안내드려요.';
+
+  function isClosedDate(v){ return !!(v && SCHED.closed.indexOf(v) >= 0); }
+  function nowMin(){ var d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
+
+  /* 오늘 픽업이 가능한 가장 이른 시간 (지금 + 4시간, 30분 단위로 올림). 자정을 넘으면 빈 값 */
+  function earliestTodayTime(){
+    var up = Math.ceil((nowMin() + MIN_HOURS_TODAY * 60) / TIME_STEP) * TIME_STEP;
+    if (up > 23 * 60 + 30) { return ''; }
+    var h = Math.floor(up / 60), m = up % 60;
+    return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
+  }
+
+  /* 종류별 최소 주문 날짜: 불꽃과 포토는 당일(4시간 뒤)부터, 레터링과 크리스마스는 이틀 뒤부터 */
+  function kindLead(){
+    if (!state.sheetMode) { return 2; }
+    if (state.sheetMode === 'xmas') { return xmasIsFlame() ? 0 : 2; }
+    if (state.kind === 'out') { return 0; }
+    if (state.kind === 'photo' || state.kind === 'flame') { return 0; }
+    return 2;
+  }
+
+  function dateInfo(v){
+    var off = dayDiff(v);
+    var info = { v:v, off:off, closed:isClosedDate(v), past:off < 0, allowed:false, rush:0, label:'' };
+    if (info.closed) { info.label = '마감'; return info; }
+    if (info.past) { return info; }
+    var lead = kindLead();
+    if (lead === 0) {
+      if (off === 0) {
+        if (!earliestTodayTime()) { info.label = '불가'; return info; }
+        info.allowed = true; info.rush = 30000; info.label = '급행';
+      } else if (off === 1) {
+        info.allowed = true; info.rush = 10000; info.label = '급행';
+      } else {
+        info.allowed = true;
+      }
+    } else {
+      if (off < lead) { info.label = '불가'; return info; }
+      info.allowed = true;
+    }
+    return info;
+  }
+
+  function loadSchedule(){
+    return fetch('schedule.json', { cache:'no-store' }).then(function(r){
+      if (!r.ok) { throw new Error('no schedule'); }
+      return r.json();
+    }).then(function(j){
+      var list = (j && j.closed) ? j.closed : [];
+      var out = [];
+      for (var i = 0; i < list.length; i++) {
+        var v = String(list[i] || '').trim();
+        if (/^\d{4}-\d{2}-\d{2}$/.test(v)) { out.push(v); }
+      }
+      SCHED.closed = out;
+      SCHED.loaded = true;
+      SCHED.failed = false;
+      render();
+    }).catch(function(){
+      SCHED.loaded = true;
+      SCHED.failed = true;
+    });
+  }
+
+  /* ---------------- 픽업 달력 ---------------- */
+  function renderCal(){
+    var grid = $('calGrid');
+    if (!grid) { return; }
+    if (!CAL.inited) {
+      var base = state.date ? parseISO(state.date) : new Date();
+      CAL.y = base.getFullYear();
+      CAL.m = base.getMonth();
+      CAL.inited = true;
+    }
+    var startCol = new Date(CAL.y, CAL.m, 1).getDay();
+    var days = new Date(CAL.y, CAL.m + 1, 0).getDate();
+    $('calTitle').textContent = CAL.y + '년 ' + (CAL.m + 1) + '월';
+    var t0 = new Date(); t0.setHours(0, 0, 0, 0);
+    var minM = new Date(t0.getFullYear(), t0.getMonth(), 1).getTime();
+    var maxM = new Date(t0.getFullYear(), t0.getMonth() + 3, 1).getTime();
+    var here = new Date(CAL.y, CAL.m, 1).getTime();
+    $('calPrev').disabled = here <= minM;
+    $('calNext').disabled = here >= maxM;
+    var html = '';
+    for (var gap = 0; gap < startCol; gap++) { html += '<span class="cal-gap" aria-hidden="true"></span>'; }
+    for (var d = 1; d <= days; d++) {
+      var v = CAL.y + '-' + pad2(CAL.m + 1) + '-' + pad2(d);
+      var info = dateInfo(v);
+      var dow = (startCol + d - 1) % 7;
+      var cls = 'cal-day' + (dow === 0 ? ' sun' : '') + (dow === 6 ? ' sat' : '');
+      if (info.closed) { cls += ' closed'; }
+      else if (!info.allowed) { cls += ' off'; }
+      else if (info.rush) { cls += ' rush'; }
+      if (state.date === v) { cls += ' is-sel'; }
+      var badge = '';
+      if (info.closed) { badge = '<span class="cbd">마감</span>'; }
+      else if (!info.allowed) { badge = info.past ? '' : '<span class="cbd">불가</span>'; }
+      else if (info.rush) { badge = '<span class="cbd">급행</span>'; }
+      var aria = (CAL.m + 1) + '월 ' + d + '일 ' +
+        (info.closed ? '예약 마감' : (info.past ? '지난 날' : (!info.allowed ? '고를 수 없어요' : (info.rush ? '급행으로 가능' : '가능'))));
+      html += '<button type="button" class="' + cls + '" data-caldate="' + v + '"' +
+        (info.allowed ? '' : ' disabled') + ' aria-label="' + aria + '"' +
+        (state.date === v ? ' aria-current="date"' : '') + '>' +
+        '<span class="cd">' + d + '</span>' + badge + '</button>';
+    }
+    grid.innerHTML = html;
+  }
+
+  function renderDateChips(){
+    var chips = document.querySelectorAll('#dateChips .chip');
+    var names = ['오늘', '내일', '모레'];
+    for (var i = 0; i < chips.length; i++) {
+      var off = Number(chips[i].getAttribute('data-offset'));
+      var v = addDaysISO(off);
+      var info = dateInfo(v);
+      var dd = parseISO(v);
+      var sub = (dd.getMonth() + 1) + '/' + dd.getDate();
+      if (info.closed) { sub += ' 마감'; }
+      else if (!info.allowed) { sub += ' 불가'; }
+      else if (info.rush) { sub += ' 급행'; }
+      chips[i].className = 'chip has-sub';
+      chips[i].innerHTML = names[off] + '<span class="cs">' + sub + '</span>';
+      chips[i].disabled = !info.allowed;
+      chips[i].setAttribute('aria-pressed', state.date === v ? 'true' : 'false');
+    }
+  }
+
+  /* 오늘을 고르면 이미 지난 시간은 고를 수 없게 막아요 */
+  function timeOptionsRefresh(){
+    var sel = $('pickupTime');
+    if (!sel) { return; }
+    var today = (state.date === todayISO());
+    var minT = today ? earliestTodayTime() : '';
+    var opts = sel.querySelectorAll('option');
+    for (var i = 0; i < opts.length; i++) {
+      var o = opts[i];
+      if (!o.value) { continue; }
+      o.disabled = !!(today && (!minT || o.value < minT));
+    }
+    if (today && state.time && (!minT || state.time < minT)) {
+      state.time = '';
+      sel.value = '';
+      toast('오늘은 지금 시각에서 4시간 뒤인 ' + minT + '부터 픽업할 수 있어요. 픽업 시간을 다시 골라 주세요.');
+    }
+    var th = $('timeHint');
+    if (th) {
+      th.className = (today && minT) ? 'hint warn' : 'hint';
+      th.textContent = (today && minT)
+        ? '오늘 픽업은 지금 시각에서 4시간 뒤인 ' + minT + '부터 고를 수 있어요. 그보다 이른 시간은 고를 수 없게 막아 두었어요.'
+        : TIME_HINT_DEFAULT;
+    }
+    /* 오늘은 고를 수 있는 시간을 칩으로 먼저 보여 줘요 */
+    var box = $('timeChips');
+    if (!box) { return; }
+    if (!today || !minT) {
+      box.hidden = true;
+      box.innerHTML = '';
+      return;
+    }
+    var chips = '';
+    var n = 0;
+    for (var j = 0; j < opts.length && n < 6; j++) {
+      if (!opts[j].value || opts[j].disabled) { continue; }
+      chips += '<button type="button" class="chip" data-time="' + opts[j].value + '">' + opts[j].value + '</button>';
+      n++;
+    }
+    box.innerHTML = '<span class="lbl">지금 고를 수 있는 시간</span>' + chips;
+    box.hidden = false;
+    var btns = box.querySelectorAll('.chip');
+    for (var q = 0; q < btns.length; q++) {
+      btns[q].setAttribute('aria-pressed', btns[q].getAttribute('data-time') === state.time ? 'true' : 'false');
+    }
+  }
+
+  /* ---------------- 주문 확인 요약 ---------------- */
+  function orderSumRows(){
+    var k = KINDS[state.kind] || KINDS.flame;
+    var c = calc();
+    var rows = [];
+    rows.push({ k:'성함', v: state.name, miss:'아직 안 적었어요' });
+    rows.push({ k:'연락처', v: state.phone, miss:'아직 안 적었어요' });
+    rows.push({ k:'픽업', v: state.date ? korDate(state.date) + (state.time ? ' ' + state.time : ' 시간 미정') : '', miss:'달력에서 날짜를 골라 주세요' });
+    var cake = '';
+    if (!state.sheetMode) { cake = ''; }
+    else if (state.sheetMode === 'xmas') {
+      var xi = xmasById(state.xmas) || XMAS[0];
+      cake = xi.n + (xi.sz ? ' ' + xi.sz : '');
+    } else if (k.cake) {
+      var size = SIZES[state.size] || SIZES.s1;
+      cake = k.label + ' ' + size.label + ' (' + size.cm + ')' +
+             (plateUpActive() && size.up ? ' ' + size.up.label : '') +
+             (state.straw ? ' 생딸기 변경' : '');
+    } else {
+      cake = k.label;
+    }
+    rows.push({ k:'케이크', v: cake, miss:'케이크 종류를 먼저 골라 주세요' });
+    if (k.cake && state.sheetMode) {
+      rows.push({ k:'맛', v: state.sheet + ' 시트, ' + state.fill + ' 필링' + (decoOn() && decoTotal() > 0 ? ', ' + decoText() : '') });
+      rows.push({ k:'색', v: '바탕 ' + (COLORS[state.body] || COLORS.white).name + ', 테두리와 꾸밈 ' + (COLORS[state.color] || COLORS.white).name });
+      rows.push({ k:'문구', v: state.msg ? state.msg : '없음' });
+      if (state.candle === 'use') { rows.push({ k:'초', v: state.candleNo || '번호는 상담에서' }); }
+    }
+    var amt = '';
+    if (c.blocked) { amt = '날짜를 다시 골라 주세요'; }
+    else if (c.quote || c.quoteSize) { amt = '상담에서 안내'; }
+    else if (c.amount !== null && c.amount !== undefined) { amt = won(c.amount) + (c.perPerson || c.fixed ? '원' : '원부터'); }
+    rows.push({ k:'예상 금액', v: amt, miss:'종류를 고르면 바로 계산돼요', amount:true });
+    return rows;
+  }
+
+  function syncOrderSummary(){
+    var dl = $('ordSumList');
+    if (!dl) { return; }
+    var rows = orderSumRows();
+    dl.innerHTML = '';
+    for (var i = 0; i < rows.length; i++) {
+      var dt = document.createElement('dt');
+      dt.textContent = rows[i].k;
+      var dd = document.createElement('dd');
+      var v = rows[i].v;
+      if (!v) { dd.className = 'miss'; dd.textContent = rows[i].miss || '아직 안 적었어요'; }
+      else { dd.textContent = v; if (rows[i].amount) { dd.className = 'amount'; } }
+      dl.appendChild(dt);
+      dl.appendChild(dd);
+    }
+  }
+
+  /* ---------------- 주문서 자동 저장 (이 휴대폰에만) ---------------- */
+  var DRAFT_KEY = 'jjup_order_draft_v1';
+  var draftTimer = null;
+  var draftReady = false;
+
+  function draftData(){
+    return {
+      name: state.name, phone: state.phone,
+      date: state.date, time: state.time,
+      kind: state.kind, sheetMode: state.sheetMode,
+      xmas: state.xmas, xmasSize: state.xmasSize, topper: state.topper,
+      size: state.size, plateUp: state.plateUp,
+      straw: state.straw, strawLook: state.strawLook,
+      sheet: state.sheet, fill: state.fill,
+      msg: state.msg, extra: state.extra, plateMsg: state.plateMsg,
+      people: state.people, candle: state.candle, candleNo: state.candleNo,
+      color: state.color, body: state.body,
+      flamePaper: state.flamePaper, flameText: state.flameText, flameDate: state.flameDate,
+      front: state.front, frontCover: state.frontCover,
+      deco: { ribbon: state.deco.ribbon, daisy: state.deco.daisy, rose: state.deco.rose, parts: state.deco.parts }
+    };
+  }
+  function saveDraftNow(){
+    if (!draftReady) { return; }
+    try { localStorage.setItem(DRAFT_KEY, JSON.stringify({ v:1, at: Date.now(), s: draftData() })); } catch (e) {}
+  }
+  function saveDraftSoon(){
+    if (!draftReady) { return; }
+    if (draftTimer) { clearTimeout(draftTimer); }
+    draftTimer = setTimeout(saveDraftNow, 400);
+  }
+  function hasDraftContent(s){
+    if (!s) { return false; }
+    return !!(s.name || s.phone || s.date || s.msg || s.extra || s.candleNo || s.plateMsg);
+  }
+  function restoreDraft(){
+    var j = null;
+    try { j = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'); } catch (e) { j = null; }
+    if (!j || j.v !== 1 || !j.s) { draftReady = true; return false; }
+    var s = j.s;
+    if (!hasDraftContent(s)) { draftReady = true; return false; }
+    function str(v){ return (typeof v === 'string') ? v : ''; }
+    function pick(obj, list, def){ return (list.indexOf(obj) >= 0) ? obj : def; }
+    state.kind = (KINDS[s.kind] && s.kind !== 'cls' && s.kind !== 'out') ? s.kind : state.kind;
+    state.sheetMode = pick(s.sheetMode, ['photo','flame','letter','xmas','other',''], '');
+    state.size = (SIZES[s.size] ? s.size : 's1');
+    state.xmas = xmasById(s.xmas) ? s.xmas : 'flame-double';
+    state.xmasSize = (SIZES[s.xmasSize] ? s.xmasSize : 's1');
+    state.topper = pick(s.topper, ['none','merry'], 'none');
+    state.strawLook = pick(s.strawLook, ['show','hide'], 'hide');
+    state.sheet = pick(s.sheet, ['바닐라','초코'], '바닐라');
+    state.fill = (typeof s.fill === 'string' && s.fill) ? s.fill : '기본 생크림';
+    state.color = (COLORS[s.color] ? s.color : 'white');
+    state.body = (COLORS[s.body] ? s.body : 'white');
+    state.flamePaper = pick(s.flamePaper, ['none','text','calendar'], 'none');
+    state.front = pick(s.front, ['none','photo'], 'none');
+    state.candle = pick(s.candle, ['none','use'], 'none');
+    state.name = str(s.name).slice(0, 40);
+    state.phone = str(s.phone).slice(0, 40);
+    state.msg = str(s.msg);
+    state.extra = str(s.extra);
+    state.plateMsg = str(s.plateMsg);
+    state.flameText = str(s.flameText);
+    state.flameDate = str(s.flameDate);
+    state.candleNo = str(s.candleNo);
+    state.date = str(s.date);
+    state.time = str(s.time);
+    state.plateUp = !!s.plateUp;
+    state.straw = !!s.straw;
+    state.frontCover = !!s.frontCover;
+    state.people = Math.max(1, Number(s.people) || 1);
+    if (s.deco) {
+      state.deco = {
+        ribbon: Math.max(0, Math.min(99, Math.floor(Number(s.deco.ribbon) || 0))),
+        daisy: Math.max(0, Math.min(99, Math.floor(Number(s.deco.daisy) || 0))),
+        rose: Math.max(0, Math.min(99, Math.floor(Number(s.deco.rose) || 0))),
+        parts: Math.max(0, Math.min(99, Math.floor(Number(s.deco.parts) || 0)))
+      };
+    }
+    /* 지난 날짜나 마감된 날짜는 비워 두고 다시 고르게 해요 */
+    if (state.date && !dateInfo(state.date).allowed) { state.date = ''; state.time = ''; }
+    if (state.time && !/^\d{2}:\d{2}$/.test(state.time)) { state.time = ''; }
+    $('nameInput').value = state.name;
+    $('phoneInput').value = state.phone;
+    $('msgInput').value = state.msg;
+    $('extraInput').value = state.extra;
+    $('plateMsgInput').value = state.plateMsg;
+    $('flameTextInput').value = state.flameText;
+    $('flameDateInput').value = state.flameDate;
+    $('candleInput').value = state.candleNo;
+    $('peopleInput').value = state.people;
+    $('pickupDate').value = state.date;
+    $('pickupTime').value = state.time;
+    setCandleMode(state.candle);
+    CAL.inited = false;
+    draftReady = true;
+    if ($('draftBar')) { $('draftBar').hidden = false; }
+    return true;
+  }
+
+  /* 처음부터 다시 쓰기: 저장한 내용을 지우고 입력칸을 비워요 */
+  function resetOrder(keepQuiet){
+    try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+    var fresh = {
+      date:'', time:'', kind:'flame', size:'s1', plateUp:false, straw:false,
+      sheetMode:'', xmas:'flame-double', xmasSize:'s1', topper:'none', strawLook:'hide',
+      plateMsg:'', sheet:'바닐라', fill:'기본 생크림', msg:'', extra:'', people:1,
+      name:'', phone:'', candle:'none', candleNo:'',
+      color:'white', body:'white', flamePaper:'none', flameText:'', flameDate:'',
+      front:'none', frontCover:false, deco:{ ribbon:0, daisy:0, rose:0, parts:0 }, recTab:'birth', occ:''
+    };
+    for (var k in fresh) { state[k] = fresh[k]; }
+    $('nameInput').value = ''; $('phoneInput').value = '';
+    $('msgInput').value = ''; $('extraInput').value = '';
+    $('plateMsgInput').value = ''; $('flameTextInput').value = ''; $('flameDateInput').value = '';
+    $('candleInput').value = ''; $('peopleInput').value = '1';
+    $('pickupDate').value = ''; $('pickupTime').value = '';
+    if ($('draftBar')) { $('draftBar').hidden = true; }
+    if ($('occInput')) { $('occInput').value = ''; }
+    setCandleMode('none');
+    CAL.inited = false;
+    syncColorChips();
+    renderXmas();
+    render();
+    saveDraftNow();
+    if (!keepQuiet) { toast('입력한 내용을 모두 지웠어요. 처음부터 다시 쓰시면 돼요.'); }
+  }
 
   /* ---------------- 옆면 꾸미기 (데코) 단가 ---------------- */
   var DECO = [
@@ -2983,6 +3508,23 @@ body[data-tab="gallery"] .easy-chat{display:none;}
              quoteSize:false, rush:0, dayOff:null, kind:k, perPerson:0, strawAdd:0,
              items:[], open:[]};
     if (state.date) { r.dayOff = dayDiff(state.date); }
+    /* 사장님이 마감한 날, 지난 날, 오늘 이미 지난 시간은 주문서를 만들지 않아요 */
+    if (state.date) {
+      r.closed = isClosedDate(state.date);
+      if (r.closed) {
+        r.blocked = true;
+        r.blockMsg = '이 날은 예약이 마감됐어요. 달력에서 다른 날짜를 골라 주세요.';
+      } else if (r.dayOff < 0) {
+        r.blocked = true;
+        r.blockMsg = '지난 날짜예요. 오늘 이후로 다시 골라 주세요.';
+      } else if (r.dayOff === 0 && state.time && state.date === todayISO()) {
+        var tmin = earliestTodayTime();
+        if (!tmin || state.time < tmin) {
+          r.blocked = true;
+          r.blockMsg = '오늘은 지금 시각에서 4시간 뒤' + (tmin ? '인 ' + tmin : '') + '부터 픽업할 수 있어요. 픽업 시간을 다시 골라 주세요.';
+        }
+      }
+    }
     if (r.dayOff === 0) { r.rush = 30000; }
     else if (r.dayOff === 1) { r.rush = 10000; }
     /* 종류를 아직 고르지 않았으면 금액을 만들지 않아요 */
@@ -3014,7 +3556,7 @@ body[data-tab="gallery"] .easy-chat{display:none;}
         if (xi.kind === 'flame') {
           xp += r.rush;
           r.lines.push({l: r.rush === 30000 ? '당일 픽업 추가금' : '전날 픽업 추가금', v:'+ ' + won(r.rush) + '원'});
-        } else if (r.dayOff !== null && r.dayOff < 2) {
+        } else if (r.dayOff !== null && r.dayOff < 2 && !r.blocked) {
           r.blocked = true;
           r.blockMsg = (r.dayOff === 0 ? NOTICE_TODAY : NOTICE_PREV) + ' 그래서 이 라인업은 이 날짜에 주문서를 받을 수 없어요.';
         }
@@ -3027,7 +3569,7 @@ body[data-tab="gallery"] .easy-chat{display:none;}
     if (k.perPerson) {
       var ppl = Math.max(1, Number(state.people) || 1);
       r.perPerson = ppl;
-      if (r.dayOff !== null && r.dayOff < 2) {
+      if (r.dayOff !== null && r.dayOff < 2 && !r.blocked) {
         r.blocked = true;
         r.blockMsg = '와인잔 클래스는 최소 이틀 전 예약이에요. 픽업 날짜를 다시 골라 주세요.';
       }
@@ -3047,7 +3589,7 @@ body[data-tab="gallery"] .easy-chat{display:none;}
     /* 완성 케이크 */
     var size = SIZES[state.size] || SIZES.s1;
 
-    if (r.dayOff !== null && r.dayOff < 2 && state.kind !== 'photo' && state.kind !== 'flame') {
+    if (r.dayOff !== null && r.dayOff < 2 && state.kind !== 'photo' && state.kind !== 'flame' && !r.blocked) {
       r.blocked = true;
       r.blockMsg = (r.dayOff === 0 ? NOTICE_TODAY : NOTICE_PREV) + ' 그래서 이 날짜에는 포토케이크 종류로만 주문서를 받을 수 있어요.';
     }
@@ -3379,6 +3921,22 @@ body[data-tab="gallery"] .easy-chat{display:none;}
 
   function render(){
     var k = KINDS[state.kind];
+    /* 종류를 바꿔서 고른 날짜가 조건에 안 맞으면 날짜를 비워요 */
+    if (state.date) {
+      var diNow = dateInfo(state.date);
+      if (!diNow.allowed) {
+        var wasDate = state.date;
+        state.date = '';
+        state.time = '';
+        $('pickupDate').value = '';
+        $('pickupTime').value = '';
+        if (!diNow.past) {
+          toast(diNow.closed
+            ? korDate(wasDate) + '은 예약이 마감돼 있어서 날짜를 비웠어요. 다른 날짜를 골라 주세요.'
+            : '이 종류는 최소 이틀 전에 주문해야 해서 날짜를 비웠어요. 달력에서 다시 골라 주세요.');
+        }
+      }
+    }
     if (state.fill === '딸기') { state.fill = '기본 생크림'; }
     if (state.kind === 'flame' && state.size === 'mini') { state.size = 's1'; state.plateUp = false; }
     /* 불꽃 포토케이크는 불꽃이 타오르는 구조라 윗면 테두리를 쉘(조개)로 고정해요 */
@@ -3424,11 +3982,17 @@ body[data-tab="gallery"] .easy-chat{display:none;}
       dh.innerHTML = '최소 이틀 전 예약이 원칙이에요. 전날(10,000원 추가)과 당일(30,000원 추가) 급행은 포토케이크 종류만 가능해요. 픽업 날짜를 골라 주세요.';
     } else {
       var off = c.dayOff;
-      if (off < 0) {
+      if (c.closed) {
+        dh.innerHTML = '<b>' + korDate(state.date) + '</b> 이 날은 예약이 마감됐어요. 달력에서 다른 날짜를 골라 주세요.';
+        dcls = 'hint warn';
+      } else if (off < 0) {
         dh.innerHTML = '지난 날짜예요. 오늘 이후로 다시 골라 주세요.';
         dcls = 'hint warn';
       } else if (off === 0) {
-        dh.innerHTML = '<b>' + korDate(state.date) + '</b> 당일 픽업이에요. ' + NOTICE_TODAY + ' 당일은 최소 4시간이 필요하고, 기존 고객님 케이크를 먼저 만들어야 해서 디자인 사진을 보여주셔야 가능 여부를 확인할 수 있어요.';
+        var tminA = earliestTodayTime();
+        dh.innerHTML = '<b>' + korDate(state.date) + '</b> 당일 픽업이에요. ' +
+          (tminA ? '지금 시각에서 4시간 뒤인 <b>' + tminA + '</b>부터 픽업 시간을 고를 수 있어요. ' : '오늘은 픽업 시간이 다 지나서 다른 날짜를 골라 주세요. ') +
+          NOTICE_TODAY + ' 당일은 기존 고객님 케이크를 먼저 만들어야 해서 디자인 사진을 보여주셔야 가능 여부를 확인할 수 있어요.';
         dcls = 'hint warn';
       } else if (off === 1) {
         dh.innerHTML = '<b>' + korDate(state.date) + '</b> 전날 픽업이에요. ' + NOTICE_PREV;
@@ -3652,6 +4216,12 @@ body[data-tab="gallery"] .easy-chat{display:none;}
 
     syncSheet();
     dRender();
+    /* 날짜와 금액이 바뀌면 달력, 시간 선택지, 주문 확인, 자동 저장을 함께 맞춰요 */
+    renderCal();
+    renderDateChips();
+    timeOptionsRefresh();
+    syncOrderSummary();
+    saveDraftSoon();
   }
 
   /* ---------------- 주문서 문구 ---------------- */
@@ -3887,12 +4457,14 @@ body[data-tab="gallery"] .easy-chat{display:none;}
     }
     if (!state.date) {
       toast('픽업 날짜를 먼저 골라 주세요.');
-      $('pickupDate').focus();
+      var pc1 = $('pickCal');
+      if (pc1 && pc1.scrollIntoView) { pc1.scrollIntoView({behavior:'smooth', block:'center'}); }
       return;
     }
     if (dayDiff(state.date) < 0) {
       toast('지난 날짜예요. 오늘 이후로 골라 주세요.');
-      $('pickupDate').focus();
+      var pc2 = $('pickCal');
+      if (pc2 && pc2.scrollIntoView) { pc2.scrollIntoView({behavior:'smooth', block:'center'}); }
       return;
     }
     var c = calc();
@@ -4108,6 +4680,9 @@ body[data-tab="gallery"] .easy-chat{display:none;}
     {c:'mat', q:'생크림은 어떤 걸 쓰나요?',
      a:'필링은 100% 동물성 우유 생크림만 사용하고 식물성 크림이나 휘핑크림은 섞지 않아요. 겉크림은 서울우유 버터로 만든 이탈리안 머랭 버터크림이고, 방부제와 인공첨가물 없이 시트 숙성과 크림 안정화 과정을 거쳐 만들어요.',
      t:'재료 생크림 동물성 버터크림 우유 서울우유 방부제'},
+    {c:'mat', q:'알레르기 유발 물질이 들어 있나요?',
+     a:'필링은 100% 동물성 우유 생크림, 겉크림은 서울우유 버터로 만든 이탈리안 머랭 버터크림, 시트는 박력분으로 구워서 <b>우유, 달걀, 밀</b>이 들어가요. 초코 시트를 고르시면 대두가 들어간 초콜릿을 쓸 수 있어요. 그 밖에 들어가는 재료는 주문 전에 카카오톡 채널로 물어봐 주시면 하나씩 확인해서 안내드려요. 파츠와 피규어, 초는 먹는 것이 아니에요.',
+     t:'알레르기 우유 달걀 밀 대두 초코 시트 버터크림 아이 먹여도 견과 파츠 피규어'},
     {c:'mat', q:'케이크 맛은 어떤 게 있나요?',
      a:'시트는 바닐라와 초코 중에서 고르시고, 필링은 기본 생크림, 오레오, 블루베리, 라즈베리, 유자, 흑임자, 얼그레이 중에서 고를 수 있어요. 생딸기는 필링 대신 주문서의 <b>생딸기 변경</b>에서 따로 골라 주세요. 오레오 생크림이 가장 인기가 많고, 아이들은 기본 생크림을 많이 찾아요. 필링에 따라 추가 금액이 발생할 수 있어 주문서에 적어 주시면 상담 시 함께 안내해 드려요.',
      t:'맛 시트 오레오 블루베리 라즈베리 유자 흑임자 얼그레이 딸기 초코 바닐라 필링'},
@@ -4450,6 +5025,19 @@ body[data-tab="gallery"] .easy-chat{display:none;}
   }
 
   function setDate(v){
+    if (v) {
+      var info = dateInfo(v);
+      if (!info.allowed) {
+        toast(info.closed
+          ? '이 날은 예약이 마감됐어요. 다른 날짜를 골라 주세요.'
+          : (info.past ? '지난 날짜는 고를 수 없어요.' : '이 날은 준비 시간이 모자라서 고를 수 없어요. 다른 날짜를 골라 주세요.'));
+        return;
+      }
+      var d = parseISO(v);
+      CAL.y = d.getFullYear();
+      CAL.m = d.getMonth();
+      CAL.inited = true;
+    }
     state.date = v;
     $('pickupDate').value = v || '';
     var chips = document.querySelectorAll('#dateChips .chip');
@@ -4541,7 +5129,19 @@ body[data-tab="gallery"] .easy-chat{display:none;}
     }
 
     $('pickupDate').addEventListener('change', function(){ setDate(this.value); });
-    $('pickupTime').addEventListener('change', function(){ state.time = this.value; });
+    $('pickupTime').addEventListener('change', function(){ state.time = this.value; render(); });
+    if ($('timeChips')) {
+      $('timeChips').addEventListener('click', function(e){
+        var t = e.target;
+        while (t && t !== this && !t.getAttribute('data-time')) { t = t.parentNode; }
+        if (t && t.getAttribute && t.getAttribute('data-time')) {
+          state.time = t.getAttribute('data-time');
+          $('pickupTime').value = state.time;
+          render();
+          toast('픽업 시간을 ' + state.time + '으로 골랐어요.');
+        }
+      });
+    }
 
     /* 종류 */
     var kchips = document.querySelectorAll('#kindChips .chip');
@@ -4755,8 +5355,53 @@ body[data-tab="gallery"] .easy-chat{display:none;}
       state.people = Math.max(1, Number(this.value) || 1);
       render();
     });
-    $('nameInput').addEventListener('input', function(){ state.name = this.value; });
-    $('phoneInput').addEventListener('input', function(){ state.phone = this.value; });
+    $('nameInput').addEventListener('input', function(){ state.name = this.value; saveDraftSoon(); syncOrderSummary(); });
+    $('phoneInput').addEventListener('input', function(){ state.phone = this.value; saveDraftSoon(); syncOrderSummary(); });
+    $('extraInput').addEventListener('input', saveDraftSoon);
+    $('plateMsgInput').addEventListener('input', saveDraftSoon);
+    $('candleInput').addEventListener('input', saveDraftSoon);
+    $('flameTextInput').addEventListener('input', saveDraftSoon);
+    $('peopleInput').addEventListener('change', saveDraftSoon);
+    if ($('panel-order')) {
+      $('panel-order').addEventListener('input', saveDraftSoon);
+      $('panel-order').addEventListener('change', saveDraftSoon);
+    }
+
+    /* 달력 넘기기와 날짜 고르기 */
+    if ($('calPrev')) {
+      $('calPrev').addEventListener('click', function(){
+        CAL.m -= 1;
+        if (CAL.m < 0) { CAL.m = 11; CAL.y -= 1; }
+        CAL.inited = true;
+        renderCal();
+      });
+    }
+    if ($('calNext')) {
+      $('calNext').addEventListener('click', function(){
+        CAL.m += 1;
+        if (CAL.m > 11) { CAL.m = 0; CAL.y += 1; }
+        CAL.inited = true;
+        renderCal();
+      });
+    }
+    if ($('calGrid')) {
+      $('calGrid').addEventListener('click', function(e){
+        var t = e.target;
+        while (t && t !== this && !t.getAttribute('data-caldate')) { t = t.parentNode; }
+        if (t && t.getAttribute && t.getAttribute('data-caldate')) { setDate(t.getAttribute('data-caldate')); }
+      });
+    }
+    if ($('draftClear')) {
+      $('draftClear').addEventListener('click', function(){
+        if (confirm('지금까지 적은 내용을 모두 지울까요?')) { resetOrder(); }
+      });
+    }
+    if ($('draftStartNew')) {
+      $('draftStartNew').addEventListener('click', function(){
+        if (confirm('불러온 내용을 지우고 처음부터 쓸까요?')) { resetOrder(); }
+        else { $('draftBar').hidden = true; }
+      });
+    }
 
     /* 문구 추천 */
     renderOccChips();
@@ -6197,18 +6842,103 @@ body[data-tab="gallery"] .easy-chat{display:none;}
     g.fillText(text, x, y);
   }
 
+  /* 저장 그림의 긴 글자를 줄바꿈해요 */
+  function dWrapLines(g, text, maxW){
+    var chars = String(text == null ? '' : text).split('');
+    var lines = [], cur = '';
+    for (var i = 0; i < chars.length; i++) {
+      var ch = chars[i];
+      var t = cur + ch;
+      if (g.measureText(t).width > maxW && cur) {
+        if (ch !== ' ' && cur.lastIndexOf(' ') > 0) {
+          /* 낱말 중간에서 끊지 않고 띄어쓰기 자리에서 줄을 바꿔요 */
+          var k = cur.lastIndexOf(' ');
+          lines.push(cur.slice(0, k));
+          cur = cur.slice(k + 1) + ch;
+        } else {
+          lines.push(cur);
+          cur = (ch === ' ') ? '' : ch;
+        }
+      } else {
+        cur = t;
+      }
+    }
+    if (cur || !lines.length) { lines.push(cur); }
+    return lines;
+  }
+
+  /* 저장 카드에 함께 그리는 주문 요약 */
+  function dCardRows(){
+    var k = KINDS[state.kind] || KINDS.flame;
+    var c = calc();
+    var rows = [];
+    rows.push(['성함', state.name ? state.name : '미정']);
+    rows.push(['연락처', state.phone ? state.phone : '미정']);
+    var when = state.date ? korDate(state.date) + (state.time ? ' ' + state.time : ' (시간 미정)') : '미정';
+    rows.push(['픽업', when]);
+    var cake = '';
+    if (state.sheetMode === 'xmas') {
+      var xi = xmasById(state.xmas) || XMAS[0];
+      cake = xi.n + (xi.sz ? ' / ' + xi.sz : '');
+    } else if (k.cake) {
+      var size = SIZES[state.size] || SIZES.s1;
+      cake = k.label + ' / ' + size.label + ' (' + size.cm + ')' +
+             (plateUpActive() && size.up ? ' / ' + size.up.label : '') +
+             (state.straw ? ' / 생딸기 변경' : '');
+    } else {
+      cake = k.label;
+    }
+    rows.push(['케이크', cake]);
+    if (k.cake && state.sheetMode) {
+      rows.push(['맛', state.sheet + ' 시트, ' + state.fill + ' 필링' + (decoOn() && decoTotal() > 0 ? ', ' + decoText() : '')]);
+      rows.push(['색', '바탕 ' + (COLORS[state.body] || COLORS.white).name + ', 테두리와 꾸밈 ' + (COLORS[state.color] || COLORS.white).name]);
+      if (state.kind === 'flame') { rows.push(['타는 종이', flamePaperLabel()]); }
+      rows.push(['문구', state.msg ? state.msg : '없음']);
+    }
+    var amt = '';
+    if (c.blocked) { amt = '날짜를 다시 골라 주세요'; }
+    else if (c.quote || c.quoteSize) { amt = '상담에서 안내'; }
+    else if (c.amount !== null && c.amount !== undefined) { amt = won(c.amount) + (c.perPerson || c.fixed ? '원' : '원부터'); }
+    rows.push(['예상 금액', amt || '상담에서 안내']);
+    return rows;
+  }
+
   function dSaveMake(){
     var tc = $('topCanvas');
     if (!tc) { return null; }
     var W = 900, pad = 64;
-    var topW = W - pad*2;
+    var topW = W - pad * 2;
     var topH = Math.round(topW * tc.height / tc.width);
-    var headH = 160, footH = 250;
-    var H = headH + 34 + topH + 52 + footH;
+    var FONT = '"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
+    function fnt(px, w){ return (w || 800) + ' ' + px + 'px ' + FONT; }
+
+    var rows = dCardRows();
     var out = document.createElement('canvas');
     out.width = W;
-    out.height = H;
+    out.height = 100;
     var g = out.getContext('2d');
+
+    /* 먼저 글자를 줄바꿈해 보고 카드 높이를 정해요 */
+    var keyW = 118;
+    var valW = topW - keyW - 4;
+    g.font = fnt(25, 800);
+    var laid = [], sumH = 0;
+    for (var i = 0; i < rows.length; i++) {
+      var ls = dWrapLines(g, rows[i][1], valW);
+      if (ls.length > 3) { ls = ls.slice(0, 3); ls[2] = ls[2] + '…'; }
+      laid.push(ls);
+      sumH += Math.max(1, ls.length) * 34 + 6;
+    }
+
+    var headH = 160;
+    var imgTop = headH + 34 + 22;
+    var sumTop = imgTop + topH + 48;
+    var sumHeadH = 44;
+    var footTop = sumTop + sumHeadH + sumH + 24;
+    var footH = 124;
+    var H = footTop + footH + 26;
+    out.height = H;
+    g = out.getContext('2d');
 
     g.fillStyle = '#FFF9FB';
     g.fillRect(0, 0, W, H);
@@ -6220,10 +6950,10 @@ body[data-tab="gallery"] .easy-chat{display:none;}
     g.fill();
 
     g.fillStyle = '#4A2E34';
-    g.font = '900 42px "Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
+    g.font = fnt(42, 900);
     g.textAlign = 'left';
     g.textBaseline = 'alphabetic';
-    g.fillText('쩝쩝박사케이크 미리보기 그림', pad, 82);
+    g.fillText('쩝쩝박사케이크 주문 카드', pad, 82);
 
     var size = SIZES[state.size] || SIZES.s1;
     var deco = COLORS[state.color] || COLORS.white;
@@ -6240,10 +6970,10 @@ body[data-tab="gallery"] .easy-chat{display:none;}
     dHeaderLine(g, sub, pad, 120, 24, topW);
     dHeaderLine(g, sub2, pad, 148, 20, topW);
 
-    var y = headH + 34;
     g.fillStyle = '#C62828';
-    g.font = '900 26px "Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
-    g.fillText('윗면 정면', pad, y + 6);
+    g.font = fnt(26, 900);
+    g.fillText('윗면 정면', pad, headH + 34 + 6);
+
     /* 저장 그림에는 워터마크를 한 번만 넣도록 케이크 그림을 따로 한 장 그려요 */
     var shot = document.createElement('canvas');
     shot.width = tc.width;
@@ -6253,37 +6983,54 @@ body[data-tab="gallery"] .easy-chat{display:none;}
     } catch (e) {
       shot = tc;
     }
-    g.drawImage(shot, pad, y + 18, topW, topH);
+    g.drawImage(shot, pad, imgTop, topW, topH);
 
     /* 배경 그림 위에 옅은 대각선 워터마크 */
-    dWmDiag(g, pad + topW/2, y + 18 + topH/2, topW*0.090, 0.085, '#B0444F');
+    dWmDiag(g, pad + topW/2, imgTop + topH/2, topW*0.090, 0.085, '#B0444F');
 
-    y = y + 18 + topH + 52;
+    /* 주문 내용 */
     g.fillStyle = '#4A2E34';
-    g.font = '800 24px "Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
-    g.fillText('윗면  ' + dName(D_TOP, design.top) + '   /   스타일 ' +
-               (design.style === 'none' ? '없음' : dName(D_STYLE, design.style) +
-                (design.style === 'logo' ? ' ' + dName(D_LOGO, design.logo) : '')), pad, y);
-    g.fillText('바탕 ' + body.name + '   테두리와 꾸밈 ' + deco.name, pad, y + 40);
-    g.fillStyle = '#3A2B2E';
-    g.font = '700 24px "Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
-    g.fillText('판 문구  ' + (state.msg || '없음'), pad, y + 84);
+    g.font = fnt(28, 900);
+    g.fillText('주문 내용', pad, sumTop + 4);
+    g.strokeStyle = '#F0D5DC';
+    g.lineWidth = 2;
+    g.beginPath();
+    g.moveTo(pad, sumTop + 20);
+    g.lineTo(pad + topW, sumTop + 20);
+    g.stroke();
+
+    var y = sumTop + sumHeadH;
+    for (var r = 0; r < rows.length; r++) {
+      var lns = laid[r];
+      var isAmt = (rows[r][0] === '예상 금액');
+      g.fillStyle = '#9C898E';
+      g.font = fnt(22, 800);
+      g.fillText(rows[r][0], pad, y + 24);
+      g.fillStyle = isAmt ? '#C62828' : '#3A2B2E';
+      g.font = fnt(isAmt ? 27 : 25, isAmt ? 900 : 800);
+      for (var L = 0; L < lns.length; L++) {
+        g.fillText(lns[L], pad + keyW, y + 24 + L*34);
+      }
+      y += Math.max(1, lns.length) * 34 + 6;
+    }
+
+    /* 아래 안내 글자는 폭에 맞춰 조금씩 줄여요 */
     g.fillStyle = '#9C898E';
-    var footLines = ['이 그림은 상담을 돕기 위한 미리보기예요.',
+    var footLines = ['이 카드는 상담을 돕는 미리보기와 주문 요약이에요.',
                      '실제 케이크는 손으로 짜서 조금 다를 수 있어요.',
                      '대구 달서구 두류동 밤골길 8, 1층   카카오톡 채널 @쩝쩝박사케이크'];
     var footPx = 21, footFits = false;
     while (!footFits && footPx >= 16) {
-      g.font = '600 ' + footPx + 'px "Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
+      g.font = fnt(footPx, 600);
       footFits = true;
       for (var fi = 0; fi < footLines.length; fi++) {
         if (g.measureText(footLines[fi]).width > topW) { footFits = false; break; }
       }
       if (!footFits) { footPx -= 1; }
     }
-    g.fillText(footLines[0], pad, y + 126);
-    g.fillText(footLines[1], pad, y + 158);
-    g.fillText(footLines[2], pad, y + 190);
+    g.fillText(footLines[0], pad, footTop + 8);
+    g.fillText(footLines[1], pad, footTop + 40);
+    g.fillText(footLines[2], pad, footTop + 72);
 
     /* 오른쪽 아래에도 브랜드 이름을 옅게 */
     dWmCorner(g, W - pad, H - 14, 21, 0.50, '#B0444F', 'right');
@@ -6997,14 +7744,8 @@ body[data-tab="gallery"] .easy-chat{display:none;}
     document.body.setAttribute('data-tab', 'order');
     var schips = document.querySelectorAll('#sizeChips .chip');
     for (var j = 0; j < schips.length; j++) { schips[j].className = 'chip has-sub'; }
-    var dchips = document.querySelectorAll('#dateChips .chip');
-    for (var i = 0; i < dchips.length; i++) {
-      dchips[i].className = 'chip has-sub';
-      var off = Number(dchips[i].getAttribute('data-offset'));
-      var dd = parseISO(addDaysISO(off));
-      dchips[i].innerHTML = ['오늘','내일','모레'][off] + '<span class="cs">' + (dd.getMonth()+1) + '/' + dd.getDate() + '</span>';
-    }
     bind();
+    restoreDraft();
     syncColorChips();
     renderXmas();
     renderFaq();
@@ -7012,6 +7753,7 @@ body[data-tab="gallery"] .easy-chat{display:none;}
     dInit();
     render();
     syncSumBar();
+    loadSchedule();
   }
 
   if (document.readyState === 'loading') {
@@ -7067,6 +7809,16 @@ body[data-tab="gallery"] .easy-chat{display:none;}
       img.src = src;
     },
     designApply: dApply,
+    sched: function(){ return { closed: SCHED.closed.slice(), loaded: SCHED.loaded, failed: SCHED.failed }; },
+    dateInfo: dateInfo,
+    earliestTodayTime: earliestTodayTime,
+    kindLead: kindLead,
+    cal: function(){ return { y: CAL.y, m: CAL.m }; },
+    draft: function(){ try { return JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'); } catch (e) { return null; } },
+    resetOrder: resetOrder,
+    saveDraft: saveDraftNow,
+    orderSum: orderSumRows,
+    cardData: function(){ try { var c = dSaveMake(); return c ? c.toDataURL('image/png') : ''; } catch (e) { return 'ERR:' + e.message; } },
     designCap: function(){ return $('dCap').textContent; },
     openDetails: openDetails,
     detailsOpen: function(){ return !$('detailWrap').hidden; },
