@@ -781,18 +781,20 @@ select.input:focus{
   width:100%;max-width:430px;background:#FFFDFB;border-radius:20px;
   padding:15px 14px 12px;box-shadow:0 18px 40px rgba(0,0,0,.30);
   max-height:calc(100vh - 24px);display:flex;flex-direction:column;
-  overflow:hidden;
+  overflow:auto;-webkit-overflow-scrolling:touch;
 }
 .save-guide .sg-k{display:block;font-size:11.5px;font-weight:900;color:#B0444F;}
 .save-guide .sg-title{display:block;font-size:16.5px;font-weight:900;margin:3px 0 7px;color:#4A2E34;}
 .save-guide .sg-text{margin:0 0 10px;font-size:12.5px;line-height:1.6;color:#5A4147;}
 .save-guide .sg-text b{color:#B02E3A;font-weight:900;}
+.save-guide .sgnest{position:relative;flex:0 0 auto;margin:0 0 10px;}
 .save-guide .sg-imgwrap{
-  position:relative;flex:1 1 auto;min-height:120px;margin:0 0 10px;
-  border-radius:14px;overflow:hidden;background:#FFF9FB;border:1.5px solid #F3C1C9;
+  position:relative;height:clamp(210px,42vh,440px);
+  border-radius:14px;overflow:auto;-webkit-overflow-scrolling:touch;
+  background:#FFF9FB;border:1.5px solid #F3C1C9;
 }
 .save-guide .sg-imgwrap img{
-  display:block;width:100%;height:100%;object-fit:contain;
+  display:block;width:100%;height:auto;
   -webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto;
 }
 .save-guide .sg-hold{
@@ -2742,12 +2744,15 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
     <span class="sg-k" id="saveKick">카톡으로 보낼 때 꼭 확인해 주세요</span>
     <strong class="sg-title" id="saveTitle">그림을 저장했어요</strong>
     <p class="sg-text" id="saveText">아래 그림을 손가락으로 길게 눌러 저장해도 돼요.</p>
-    <div class="sg-imgwrap">
-      <img id="saveImg" alt="만든 쩝쩝박사케이크 미리보기 그림">
+    <div class="sgnest">
+      <div class="sg-imgwrap">
+        <img id="saveImg" alt="만든 쩝쩝박사케이크 미리보기 그림">
+      </div>
       <span class="sg-hold" id="saveHold">이미지를 꾹 눌러 저장하세요</span>
     </div>
     <div class="sg-btns">
       <button type="button" class="btn btn-primary" id="saveShare" hidden>공유해서 바로 저장하기</button>
+      <button type="button" class="btn btn-ghost" id="saveCopyImg" hidden>그림 복사해서 카톡에 붙여넣기</button>
       <a class="btn btn-kakao" id="saveKakao" href="http://pf.kakao.com/_hxfYxjb/chat" target="_blank" rel="noopener">카카오톡 채널 열고 사진 보내기</a>
       <button type="button" class="btn btn-ghost" id="saveAgain">다시 저장하기</button>
       <button type="button" class="btn btn-ghost" id="saveClose">닫기</button>
@@ -5772,6 +5777,24 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
         if (!dDownloadNow()) { toast(T('자동 저장이 막혔어요. 아래 그림을 꾹 눌러 저장해 주세요.')); }
       });
     }
+    if ($('saveCopyImg')) {
+      $('saveCopyImg').addEventListener('click', function(){
+        var blob = saveStuff.blob;
+        if (!blob || !navigator.clipboard || !window.ClipboardItem) {
+          toast(T('이 앱에서는 그림 복사가 막혀요. 아래 그림을 꾹 눌러 저장하거나 오른쪽 위 ⋮에서 브라우저로 열어 주세요.'));
+          return;
+        }
+        try {
+          navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]).then(function(){
+            toast(T('그림을 복사했어요. 카카오톡 채팅방을 열어 붙여넣기 해 주세요.'));
+          }, function(){
+            toast(T('그림 복사가 막혔어요. 아래 그림을 꾹 눌러 저장하거나 ⋮에서 브라우저로 열어 주세요.'));
+          });
+        } catch (e) {
+          toast(T('그림 복사가 막혔어요. 아래 그림을 꾹 눌러 저장하거나 ⋮에서 브라우저로 열어 주세요.'));
+        }
+      });
+    }
     if ($('saveShare')) {
       $('saveShare').addEventListener('click', function(){
         var f = dSaveFile();
@@ -7431,6 +7454,10 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
   }
 
   function dShowSave(inApp){
+    var box = $('saveGuide');
+    /* 어떤 브라우저에서는 아래 공유 확인이 막혀서 창이 아예 안 뜨는 일이 있어요.
+       카드 그림은 무슨 일이 있어도 먼저 띄우고, 나머지는 하나씩 따로 해 봐요 */
+    if (box) { box.hidden = false; }
     var url = saveStuff.url;
     var img = $('saveImg');
     if (img) { img.src = url; }
@@ -7444,17 +7471,22 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
     }
     var t = '<b>주문서 글만 복사되고 사진은 자동으로 안 붙어요.</b> 카카오톡 채팅방에서 + 버튼을 눌러 이 그림을 꼭 함께 보내 주세요.';
     if (inAppNow) {
-      t = '<b>카톡이나 네이버 앱 안에서는 파일 저장이 막혀요.</b> 아래 그림을 손가락으로 길게 눌러 [이미지 저장]을 누르면 사진첩에 저장돼요. ' + t;
+      t = '인스타, 카톡, 네이버 앱 안에서는 파일 저장이 막혀요. 아래 그림을 손가락으로 길게 눌러 [이미지 저장]을 눌러 보시고, 그래도 안 되면 오른쪽 위 ⋮를 누르고 [브라우저에서 열기]를 골라 주세요. ' +
+          '<b>주문서 글만 복사되고 사진은 자동으로 안 붙어요.</b> 카카오톡 채팅방에서 + 버튼을 눌러 이 그림을 꼭 함께 보내 주세요.';
     }
     if ($('saveText')) { $('saveText').innerHTML = t; }
-    var f = dSaveFile();
-    var canShare = !!(navigator.share && f &&
-      (!navigator.canShare || navigator.canShare({ files:[f] })));
+    var canShare = false;
+    try {
+      var f = dSaveFile();
+      canShare = !!(navigator.share && f &&
+        (!navigator.canShare || navigator.canShare({ files:[f] })));
+    } catch (e) { canShare = false; }
+    var canCopyImg = false;
+    try { canCopyImg = !!(navigator.clipboard && window.ClipboardItem && saveStuff.blob); } catch (e) { canCopyImg = false; }
     if ($('saveShare')) { $('saveShare').hidden = !canShare; }
+    if ($('saveCopyImg')) { $('saveCopyImg').hidden = !(canCopyImg && !canShare); }
     if ($('saveAgain')) { $('saveAgain').hidden = inAppNow; }
     if ($('saveHold')) { $('saveHold').hidden = false; }
-    var box = $('saveGuide');
-    if (box) { box.hidden = false; }
   }
 
   function dSave(){
@@ -7464,6 +7496,12 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
     }
     var out = null;
     try { out = dSaveMake(); } catch(e) { out = null; }
+    var plain = false;
+    if (!out) {
+      /* 카드 그림을 만들지 못하는 브라우저에서는 화면의 케이크 그림이라도 저장하게 해요 */
+      out = $('topCanvas');
+      plain = true;
+    }
     if (!out) {
       toast(T('그림을 만들지 못했어요. 화면의 케이크 그림을 길게 눌러 저장해 주세요.'));
       return;
@@ -7476,11 +7514,14 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
     }
     saveStuff = { url:url, name:name, blob:dDataURLBlob(url, 'image/png') };
     var inApp = dInAppBrowser();
-    if (!inApp) { dDownloadNow(); }
     dShowSave(inApp);
+    var saved = false;
+    if (!inApp) { try { saved = !!dDownloadNow(); } catch(e) { saved = false; } }
     toast(inApp
-      ? '아래 그림을 꾹 눌러 저장해 주세요.'
-      : '그림을 저장했어요. 안 보이면 아래 그림을 꾹 눌러 저장해 주세요.');
+      ? T('아래 그림을 꾹 눌러 저장해 주세요.')
+      : (saved ? T('그림을 저장했어요. 안 보이면 아래 그림을 꾹 눌러 저장해 주세요.')
+               : T('자동 저장은 막혀 있어요. 아래 그림을 꾹 눌러 저장해 주세요.')));
+    if (plain) { toast(T('주문 카드 대신 화면의 케이크 그림을 준비했어요. 아래 그림을 꾹 눌러 저장해 주세요.')); }
   }
 
   /* ---------- 주문서로 ---------- */
@@ -7669,7 +7710,7 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
     });
     $('dMsgInput').addEventListener('input', function(){ msgInputChanged(this); });
     bindMsgKeys($('dMsgInput'));
-    $('dSave').addEventListener('click', dSave);
+    if ($('dSave') && !$('dSave').__jjSaveBound) { $('dSave').__jjSaveBound = true; $('dSave').addEventListener('click', dSave); }
     $('dApply').addEventListener('click', dApply);
     $('dGoCake').addEventListener('click', function(){
       pickKind('letter');
@@ -8168,6 +8209,10 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
   for (var _tx in I18N_EXTRA7) { if (I18N[_tx]) { for (var _tk in I18N_EXTRA7[_tx]) { if (I18N[_tx][_tk] === undefined) { I18N[_tx][_tk] = I18N_EXTRA7[_tx][_tk]; } } } }
   var I18N_EXTRA8 = {"en":{"입력한 내용은 이 휴대폰에만 자동 저장되고, 2시간이 지나면 자동으로 비워져요.":"Saved only on this phone, and cleared automatically after 2 hours.","지금까지 적은 내용을 모두 지울까요?":"Clear everything you have entered?","2시간이 지나서 입력 내용을 비워 두었어요.":"Two hours have passed, so I cleared what you had entered."},"ja":{"입력한 내용은 이 휴대폰에만 자동 저장되고, 2시간이 지나면 자동으로 비워져요.":"入力内容はこの携帯にだけ自動保存され、2時間が過ぎると自動で消えます。","2시간이 지나서 입력 내용을 비워 두었어요.":"2時間が過ぎたので、入力内容を消しました。"},"zh":{"입력한 내용은 이 휴대폰에만 자동 저장되고, 2시간이 지나면 자동으로 비워져요.":"输入内容只保存在这台手机上，2小时后会自动清空。","2시간이 지나서 입력 내용을 비워 두었어요.":"已过2小时，输入内容已自动清空。"},"es":{"입력한 내용은 이 휴대폰에만 자동 저장되고, 2시간이 지나면 자동으로 비워져요.":"Se guarda solo en este teléfono y se borra automáticamente después de 2 horas.","2시간이 지나서 입력 내용을 비워 두었어요.":"Han pasado 2 horas, así que borré lo que había escrito."}};
   for (var _ux in I18N_EXTRA8) { if (I18N[_ux]) { for (var _uk in I18N_EXTRA8[_ux]) { if (I18N[_ux][_uk] === undefined) { I18N[_ux][_uk] = I18N_EXTRA8[_ux][_uk]; } } } }
+
+  /* 그림 저장 창에서 새로 늘어난 문구 */
+  var I18N_EXTRA9 = {"en":{"그림 복사해서 카톡에 붙여넣기":"Copy the picture and paste it on KakaoTalk","인스타, 카톡, 네이버 앱 안에서는 파일 저장이 막혀요. 아래 그림을 손가락으로 길게 눌러 [이미지 저장]을 눌러 보시고, 그래도 안 되면 오른쪽 위 ⋮를 누르고 [브라우저에서 열기]를 골라 주세요. ":"Saving files is blocked inside the Instagram, KakaoTalk and Naver apps. Press and hold the picture below and tap [Save image]. If that does not work, tap ⋮ at the top right and choose [Open in browser]. ","그림을 복사했어요. 카카오톡 채팅방을 열어 붙여넣기 해 주세요.":"Picture copied. Open the KakaoTalk chat and paste it.","그림 복사가 막혔어요. 아래 그림을 꾹 눌러 저장하거나 ⋮에서 브라우저로 열어 주세요.":"Copying the picture was blocked. Press and hold the picture to save it, or open it in a browser from ⋮.","이 앱에서는 그림 복사가 막혀요. 아래 그림을 꾹 눌러 저장하거나 오른쪽 위 ⋮에서 브라우저로 열어 주세요.":"Copying the picture is blocked in this app. Press and hold the picture to save it, or open the page in a browser from ⋮.","자동 저장은 막혀 있어요. 아래 그림을 꾹 눌러 저장해 주세요.":"Auto-save is blocked. Press and hold the picture below to save it.","주문 카드 대신 화면의 케이크 그림을 준비했어요. 아래 그림을 꾹 눌러 저장해 주세요.":"The cake picture on screen is ready instead of the order card. Press and hold it to save."},"ja":{"그림 복사해서 카톡에 붙여넣기":"絵をコピーしてカカオに貼り付け","인스타, 카톡, 네이버 앱 안에서는 파일 저장이 막혀요. 아래 그림을 손가락으로 길게 눌러 [이미지 저장]을 눌러 보시고, 그래도 안 되면 오른쪽 위 ⋮를 누르고 [브라우저에서 열기]를 골라 주세요. ":"インスタ、カカオ、ネイバーのアプリ内ではファイル保存ができません。下の絵を長押しして[画像を保存]を押してみてください。それでもだめなら右上の⋮から[ブラウザで開く]を選んでください。 ","그림을 복사했어요. 카카오톡 채팅방을 열어 붙여넣기 해 주세요.":"絵をコピーしました。カカオトークのチャットを開いて貼り付けてください。","그림 복사가 막혔어요. 아래 그림을 꾹 눌러 저장하거나 ⋮에서 브라우저로 열어 주세요.":"絵のコピーができませんでした。下の絵を長押しして保存するか、⋮からブラウザで開いてください。","이 앱에서는 그림 복사가 막혀요. 아래 그림을 꾹 눌러 저장하거나 오른쪽 위 ⋮에서 브라우저로 열어 주세요.":"このアプリでは絵のコピーができません。下の絵を長押しして保存するか、右上の⋮からブラウザで開いてください。","자동 저장은 막혀 있어요. 아래 그림을 꾹 눌러 저장해 주세요.":"自動保存ができません。下の絵を長押しして保存してください。","주문 카드 대신 화면의 케이크 그림을 준비했어요. 아래 그림을 꾹 눌러 저장해 주세요.":"注文カードの代わりに画面のケーキの絵を用意しました。下の絵を長押しして保存してください。"},"zh":{"그림 복사해서 카톡에 붙여넣기":"复制图片并粘贴到KakaoTalk","인스타, 카톡, 네이버 앱 안에서는 파일 저장이 막혀요. 아래 그림을 손가락으로 길게 눌러 [이미지 저장]을 눌러 보시고, 그래도 안 되면 오른쪽 위 ⋮를 누르고 [브라우저에서 열기]를 골라 주세요. ":"在Instagram、KakaoTalk、Naver应用内无法保存文件。请长按下面的图片并点[保存图片]，若仍不行，请点右上角⋮选择[在浏览器中打开]。 ","그림을 복사했어요. 카카오톡 채팅방을 열어 붙여넣기 해 주세요.":"已复制图片。请打开KakaoTalk聊天粘贴。","그림 복사가 막혔어요. 아래 그림을 꾹 눌러 저장하거나 ⋮에서 브라우저로 열어 주세요.":"复制图片被阻止。请长按下面的图片保存，或从⋮在浏览器中打开。","이 앱에서는 그림 복사가 막혀요. 아래 그림을 꾹 눌러 저장하거나 오른쪽 위 ⋮에서 브라우저로 열어 주세요.":"此应用无法复制图片。请长按下面的图片保存，或点右上角⋮在浏览器中打开。","자동 저장은 막혀 있어요. 아래 그림을 꾹 눌러 저장해 주세요.":"自动保存被阻止。请长按下面的图片保存。","주문 카드 대신 화면의 케이크 그림을 준비했어요. 아래 그림을 꾹 눌러 저장해 주세요.":"已准备好屏幕上的蛋糕图片代替订单卡片。请长按下面的图片保存。"},"es":{"그림 복사해서 카톡에 붙여넣기":"Copiar la imagen y pegarla en KakaoTalk","인스타, 카톡, 네이버 앱 안에서는 파일 저장이 막혀요. 아래 그림을 손가락으로 길게 눌러 [이미지 저장]을 눌러 보시고, 그래도 안 되면 오른쪽 위 ⋮를 누르고 [브라우저에서 열기]를 골라 주세요. ":"Dentro de las apps de Instagram, KakaoTalk y Naver no se pueden guardar archivos. Mantén pulsada la imagen y toca [Guardar imagen]. Si no funciona, pulsa ⋮ arriba a la derecha y elige [Abrir en el navegador]. ","그림을 복사했어요. 카카오톡 채팅방을 열어 붙여넣기 해 주세요.":"Imagen copiada. Abre el chat de KakaoTalk y pégala.","그림 복사가 막혔어요. 아래 그림을 꾹 눌러 저장하거나 ⋮에서 브라우저로 열어 주세요.":"No se pudo copiar la imagen. Mantenla pulsada para guardarla o ábrela en el navegador desde ⋮.","이 앱에서는 그림 복사가 막혀요. 아래 그림을 꾹 눌러 저장하거나 오른쪽 위 ⋮에서 브라우저로 열어 주세요.":"En esta app no se puede copiar la imagen. Mantenla pulsada para guardarla o abre la página en el navegador desde ⋮.","자동 저장은 막혀 있어요. 아래 그림을 꾹 눌러 저장해 주세요.":"El guardado automático está bloqueado. Mantén pulsada la imagen de abajo para guardarla.","주문 카드 대신 화면의 케이크 그림을 준비했어요. 아래 그림을 꾹 눌러 저장해 주세요.":"Preparé la imagen de la tarta en pantalla en lugar de la tarjeta de pedido. Mantenla pulsada para guardarla."}};
+  for (var _vx in I18N_EXTRA9) { if (I18N[_vx]) { for (var _vk in I18N_EXTRA9[_vx]) { if (I18N[_vx][_vk] === undefined) { I18N[_vx][_vk] = I18N_EXTRA9[_vx][_vk]; } } } }
 
   /* 화면 안내 문구(토스트) */
   var I18N_TOAST = {"en":{"공유창을 열지 못했어요. 아래 그림을 꾹 눌러 저장해 주세요.":"Could not open the share window. Press and hold the picture below to save it.","그 사진 느낌으로 주문서를 채웠어요. 색은 3번 색에서 바로 바꿀 수 있어요.":"Filled the order form from that photo. You can change the colour with option 3.","그림을 만들지 못했어요. 화면의 케이크 그림을 길게 눌러 저장해 주세요.":"Could not make the picture. Press and hold the cake picture on screen to save it.","그림을 주문서에 넣었어요. 사이즈, 색, 테두리, 타는 종이 옵션이 그대로 담겼어요. 이제 주문서 복사하고 카톡 열기를 눌러 주세요.":"Picture added to the order. Size, colour, border and paper are as set. Now press Copy order and open KakaoTalk.","링크를 복사하지 못했어요.":"Could not copy the link.","문구를 넣었어요. 필요하면 고쳐 쓰세요.":"Message added. Edit it if you like.","불꽃 포토케이크는 1호부터 가능해서 1호로 바꿨어요.":"Burn-away photo cakes start from No.1, so it was switched to No.1.","불꽃 포토케이크는 1호부터 가능해요.":"Burn-away photo cakes start from No.1.","불꽃 포토케이크는 [불 탄 뒤 사진]을 눌러 사진을 올릴 수 있어요.":"For a burn-away photo cake, tap [photo after burning] to upload a photo.","불꽃 포토케이크는 윗면 테두리를 쉘(조개) 테두리로만 만들 수 있어요.":"A burn-away photo cake can only have a shell border on top.","사진 파일만 올릴 수 있어요.":"Only photo files can be uploaded.","사진을 읽지 못했어요. 다른 사진으로 해보세요.":"Could not read the photo. Try another one.","사진을 케이크 위에 올렸어요. 한 손가락으로 끌어 옮기고 두 손가락으로 벌려 크기를 맞춰 보세요.":"Photo placed on the cake. Drag with one finger and pinch to resize.","아래 칸의 주문서를 길게 눌러 복사해 주세요.":"Press and hold the order below to copy it.","이 브라우저에서는 자동 저장이 안 돼요. 화면의 케이크 그림을 길게 눌러 저장해 주세요.":"This browser cannot auto-save. Press and hold the cake picture on screen to save it.","이 사진 링크를 복사했어요. 카카오톡에 붙여넣기 해 보세요.":"Copied the photo link. Try pasting it on KakaoTalk.","입력한 내용을 모두 지웠어요. 처음부터 다시 쓰시면 돼요.":"Cleared everything you entered. Start again when ready.","자동 저장이 막혔어요. 아래 그림을 꾹 눌러 저장해 주세요.":"Auto-save was blocked. Press and hold the picture below to save it.","종류를 바꿨어요. 위 카드와 금액이 함께 바뀌어요.":"Type changed. The card above and the price change with it.","주문서의 2. 앞면 꾸미기에서 앞면 사진을 고를 수 있어요.":"You can choose the front photo under 2. Front decoration in the order form.","지난 날짜예요. 오늘 이후로 골라 주세요.":"That date has passed. Pick a date from today on.","참고 디자인을 뺐어요.":"Reference design removed.","참고 디자인을 주문서에 담았어요.":"Reference design added to the order.","케이크 종류를 먼저 골라 주세요.":"Please choose the cake type first.","케이크를 먼저 골라 주세요.":"Please choose a cake first.","픽업 날짜를 먼저 골라 주세요.":"Please choose a pickup date first.","픽업 날짜를 아직 고르지 않았어요. 3단계에서 다시 확인할 수 있어요.":"You have not chosen a pickup date yet. You can check again in step 3."},"ja":{"공유창을 열지 못했어요. 아래 그림을 꾹 눌러 저장해 주세요.":"共有画面を開けませんでした。下の絵を長押しして保存してください。","그 사진 느낌으로 주문서를 채웠어요. 색은 3번 색에서 바로 바꿀 수 있어요.":"その写真の雰囲気で注文書を埋めました。色は3番の色ですぐ変えられます。","그림을 만들지 못했어요. 화면의 케이크 그림을 길게 눌러 저장해 주세요.":"絵を作れませんでした。画面のケーキの絵を長押しして保存してください。","그림을 주문서에 넣었어요. 사이즈, 색, 테두리, 타는 종이 옵션이 그대로 담겼어요. 이제 주문서 복사하고 카톡 열기를 눌러 주세요.":"絵を注文書に入れました。サイズ、色、フチ、燃える紙の設定がそのまま入っています。注文書をコピーしてカカオを開くを押してください。","링크를 복사하지 못했어요.":"リンクをコピーできませんでした。","문구를 넣었어요. 필요하면 고쳐 쓰세요.":"メッセージを入れました。必要なら直してください。","불꽃 포토케이크는 1호부터 가능해서 1호로 바꿨어요.":"フレイムフォトケーキは1号からなので1号に変えました。","불꽃 포토케이크는 1호부터 가능해요.":"フレイムフォトケーキは1号からです。","불꽃 포토케이크는 [불 탄 뒤 사진]을 눌러 사진을 올릴 수 있어요.":"フレイムフォトケーキは[燃えたあとの写真]を押して写真を上げられます。","불꽃 포토케이크는 윗면 테두리를 쉘(조개) 테두리로만 만들 수 있어요.":"フレイムフォトケーキは上面のフチをシェル(貝)フチのみで作れます。","사진 파일만 올릴 수 있어요.":"写真ファイルだけ上げられます。","사진을 읽지 못했어요. 다른 사진으로 해보세요.":"写真を読み込めませんでした。別の写真でお試しください。","사진을 케이크 위에 올렸어요. 한 손가락으로 끌어 옮기고 두 손가락으로 벌려 크기를 맞춰 보세요.":"写真をケーキの上に載せました。一本指で動かし、二本指で広げて大きさを合わせてください。","아래 칸의 주문서를 길게 눌러 복사해 주세요.":"下の欄の注文書を長押ししてコピーしてください。","이 브라우저에서는 자동 저장이 안 돼요. 화면의 케이크 그림을 길게 눌러 저장해 주세요.":"このブラウザでは自動保存ができません。画面のケーキの絵を長押しして保存してください。","이 사진 링크를 복사했어요. 카카오톡에 붙여넣기 해 보세요.":"この写真リンクをコピーしました。カカオトークに貼り付けてみてください。","입력한 내용을 모두 지웠어요. 처음부터 다시 쓰시면 돼요.":"入力した内容をすべて消しました。最初から書き直してください。","자동 저장이 막혔어요. 아래 그림을 꾹 눌러 저장해 주세요.":"自動保存が止められました。下の絵を長押しして保存してください。","종류를 바꿨어요. 위 카드와 금액이 함께 바뀌어요.":"種類を変えました。上のカードと金額も一緒に変わります。","주문서의 2. 앞면 꾸미기에서 앞면 사진을 고를 수 있어요.":"注文書の2. 前面飾りで前面の写真を選べます。","지난 날짜예요. 오늘 이후로 골라 주세요.":"過ぎた日付です。今日以降で選んでください。","참고 디자인을 뺐어요.":"参考デザインを外しました。","참고 디자인을 주문서에 담았어요.":"参考デザインを注文書に入れました。","케이크 종류를 먼저 골라 주세요.":"先にケーキの種類を選んでください。","케이크를 먼저 골라 주세요.":"先にケーキを選んでください。","픽업 날짜를 먼저 골라 주세요.":"先に受け取り日を選んでください。","픽업 날짜를 아직 고르지 않았어요. 3단계에서 다시 확인할 수 있어요.":"受け取り日がまだ選ばれていません。3段階でもう一度確認できます。"},"zh":{"공유창을 열지 못했어요. 아래 그림을 꾹 눌러 저장해 주세요.":"无法打开分享窗口。请长按下面图片保存。","그 사진 느낌으로 주문서를 채웠어요. 색은 3번 색에서 바로 바꿀 수 있어요.":"已按那张照片的感觉填好订单表。颜色可在3号颜色中更改。","그림을 만들지 못했어요. 화면의 케이크 그림을 길게 눌러 저장해 주세요.":"无法生成图片。请长按屏幕上的蛋糕图片保存。","그림을 주문서에 넣었어요. 사이즈, 색, 테두리, 타는 종이 옵션이 그대로 담겼어요. 이제 주문서 복사하고 카톡 열기를 눌러 주세요.":"已把图片放入订单表，尺寸、颜色、边框、燃烧纸设置都照原样。请按复制订单并打开KakaoTalk。","링크를 복사하지 못했어요.":"无法复制链接。","문구를 넣었어요. 필요하면 고쳐 쓰세요.":"已放入文字，需要的话可以改。","불꽃 포토케이크는 1호부터 가능해서 1호로 바꿨어요.":"火焰照片蛋糕从1号开始，已改为1号。","불꽃 포토케이크는 1호부터 가능해요.":"火焰照片蛋糕从1号开始。","불꽃 포토케이크는 [불 탄 뒤 사진]을 눌러 사진을 올릴 수 있어요.":"火焰照片蛋糕请按[燃烧后的照片]上传照片。","불꽃 포토케이크는 윗면 테두리를 쉘(조개) 테두리로만 만들 수 있어요.":"火焰照片蛋糕顶部只能用贝壳边框。","사진 파일만 올릴 수 있어요.":"只能上传照片文件。","사진을 읽지 못했어요. 다른 사진으로 해보세요.":"无法读取照片，请换一张试试。","사진을 케이크 위에 올렸어요. 한 손가락으로 끌어 옮기고 두 손가락으로 벌려 크기를 맞춰 보세요.":"照片已放到蛋糕上。用一根手指拖动，两指张开放大调整大小。","아래 칸의 주문서를 길게 눌러 복사해 주세요.":"请长按下面的订单表复制。","이 브라우저에서는 자동 저장이 안 돼요. 화면의 케이크 그림을 길게 눌러 저장해 주세요.":"此浏览器无法自动保存。请长按屏幕上的蛋糕图片保存。","이 사진 링크를 복사했어요. 카카오톡에 붙여넣기 해 보세요.":"已复制照片链接，试着粘贴到KakaoTalk。","입력한 내용을 모두 지웠어요. 처음부터 다시 쓰시면 돼요.":"已清空所有输入，请从头再填。","자동 저장이 막혔어요. 아래 그림을 꾹 눌러 저장해 주세요.":"自动保存被阻止，请长按下面图片保存。","종류를 바꿨어요. 위 카드와 금액이 함께 바뀌어요.":"已更换种类，上面卡片和金额会一起变化。","주문서의 2. 앞면 꾸미기에서 앞면 사진을 고를 수 있어요.":"在订单表的2. 正面装饰中可选择正面照片。","지난 날짜예요. 오늘 이후로 골라 주세요.":"已过期的日期，请选今天以后。","참고 디자인을 뺐어요.":"已移除参考图案。","참고 디자인을 주문서에 담았어요.":"已把参考图案放入订单表。","케이크 종류를 먼저 골라 주세요.":"请先选择蛋糕种类。","케이크를 먼저 골라 주세요.":"请先选择蛋糕。","픽업 날짜를 먼저 골라 주세요.":"请先选择取货日期。","픽업 날짜를 아직 고르지 않았어요. 3단계에서 다시 확인할 수 있어요.":"还没有选择取货日期，可在第3步再确认。"},"es":{"공유창을 열지 못했어요. 아래 그림을 꾹 눌러 저장해 주세요.":"No se abrió la ventana de compartir. Mantén pulsada la imagen de abajo para guardarla.","그 사진 느낌으로 주문서를 채웠어요. 색은 3번 색에서 바로 바꿀 수 있어요.":"Rellené el pedido con esa foto. Puedes cambiar el color en la opción 3.","그림을 만들지 못했어요. 화면의 케이크 그림을 길게 눌러 저장해 주세요.":"No se pudo crear la imagen. Mantén pulsada la tarta en pantalla para guardarla.","그림을 주문서에 넣었어요. 사이즈, 색, 테두리, 타는 종이 옵션이 그대로 담겼어요. 이제 주문서 복사하고 카톡 열기를 눌러 주세요.":"Imagen añadida al pedido con tamaño, color, borde y papel tal como están. Ahora pulsa Copiar pedido y abrir KakaoTalk.","링크를 복사하지 못했어요.":"No se pudo copiar el enlace.","문구를 넣었어요. 필요하면 고쳐 쓰세요.":"Mensaje añadido. Cámbialo si quieres.","불꽃 포토케이크는 1호부터 가능해서 1호로 바꿨어요.":"La tarta de foto con llama empieza en el n.º 1, así que se cambió al n.º 1.","불꽃 포토케이크는 1호부터 가능해요.":"La tarta de foto con llama empieza en el n.º 1.","불꽃 포토케이크는 [불 탄 뒤 사진]을 눌러 사진을 올릴 수 있어요.":"En la tarta con llama, pulsa [foto tras arder] para subir una foto.","불꽃 포토케이크는 윗면 테두리를 쉘(조개) 테두리로만 만들 수 있어요.":"La tarta con llama solo admite borde de concha arriba.","사진 파일만 올릴 수 있어요.":"Solo se pueden subir archivos de foto.","사진을 읽지 못했어요. 다른 사진으로 해보세요.":"No se pudo leer la foto. Prueba con otra.","사진을 케이크 위에 올렸어요. 한 손가락으로 끌어 옮기고 두 손가락으로 벌려 크기를 맞춰 보세요.":"Foto colocada en la tarta. Arrástrala con un dedo y pellizca para ajustar el tamaño.","아래 칸의 주문서를 길게 눌러 복사해 주세요.":"Mantén pulsado el pedido de abajo para copiarlo.","이 브라우저에서는 자동 저장이 안 돼요. 화면의 케이크 그림을 길게 눌러 저장해 주세요.":"Este navegador no guarda solo. Mantén pulsada la tarta en pantalla para guardarla.","이 사진 링크를 복사했어요. 카카오톡에 붙여넣기 해 보세요.":"Enlace de la foto copiado. Prueba a pegarlo en KakaoTalk.","입력한 내용을 모두 지웠어요. 처음부터 다시 쓰시면 돼요.":"Se borró todo lo escrito. Empieza de nuevo cuando quieras.","자동 저장이 막혔어요. 아래 그림을 꾹 눌러 저장해 주세요.":"El guardado automático se bloqueó. Mantén pulsada la imagen de abajo para guardarla.","종류를 바꿨어요. 위 카드와 금액이 함께 바뀌어요.":"Tipo cambiado. La tarjeta de arriba y el importe cambian también.","주문서의 2. 앞면 꾸미기에서 앞면 사진을 고를 수 있어요.":"Puedes elegir la foto frontal en 2. Decoración frontal del pedido.","지난 날짜예요. 오늘 이후로 골라 주세요.":"Esa fecha ya pasó. Elige una desde hoy.","참고 디자인을 뺐어요.":"Diseño de referencia quitado.","참고 디자인을 주문서에 담았어요.":"Diseño de referencia añadido al pedido.","케이크 종류를 먼저 골라 주세요.":"Elige primero el tipo de tarta.","케이크를 먼저 골라 주세요.":"Elige primero una tarta.","픽업 날짜를 먼저 골라 주세요.":"Elige primero la fecha de recogida.","픽업 날짜를 아직 고르지 않았어요. 3단계에서 다시 확인할 수 있어요.":"Aún no has elegido la fecha de recogida. Puedes revisarlo en el paso 3."}};
@@ -9063,6 +9108,14 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
   }
 
   /* ---------------- 시작 ---------------- */
+  /* 한 가지 준비가 늦거나 막혀도 나머지 버튼은 그대로 눌리게 해요 */
+  function initStep(name, fn){
+    try { fn(); }
+    catch (e) {
+      try { if (window.console && console.warn) { console.warn('[init] ' + name, e); } } catch (e2) {}
+    }
+  }
+
   function init(){
     $('pickupDate').min = todayISO();
     var h = new Date().getHours();
@@ -9074,7 +9127,7 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
     var schips = document.querySelectorAll('#sizeChips .chip');
     for (var j = 0; j < schips.length; j++) { schips[j].className = 'chip has-sub'; }
     bind();
-    restoreDraft();
+    initStep('restoreDraft', restoreDraft);
     /* 앱을 다시 열었을 때 2시간이 지난 입력은 비워 둬요 */
     document.addEventListener('visibilitychange', function(){
       if (document.visibilityState !== 'visible') { return; }
@@ -9085,17 +9138,22 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
         toast(T('2시간이 지나서 입력 내용을 비워 두었어요.'));
       }
     });
-    syncColorChips();
-    renderXmas();
-    renderFaq();
-    initGallery();
-    dInit();
-    render();
-    syncSumBar();
-    loadSchedule();
-    initMultilang();
+    initStep('syncColorChips', syncColorChips);
+    initStep('renderXmas', renderXmas);
+    initStep('renderFaq', renderFaq);
+    initStep('initGallery', initGallery);
+    /* 그림 저장 버튼은 다른 준비와 상관없이 꼭 연결해요 */
+    initStep('dSaveBind', function(){
+      var b = $('dSave');
+      if (b && !b.__jjSaveBound) { b.__jjSaveBound = true; b.addEventListener('click', dSave); }
+    });
+    initStep('dInit', dInit);
+    initStep('render', render);
+    initStep('syncSumBar', syncSumBar);
+    initStep('loadSchedule', loadSchedule);
+    initStep('initMultilang', initMultilang);
     document.body.setAttribute('data-lang', LANG);
-    restoreAfterLang();
+    initStep('restoreAfterLang', restoreAfterLang);
   }
 
   if (document.readyState === 'loading') {
