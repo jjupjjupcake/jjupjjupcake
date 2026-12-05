@@ -1124,6 +1124,7 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
   var VBASE = 'https://bpwhcrmprdanfdatozqp.supabase.co/rest/v1/';
   var VKEY = 'sb_publishable_mFuX6Hj8Yh5nI2QInXdK6w_jES-E50J';
   var vBusy = false;
+  var vTried = false;
 
   function comma(n){
     return String(n == null ? 0 : n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
@@ -1141,8 +1142,15 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
     }).then(function(s){
+      vTried = false;
       renderVisitors(s || {});
     }).catch(function(){
+      vBusy = false;
+      if (!vTried) {
+        vTried = true;
+        setTimeout(function(){ loadVisitors(false); }, 1500);
+        return;
+      }
       $('vWhen').textContent = '통계를 못 불러왔어요';
     }).then(function(){ vBusy = false; });
   }
