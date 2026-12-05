@@ -1447,7 +1447,50 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
   var WM_FONT = '"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif';
   var wmOn = true;
 
+  var WM_LOGO = new Image();
+  WM_LOGO.src = 'images/wm-logo.png';
+  WM_LOGO.onload = function(){
+    try {
+      for (var i = 0; i < pending.length; i++) { pending[i].dirty = true; pending[i]._url = ''; }
+      if (typeof renderPending === 'function') { renderPending(); }
+      if (typeof redrawEditor === 'function') { redrawEditor(); }
+    } catch (e) {}
+  };
+  var WM_TINT = {};
+  function wmTint(hex){
+    if (!WM_LOGO || !WM_LOGO.complete || !WM_LOGO.naturalWidth) { return null; }
+    if (!hex) { return WM_LOGO; }
+    if (WM_TINT[hex]) { return WM_TINT[hex]; }
+    var c = document.createElement('canvas');
+    c.width = WM_LOGO.naturalWidth;
+    c.height = WM_LOGO.naturalHeight;
+    var g = c.getContext('2d');
+    g.drawImage(WM_LOGO, 0, 0);
+    g.globalCompositeOperation = 'source-in';
+    g.fillStyle = hex;
+    g.fillRect(0, 0, c.width, c.height);
+    WM_TINT[hex] = c;
+    return c;
+  }
+  function wmWhiteLogo(){ return wmTint('#FFFFFF'); }
+
   function drawWatermark(ctx, W, H){
+    if (!wmOn || !(W > 40) || !(H > 40)) { return; }
+    /* 공식 로고를 사진 가운데에 크게, 옅게 비쳐 보이게 찍어요 */
+    var logo = wmWhiteLogo();
+    if (logo) {
+      var ar = logo.width / logo.height;
+      var hh = Math.min(W, H) * 0.75;
+      var ww = hh * ar;
+      if (ww > W * 0.82) { ww = W * 0.82; hh = ww / ar; }
+      ctx.save();
+      ctx.globalAlpha = 0.16;
+      ctx.shadowColor = 'rgba(40,20,26,.32)';
+      ctx.shadowBlur = Math.max(1, hh * 0.045);
+      ctx.drawImage(logo, (W - ww) / 2, (H - hh) / 2, ww, hh);
+      ctx.restore();
+      return;
+    }
     if (!wmOn || !(W > 40) || !(H > 40)) { return; }
     var m = Math.min(W, H);
     var diagPx = Math.round(m * 0.075);
