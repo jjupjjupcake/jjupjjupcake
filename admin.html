@@ -366,9 +366,7 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
   border-radius:999px;padding:3px 8px;}
 .vchip b{color:#B0232A;font-weight:900;margin-left:3px;}
 .vnone{font-size:11px;font-weight:800;color:var(--muted);}
-.vbars{display:flex;align-items:flex-end;gap:4px;height:26px;margin-top:9px;}
-.vbar{flex:1;background:#F6DDE4;border-radius:3px;}
-.vbar.on{background:linear-gradient(180deg,#E86A7A,#C62828);}
+.vweek{font-size:10.5px;color:var(--muted);font-weight:800;margin:8px 0 0;}
 .vtip{font-size:10px;color:var(--muted);margin:6px 0 0;line-height:1.5;}
 
 </style>
@@ -412,8 +410,8 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
         <div class="vnum"><span>오늘 방문자</span><b id="vToday">-</b><i id="vYday"></i></div>
         <div class="vnum"><span>전체 방문자</span><b id="vTotal">-</b><i id="vPv"></i></div>
       </div>
-      <div class="vbars" id="vBars" hidden></div>
       <div class="vsrc" id="vSrc"><span class="vt">유입 경로</span></div>
+      <p class="vweek" id="vWeek" hidden></p>
       <p class="vtip">카톡이나 QR로 들어오면 보통 '직접'으로 잡혀요. 링크에 ?utm_source=kakao 처럼 붙이면 정확히 나뉘어요.</p>
     </section>
 
@@ -1187,18 +1185,10 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
     (s.week || []).forEach(function(w){
       for (var k = 0; k < days.length; k++) if (days[k].key === w.day) days[k].hits = w.hits || 0;
     });
-    var max = 1;
-    days.forEach(function(x){ if (x.hits > max) max = x.hits; });
-    var bars = $('vBars');
-    bars.innerHTML = '';
-    days.forEach(function(x, idx){
-      var bar = document.createElement('div');
-      bar.className = 'vbar' + (idx === days.length - 1 ? ' on' : '');
-      bar.style.height = Math.max(3, Math.round(x.hits / max * 26)) + 'px';
-      bar.title = x.key + ' ' + x.hits + '명';
-      bars.appendChild(bar);
-    });
-    bars.hidden = false;
+    var weekSum = 0;
+    days.forEach(function(x){ weekSum += x.hits; });
+    $('vWeek').textContent = '최근 7일 ' + comma(weekSum) + '명';
+    $('vWeek').hidden = false;
   }
 
   function loadAll(){
