@@ -8071,6 +8071,13 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
       '📁디자인 모아보기': { en:'📁 Designs', es:'📁 Diseños' }
     };
     for (var k in short) { for (var l2 in short[k]) { if (I18N[l2]) { I18N[l2][k] = short[k][l2]; } } }
+    /* 원래 사전에 잘못 들어간 이름 바로잡기 */
+    var fix2 = {
+      '불꽃 포토케이크': { en:'Flame photo cake', ja:'フレイムフォトケーキ', zh:'火焰照片蛋糕', es:'Tarta de foto con llama' },
+      '1번으로 저장': { en:'Save with 1', ja:'1番で保存', zh:'按1保存', es:'guarda con 1' },
+      '2번': { en:'2', ja:'2番', zh:'按2', es:'el 2' }
+    };
+    for (var k2 in fix2) { for (var l3 in fix2[k2]) { if (I18N[l3]) { I18N[l3][k2] = fix2[k2][l3]; } } }
   })();
 
   /* 화면 문장 번역 4 (日本語・中文・Español) */
