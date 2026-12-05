@@ -454,7 +454,7 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon,body[data-tab="design
 /* ---------- 하단 탭 ---------- */
 .tabbar{
   position:fixed;left:0;right:0;bottom:0;z-index:40;
-  background:rgba(255,255,255,.97);border-top:1px solid #F3DDE4;
+  background:#fff;border-top:1px solid #F3DDE4;
   box-shadow:0 -6px 18px rgba(198,40,40,.06);
   padding:6px 8px calc(6px + env(safe-area-inset-bottom));
 }
@@ -1225,6 +1225,10 @@ body[data-lang]:not([data-lang="ko"]) .ordsum dl{grid-template-columns:78px 1fr;
 body[data-lang]:not([data-lang="ko"]) .sheet-btn b{font-size:12.8px;line-height:1.35;}
 body[data-lang]:not([data-lang="ko"]) .chip.has-sub{min-width:70px;}
 
+
+body[data-lang]:not([data-lang="ko"]) .tab{font-size:9.8px;line-height:1.25;min-height:56px;padding:6px 1px;}
+body[data-lang]:not([data-lang="ko"]) .tab .ico{font-size:16px;}
+body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
 </style>
 </head>
 <body>
@@ -8053,6 +8057,20 @@ body[data-lang]:not([data-lang="ko"]) .chip.has-sub{min-width:70px;}
   (function(){
     var fix = { en:'by consultation', ja:'相談', zh:'咨询', es:'por consulta' };
     for (var l in fix) { if (I18N[l]) { I18N[l]['상담'] = fix[l]; } }
+    /* 아래 탭은 한 줄에 들어가게 짧은 말로 */
+    var short = {
+      '주문서 쓰기': { en:'Order', es:'Pedido' },
+      '사진 넣어보기': { en:'Try photo', es:'Probar foto' },
+      '궁금한 점': { en:'Questions', es:'Preguntas' },
+      '메뉴와 가격': { en:'Menu', es:'Menú' },
+      '디자인 모아보기': { en:'Designs', es:'Diseños' },
+      '🎂주문서 쓰기': { en:'🎂 Order', es:'🎂 Pedido' },
+      '🎨사진 넣어보기': { en:'🎨 Try photo', es:'🎨 Probar foto' },
+      '🔎궁금한 점': { en:'🔎 Questions', es:'🔎 Preguntas' },
+      '🍰메뉴와 가격': { en:'🍰 Menu', es:'🍰 Menú' },
+      '📁디자인 모아보기': { en:'📁 Designs', es:'📁 Diseños' }
+    };
+    for (var k in short) { for (var l2 in short[k]) { if (I18N[l2]) { I18N[l2][k] = short[k][l2]; } } }
   })();
 
   /* 화면 문장 번역 4 (日本語・中文・Español) */
