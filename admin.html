@@ -347,6 +347,30 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
 .pkmore{display:block;width:100%;margin:4px 0 0;padding:9px;border:1px dashed var(--pink-deep);border-radius:12px;background:#fff;color:#8A5B65;font-size:11.5px;font-weight:900;cursor:pointer;}
 @media (max-width:359px){.atab{font-size:9.5px;} .atab .ai{font-size:14px;}}
 
+/* ---------- 방문자 통계 ---------- */
+.vcard{margin:12px 14px 0;padding:13px 14px 12px;border-radius:16px;border:1px solid var(--pink-line);
+  background:linear-gradient(168deg,#FFF9FB,#FDF0F4);box-shadow:var(--shadow);}
+.vhead{display:flex;align-items:center;gap:8px;}
+.vhead b{font-size:13px;font-weight:900;color:#4A2E34;}
+.vtime{font-size:10.5px;font-weight:800;color:var(--muted);margin-right:auto;}
+.vrefresh{border:1px solid var(--pink-line);background:#fff;color:#7A4B54;font-size:10.5px;font-weight:900;
+  border-radius:999px;padding:4px 9px;cursor:pointer;}
+.vnums{display:flex;gap:8px;margin-top:10px;}
+.vnum{flex:1;min-width:0;background:#fff;border:1px solid #F7E3E9;border-radius:12px;padding:8px 10px 9px;}
+.vnum span{display:block;font-size:10.5px;font-weight:900;color:#A97D88;}
+.vnum b{display:block;font-size:22px;line-height:1.2;font-weight:900;color:#B0232A;letter-spacing:-.02em;}
+.vnum i{display:block;font-style:normal;font-size:10px;font-weight:800;color:var(--muted);margin-top:1px;}
+.vsrc{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:9px;}
+.vsrc .vt{font-size:10px;font-weight:900;color:#A97D88;}
+.vchip{font-size:11px;font-weight:800;color:#6E5A5F;background:#fff;border:1px solid #F0DCE3;
+  border-radius:999px;padding:3px 8px;}
+.vchip b{color:#B0232A;font-weight:900;margin-left:3px;}
+.vnone{font-size:11px;font-weight:800;color:var(--muted);}
+.vbars{display:flex;align-items:flex-end;gap:4px;height:26px;margin-top:9px;}
+.vbar{flex:1;background:#F6DDE4;border-radius:3px;}
+.vbar.on{background:linear-gradient(180deg,#E86A7A,#C62828);}
+.vtip{font-size:10px;color:var(--muted);margin:6px 0 0;line-height:1.5;}
+
 </style>
 </head>
 <body>
@@ -377,6 +401,21 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
         <button type="button" class="mini" id="lockNow">잠그기</button>
       </div>
     </div>
+
+    <section class="vcard" id="visitorCard" aria-live="polite">
+      <div class="vhead">
+        <b>방문자</b>
+        <span class="vtime" id="vWhen">불러오는 중</span>
+        <button type="button" class="vrefresh" id="vRefresh">새로고침</button>
+      </div>
+      <div class="vnums">
+        <div class="vnum"><span>오늘 방문자</span><b id="vToday">-</b><i id="vYday"></i></div>
+        <div class="vnum"><span>전체 방문자</span><b id="vTotal">-</b><i id="vPv"></i></div>
+      </div>
+      <div class="vbars" id="vBars" hidden></div>
+      <div class="vsrc" id="vSrc"><span class="vt">유입 경로</span></div>
+      <p class="vtip">카톡이나 QR로 들어오면 보통 '직접'으로 잡혀요. 링크에 ?utm_source=kakao 처럼 붙이면 정확히 나뉘어요.</p>
+    </section>
 
     <div class="setuptip" id="setupTip" hidden>
       <p>사진을 올리려면 맨 아래 <b>GitHub 연결 설정</b>에서 열쇠를 한 번만 넣어 주세요.</p>
@@ -894,6 +933,8 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
       ready = Promise.resolve();
     }
     bindApp();
+    $('vRefresh').onclick = function(){ loadVisitors(true); };
+    loadVisitors();
     ready.then(function(){ loadAll(); });
     setTimeout(function(){ loadFace().catch(function(){}); }, 1200);
   }
@@ -1081,6 +1122,85 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
   }
 
   /* ---------------- 데이터 ---------------- */
+  /* ---------------- 방문자 통계 (오늘/전체/유입 경로) ---------------- */
+  var VBASE = 'https://bpwhcrmprdanfdatozqp.supabase.co/rest/v1/';
+  var VKEY = 'sb_publishable_mFuX6Hj8Yh5nI2QInXdK6w_jES-E50J';
+  var vBusy = false;
+
+  function comma(n){
+    return String(n == null ? 0 : n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+
+  function loadVisitors(manual){
+    if (vBusy) return;
+    vBusy = true;
+    if (manual) $('vWhen').textContent = '불러오는 중';
+    fetch(VBASE + 'rpc/visitor_stats', {
+      method: 'POST', cache: 'no-store',
+      headers: { 'apikey': VKEY, 'Content-Type': 'application/json' },
+      body: '{}'
+    }).then(function(r){
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function(s){
+      renderVisitors(s || {});
+    }).catch(function(){
+      $('vWhen').textContent = '통계를 못 불러왔어요';
+    }).then(function(){ vBusy = false; });
+  }
+
+  function renderVisitors(s){
+    var p = function(n){ return (n < 10 ? '0' : '') + n; };
+    var now = new Date();
+    $('vWhen').textContent = p(now.getHours()) + ':' + p(now.getMinutes()) + ' 기준';
+    $('vToday').textContent = comma(s.today || 0);
+    $('vTotal').textContent = comma(s.total || 0);
+    $('vYday').textContent = '어제 ' + comma(s.yesterday || 0) + '명';
+    $('vPv').textContent = '페이지뷰 ' + comma(s.totalPv || 0);
+
+    var box = $('vSrc');
+    box.innerHTML = '<span class="vt">유입 경로</span>';
+    var list = (s.sources || []).slice(0, 5);
+    if (!list.length) {
+      var e = document.createElement('span');
+      e.className = 'vnone';
+      e.textContent = '오늘은 아직 없어요';
+      box.appendChild(e);
+    } else {
+      list.forEach(function(x){
+        var chip = document.createElement('span');
+        chip.className = 'vchip';
+        chip.appendChild(document.createTextNode(String(x.source || '기타')));
+        var num = document.createElement('b');
+        num.textContent = comma(x.hits || 0);
+        chip.appendChild(num);
+        box.appendChild(chip);
+      });
+    }
+
+    var days = [], i;
+    var t0 = new Date(); t0.setHours(0, 0, 0, 0);
+    for (i = 6; i >= 0; i--) {
+      var d = new Date(t0.getTime() - i * 86400000);
+      days.push({ key: d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()), hits: 0 });
+    }
+    (s.week || []).forEach(function(w){
+      for (var k = 0; k < days.length; k++) if (days[k].key === w.day) days[k].hits = w.hits || 0;
+    });
+    var max = 1;
+    days.forEach(function(x){ if (x.hits > max) max = x.hits; });
+    var bars = $('vBars');
+    bars.innerHTML = '';
+    days.forEach(function(x, idx){
+      var bar = document.createElement('div');
+      bar.className = 'vbar' + (idx === days.length - 1 ? ' on' : '');
+      bar.style.height = Math.max(3, Math.round(x.hits / max * 26)) + 'px';
+      bar.title = x.key + ' ' + x.hits + '명';
+      bars.appendChild(bar);
+    });
+    bars.hidden = false;
+  }
+
   function loadAll(){
     if (!token) {
       /* 열쇠가 없으면 화면 확인용으로 지금 공개된 목록만 읽어 와요 */
