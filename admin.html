@@ -140,6 +140,12 @@ textarea.input{min-height:78px;resize:vertical;line-height:1.55;}
 /* 동영상과 안내문 복사 */
 .vidnote{margin:9px 0 0;font-size:10.8px;line-height:1.5;color:#8A6512;background:#FFF7E4;border:1px solid #F2DFA6;border-radius:10px;padding:7px 9px;font-weight:700;text-align:left;}
 .vidnote b{color:#7A5A12;}
+.vidzip{margin:10px 0 2px;padding:10px 11px;border-radius:12px;background:#FFF9FB;border:1px solid var(--pink-line);}
+.vidzip .vt{display:flex;align-items:center;gap:8px;font-size:11.8px;font-weight:900;color:#8A2B33;line-height:1.4;}
+.vidzip .vt b{flex:1;min-width:0;}
+.vidzip .vt span{flex:0 0 auto;color:#B04246;font-size:12px;}
+.vidzip .vb{margin-top:7px;}
+.vidzip .vh{margin:6px 0 0;font-size:10.8px;line-height:1.5;color:#8A6B72;font-weight:700;word-break:keep-all;}
 .pend video{width:100%;height:100%;object-fit:cover;display:block;background:#241A1D;}
 .pend .vtag{position:absolute;left:4px;top:4px;z-index:2;background:rgba(198,40,40,.92);color:#fff;font-size:8.5px;font-weight:900;padding:1px 5px;border-radius:6px;}
 .cell video{width:100%;height:100%;object-fit:cover;display:block;background:#241A1D;}
@@ -528,11 +534,16 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
         <span>사진은 고른 뒤 얼굴을 자동으로 가리고, 올리기 전에 손으로 더 가릴 수 있어요.</span>
         <button type="button" class="btn outline sm" id="pickFiles" style="margin-top:10px">내 폰에서 사진이나 동영상 고르기</button>
         <input type="file" id="fileInput" accept="image/*,video/*" multiple hidden>
-        <p class="vidnote">동영상은 mp4, mov, webm을 <b>25MB까지</b> 올릴 수 있어요. 25MB가 넘으면 길이를 줄이거나 화질을 낮춰 주세요.</p>
+        <p class="vidnote">동영상은 mp4, mov, webm을 <b>25MB까지</b> 올릴 수 있어요. 25MB가 넘는 동영상은 폰에서 <b>자동으로 화질을 낮춰</b> 올릴 수 있게 줄여 드려요. 줄일 때 소리는 빠져요.</p>
       </div>
 
       <p class="hint" id="faceState" style="margin-top:10px" hidden></p>
       <div class="pending" id="pendingGrid"></div>
+      <div class="vidzip" id="vidZip" hidden>
+        <div class="vt"><b id="vidZipTitle">동영상 용량을 줄이는 중이에요...</b><span id="vidZipPct">0%</span></div>
+        <div class="progress vb"><i id="vidZipBar"></i></div>
+        <p class="vh" id="vidZipNote"></p>
+      </div>
       <div class="progress" id="upProgress" hidden><i id="upBar"></i></div>
       <p class="hint" id="pendingHint" hidden></p>
       <button type="button" class="btn primary" id="uploadGo" style="margin-top:10px" hidden>사진 올리기</button>
@@ -1017,7 +1028,8 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
   $('pin').addEventListener('keydown', function(e){ if (e.key === 'Enter') { $('pinGo').click(); } });
 
   if (sessionStorage.getItem(UNLOCK_KEY) === '1' && sessionStorage.getItem(PIN_STORE)) {
-    enterApp();
+    /* 스크립트가 끝까지 읽힌 뒤에 열어야 아래쪽 초기화(안내문 목록 등)가 준비돼요 */
+    setTimeout(function(){ enterApp(); }, 0);
   } else {
     setTimeout(function(){ $('pin').focus(); }, 200);
   }
@@ -1818,6 +1830,7 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
   }
 
   var MAX_VIDEO = 25 * 1024 * 1024;
+  var ZIP_GOAL = 20 * 1024 * 1024;   /* 20MB 안쪽을 목표로 줄여요 */
   function isVideoFile(file){
     var n = String(file.name || '').toLowerCase();
     return /^video\//.test(file.type || '') || /\.(mp4|mov|webm|m4v)$/.test(n);
@@ -1832,8 +1845,176 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
   }
   function makeVideoItem(file){
     var url = URL.createObjectURL(file);
-    return { video: true, file: file, name: file.name || 'video', size: file.size || 0,
-             w0: 0, h0: 0, auto: [], boxes: [], autoOn: false, face: 'done', dirty: false, _url: url };
+    return { video: true, file: file, name: file.name || 'video', size: file.size || 0, size0: file.size || 0,
+             w0: 0, h0: 0, auto: [], boxes: [], autoOn: false, face: 'done', dirty: false, _url: url,
+             zipState: 'none', pct: 0 };
+  }
+
+  /* ---------------- 동영상 자동 압축 (25MB 넘을 때) ---------------- */
+  function fmtMB(n){ return (n / (1024 * 1024)).toFixed(1); }
+
+  function zipMime(){
+    if (!window.MediaRecorder) { return ''; }
+    var list = ['video/mp4;codecs=avc1.42E01E', 'video/mp4',
+                'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+    for (var i = 0; i < list.length; i++) {
+      try { if (window.MediaRecorder.isTypeSupported(list[i])) { return list[i]; } } catch (e) {}
+    }
+    return '';
+  }
+  function zipExt(mime){ return /mp4/i.test(mime || '') ? 'mp4' : 'webm'; }
+  function fileOf(blob, name){
+    try { return new File([blob], name, { type: blob.type, lastModified: Date.now() }); }
+    catch (e) {
+      try { blob.name = name; } catch (e2) {}
+      return blob;
+    }
+  }
+
+  /* <video> + <canvas> + MediaRecorder로 화질을 낮춰 다시 녹화해요. 소리는 빠져요. */
+  function zipOnce(file, opts, onProgress){
+    return new Promise(function(resolve, reject){
+      var mime = zipMime();
+      if (!mime) { reject(new Error('nomediarecorder')); return; }
+      var canvas = document.createElement('canvas');
+      if (!canvas.getContext || !canvas.captureStream) { reject(new Error('nomediarecorder')); return; }
+
+      var url = URL.createObjectURL(file);
+      var v = document.createElement('video');
+      v.preload = 'auto';
+      v.muted = true;
+      v.volume = 0;
+      v.playsInline = true;
+      v.setAttribute('playsinline', '');
+      v.setAttribute('webkit-playsinline', '');
+      v.src = url;
+
+      var finished = false, rec = null, stream = null, raf = 0;
+      var metaTimer = 0, seekTimer = 0, endTimer = 0;
+
+      function stopAll(){
+        if (raf) { cancelAnimationFrame(raf); raf = 0; }
+        if (metaTimer) { clearTimeout(metaTimer); metaTimer = 0; }
+        if (seekTimer) { clearTimeout(seekTimer); seekTimer = 0; }
+        if (endTimer) { clearTimeout(endTimer); endTimer = 0; }
+        try { v.pause(); } catch (e) {}
+        try { v.removeAttribute('src'); v.load(); } catch (e) {}
+        if (stream) {
+          try { var ts = stream.getTracks(); for (var i = 0; i < ts.length; i++) { ts[i].stop(); } } catch (e) {}
+          stream = null;
+        }
+        try { URL.revokeObjectURL(url); } catch (e) {}
+      }
+      function fail(code){ if (finished) { return; } finished = true; stopAll(); reject(new Error(code)); }
+      function ok(out){ if (finished) { return; } finished = true; stopAll(); resolve(out); }
+
+      function begin(dur){
+        if (metaTimer) { clearTimeout(metaTimer); metaTimer = 0; }
+        if (seekTimer) { clearTimeout(seekTimer); seekTimer = 0; }
+        if (finished) { return; }
+        var w0 = v.videoWidth || 0, h0 = v.videoHeight || 0;
+        if (!(dur > 0) || !isFinite(dur) || !w0 || !h0) { fail('decode'); return; }
+
+        var maxSide = opts.maxSide || 720;
+        if (dur > 300) { maxSide = Math.min(maxSide, 400); }
+        else if (dur > 180) { maxSide = Math.min(maxSide, 540); }
+        var sc = Math.min(1, maxSide / Math.max(w0, h0));
+        var w = Math.max(2, Math.round(w0 * sc / 2) * 2);   /* 짝수로 맞춰요 */
+        var h = Math.max(2, Math.round(h0 * sc / 2) * 2);
+        var fps = opts.fps || (dur > 90 ? 24 : 30);
+        /* 길이에 맞춰 비트레이트를 잡아 20MB 안쪽을 노려요 (기기마다 조금 넘길 수 있어 여유를 둬요) */
+        var budget = (ZIP_GOAL * 8 * 0.55) / dur;
+        var bits = Math.round(Math.max(360000, Math.min(2400000, budget)) * (opts.quality || 1));
+        bits = Math.max(300000, Math.min(2400000, bits));
+
+        canvas.width = w; canvas.height = h;
+        var ctx = canvas.getContext('2d');
+        try { ctx.drawImage(v, 0, 0, w, h); } catch (e) { fail('decode'); return; }
+        try { stream = canvas.captureStream(fps); } catch (e) { fail('nomediarecorder'); return; }
+        try {
+          rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: bits });
+        } catch (e) {
+          try { rec = new MediaRecorder(stream, { mimeType: mime }); }
+          catch (e2) { fail('nomediarecorder'); return; }
+        }
+
+        var chunks = [];
+        rec.ondataavailable = function(e){ if (e.data && e.data.size) { chunks.push(e.data); } };
+        rec.onerror = function(){ fail('recerror'); };
+        rec.onstop = function(){
+          var blob = new Blob(chunks, { type: (mime.split(';')[0] || 'video/webm') });
+          if (!blob.size) { fail('recerror'); return; }
+          ok({ blob: blob, w: w, h: h, duration: dur, ext: zipExt(mime), mime: mime });
+        };
+
+        function draw(){
+          if (finished) { return; }
+          raf = requestAnimationFrame(draw);
+          try { ctx.drawImage(v, 0, 0, w, h); } catch (e) {}
+          if (onProgress && dur > 0) {
+            var p = Math.round(Math.min(1, (v.currentTime || 0) / dur) * 100);
+            onProgress(Math.max(1, Math.min(99, p)));
+          }
+        }
+        function stopRec(){
+          if (finished) { return; }
+          if (onProgress) { onProgress(100); }
+          try { if (rec && rec.state !== 'inactive') { rec.stop(); } } catch (e) {}
+        }
+
+        v.addEventListener('ended', stopRec);
+        try { rec.start(1000); } catch (e) { fail('recerror'); return; }
+        try { v.currentTime = 0; } catch (e) {}
+        var pr = v.play();
+        if (pr && pr.catch) { pr.catch(function(){ fail('play'); }); }
+        draw();
+        /* 영상이 끝 알림을 못 보내는 경우를 대비한 안전장치 */
+        endTimer = setTimeout(stopRec, Math.round(dur * 1000) + 10000);
+      }
+
+      v.addEventListener('error', function(){ fail('decode'); });
+      v.addEventListener('loadedmetadata', function(){
+        if (finished) { return; }
+        var dur = v.duration;
+        if (isFinite(dur) && dur > 0) { begin(dur); return; }
+        /* 길이가 바로 안 나오는 파일은 끝으로 보냈다 되돌려 길이를 읽어요 */
+        var fixed = false;
+        function onDur(){
+          if (fixed || finished) { return; }
+          if (isFinite(v.duration) && v.duration > 0) {
+            fixed = true;
+            v.removeEventListener('durationchange', onDur);
+            var d2 = v.duration;
+            try { v.currentTime = 0; } catch (e) {}
+            begin(d2);
+          }
+        }
+        v.addEventListener('durationchange', onDur);
+        seekTimer = setTimeout(function(){
+          if (!fixed && !finished) { v.removeEventListener('durationchange', onDur); fail('decode'); }
+        }, 6000);
+        try { v.currentTime = 1e101; } catch (e) { fail('decode'); }
+      });
+      metaTimer = setTimeout(function(){ fail('decode'); }, 20000);
+      try { v.load(); } catch (e) { fail('decode'); }
+    });
+  }
+
+  /* 25MB를 못 맞추면 540px, 400px 순서로 더 낮춰 한 번더 시도해요 */
+  var ZIP_TRIES = [
+    { maxSide: 720, quality: 1, fps: 0 },
+    { maxSide: 540, quality: 0.7, fps: 24 },
+    { maxSide: 400, quality: 0.5, fps: 15 }
+  ];
+  function zipVideo(file, onProgress, onAttempt, attempt){
+    var i = attempt || 0;
+    if (onAttempt && i > 0) { onAttempt(i); }
+    return zipOnce(file, ZIP_TRIES[i], onProgress).then(function(res){
+      if (res.blob.size <= MAX_VIDEO) { return res; }
+      if (i >= ZIP_TRIES.length - 1) { throw new Error('toobig'); }
+      if (onProgress) { onProgress(0); }
+      return zipVideo(file, onProgress, onAttempt, i + 1);
+    });
   }
 
   function makeItem(file){
@@ -1853,12 +2034,13 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
   }
 
   function addPending(files){
-    var videos = 0, tooBig = 0;
+    var videos = 0, needZip = 0;
     var jobs = files.map(function(f){
       if (isVideoFile(f)) {
-        if (f.size > MAX_VIDEO) { tooBig++; return Promise.resolve(null); }
         videos++;
-        return Promise.resolve(makeVideoItem(f));
+        var it = makeVideoItem(f);
+        if (it.size > MAX_VIDEO) { it.zipState = 'wait'; needZip++; }
+        return Promise.resolve(it);
       }
       return makeItem(f).catch(function(){ return null; });
     });
@@ -1869,12 +2051,80 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
         if (items[i]) { pending.push(items[i]); ok++; }
       }
       renderPending();
-      if (tooBig) { toast(tooBig + '개 동영상은 25MB가 넘어서 뺐어요. 길이를 줄이거나 화질을 낮춰 주세요.'); }
-      if (!ok) { if (!tooBig) { toast('사진을 읽지 못했어요. 다른 사진으로 해 보세요.'); } return; }
+      if (!ok) { toast('사진을 읽지 못했어요. 다른 사진으로 해 보세요.'); return; }
       var imgs = 0;
       for (var j = 0; j < items.length; j++) { if (items[j] && !items[j].video) { imgs++; } }
-      toast(ok + '개를 준비했어요.' + (imgs ? ' 얼굴을 확인하는 중이에요.' : ' 그대로 올리면 돼요.'));
+      toast(ok + '개를 준비했어요.' + (needZip ? ' 동영상은 25MB 아래로 줄일게요.' : imgs ? ' 얼굴을 확인하는 중이에요.' : ' 그대로 올리면 돼요.'));
       runAuto();
+      if (needZip) { runZip(); }
+    });
+  }
+
+  /* 25MB가 넘는 동영상을 하나씩 줄여요 */
+  var zipBusy = false;
+  function pendingZipCount(){
+    var n = 0;
+    for (var i = 0; i < pending.length; i++) { if (pending[i].video && pending[i].zipState === 'wait') { n++; } }
+    return n;
+  }
+  function zipFailMsg(code){
+    if (code === 'nomediarecorder') { return '이 브라우저에서는 동영상 자동 줄이기를 쓸 수 없어요. 동영상 길이를 줄이거나, 컴퓨터에서 화질을 낮춰 다시 올려 주세요.'; }
+    if (code === 'toobig') { return '끝까지 줄였는데도 25MB가 넘어요. 동영상을 30초 안팎으로 짧게 잘라 올려 주세요.'; }
+    if (code === 'play') { return '동영상을 끝까지 돌려 보지 못해 줄이지 못했어요. 화면을 켠 채로 다시 골라 주세요.'; }
+    if (code === 'recerror') { return '동영상을 줄이다가 멈췄어요. 한 번 더 골라 주시거나, 동영상 길이를 줄여 주세요.'; }
+    return '이 동영상은 폰에서 열지 못해 줄이지 못했어요. 다른 동영상으로 올리거나, 컴퓨터에서 화질을 낮춰 다시 올려 주세요.';
+  }
+  function runZip(){
+    if (zipBusy) { return; }
+    var it = null;
+    for (var i = 0; i < pending.length; i++) {
+      if (pending[i].video && pending[i].zipState === 'wait') { it = pending[i]; break; }
+    }
+    if (!it) { $('vidZip').hidden = true; renderPending(); return; }
+
+    zipBusy = true;
+    it.zipState = 'doing';
+    it.pct = 0;
+    $('vidZip').hidden = false;
+    $('vidZipTitle').textContent = '동영상 용량을 줄이는 중이에요...';
+    $('vidZipPct').textContent = '0%';
+    $('vidZipBar').style.width = '0%';
+    $('vidZipNote').textContent = fmtMB(it.size) + 'MB 동영상이라 올릴 수 있게 화질을 낮추는 중이에요. 화면을 끄지 말고 잠시만 기다려 주세요.';
+    renderPending();
+    toast('동영상 용량을 줄이는 중이에요...');
+
+    zipVideo(it.file, function(pct){
+      it.pct = pct;
+      $('vidZipPct').textContent = pct + '%';
+      $('vidZipBar').style.width = pct + '%';
+      if (!$('uploadGo').hidden && !busy) { $('uploadGo').textContent = '동영상 줄이는 중 ' + pct + '%'; }
+    }, function(){
+      $('vidZipTitle').textContent = '한 번 더 줄이는 중이에요...';
+      $('vidZipNote').textContent = '25MB 안으로 들어가게 화질을 한 단계 더 낮춰 줄이고 있어요. 거의 다 됐어요.';
+      toast('동영상을 한 번 더 줄이는 중이에요...');
+    }).then(function(res){
+      if (pending.indexOf(it) < 0) { return; }
+      var old = it.size;
+      var base = String(it.name || 'video').replace(/\.[^.]+$/, '');
+      if (!base) { base = 'video'; }
+      var nf = fileOf(res.blob, base + '.' + res.ext);
+      it.file = nf;
+      it.name = nf.name || (base + '.' + res.ext);
+      it.size = res.blob.size;
+      it.zipState = 'done';
+      it.w0 = res.w; it.h0 = res.h;
+      try { URL.revokeObjectURL(it._url); } catch (e) {}
+      it._url = URL.createObjectURL(res.blob);
+      toast('동영상을 ' + fmtMB(old) + 'MB에서 ' + fmtMB(it.size) + 'MB로 줄였어요.');
+    }).catch(function(e){
+      if (pending.indexOf(it) < 0) { return; }
+      pending.splice(pending.indexOf(it), 1);
+      if (ed.idx >= 0 && ed.idx >= pending.length) { closeEditor(); }
+      toast(zipFailMsg(e && e.message));
+    }).then(function(){
+      zipBusy = false;
+      renderPending();
+      runZip();
     });
   }
 
@@ -1905,15 +2155,19 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
         tap.type = 'button';
         tap.className = 'tap';
         if (it.video) {
-          tap.setAttribute('aria-label', '동영상은 얼굴 가리기 없이 그대로 올라가요');
-          tap.addEventListener('click', function(){ toast('동영상은 얼굴 가리기 없이 그대로 올라가요.'); });
+          tap.setAttribute('aria-label', '동영상은 얼굴 가리기 없이 올라가요. 25MB가 넘으면 화질을 낮춰서 올라가요');
+          tap.addEventListener('click', function(){ toast(it.zipState === 'done' ? '동영상을 ' + fmtMB(it.size0) + 'MB에서 ' + fmtMB(it.size) + 'MB로 줄여 놨어요. 이대로 올라가요.' : '동영상은 얼굴 가리기 없이, 25MB가 넘으면 화질을 낮춰 올라가요.'); });
         } else {
           tap.setAttribute('aria-label', '이 사진 확인하고 더 가리기');
           tap.addEventListener('click', function(){ openEditor(idx); });
         }
         var flag = document.createElement('span');
         flag.className = it.video ? 'vtag' : 'faceflag';
-        flag.textContent = it.video ? ('동영상 ' + (it.size / (1024 * 1024)).toFixed(1) + 'MB') : faceLabel(it);
+        flag.textContent = it.video
+          ? (it.zipState === 'done'
+              ? ('동영상 ' + fmtMB(it.size0) + '→' + fmtMB(it.size) + 'MB')
+              : ('동영상 ' + fmtMB(it.size) + 'MB'))
+          : faceLabel(it);
         var x = document.createElement('button');
         x.type = 'button';
         x.className = 'px';
@@ -1935,20 +2189,28 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
     var has = pending.length > 0;
     var waiting = false;
     for (var w = 0; w < pending.length; w++) { if (pending[w].face === 'waiting') { waiting = true; } }
+    var zipping = false;
+    for (var z = 0; z < pending.length; z++) { if (pending[z].video && (pending[z].zipState === 'wait' || pending[z].zipState === 'doing')) { zipping = true; } }
     $('pendingHint').hidden = !has;
     var vids = 0;
     for (var v = 0; v < pending.length; v++) { if (pending[v].video) { vids++; } }
-    $('pendingHint').textContent = has ? (waiting
+    $('pendingHint').textContent = has ? (zipping
+      ? '25MB가 넘는 동영상 용량을 줄이는 중이에요. 끝나면 바로 올릴 수 있어요.'
+      : waiting
       ? '얼굴을 확인하는 중이에요. 끝나면 사진을 눌러 더 가릴 수 있어요.'
-      : pending.length + '개를 확인해 주세요.' + (vids ? ' 동영상은 그대로 올라가요.' : ' 사진을 누르면 더 가릴 곳을 손으로 문지를 수 있어요.')) : '';
+      : pending.length + '개를 확인해 주세요.' + (vids ? ' 동영상은 25MB가 넘으면 화질을 낮춰 올라가요.' : ' 사진을 누르면 더 가릴 곳을 손으로 문지를 수 있어요.')) : '';
     $('uploadGo').hidden = !has;
     $('pendingClear').hidden = !has;
-    if (has) {
+    if (has && zipping) {
+      var zp = 0;
+      for (var q = 0; q < pending.length; q++) { if (pending[q].video && pending[q].zipState === 'doing') { zp = pending[q].pct || 0; } }
+      $('uploadGo').textContent = '동영상 줄이는 중 ' + zp + '%';
+    } else if (has) {
       $('uploadGo').textContent = waiting ? '얼굴 확인 중…' : '모두 확인, 올리기 (' + pending.length + '개)';
     } else {
       $('uploadGo').textContent = '모두 확인, 올리기';
     }
-    $('uploadGo').disabled = busy || waiting;
+    $('uploadGo').disabled = busy || waiting || zipping || zipBusy;
   }
 
   function openEditor(i){
@@ -2211,6 +2473,10 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
     if (!cat) { toast('분류를 먼저 골라 주세요.'); return; }
     if (pending.some(function(it){ return it.face === 'waiting'; })) {
       toast('얼굴을 확인하는 중이에요. 금방 끝나요.');
+      return;
+    }
+    if (zipBusy || pendingZipCount()) {
+      toast('동영상 용량을 줄이는 중이에요. 끝나면 바로 올릴게요.');
       return;
     }
 
