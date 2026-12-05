@@ -726,6 +726,43 @@ select.input:focus{
 .photo-guide .pg-text b{color:#B02E3A;font-weight:900;}
 .photo-guide .pg-btns{display:grid;gap:8px;}
 
+/* ---------- 만든 그림 저장 안내 (꾹 눌러 저장) ---------- */
+.save-guide{
+  position:fixed;left:0;right:0;top:0;bottom:0;z-index:95;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(46,24,30,.55);padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  overflow:auto;-webkit-overflow-scrolling:touch;
+}
+.save-guide[hidden]{display:none;}
+.save-guide .sg-box{
+  width:100%;max-width:430px;background:#FFFDFB;border-radius:20px;
+  padding:15px 14px 12px;box-shadow:0 18px 40px rgba(0,0,0,.30);
+  max-height:calc(100vh - 24px);display:flex;flex-direction:column;
+  overflow:hidden;
+}
+.save-guide .sg-k{display:block;font-size:11.5px;font-weight:900;color:#B0444F;}
+.save-guide .sg-title{display:block;font-size:16.5px;font-weight:900;margin:3px 0 7px;color:#4A2E34;}
+.save-guide .sg-text{margin:0 0 10px;font-size:12.5px;line-height:1.6;color:#5A4147;}
+.save-guide .sg-text b{color:#B02E3A;font-weight:900;}
+.save-guide .sg-imgwrap{
+  position:relative;flex:1 1 auto;min-height:120px;margin:0 0 10px;
+  border-radius:14px;overflow:hidden;background:#FFF9FB;border:1.5px solid #F3C1C9;
+}
+.save-guide .sg-imgwrap img{
+  display:block;width:100%;height:100%;object-fit:contain;
+  -webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto;
+}
+.save-guide .sg-hold{
+  pointer-events:none;position:absolute;left:50%;bottom:8px;transform:translateX(-50%);
+  padding:6px 12px;border-radius:999px;background:rgba(58,32,38,.72);color:#fff;
+  font-size:11.5px;font-weight:800;white-space:nowrap;
+}
+.save-guide .sg-hold[hidden]{display:none;}
+.save-guide .sg-btns{display:grid;gap:7px;flex:0 0 auto;}
+.save-guide .sg-btns .btn{margin:0;}
+.save-guide .btn[hidden]{display:none;}
+.save-guide .sg-k,.save-guide .sg-title,.save-guide .sg-text{flex:0 0 auto;}
+
 /* ---------- 생딸기 변경 칩 ---------- */
 .chip-straw{border-style:dashed;border-color:#E7A6B2;background:#FFF8F9;color:#9A4A52;font-weight:800;}
 .chip-straw[aria-pressed="true"]{border-style:solid;background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 4px 12px rgba(198,40,40,.22);}
@@ -2367,6 +2404,24 @@ body[data-tab="gallery"] .easy-chat{display:none;}
     <div class="pg-btns">
       <a class="btn btn-kakao" id="photoGuideKakao" href="http://pf.kakao.com/_hxfYxjb/chat" target="_blank" rel="noopener">카카오톡 채널 열고 사진 보내기</a>
       <button type="button" class="btn btn-ghost" id="photoGuideClose">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="save-guide" id="saveGuide" hidden role="dialog" aria-modal="true" aria-labelledby="saveTitle">
+  <div class="sg-box">
+    <span class="sg-k" id="saveKick">카톡으로 보낼 때 꼭 확인해 주세요</span>
+    <strong class="sg-title" id="saveTitle">그림을 저장했어요</strong>
+    <p class="sg-text" id="saveText">아래 그림을 손가락으로 길게 눌러 저장해도 돼요.</p>
+    <div class="sg-imgwrap">
+      <img id="saveImg" alt="만든 쩝쩝박사케이크 미리보기 그림">
+      <span class="sg-hold" id="saveHold">이미지를 꾹 눌러 저장하세요</span>
+    </div>
+    <div class="sg-btns">
+      <button type="button" class="btn btn-primary" id="saveShare" hidden>공유해서 바로 저장하기</button>
+      <a class="btn btn-kakao" id="saveKakao" href="http://pf.kakao.com/_hxfYxjb/chat" target="_blank" rel="noopener">카카오톡 채널 열고 사진 보내기</a>
+      <button type="button" class="btn btn-ghost" id="saveAgain">다시 저장하기</button>
+      <button type="button" class="btn btn-ghost" id="saveClose">닫기</button>
     </div>
   </div>
 </div>
@@ -4785,7 +4840,36 @@ body[data-tab="gallery"] .easy-chat{display:none;}
     if ($('photoGuide')) {
       $('photoGuide').addEventListener('click', function(e){ if (e.target === this) { hidePhotoGuide(); } });
     }
-    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { hidePhotoGuide(); } });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape') {
+        hidePhotoGuide();
+        if ($('saveGuide')) { $('saveGuide').hidden = true; }
+      }
+    });
+
+    /* 만든 그림 저장 안내: 꾹 눌러 저장, 공유, 다시 저장 */
+    if ($('saveClose')) { $('saveClose').addEventListener('click', function(){ $('saveGuide').hidden = true; }); }
+    if ($('saveGuide')) {
+      $('saveGuide').addEventListener('click', function(e){ if (e.target === this) { this.hidden = true; } });
+    }
+    if ($('saveAgain')) {
+      $('saveAgain').addEventListener('click', function(){
+        if (!dDownloadNow()) { toast('자동 저장이 막혔어요. 아래 그림을 꾹 눌러 저장해 주세요.'); }
+      });
+    }
+    if ($('saveShare')) {
+      $('saveShare').addEventListener('click', function(){
+        var f = dSaveFile();
+        if (!f || !navigator.share) { return; }
+        try {
+          navigator.share({ files:[f], title:'쩝쩝박사케이크 그림', text:'쩝쩝박사케이크에서 만든 그림이에요.' })
+            .catch(function(){});
+        } catch(e) { toast('공유창을 열지 못했어요. 아래 그림을 꾹 눌러 저장해 주세요.'); }
+      });
+    }
+    if ($('saveImg')) {
+      $('saveImg').addEventListener('load', function(){ if ($('saveHold')) { $('saveHold').hidden = false; } });
+    }
     if ($('moreToggle')) { $('moreToggle').addEventListener('click', function(){
       var willOpen = $('detailWrap').hidden;
       $('detailWrap').hidden = !willOpen;
@@ -5817,7 +5901,14 @@ body[data-tab="gallery"] .easy-chat{display:none;}
     /* 테두리 */
     dTopRim(ctx, cx, cy, cakeR*0.905, topId, col);
 
-    if (!prev) { dPlateText(ctx, g); }
+    if (!prev) {
+      dPlateText(ctx, g);
+      /* 화면을 캡처해도 브랜드가 함께 찍히도록 미리보기 그림에 워터마크를 넣어요 */
+      if (!opt.noWm) {
+        dWmOnCanvas(ctx, W, cx, cy, cakeR,
+                    g.by + g.bw - g.bw*0.026, g.bx + g.bw - g.bw*0.048);
+      }
+    }
   }
 
   /* ---------- 화면 그리기 ---------- */
@@ -6055,6 +6146,45 @@ body[data-tab="gallery"] .easy-chat{display:none;}
     img.src = url;
   }
 
+  /* ---------- 워터마크 ---------- */
+  var WM_BRAND = '쩝쩝박사케이크';
+  var WM_FONT = '"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
+  /* 가운데 대각선: 케이크를 확인하는 데 방해되지 않을 만큼 옅게 */
+  function dWmDiag(ctx, cx, cy, px, alpha, color){
+    if (!(px > 2)) { return; }
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(-Math.PI/9);
+    ctx.globalAlpha = (alpha === undefined ? 0.10 : alpha);
+    ctx.fillStyle = color || '#B0444F';
+    ctx.font = '900 ' + Math.round(px) + 'px ' + WM_FONT;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(WM_BRAND, 0, 0);
+    ctx.restore();
+  }
+  /* 우측 하단: 흰색에 가까운 반투명 글자와 얇은 그림자 */
+  function dWmCorner(ctx, x, y, px, alpha, color, align){
+    if (!(px > 4)) { return; }
+    ctx.save();
+    ctx.globalAlpha = (alpha === undefined ? 0.45 : alpha);
+    ctx.fillStyle = color || '#B0444F';
+    ctx.font = '900 ' + Math.round(px) + 'px ' + WM_FONT;
+    ctx.textAlign = align || 'right';
+    ctx.textBaseline = 'alphabetic';
+    ctx.shadowColor = 'rgba(255,255,255,.70)';
+    ctx.shadowBlur = Math.max(1, px*0.24);
+    ctx.fillText(WM_BRAND, x, y);
+    ctx.restore();
+  }
+
+  /* 화면에 보이는 미리보기 그림에도 같은 워터마크를 넣어요 */
+  function dWmOnCanvas(ctx, W, cx, cy, cakeR, plateBottom, plateRight){
+    var px = Math.max(10, Math.round(cakeR*0.30));
+    dWmDiag(ctx, cx, cy + cakeR*0.04, Math.max(16, px*1.16), 0.055, '#B0444F');
+    dWmCorner(ctx, plateRight, plateBottom, Math.max(9, Math.round(W*0.032)), 0.40, '#B0444F', 'right');
+  }
+
   /* ---------- 저장 ---------- */
   /* 저장 그림의 윗줄 글자가 밖으로 나가지 않게 줄여요 */
   function dHeaderLine(g, text, x, y, px, maxW){
@@ -6067,9 +6197,9 @@ body[data-tab="gallery"] .easy-chat{display:none;}
     g.fillText(text, x, y);
   }
 
-  function dSave(){
+  function dSaveMake(){
     var tc = $('topCanvas');
-    if (!tc) { return; }
+    if (!tc) { return null; }
     var W = 900, pad = 64;
     var topW = W - pad*2;
     var topH = Math.round(topW * tc.height / tc.width);
@@ -6114,7 +6244,19 @@ body[data-tab="gallery"] .easy-chat{display:none;}
     g.fillStyle = '#C62828';
     g.font = '900 26px "Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
     g.fillText('윗면 정면', pad, y + 6);
-    g.drawImage(tc, pad, y + 18, topW, topH);
+    /* 저장 그림에는 워터마크를 한 번만 넣도록 케이크 그림을 따로 한 장 그려요 */
+    var shot = document.createElement('canvas');
+    shot.width = tc.width;
+    shot.height = tc.height;
+    try {
+      dDrawTop(shot, { noWm: true });
+    } catch (e) {
+      shot = tc;
+    }
+    g.drawImage(shot, pad, y + 18, topW, topH);
+
+    /* 배경 그림 위에 옅은 대각선 워터마크 */
+    dWmDiag(g, pad + topW/2, y + 18 + topH/2, topW*0.090, 0.085, '#B0444F');
 
     y = y + 18 + topH + 52;
     g.fillStyle = '#4A2E34';
@@ -6143,26 +6285,126 @@ body[data-tab="gallery"] .easy-chat{display:none;}
     g.fillText(footLines[1], pad, y + 158);
     g.fillText(footLines[2], pad, y + 190);
 
-    var name = '쩝쩝박사케이크-그림-' + iso(new Date()) + '.png';
+    /* 오른쪽 아래에도 브랜드 이름을 옅게 */
+    dWmCorner(g, W - pad, H - 14, 21, 0.50, '#B0444F', 'right');
+    return out;
+  }
+
+  /* ---------- 저장: 내려받기, 공유, 꾹 눌러 저장 ---------- */
+  var saveStuff = { url:'', name:'', blob:null };
+  var saveUrlPool = [];
+
+  function dSaveDataURL(cv){
+    try { return cv.toDataURL('image/png'); } catch(e) { return ''; }
+  }
+
+  function dDataURLBlob(u, type){
     try {
-      out.toBlob(function(blob){
-        if (!blob) { toast('그림을 저장하지 못했어요.'); return; }
-        var u = URL.createObjectURL(blob);
-        var a = document.createElement('a');
-        a.href = u;
-        a.download = name;
-        document.body.appendChild(a);
-        a.click();
+      var b64 = String(u).split(',')[1] || '';
+      var bin = atob(b64);
+      var n = bin.length;
+      var arr = new Uint8Array(n);
+      for (var i = 0; i < n; i++) { arr[i] = bin.charCodeAt(i); }
+      return new Blob([arr], { type: type || 'image/png' });
+    } catch(e) { return null; }
+  }
+
+  function dSaveFile(){
+    if (!saveStuff.blob) { return null; }
+    try { return new File([saveStuff.blob], saveStuff.name, { type:'image/png' }); } catch(e) { return null; }
+  }
+
+  function dAnchorSave(url, name){
+    try {
+      var a = document.createElement('a');
+      if (!('download' in a)) { return false; }
+      a.href = url;
+      a.download = name;
+      a.rel = 'noopener';
+      a.style.position = 'fixed';
+      a.style.left = '-9999px';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function(){ if (a.parentNode) { a.parentNode.removeChild(a); } }, 2000);
+      return true;
+    } catch(e) { return false; }
+  }
+
+  function dDownloadNow(){
+    var name = saveStuff.name, blob = saveStuff.blob;
+    if (blob) {
+      var u = '';
+      try { u = URL.createObjectURL(blob); } catch(e) { u = ''; }
+      if (u) {
+        saveUrlPool.push(u);
+        var ok = dAnchorSave(u, name);
         setTimeout(function(){
-          document.body.removeChild(a);
-          URL.revokeObjectURL(u);
-        }, 1500);
-        toast('그림을 저장했어요. 아이폰은 사진첩에서, 안드로이드는 다운로드 폴더에서 확인해 주세요.');
-        showPhotoGuide('save');
-      }, 'image/png');
-    } catch (e) {
-      toast('이 브라우저에서는 저장이 안 돼요. 화면을 길게 눌러 저장해 주세요.');
+          try { URL.revokeObjectURL(u); } catch(e) {}
+          var k = saveUrlPool.indexOf(u);
+          if (k > -1) { saveUrlPool.splice(k, 1); }
+        }, 180000);
+        if (ok) { return true; }
+      }
     }
+    return dAnchorSave(saveStuff.url, name);
+  }
+
+  function dInAppBrowser(){
+    var ua = navigator.userAgent || '';
+    return /KAKAOTALK|NAVER_INAPP|NAVER\(|DaumApps|Instagram|FBAN|FBAV|Line\/|Snapchat|Twitter/i.test(ua);
+  }
+
+  function dShowSave(inApp){
+    var url = saveStuff.url;
+    var img = $('saveImg');
+    if (img) { img.src = url; }
+    var inAppNow = !!inApp;
+    if ($('saveKick')) {
+      $('saveKick').textContent = inAppNow ? '카톡이나 앱 안에서는 저장이 막혀요'
+                                           : '카톡으로 보낼 때 꼭 확인해 주세요';
+    }
+    if ($('saveTitle')) {
+      $('saveTitle').textContent = inAppNow ? '아래 그림을 꾹 눌러 저장하세요' : '그림을 저장했어요';
+    }
+    var t = '<b>주문서 글만 복사되고 사진은 자동으로 안 붙어요.</b> 카카오톡 채팅방에서 + 버튼을 눌러 이 그림을 꼭 함께 보내 주세요.';
+    if (inAppNow) {
+      t = '<b>카톡이나 네이버 앱 안에서는 파일 저장이 막혀요.</b> 아래 그림을 손가락으로 길게 눌러 [이미지 저장]을 누르면 사진첩에 저장돼요. ' + t;
+    }
+    if ($('saveText')) { $('saveText').innerHTML = t; }
+    var f = dSaveFile();
+    var canShare = !!(navigator.share && f &&
+      (!navigator.canShare || navigator.canShare({ files:[f] })));
+    if ($('saveShare')) { $('saveShare').hidden = !canShare; }
+    if ($('saveAgain')) { $('saveAgain').hidden = inAppNow; }
+    if ($('saveHold')) { $('saveHold').hidden = false; }
+    var box = $('saveGuide');
+    if (box) { box.hidden = false; }
+  }
+
+  function dSave(){
+    if (!(KINDS[state.kind] && KINDS[state.kind].cake)) {
+      toast('케이크를 먼저 골라 주세요.');
+      return;
+    }
+    var out = null;
+    try { out = dSaveMake(); } catch(e) { out = null; }
+    if (!out) {
+      toast('그림을 만들지 못했어요. 화면의 케이크 그림을 길게 눌러 저장해 주세요.');
+      return;
+    }
+    var name = '쩝쩝박사케이크-그림-' + iso(new Date()) + '.png';
+    var url = dSaveDataURL(out);
+    if (!url) {
+      toast('이 브라우저에서는 자동 저장이 안 돼요. 화면의 케이크 그림을 길게 눌러 저장해 주세요.');
+      return;
+    }
+    saveStuff = { url:url, name:name, blob:dDataURLBlob(url, 'image/png') };
+    var inApp = dInAppBrowser();
+    if (!inApp) { dDownloadNow(); }
+    dShowSave(inApp);
+    toast(inApp
+      ? '아래 그림을 꾹 눌러 저장해 주세요.'
+      : '그림을 저장했어요. 안 보이면 아래 그림을 꾹 눌러 저장해 주세요.');
   }
 
   /* ---------- 주문서로 ---------- */

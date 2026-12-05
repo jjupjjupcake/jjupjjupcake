@@ -93,6 +93,7 @@ textarea.input{min-height:78px;resize:vertical;line-height:1.55;}
   box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .2s;}
 .switch[aria-checked="true"] .knob{background:var(--red);}
 .switch[aria-checked="true"] .knob::after{transform:translateX(18px);}
+.switch .swsub{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-top:3px;font-style:normal;line-height:1.45;}
 
 /* 사진 올리기 */
 .drop{border:1.5px dashed var(--pink-deep);background:#FFF8FA;border-radius:14px;padding:16px 12px;text-align:center;}
@@ -373,6 +374,14 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
           <button type="button" class="btn ghost sm" id="catRename">분류 이름 바꾸기</button>
         </div>
       </div>
+
+      <button type="button" class="switch" id="wmOn" role="switch" aria-checked="true" style="margin:0 0 10px">
+        <span>
+          <strong>워터마크 넣기</strong>
+          <i class="swsub">쩝쩝박사케이크 이름을 사진 위에 은은하게 찍어요. 필요 없으면 꺼 주세요.</i>
+        </span>
+        <span class="knob"></span>
+      </button>
 
       <div class="drop">
         <b>사진 고르기</b>
@@ -813,24 +822,43 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
   function gh(path, opts){
     opts = opts || {};
     if (!token) { return Promise.reject(new Error('no_token')); }
-    return fetch(API + path, {
-      method: opts.method || 'GET',
-      headers: hdrs(opts.headers),
-      body: opts.body,
-      cache: 'no-store'
-    }).then(function(r){
-      return r.text().then(function(t){
-        var j = null;
-        try { j = t ? JSON.parse(t) : null; } catch (e) {}
-        if (!r.ok) {
-          var msg = (j && j.message) ? j.message : ('HTTP ' + r.status);
-          var err = new Error(msg);
-          err.status = r.status;
-          throw err;
-        }
-        return j;
+    var tries = 0;
+    function once(){
+      tries++;
+      var ac = null, timer = null;
+      try {
+        ac = new AbortController();
+        timer = setTimeout(function(){ try { ac.abort(); } catch (e) {} }, 90000);
+      } catch (e) {
+        ac = null;
+      }
+      return fetch(API + path, {
+        method: opts.method || 'GET',
+        headers: hdrs(opts.headers),
+        body: opts.body,
+        cache: 'no-store',
+        signal: ac ? ac.signal : undefined
+      }).then(function(r){
+        if (timer) { clearTimeout(timer); }
+        return r.text().then(function(t){
+          var j = null;
+          try { j = t ? JSON.parse(t) : null; } catch (e) {}
+          if (!r.ok) {
+            var msg = (j && j.message) ? j.message : ('HTTP ' + r.status);
+            var err = new Error(msg);
+            err.status = r.status;
+            err.hard = !(r.status >= 500 || r.status === 429);
+            throw err;
+          }
+          return j;
+        });
+      }).catch(function(e){
+        if (timer) { clearTimeout(timer); }
+        if (!e.hard && tries < 2) { return once(); }
+        throw e;
       });
-    });
+    }
+    return once();
   }
 
   function ghInfo(path){
@@ -1369,6 +1397,44 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
     ctx.restore();
   }
 
+  /* ---------------- 워터마크 ---------------- */
+  var WM_TEXT = '쩝쩝박사케이크';
+  var WM_FONT = '"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif';
+  var wmOn = true;
+
+  function drawWatermark(ctx, W, H){
+    if (!wmOn || !(W > 40) || !(H > 40)) { return; }
+    var m = Math.min(W, H);
+    var diagPx = Math.round(m * 0.075);
+    /* 가운데 대각선: 흰색 반투명 + 얇은 그림자 */
+    ctx.save();
+    ctx.translate(W/2, H/2);
+    ctx.rotate(-Math.PI/9);
+    ctx.globalAlpha = 0.17;
+    ctx.fillStyle = '#FFFFFF';
+    ctx.shadowColor = 'rgba(44,22,28,.45)';
+    ctx.shadowBlur = Math.max(1, diagPx*0.16);
+    ctx.font = '900 ' + diagPx + 'px ' + WM_FONT;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(WM_TEXT, 0, 0);
+    ctx.restore();
+    /* 우측 하단 로고 글자 */
+    var px = Math.max(9, Math.round(m * 0.038));
+    var padX = Math.max(7, Math.round(m * 0.032));
+    var padY = Math.max(8, Math.round(m * 0.042));
+    ctx.save();
+    ctx.globalAlpha = 0.60;
+    ctx.fillStyle = '#FFFFFF';
+    ctx.shadowColor = 'rgba(44,22,28,.50)';
+    ctx.shadowBlur = Math.max(1, px*0.22);
+    ctx.font = '900 ' + px + 'px ' + WM_FONT;
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillText(WM_TEXT, W - padX, H - padY);
+    ctx.restore();
+  }
+
   function paintBoxes(ctx, it, W, H){
     var i;
     if (it.autoOn && it.auto) {
@@ -1386,6 +1452,7 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
   }
 
   function itemURL(it){
+    if (!it.can) { return it._url || ''; }
     if (!it._url || it.dirty) {
       var max = 420;
       var sc = Math.min(1, max / Math.max(it.w0, it.h0));
@@ -1396,6 +1463,7 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
       var ctx = c.getContext('2d');
       ctx.drawImage(it.can, 0, 0, w, h);
       paintBoxes(ctx, it, w, h);
+      drawWatermark(ctx, w, h);
       try { it._url = c.toDataURL('image/jpeg', 0.8); } catch (e) { it._url = ''; }
       it.dirty = false;
     }
@@ -1544,8 +1612,9 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
     var ctx = cv.getContext('2d');
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, cv.width, cv.height);
-    ctx.drawImage(it.can, 0, 0, cv.width, cv.height);
+    if (it.can) { ctx.drawImage(it.can, 0, 0, cv.width, cv.height); }
     paintBoxes(ctx, it, cv.width, cv.height);
+    drawWatermark(ctx, cv.width, cv.height);
     if (ed.drag) {
       var g = ed.drag;
       ctx.save();
@@ -1727,11 +1796,26 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
       ctx.fillRect(0, 0, w, h);
       ctx.drawImage(it.can, 0, 0, w, h);
       paintBoxes(ctx, it, w, h);
+      drawWatermark(ctx, w, h);
       var type = webpOk ? 'image/webp' : 'image/jpeg';
       c.toBlob(function(blob){
         if (!blob) { rej(new Error('사진을 만들지 못했어요')); return; }
         res({ blob: blob, w: w, h: h, type: type, name: it.name || 'photo' });
       }, type, 0.82);
+    });
+  }
+
+  if ($('wmOn')) {
+    $('wmOn').addEventListener('click', function(){
+      wmOn = this.getAttribute('aria-checked') !== 'true';
+      this.setAttribute('aria-checked', wmOn ? 'true' : 'false');
+      for (var i = 0; i < pending.length; i++) {
+        pending[i].dirty = true;
+        pending[i]._url = '';
+      }
+      renderPending();
+      if (ed.idx >= 0) { redrawEditor(); updateEd(); }
+      toast(wmOn ? '사진마다 쩝쩝박사케이크 워터마크를 넣어요.' : '워터마크 없이 올려요.');
     });
   }
 
@@ -1792,6 +1876,13 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
       }).then(function(path){
         pf.designs.push({ id: id, cat: cat, src: path, desc: '' });
         done++;
+        /* 올린 사진의 큰 캔버스를 놓아 메모리를 비워요 (미리보기 그림은 남겨 둬요) */
+        it.can = null;
+        it.done = true;
+        /* 3장마다 목록을 미리 저장해, 중간에 끊겨도 여기까지는 남게 해요 */
+        if (done % 3 === 0) {
+          return saveJson('디자인 사진 ' + done + '장 추가 중 (' + catName(cat) + ')').catch(function(){});
+        }
       }).catch(function(e){
         failed++;
         if (failed === 1) { toast('한 장을 못 올렸어요: ' + e.message); }
@@ -2163,7 +2254,7 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
   }
   function isDateStr(s){ return /^\d{4}-\d{2}-\d{2}$/.test(String(s || '')); }
   function slimId(v){ return String(v || '').replace(/[^a-z0-9]/gi, '').slice(0, 16); }
-  function newId(prefix){
+  function makeId(prefix){
     return (prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 5)).replace(/[^a-z0-9]/gi, '').slice(0, 16);
   }
 
@@ -2615,7 +2706,7 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
       o.cake = cake; o.extra = extra; o.memo = memo; o.updatedAt = now;
       msg = '매출 장부 수정: ' + date;
     } else {
-      id = newId('s');
+      id = makeId('s');
       vt.orders.push({
         id: id, date: date, channel: channel, item: item, cake: cake, extra: extra,
         count: 1, memo: memo, source: 'admin', createdAt: now, updatedAt: now
@@ -2825,7 +2916,7 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
       pushHist(g, now);
     } else {
       g = {
-        id: newId('i'), name: name, unit: $('igUnit').value || 'g',
+        id: makeId('i'), name: name, unit: $('igUnit').value || 'g',
         packQty: packQty, packPrice: packPrice, loss: loss,
         order: $('igOrder').getAttribute('aria-checked') === 'true',
         history: [], createdAt: now, updatedAt: now
@@ -3132,7 +3223,7 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
       msg = '레시피 수정: ' + name;
     } else {
       r = {
-        id: newId('r'), name: name, kind: kind, batchYield: batchYield,
+        id: makeId('r'), name: name, kind: kind, batchYield: batchYield,
         yieldUnit: kind === 'cake' ? '개' : 'g', price: price,
         lines: rcLinesDraft.slice(), createdAt: now, updatedAt: now
       };
