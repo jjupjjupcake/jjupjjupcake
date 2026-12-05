@@ -162,6 +162,27 @@ textarea.input{min-height:78px;resize:vertical;line-height:1.55;}
 #cpEditBox{width:100%;min-height:230px;margin-top:10px;border:1px solid var(--pink-deep);border-radius:12px;padding:11px;font:inherit;font-size:12.8px;line-height:1.7;resize:vertical;box-sizing:border-box;}
 .cp-eacts{display:flex;gap:7px;margin-top:8px;}
 .cp-eacts .btn{flex:1;margin:0;}
+.cpsearch{display:flex;gap:6px;margin:0 0 11px;}
+.cpsearch input{flex:1;min-width:0;width:100%;font-family:inherit;font-size:14px;color:var(--ink);background:#fff;
+  border:1px solid var(--pink-deep);border-radius:11px;padding:10px 11px;}
+.cpsearch input:focus{outline:none;box-shadow:0 0 0 3px rgba(252,228,236,.95);}
+.cpsearch button{flex:0 0 auto;border:1px solid var(--pink-line);background:#FFF2F5;color:#A94A50;
+  font-size:11.5px;font-weight:900;border-radius:11px;padding:0 11px;cursor:pointer;white-space:nowrap;}
+.cpmeta{display:flex;align-items:center;gap:8px;margin:0 0 8px;}
+.cpmeta .cpcount{flex:1;min-width:0;font-size:11px;font-weight:800;color:var(--muted);}
+.cpmeta .cpreset{border:0;background:none;color:#8A5B65;font-size:11px;font-weight:900;
+  text-decoration:underline;cursor:pointer;padding:0;white-space:nowrap;}
+.cp-none{font-size:12px;color:var(--muted);font-weight:700;line-height:1.6;padding:8px 2px;}
+.cp-empty{text-align:center;padding:18px 12px;border:1px dashed var(--pink-deep);border-radius:13px;background:#FFF9FB;}
+.cp-empty p{margin:0 0 10px;font-size:12.5px;color:var(--muted);font-weight:700;}
+.cp-edtitle{margin:0 0 4px;font-size:13.5px;font-weight:900;color:#4A2E34;padding:2px 0 6px;border-bottom:1px solid var(--pink-line);}
+.cplab{display:block;font-size:12px;font-weight:900;color:#7A4B54;margin:10px 0 5px;}
+#cpName{width:100%;font-family:inherit;font-size:14px;color:var(--ink);background:#fff;
+  border:1px solid var(--pink-deep);border-radius:11px;padding:10px 11px;box-sizing:border-box;}
+#cpName:focus{outline:none;box-shadow:0 0 0 3px rgba(252,228,236,.95);}
+#cpEditBox:focus{outline:none;border-color:var(--pink-deep);box-shadow:0 0 0 3px rgba(252,228,236,.95);}
+.cp-del{display:block;width:100%;margin-top:9px;border:1px solid #F3C9C9;background:#FFF4F4;color:#B4363C;
+  font-size:12px;font-weight:900;border-radius:11px;padding:10px;cursor:pointer;}
 
 /* 사진 상세 시트 */
 .sheet{position:fixed;inset:0;z-index:60;background:rgba(32,20,24,.62);display:flex;align-items:flex-end;}
@@ -357,9 +378,24 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
 .pkday{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:14px 1px 6px;}
 .pkday b{font-size:12.5px;font-weight:900;color:#4A3136;}
 .pkday span{font-size:11px;font-weight:800;color:var(--muted);white-space:nowrap;}
-.pkrow{display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:#fff;border:1px solid var(--pink-line);
-  border-radius:12px;padding:9px 10px;margin:0 0 6px;box-shadow:0 2px 8px rgba(198,40,40,.05);cursor:pointer;}
+.pkrow{display:flex;align-items:stretch;gap:6px;background:#fff;border:1px solid var(--pink-line);
+  border-radius:12px;padding:7px 8px;margin:0 0 6px;box-shadow:0 2px 8px rgba(198,40,40,.05);}
 .pkrow.past{opacity:.52;}
+.pkmain{display:flex;align-items:center;gap:9px;flex:1;min-width:0;text-align:left;background:none;border:0;
+  padding:2px;margin:0;cursor:pointer;font:inherit;color:inherit;}
+.pkacts{display:flex;flex-direction:column;justify-content:center;gap:4px;flex:0 0 auto;}
+.pkacts button{font-size:10px;font-weight:900;line-height:1.2;color:#B04246;background:#FFF2F5;
+  border:1px solid var(--pink-line);border-radius:8px;padding:5px 6px;cursor:pointer;white-space:nowrap;}
+.pkacts button:active{background:#FCE4EC;}
+.pkacts2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:2px;}
+.pkacts2 .btn{margin:0;min-height:44px;font-size:12.5px;padding:0 4px;gap:2px;}
+.pwhint{margin:9px 0 0;font-size:11px;font-weight:800;line-height:1.5;color:#8A6512;background:#FFF6DE;
+  border:1px solid #F2DFA6;border-radius:10px;padding:7px 9px;}
+.pkprev{margin:11px 0 0;border:1px solid var(--pink-line);border-radius:12px;background:#FFF9FB;}
+.pkprev summary{padding:9px 11px;font-size:11.5px;font-weight:900;color:#7A4B54;cursor:pointer;}
+.pkprev[open] summary{border-bottom:1px solid var(--pink-line);}
+.pkprev pre{margin:0;padding:10px 11px 12px;font:inherit;font-size:12px;line-height:1.7;
+  white-space:pre-wrap;word-break:keep-all;color:#3A2B2E;}
 .pktime{flex:0 0 48px;font-size:13px;font-weight:900;color:#B0232A;letter-spacing:-.02em;}
 .pkrow.past .pktime{color:var(--muted);}
 .pkbody{flex:1;min-width:0;}
@@ -466,14 +502,31 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
     </nav>
 
     <div class="pane" data-pane="pickup">
+      <section class="card" id="pwCard">
+        <h2>픽업존 비밀번호</h2>
+        <p class="sub">문 번호를 바꾸실 때 여기만 고치면 픽업 안내문과 문자에 바로 들어가요. 번호와 안내문은 이 폰에 저장되고, GitHub 연결이 되어 있으면 잠근 암호문으로 클라우드에도 함께 남아요.</p>
+        <div class="field">
+          <label for="pickupPw">현재 픽업존 비밀번호</label>
+          <input type="text" class="input" id="pickupPw" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="예: 123456#">
+        </div>
+        <p class="pwhint" id="pwHint" hidden>비밀번호를 넣어야 문자와 복사에 번호가 들어가요.</p>
+        <div class="pkacts2">
+          <button type="button" class="btn primary" id="pkCopyTop">📋 픽업안내 복사</button>
+          <button type="button" class="btn outline" id="pkSmsTop">💬 문자 바로 쓰기</button>
+        </div>
+        <details class="pkprev">
+          <summary>보내질 안내문 미리 보기</summary>
+          <pre id="pkPrevText"></pre>
+        </details>
+      </section>
+
       <section class="card" id="pickupCard">
         <h2>픽업 일정</h2>
-        <p class="sub">오늘, 내일, 다가오는 픽업을 시간순으로 모았어요. 성함과 단골 횟수까지 함께 보여요.</p>
+        <p class="sub">오늘, 내일, 다가오는 픽업을 시간순으로 모았어요. 성함과 단골 횟수까지 함께 보여요. 손님마다 📋 복사나 💬 문자를 눌러 바로 보내실 수 있어요.</p>
         <div class="pklist" id="pickupList"></div>
         <div class="emptyhint" id="pickupEmpty" hidden>아직 적어 둔 픽업이 없어요.<br>주문/매출 탭에서 주문을 넣으면 여기에 바로 나와요.</div>
       </section>
     </div>
-
     <div class="pane" data-pane="photos" hidden>
     <!-- 1. 시즌 공지 -->
     <section class="card" id="noticeCard">
@@ -571,30 +624,54 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
     <div class="pane" data-pane="copy" hidden>
     <section class="card" id="copyCard">
       <h2>자주 쓰는 안내문</h2>
-      <p class="sub">카톡에 자주 붙여넣는 안내문이에요. 복사하기를 누르면 그대로 복사돼요. 문구는 고치기로 이 폰에 맞게 바꿔 둘 수 있어요.</p>
+      <p class="sub">클립보드에 모아 두셨던 안내문을 그대로 담았어요. 찾아서 복사하거나 문자로 바로 보내고, 새 안내문을 더하거나 고치고 지울 수 있어요.</p>
+
+      <div class="cpsearch">
+        <input type="search" id="cpSearch" placeholder="안내문 찾기 (예: 얼음소주, 픽업)" aria-label="안내문 찾기" autocomplete="off">
+        <button type="button" id="cpNew">+ 새 안내문</button>
+      </div>
+
+      <div class="field">
+        <label for="cpContact">내 연락처 (내 프로필 안내문에 들어가요)</label>
+        <input type="text" class="input" id="cpContact" inputmode="tel" autocomplete="off" maxlength="20" placeholder="비워 두면 '카카오톡 채널'로 들어가요">
+      </div>
+
+      <div class="cpmeta">
+        <span class="cpcount" id="cpCount"></span>
+        <button type="button" class="cpreset" id="cpRestore">기본 안내문 다시 넣기</button>
+      </div>
 
       <div class="cp-tabs" id="cpTabs" role="tablist" aria-label="안내문 고르기"></div>
+
+      <div class="cp-empty" id="cpEmpty" hidden>
+        <p>안내문이 하나도 없어요.</p>
+        <button type="button" class="btn ghost sm" id="cpEmptyRestore">기본 안내문 넣기</button>
+      </div>
+
+      <div id="cpEditWrap" hidden>
+        <p class="cp-edtitle" id="cpEdTitle">안내문 고치기</p>
+        <label class="cplab" for="cpName">제목</label>
+        <input type="text" id="cpName" maxlength="40" placeholder="예: 얼음소주 보관">
+        <label class="cplab" for="cpEditBox">내용</label>
+        <textarea id="cpEditBox" aria-label="안내문 내용"></textarea>
+        <div class="cp-eacts">
+          <button type="button" class="btn primary" id="cpSave">저장</button>
+          <button type="button" class="btn ghost" id="cpCancel">취소</button>
+        </div>
+        <button type="button" class="cp-del" id="cpDel">이 안내문 지우기</button>
+      </div>
 
       <p class="cp-text" id="cpText"></p>
 
       <div class="cp-actions" id="cpActions">
         <button type="button" class="btn primary" id="cpCopy">복사하기</button>
-        <button type="button" class="btn ghost" id="cpEdit">문구 고치기</button>
+        <button type="button" class="btn outline" id="cpSms">문자로 보내기</button>
       </div>
+      <button type="button" class="btn ghost sm" id="cpEdit" style="margin-top:8px">문구 고치기</button>
 
-      <div id="cpEditWrap" hidden>
-        <textarea id="cpEditBox" aria-label="안내문 문구 고치기"></textarea>
-        <div class="cp-eacts">
-          <button type="button" class="btn primary" id="cpSave">저장</button>
-          <button type="button" class="btn ghost" id="cpReset">기본 문구로</button>
-          <button type="button" class="btn ghost" id="cpCancel">취소</button>
-        </div>
-      </div>
-
-      <p class="cp-tip">복사한 안내문은 카카오톡 채팅방에 붙여넣어 보내면 돼요. 고친 문구는 이 휴대폰에만 저장돼요.</p>
+      <p class="cp-tip">복사한 안내문은 카카오톡 채팅방에 붙여넣어 보내면 돼요. 문자로 보내기를 누르면 폰 문자 앱이 열리고 본문이 채워져 있어요. {비밀번호} 자리에는 픽업 일정 탭에 넣은 번호가, {연락처} 자리에는 위 연락처가 들어가요. 고친 문구는 이 휴대폰에 저장되고, 잠금을 풀고 GitHub 연결이 되었을 때는 클라우드에도 암호문으로 함께 남아요.</p>
     </section>
     </div>
-
     <div class="pane" data-pane="sched" hidden>
     <!-- 예약 마감 날짜 -->
     <section class="card" id="schedCard">
@@ -3056,7 +3133,7 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
 
   function normVault(j){
     j = (j && typeof j === 'object') ? j : {};
-    var out = { schema: 1, updatedAt: j.updatedAt || null, orders: [], deleted: [], ingredients: [], recipes: [], meta: { shop: '쩝쩝박사케이크' } };
+    var out = { schema: 1, updatedAt: j.updatedAt || null, orders: [], deleted: [], ingredients: [], recipes: [], notices: [], meta: { shop: '쩝쩝박사케이크', pickupPw: '', contact: '' } };
     var i;
     if (Object.prototype.toString.call(j.deleted) === '[object Array]') {
       for (i = 0; i < j.deleted.length && out.deleted.length < 600; i++) {
@@ -3079,8 +3156,18 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
     if (Object.prototype.toString.call(j.recipes) === '[object Array]') {
       for (i = 0; i < j.recipes.length; i++) { push(out.recipes, normRecipe(j.recipes[i])); }
     }
+    if (Object.prototype.toString.call(j.notices) === '[object Array]') {
+      for (i = 0; i < j.notices.length && out.notices.length < 80; i++) {
+        var nt = j.notices[i] || {};
+        var nid = slimId(nt.id);
+        if (!nid) { continue; }
+        out.notices.push({ id: nid, name: String(nt.name || '').slice(0, 40), text: String(nt.text || '').slice(0, 4000) });
+      }
+    }
     if (j.meta && typeof j.meta === 'object') {
       out.meta.shop = String(j.meta.shop || out.meta.shop).slice(0, 30);
+      out.meta.pickupPw = String(j.meta.pickupPw || '').slice(0, 12);
+      out.meta.contact = String(j.meta.contact || '').slice(0, 30);
     }
     return out;
   }
@@ -3111,6 +3198,7 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
       renderSales();
       renderIngredients();
       renderRecipes();
+      ntAdoptVault();
     }).catch(function(e){
       vt = normVault(null);
       renderSales();
@@ -3345,9 +3433,11 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
   }
   function pkRow(o, past){
     var ch = chanOf(o.channel);
+    var row = document.createElement('div');
+    row.className = 'pkrow' + (past ? ' past' : '');
     var b = document.createElement('button');
     b.type = 'button';
-    b.className = 'pkrow' + (past ? ' past' : '');
+    b.className = 'pkmain';
     b.setAttribute('data-order', o.id);
 
     var t = document.createElement('span');
@@ -3370,7 +3460,16 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
 
     b.appendChild(t);
     b.appendChild(body);
-    return b;
+
+    var acts = document.createElement('span');
+    acts.className = 'pkacts';
+    var oid = esc(o.id);
+    acts.innerHTML = '<button type="button" data-pkact="copy" data-order="' + oid + '" aria-label="픽업 안내문 복사">📋 복사</button>' +
+      '<button type="button" data-pkact="sms" data-order="' + oid + '" aria-label="문자 바로 쓰기">💬 문자</button>';
+
+    row.appendChild(b);
+    row.appendChild(acts);
+    return row;
   }
 
   function renderSales(){
@@ -4410,71 +4509,298 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
     }).catch(function(e){ toast('공지 사진을 올리지 못했어요: ' + e.message); });
   });
 
-  /* ---------------- 자주 쓰는 안내문 복사 ---------------- */
-  var CP_KEY = 'jjup_admin_copy_v1';
+  /* ---------------- 자주 쓰는 안내문 ---------------- */
+  var NT_KEY = 'jjup_admin_notices_v2';
+  var PW_KEY = 'jjup_admin_pickup_pw';
+  var CT_KEY = 'jjup_admin_contact';
+  var OLD_CP_KEY = 'jjup_admin_copy_v1';
+  var NT_MAX = 80;
+  var PK_TPL = '안녕하세요. 쩝쩝박사케이크입니다.\n픽업안내문자입니다\n\n📍  주소\n대구 달서구 밤골길 8, 1층 쩝쩝박사케이크\n– 매장 앞 주차 가능\n– 반고개역 도보 5분, 내당역 도보 5분 거리\n\n📦 운영 방식\n24시간 비대면 셀프 픽업으로 운영되며, 픽업존 비밀번호는 {비밀번호} 입니다.\n\n🎀\n비밀번호 입력 후 입장 → 냉장고에서 성함 확인 후 수령 \n\n📌 주의사항\n– 바닥판 글씨는 크림으로 쓴 손글씨예요. 손으로 만지지 말아주세요.\n\n🍰 보관 및 섭취 방법\n이탈리안 머랭 버터크림은 실온 20분 이상 두었다가\n겉크림이 부드러워졌을 때 드시면 맛있어요.\n조수석 바닥에 두고 시원하게 이동해주세요\n\n🕯 초 안내\n기본 초가 비치되어 있으니 필요한 만큼 직접 챙겨가주세요.\n성냥은 칼 뒤에 들어있어요!\n\n감사합니다. 오늘도 달콤한 하루 되세요! 😊';
   var CP_DEFAULT = [
-    {
-      id: 'pickup', name: '픽업 안내',
-      text: '안녕하세요, 쩝쩝박사케이크입니다 :)\n\n케이크는 24시간 비대면 무인 픽업이에요. 원하시는 시간에 오셔서 냉장고에서 꺼내 가시면 됩니다.\n픽업존 비밀번호는 픽업 전날 밤에 카카오톡으로 따로 보내드려요.\n\n주소: 대구 달서구 밤골길 8, 1층 (두류동)\n반고개역, 내당역에서 도보 5분이고 매장 앞에 주차하실 수 있어요.'
-    },
-    {
-      id: 'allergy', name: '알레르기 안내',
-      text: '알레르기 유발 물질 안내드려요.\n\n기본 케이크에는 우유, 달걀, 밀이 들어 있어요.\n초코 시트를 고르시면 대두가 들어간 초콜릿을 쓸 수 있어요.\n\n알레르기가 있으시면 주문 전에 카카오톡 채널로 꼭 알려 주세요.'
-    },
-    {
-      id: 'review', name: '체험단 가이드',
-      text: '안녕하세요, 쩝쩝박사케이크입니다 :)\n\n체험단 방문 안내드려요.\n\n1. 방문하실 날짜와 시간을 카카오톡 채널로 먼저 알려 주세요.\n2. 케이크는 매장에서 픽업하고, 24시간 무인 픽업이라 늦은 시간도 괜찮아요. 픽업존 비밀번호는 전날 밤에 보내드려요.\n3. 사진은 케이크 전체와 단면, 매장 모습까지 넉넉히 찍어 주세요.\n4. 글은 사진만 나열하지 말고 맛과 분위기, 방문 후기를 솔직하게 적어 주세요.\n5. 제목이나 본문에 대구 달서구 케이크 맛집, 두류동 케이크 같은 말을 한 번 넣어 주세요.\n6. 매장 정보(대구 달서구 밤골길 8, 1층, 24시간 무인 픽업)도 함께 적어 주세요.\n7. 글은 마감일까지 발행하시고, 발행한 링크를 카카오톡 채널로 보내 주세요.'
-    }
+    { id: 'pickup', name: '픽업 안내', text: '안녕하세요. 쩝쩝박사케이크입니다.\n픽업안내문자입니다\n\n📍  주소\n대구 달서구 밤골길 8, 1층 쩝쩝박사케이크\n– 매장 앞 주차 가능\n– 반고개역 도보 5분, 내당역 도보 5분 거리\n\n📦 운영 방식\n24시간 비대면 셀프 픽업으로 운영되며, 픽업존 비밀번호는 {비밀번호} 입니다.\n\n🎀\n비밀번호 입력 후 입장 → 냉장고에서 성함 확인 후 수령 \n\n📌 주의사항\n– 바닥판 글씨는 크림으로 쓴 손글씨예요. 손으로 만지지 말아주세요.\n\n🍰 보관 및 섭취 방법\n이탈리안 머랭 버터크림은 실온 20분 이상 두었다가\n겉크림이 부드러워졌을 때 드시면 맛있어요.\n조수석 바닥에 두고 시원하게 이동해주세요\n\n🕯 초 안내\n기본 초가 비치되어 있으니 필요한 만큼 직접 챙겨가주세요.\n성냥은 칼 뒤에 들어있어요!\n\n감사합니다. 오늘도 달콤한 하루 되세요! 😊' },
+    { id: 'order-time', name: '주문 가능 시간', text: '안녕하세요. 가능한 시트, 생크림양, 디자인에 따른 시간이 다 달라서 가능여부를 말씀드리기 어렵습니다. 그래서 최소이틀전 주문 받고있구요ㅠㅠ  당일도 최소4시간은 잡으셔야합니다. 기존고객님것 먼저라 시간이 오래걸릴수도있어서 원하시는 디자인을 보여주셔야 가능여부를 말씀드릴수있습니다.' },
+    { id: 'pickup-time', name: '무인매장 픽업', text: '무인매장이라 예약시간보다는 더 일찍 찾으러오시면 냉장고에 케이크가 없으실수있으나, 예약시간보다 더늦게는 따로연락없이 편하게 찾아가시면됩니다' },
+    { id: 'figure', name: '피규어', text: '* 피규어\n-직접 피규어를 준비하신 후 미리 전달(여유있게 일주일 전에) 해주셔야 제작 가능합니다. (피규어만 지퍼백에 담아서 전해주세요)\n\n-주신 피규어는  깨끗이 씻어서 소독 후 사용합니다.\n\n-피규어 크기가 너무 크거나 잘 서지 않으면 쉽게 무너지거나 넘어질 수 있기 때문에 적합하지 않고 대략적으로 가로 5~8cm ,높이 7cm 정도의 피규어가 가장 안정적입니다.\n크기가 고민되실때는 문의주시면 상담 도와드리겠습니다.' },
+    { id: 'design', name: '디자인 변경', text: '*디자인 사진 캡쳐 후 추가 할 사항이나 변경 사항 상세히 설명해주시면 상담 후 최대한 반영해드립니다.  스프링클이나 색상이 들어간 부분들은 하루가 지나면 번지므로 최대한 당일 픽업을 권장드립니다\n\n스프링클은 먹어도 되는 캔디류이지만 다소 딱딱하니 데코라고 생각하시고 제거하고 드시는 것을 권장드립니다.' },
+    { id: 'flower', name: '생화 케이크', text: '생화케이크의 경우 계절에 따른 생화의 특성상 보내주신 이미지와 100% 동일하기 어려우나, 최대한 비슷한 분위기와 컬러로 맞춰드리고 있습니다. \n\n* 생화는 하나 하나 소독하며 케이크에 닿는 부분은 꼼꼼하게 호일을 감싼 후에 올립니다. 혹 꽃 대가 얇고 가시가 없는 꽃은 호일을 사용하지 않고 깨끗하게 씻고 소독하여 올립니다. (나중에 꽃을 제거하실때 케이크에 호일이 빠져 불편을 드릴 수 있기 때문입니다.)  이 점이 불편하신 분들께는 생화 커스텀 권해드리지 않습니다. \n\n* 식용꽃은 아닙니다.' },
+    { id: 'aging', name: '숙성 시간', text: '케이크는 만든다고 뚝딱나오는게 아니라,\n고객님이 주문하신 사이즈와 모양의 빵구워서 24시간숙성하고, 다시 아이싱해서 8시간굳혀서 빵에 크림을 스미게한다음에 여러가지 색상과 그림그리는데 총3시간걸립니다. 그래서 최소이틀전까지는 아무 변경도 취소도 못해드리구요ㅠㅠ' },
+    { id: 'process', name: '제작 공정', text: '그리고 오해가 있으신 것 같아서 설명드리자면\n제누아즈시트는 구운 다음에 24시간 하루 숙성을 시키고 사용을하고, 생크림과 버터크림 둘다 만들어서 약2시간 숙성 과정을 거칩니다. \n그리고 제작하고 나서 빵과 그림이 스며드는 시간이 또 필요하고, 8시간숙성시킵니다.\n그리고 나서 애벌아이싱을 하고 30분에서 한 시간을 굳히고, 정식 아이싱을 하고 또 1시간 이상 굳힌 후에야 픽업가능할만큼 모양유지가되어서 가져가실 수 있고,\n 그 외에 다른 디자인이 있으면 더 오랜 시간을 거치며 만약에 컬러가 들어가는 경우에 레이어가 들어가서 한번 하고 고치고를 여러 번 반복합니다ㅠㅠ\n그래서 저희는 최소 이틀 전까지 무조건 예약을 받는 거고요.. \n픽업 안내 문자는 고객님들이 다음 날 픽업인데 연락 안온다고 불안해 하셔서 먼저 보내드리고 있어요..' },
+    { id: 'profile', name: '내 프로필', text: '권현정\n문의: {연락처}\nhttps://blog.naver.com/catplayhotel\nwww.instagram.com/silverhanul' },
+    { id: 'candle', name: '초 구매', text: '무인매장으로 매장초구매가어렵습니다. 초구매는  이 링크에서 고르신후 알려주시고, 함께 결제해주시면 챙겨드려요 (당일구매가 어려운경우가 많습니다. 최소 하루전까지 연락주세요)\nhttps://m.blog.naver.com/jjupjjupcake/223084634593' },
+    { id: 'ice-keep', name: '얼음소주 보관', text: '얼음소주케이크의 얼음은 무설탕캔디로 냉장고에서 꺼냈다가 실온에 왔다갔다하면 표면에 물기가생김으로 진득거려질수있습니다 .  생크림으로 제작되기때문에 냉장고에서보관해야하지만 다시 굳혀지면서 불투명한 꽝꽝언 느낌의 얼음상태로 변할수있으나 제품에는 문제가없습니다~최대한 냉장고와 실온을 자주왔다갔다하지마시고 빨리 소비해주시는게 좋습니다! 그리고 표면에 생긴 습기때문에 진득거릴수있으니  꼭 집게로 집어서 만져주세요!^^ \n\n혹시나, 따뜻한물로 얼음을 한알씻 씻으면 금방 투명해지지만 진득거려지니 그렇게는 하지말아주세용! \n\n케이크는 얼음아랫쪽이 케이크이기때문에 얼음사이로 넣어 초를 꽂으시면 됩니다! \n\n잔속에 담긴건 젤리입니다~ 숟가락으로 퍼드시면되세요!\n\n드실때는 띠지를 제거후 컷팅해서 드셔도되고,  그냥 숟가락으로 퍼서 드셔도됩니다' },
+    { id: 'ice-pickup', name: '얼음소주 픽업', text: '얼음이  처음엔 완전 투명인데 냉장고에두면 불투명으로 점점 변합니다. (꽝꽝 언 얼음 느낌) 그래서 최대한냉장고와 실온을 왔다갔다하지않기위해서 픽업시간에 맞춰제작합니다. 최대한 시간맞춰와주세요~\n더늦게오시면 생크림이다보니 바로 냉장보관하겠습니다 !' },
+    { id: 'order-form', name: '주문서 양식', text: '케이크 주문서\n주문서 작성 → 상담 → 입금 후 연락 → 예약완료\n\n---\n\n✔ 주문서\n\n1. 픽업 메모용 성함 / 연락처\n2. 픽업 날짜 / 시간 (24시간 무인 픽업 가능)\n3. 케이크 맛 / 사이즈 (하단 버튼 선택)\n4. 원하시는 디자인, 문구 사진 첨부 (자세히 작성해주세요)\n   - 1줄 최대 하트포함 17글자까지 가능\n5. 초구매 : 무인매장으로 현장구매 어렵습니다. \n    이 링크에서 고르신후 번호 알려주시고, 결제해주시면 챙겨드려요\n    (당일구매불가, 최소 하루전까지 연락필수)\nhttps://m.blog.naver.com/jjupjjupcake/223084634593' },
+    { id: 'booking', name: '예약/입금', text: '예약 안내\n1:1 상담 후 주문서 전달완료시 금액 및 결제 방법 안내드립니다.\n입금 후 입금자명 확인 + 예약완료 카톡을 받으셔야 예약 완료입니다.' },
+    { id: 'burn', name: '불타는 종이', text: '안녕하세요 불붙히는시트지에 인쇄를해드릴순있는데 흰바탕에 제작되시고, 그을음이 케이크위에떨어지거나 탄내가 날수있습니다. 그리고 영상에서보시는것보다 불타는종이에인쇄시 불이 천천히 탑니다!식용종이도 약간얼금얼금한느낌이고, 색용식소가 입자가 굵어서 약간번지듯이 노란끼도납니다! 제작시에 원본보다 원래 화질이많이좋진않아서 이정도면 충분히좋은사진입니다 식용종이에 식용색소로 제작되는데 입자가 굵어서 이정도화질로만 보내셔도됩니다\n일반사진출력이아니라서 색감이나 화질이 조금 다르게 표현될수있습니다' },
+    { id: 'photo-keep', name: '포토케이크 보관', text: '안녕하세요 가정집 냉장고에서보관하실땐 일반케이크면상관없지만 포토케이크다보니\n냉장고를 자주여닫거나 온도의차이가생기면 내외부온도차로 인해서 케이크표면에 물기가생기면서 기포가발생하거나 ,조금이라도 문지르게되면 번짐이 생길수있어요!\n최대한 냉장고를 여닫지마시고, 2도에서 보관해주시면좋습니다! \n케이크는 2-3일이내 섭취하시면되셔서 아무문제없습니다' },
+    { id: 'quick', name: '착불 퀵', text: '퀵은 착불퀵으로 고객님께서 직접 퀵을 부르셔서 픽업해가시면됩니다. 무인매장이다보니 저는없고 당일픽업안내문자에 있는 비밀번호를 퀵업체에 알려드리고 무인냉장고에서 꺼내가시면 됩니다. 배송에 대하여 책임지지않습니다. 오토바이보다 승용차나 다마스퀵 추천드려요' },
+    { id: 'cool-bag', name: '보냉백/이동', text: '생크림=우유 입니다.\n실온에 오래두시면 맛의변질이생길수도있으니 보냉백등을 따로구해오셔서 최대한시원하게유지해주시고,  크림이 부드러워진상태다보니 급브레이크밟으면 모양이 망가질수있어서 조수석바닥쪽에 두시는게 가장좋습니다!' },
+    { id: 'closing', name: '마무리 인사', text: '감사합니다. 쩝쩝박사케이크입니다.\n실온에 오래두시면 맛의변질이생길수도있으니 보냉백등을 따로구해오셔서 최대한시원하게유지해주시고,  크림이 부드러워진상태다보니 급브레이크밟으면 모양이 망가질수있어서 조수석바닥쪽에 두시는게 가장좋습니다\nhttps://jjupjjupcake.github.io/jjupjjupcake' },
+    { id: 'order-guide', name: '주문 안내', text: '🎂 쩝쩝박사케이크 주문 안내\n\n케이크 주문은 아래 순서대로 진행해 주세요!\n\n① 주문서 작성하기\n아래 항목을 작성해 주세요.\n\n- 성함 / 연락처\n- 픽업 날짜 / 시간\n- 케이크 맛 / 사이즈\n- 원하시는 디자인과 문구\n- 참고 사진 (있다면 첨부)\n\n② 상담 후 결제하기\n주문서 확인 후 금액과 결제 방법을 안내해 드립니다.\n\n③ 입금 확인하기\n입금 후 입금자명을 알려주세요.\n예약 완료 카톡을 받으시면 예약이 확정됩니다.\n\n📌 주문 전 꼭 확인해 주세요!\n\n✔ 문구는 한 줄당 하트를 포함해 최대 17글자까지 가능합니다.\n\n✔ 픽업은 24시간 무인 픽업으로 가능합니다.\n\n✔ 초는 매장에서 바로 구매할 수 없으니 미리 주문해 주세요.\n\n초 구매를 원하시면 아래 링크에서 상품을 고른 후 초 번호를 알려주시고 결제해 주세요.\n\n초 구매 링크\nhttps://m.blog.naver.com/jjupjjupcake/223084634593\n\n※ 초는 당일 구매가 불가능하며, 최소 하루 전까지 연락해 주셔야 합니다.' },
+    { id: 'allergy', name: '알레르기', text: '알레르기 유발 물질 안내드려요.\n\n기본 케이크에는 우유, 달걀, 밀이 들어 있어요.\n초코 시트를 고르시면 대두가 들어간 초콜릿을 쓸 수 있어요.\n\n알레르기가 있으시면 주문 전에 카카오톡 채널로 꼭 알려 주세요.' },
+    { id: 'review', name: '체험단 가이드', text: '안녕하세요, 쩝쩝박사케이크입니다 :)\n\n체험단 방문 안내드려요.\n\n1. 방문하실 날짜와 시간을 카카오톡 채널로 먼저 알려 주세요.\n2. 케이크는 매장에서 픽업하고, 24시간 무인 픽업이라 늦은 시간도 괜찮아요. 픽업존 비밀번호는 전날 밤에 보내드려요.\n3. 사진은 케이크 전체와 단면, 매장 모습까지 넉넉히 찍어 주세요.\n4. 글은 사진만 나열하지 말고 맛과 분위기, 방문 후기를 솔직하게 적어 주세요.\n5. 제목이나 본문에 대구 달서구 케이크 맛집, 두류동 케이크 같은 말을 한 번 넣어 주세요.\n6. 매장 정보(대구 달서구 밤골길 8, 1층, 24시간 무인 픽업)도 함께 적어 주세요.\n7. 글은 마감일까지 발행하시고, 발행한 링크를 카카오톡 채널로 보내 주세요.' }
   ];
   var cpList = [];
   var cpSel = 'pickup';
+  var cpQuery = '';
+  var cpEditing = '';
+  var ntFromLocal = false;
 
-  function cpById(id){
-    for (var i = 0; i < cpList.length; i++) { if (cpList[i].id === id) { return cpList[i]; } }
-    return cpList[0];
+  function pwGet(){ try { return String(localStorage.getItem(PW_KEY) || '').trim(); } catch (e) { return ''; } }
+  function pwSet(v){ try { localStorage.setItem(PW_KEY, String(v == null ? '' : v)); } catch (e) {} }
+  function ctGet(){ try { return String(localStorage.getItem(CT_KEY) || '').trim(); } catch (e) { return ''; } }
+  function ctSet(v){ try { localStorage.setItem(CT_KEY, String(v == null ? '' : v)); } catch (e) {} }
+
+  function ntNorm(it){
+    it = it || {};
+    var id = String(it.id == null ? '' : it.id).replace(/[^a-z0-9]/gi, '').toLowerCase().slice(0, 20);
+    if (!id) { id = 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); }
+    return {
+      id: id,
+      name: String(it.name == null ? '' : it.name).replace(/\s+/g, ' ').trim().slice(0, 40),
+      text: String(it.text == null ? '' : it.text).replace(/\r\n/g, '\n').slice(0, 4000)
+    };
   }
-  function cpStore(){
-    var o = {};
-    for (var i = 0; i < cpList.length; i++) { o[cpList[i].id] = cpList[i].text; }
-    try { localStorage.setItem(CP_KEY, JSON.stringify(o)); } catch (e) {}
+  function ntById(id){
+    for (var i = 0; i < cpList.length; i++) { if (cpList[i].id === id) { return cpList[i]; } }
+    return null;
+  }
+  function ntDefaults(){
+    var out = [];
+    for (var i = 0; i < CP_DEFAULT.length; i++) { out.push(ntNorm(CP_DEFAULT[i])); }
+    return out;
+  }
+  function ntSaveLocal(){
+    try { localStorage.setItem(NT_KEY, JSON.stringify({ v: 2, items: cpList })); } catch (e) {}
+  }
+  function ntLoad(){
+    var raw = '';
+    try { raw = localStorage.getItem(NT_KEY) || ''; } catch (e) {}
+    if (raw) {
+      try {
+        var j = JSON.parse(raw);
+        if (j && Object.prototype.toString.call(j.items) === '[object Array]' && j.items.length) {
+          var list = [];
+          for (var k = 0; k < j.items.length && list.length < NT_MAX; k++) { list.push(ntNorm(j.items[k])); }
+          if (list.length) { cpList = list; return true; }
+        }
+      } catch (e) {}
+    }
+    cpList = ntDefaults();
+    /* 예전 판에서 고쳐 둔 알레르기와 체험단 문구만 이어받아요. 픽업 안내는 새로 넣은 문구를 써요. */
+    try {
+      var old = JSON.parse(localStorage.getItem(OLD_CP_KEY) || '{}');
+      for (var i = 0; i < cpList.length; i++) {
+        var id = cpList[i].id;
+        if ((id === 'allergy' || id === 'review') && typeof old[id] === 'string' && old[id].trim()) {
+          cpList[i].text = old[id].trim();
+        }
+      }
+    } catch (e) {}
+    ntSaveLocal();
+    return false;
+  }
+  function ntVaultSync(message){
+    if (!vt || !vKey || !token) { return; }
+    vt.notices = [];
+    for (var i = 0; i < cpList.length; i++) {
+      vt.notices.push({ id: cpList[i].id, name: cpList[i].name, text: cpList[i].text });
+    }
+    if (!vt.meta) { vt.meta = { shop: '쩝쩝박사케이크' }; }
+    vt.meta.pickupPw = pwGet();
+    vt.meta.contact = ctGet();
+    saveVault(message || '안내문 저장').catch(function(e){
+      toast('이 폰에는 저장했어요. 클라우드 저장은 안 됐어요: ' + (e && e.message ? e.message : '오류'));
+    });
+  }
+  function ntSave(message){
+    ntSaveLocal();
+    ntVaultSync(message);
+  }
+  function ntAdoptVault(){
+    if (!vt) { return; }
+    if (!ntFromLocal && Object.prototype.toString.call(vt.notices) === '[object Array]' && vt.notices.length) {
+      var list = [];
+      for (var i = 0; i < vt.notices.length && list.length < NT_MAX; i++) { list.push(ntNorm(vt.notices[i])); }
+      if (list.length) { cpList = list; ntSaveLocal(); cpShow(cpSel); }
+    }
+    var meta = vt.meta || {};
+    if (!pwGet() && meta.pickupPw) { pwSet(meta.pickupPw); }
+    if (!ctGet() && meta.contact) {
+      ctSet(meta.contact);
+      if ($('cpContact')) { $('cpContact').value = ctGet(); }
+      cpShow(cpSel);
+    }
+    pkRefresh();
+  }
+
+  /* 중괄호 자리는 복사할 때 저장된 값으로 바뀌어요 */
+  function fillTokens(text, forCopy){
+    var s = String(text == null ? '' : text);
+    var pw = pwGet();
+    var ct = ctGet();
+    s = s.replace(/\{비밀번호\}/g, pw || (forCopy ? '' : '○○○○○○'));
+    s = s.replace(/\{연락처\}/g, ct || '카카오톡 채널');
+    return s;
+  }
+  function ntHasPwToken(text){ return String(text || '').indexOf('{비밀번호}') !== -1; }
+  function pkTemplate(){
+    var it = ntById('pickup');
+    return it ? it.text : PK_TPL;
+  }
+  function pkText(){ return fillTokens(pkTemplate(), true); }
+  function pkPwMissing(){ return ntHasPwToken(pkTemplate()) && !pwGet(); }
+  function smsUrl(text){ return 'sms:?body=' + encodeURIComponent(String(text || '')); }
+  function openSms(text){
+    var url = smsUrl(text);
+    try { window.location.href = url; }
+    catch (e) { toast('문자 앱을 열지 못했어요. 안내문을 복사해서 붙여넣어 주세요.'); }
+  }
+  function pkNeedPw(){
+    showPane('pickup');
+    var inp = $('pickupPw');
+    if (inp) {
+      inp.focus();
+      try { inp.scrollIntoView({ block: 'center' }); } catch (e) {}
+    }
+    toast('픽업존 비밀번호를 먼저 넣어 주세요.');
+  }
+  function pkAnnounceCopy(){
+    if (pkPwMissing()) { pkNeedPw(); return; }
+    copyTextSafe(pkText(), function(){ toast('픽업 안내문을 복사했어요. 카카오톡에 붙여넣어 주세요.'); });
+  }
+  function pkAnnounceSms(){
+    if (pkPwMissing()) { pkNeedPw(); return; }
+    openSms(pkText());
+  }
+  function pkRefresh(){
+    var inp = $('pickupPw');
+    if (inp && document.activeElement !== inp) { inp.value = pwGet(); }
+    var hint = $('pwHint');
+    if (hint) { hint.hidden = !pkPwMissing(); }
+    var pre = $('pkPrevText');
+    if (pre) { pre.textContent = fillTokens(pkTemplate(), false); }
+  }
+
+  function cpMatches(){
+    var q = cpQuery.trim().toLowerCase();
+    var out = [];
+    for (var i = 0; i < cpList.length; i++) {
+      var n = cpList[i];
+      if (!q || (n.name + ' ' + n.text).toLowerCase().indexOf(q) !== -1) { out.push(n); }
+    }
+    return out;
   }
   function cpRenderTabs(){
     var box = $('cpTabs');
     if (!box) { return; }
+    var list = cpMatches();
     var html = '';
-    for (var i = 0; i < cpList.length; i++) {
-      html += '<button type="button" class="cp-tab" data-cp="' + cpList[i].id + '" aria-pressed="' + (cpList[i].id === cpSel ? 'true' : 'false') + '">' + cpList[i].name + '</button>';
+    for (var i = 0; i < list.length; i++) {
+      html += '<button type="button" class="cp-tab" data-cp="' + list[i].id + '" aria-pressed="' + (list[i].id === cpSel ? 'true' : 'false') + '">' + esc(list[i].name) + '</button>';
     }
-    box.innerHTML = html;
+    box.innerHTML = html || '<span class="cp-none">그 글자가 든 안내문은 없어요. 검색어를 지우거나 새로 만들어 주세요.</span>';
+    var cnt = $('cpCount');
+    if (cnt) {
+      cnt.textContent = cpQuery.trim()
+        ? '모두 ' + cpList.length + '개 중 ' + list.length + '개를 보여 줘요'
+        : '모두 ' + cpList.length + '개';
+    }
   }
   function cpShow(id){
-    cpSel = id;
-    var item = cpById(id);
-    $('cpText').textContent = item.text;
+    var item = ntById(id) || cpList[0] || null;
+    cpEditing = '';
     $('cpEditWrap').hidden = true;
-    $('cpActions').hidden = false;
+    var empty = $('cpEmpty');
+    if (!item) {
+      cpSel = '';
+      $('cpText').hidden = true;
+      $('cpActions').hidden = true;
+      var ed = $('cpEdit');
+      if (ed) { ed.hidden = true; }
+      if (empty) { empty.hidden = false; }
+      cpRenderTabs();
+      return;
+    }
+    if (empty) { empty.hidden = true; }
+    var ed2 = $('cpEdit');
+    if (ed2) { ed2.hidden = false; }
+    cpSel = item.id;
+    $('cpName').value = item.name;
     $('cpEditBox').value = item.text;
+    $('cpText').textContent = fillTokens(item.text, false);
+    $('cpText').hidden = false;
+    $('cpActions').hidden = false;
     cpRenderTabs();
   }
-  function cpSaveText(){
-    var item = cpById(cpSel);
-    var v = String($('cpEditBox').value || '').trim();
-    if (!v) { toast('안내문이 비어 있어요. 내용을 적어 주세요.'); return; }
-    item.text = v;
-    cpStore();
-    cpShow(cpSel);
-    toast('안내문을 저장했어요. 이 휴대폰에만 남아요.');
+  function cpEditStart(id){
+    var item = id ? ntById(id) : null;
+    cpEditing = item ? item.id : 'new';
+    $('cpText').hidden = true;
+    $('cpActions').hidden = true;
+    var ed = $('cpEdit');
+    if (ed) { ed.hidden = true; }
+    var empty = $('cpEmpty');
+    if (empty) { empty.hidden = true; }
+    $('cpEdTitle').textContent = item ? '안내문 고치기' : '새 안내문 넣기';
+    $('cpName').value = item ? item.name : '';
+    $('cpEditBox').value = item ? item.text : '';
+    $('cpDel').hidden = !item;
+    $('cpEditWrap').hidden = false;
+    try { $('cpName').focus(); } catch (e) {}
   }
-  function cpResetText(){
-    for (var i = 0; i < CP_DEFAULT.length; i++) {
-      if (CP_DEFAULT[i].id === cpSel) {
-        cpById(cpSel).text = CP_DEFAULT[i].text;
-        break;
-      }
+  function cpSaveEdit(){
+    var isNew = (cpEditing === 'new');
+    var name = String($('cpName').value || '').replace(/\s+/g, ' ').trim();
+    var text = String($('cpEditBox').value || '').replace(/\r\n/g, '\n').trim();
+    if (!name) { toast('제목을 적어 주세요.'); $('cpName').focus(); return; }
+    if (!text) { toast('내용을 적어 주세요.'); $('cpEditBox').focus(); return; }
+    if (isNew) {
+      if (cpList.length >= NT_MAX) { toast('안내문은 ' + NT_MAX + '개까지 넣을 수 있어요.'); return; }
+      var item = ntNorm({ id: '', name: name, text: text });
+      cpList.push(item);
+      cpSel = item.id;
+    } else {
+      var it = ntById(cpEditing);
+      if (!it) { cpShow(cpSel); return; }
+      it.name = name.slice(0, 40);
+      it.text = text.slice(0, 4000);
+      cpSel = it.id;
     }
-    cpStore();
-    $('cpEditBox').value = cpById(cpSel).text;
-    toast('기본 문구로 되돌렸어요.');
+    ntSave('안내문 저장: ' + name.slice(0, 20));
+    cpShow(cpSel);
+    pkRefresh();
+    toast(isNew ? '새 안내문을 넣었어요.' : '안내문을 저장했어요.');
+  }
+  function cpDelete(){
+    var it = ntById(cpEditing);
+    if (!it) { return; }
+    var msg = '"' + it.name + '" 안내문을 지울까요?';
+    if (it.id === 'pickup') { msg += '\n\n지우면 픽업 일정 탭은 처음 픽업 문구로 돌아가요.'; }
+    if (!window.confirm(msg)) { return; }
+    for (var i = 0; i < cpList.length; i++) {
+      if (cpList[i].id === it.id) { cpList.splice(i, 1); break; }
+    }
+    cpSel = cpList.length ? cpList[0].id : '';
+    ntSave('안내문 삭제: ' + it.name.slice(0, 20));
+    cpShow(cpSel);
+    pkRefresh();
+    toast('안내문을 지웠어요.');
+  }
+  function cpRestoreDefaults(){
+    if (!window.confirm('기본 안내문 ' + CP_DEFAULT.length + '개를 넣을까요? 없는 것만 더해요.')) { return; }
+    var have = {};
+    var i;
+    for (i = 0; i < cpList.length; i++) { have[cpList[i].id] = 1; }
+    var added = 0;
+    for (i = 0; i < CP_DEFAULT.length; i++) {
+      var d = ntNorm(CP_DEFAULT[i]);
+      if (!have[d.id]) { cpList.push(d); added++; }
+    }
+    if (added) { ntSave('기본 안내문 넣기'); }
+    cpShow(cpSel || (cpList.length ? cpList[0].id : ''));
+    pkRefresh();
+    toast(added ? '기본 안내문 ' + added + '개를 넣었어요.' : '기본 안내문은 이미 다 들어 있어요.');
   }
 
   function copyTextSafe(text, done){
@@ -4498,33 +4824,60 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
   }
 
   function bindCopy(){
-    cpList = CP_DEFAULT.map(function(n){ return { id: n.id, name: n.name, text: n.text }; });
-    try {
-      var j = JSON.parse(localStorage.getItem(CP_KEY) || '{}');
-      for (var i = 0; i < cpList.length; i++) {
-        if (typeof j[cpList[i].id] === 'string' && j[cpList[i].id].trim()) { cpList[i].text = j[cpList[i].id]; }
-      }
-    } catch (e) {}
+    ntFromLocal = ntLoad();
+    if (cpList.length && !ntById(cpSel)) { cpSel = cpList[0].id; }
+    if ($('cpContact')) { $('cpContact').value = ctGet(); }
+    pkRefresh();
     cpShow(cpSel);
+
     $('cpTabs').addEventListener('click', function(e){
       var t = e.target;
-      while (t && t !== this && !t.getAttribute('data-cp')) { t = t.parentNode; }
+      while (t && t !== this && !(t.getAttribute && t.getAttribute('data-cp'))) { t = t.parentNode; }
       if (t && t.getAttribute && t.getAttribute('data-cp')) { cpShow(t.getAttribute('data-cp')); }
     });
-    $('cpCopy').addEventListener('click', function(){
-      copyTextSafe(cpById(cpSel).text, function(){ toast('안내문을 복사했어요. 카카오톡에 붙여넣어 주세요.'); });
+    $('cpSearch').addEventListener('input', function(){
+      cpQuery = String(this.value || '');
+      cpRenderTabs();
     });
-    $('cpEdit').addEventListener('click', function(){
-      $('cpEditWrap').hidden = false;
-      $('cpActions').hidden = true;
-      $('cpEditBox').value = cpById(cpSel).text;
-      $('cpEditBox').focus();
-    });
-    $('cpSave').addEventListener('click', cpSaveText);
-    $('cpReset').addEventListener('click', cpResetText);
+    $('cpNew').addEventListener('click', function(){ cpEditStart(''); });
+    $('cpRestore').addEventListener('click', cpRestoreDefaults);
+    $('cpEmptyRestore').addEventListener('click', cpRestoreDefaults);
+    $('cpSave').addEventListener('click', cpSaveEdit);
     $('cpCancel').addEventListener('click', function(){ cpShow(cpSel); });
+    $('cpDel').addEventListener('click', cpDelete);
+    $('cpEdit').addEventListener('click', function(){ cpEditStart(cpSel); });
+    $('cpCopy').addEventListener('click', function(){
+      var item = ntById(cpSel);
+      if (!item) { return; }
+      if (ntHasPwToken(item.text) && !pwGet()) { pkNeedPw(); return; }
+      copyTextSafe(fillTokens(item.text, true), function(){ toast('안내문을 복사했어요. 카카오톡에 붙여넣어 주세요.'); });
+    });
+    $('cpSms').addEventListener('click', function(){
+      var item = ntById(cpSel);
+      if (!item) { return; }
+      if (ntHasPwToken(item.text) && !pwGet()) { pkNeedPw(); return; }
+      openSms(fillTokens(item.text, true));
+    });
+    $('cpContact').addEventListener('input', function(){
+      ctSet(this.value);
+      cpShow(cpSel);
+    });
+    $('cpContact').addEventListener('change', function(){
+      ctSet(this.value);
+      ntVaultSync('내 연락처 저장');
+    });
+    $('pickupPw').addEventListener('input', function(){
+      pwSet(this.value);
+      pkRefresh();
+    });
+    $('pickupPw').addEventListener('change', function(){
+      pwSet(this.value);
+      pkRefresh();
+      ntVaultSync('픽업존 비밀번호 저장');
+    });
+    $('pkCopyTop').addEventListener('click', pkAnnounceCopy);
+    $('pkSmsTop').addEventListener('click', pkAnnounceSms);
   }
-
   /* ---------------- 앱 바인딩 ---------------- */
   var bound = false;
   function bindApp(){
@@ -4554,8 +4907,14 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
     }
     $('pickupList').addEventListener('click', function(e){
       var t = e.target;
-      while (t && t !== this && !t.getAttribute('data-order')) { t = t.parentNode; }
-      if (t && t.getAttribute && t.getAttribute('data-order')) { openSalesForm(t.getAttribute('data-order')); }
+      var act = '', ord = '';
+      while (t && t !== this) {
+        if (!act && t.getAttribute && t.getAttribute('data-pkact')) { act = t.getAttribute('data-pkact'); }
+        if (!ord && t.getAttribute && t.getAttribute('data-order')) { ord = t.getAttribute('data-order'); }
+        t = t.parentNode;
+      }
+      if (act && ord) { if (act === 'sms') { pkAnnounceSms(); } else { pkAnnounceCopy(); } return; }
+      if (ord) { openSalesForm(ord); }
     });
     $('scPrev').addEventListener('click', function(){
       SC.m -= 1;
@@ -4623,7 +4982,22 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
     setToken: function(v){ token = v; $('tokenInput').value = v; },
     setup: function(){ return { open: setupOpen, state: $('setupState').textContent, tip: !$('setupTip').hidden }; },
     reload: loadAll,
-    pinOk: pinOk
+    pinOk: pinOk,
+    copyState: function(){
+      var item = ntById(cpSel);
+      return {
+        count: cpList.length, sel: cpSel, editing: cpEditing, query: cpQuery,
+        names: cpList.map(function(n){ return n.name; }),
+        pw: pwGet(), contact: ctGet(), missingPw: pkPwMissing(),
+        text: item ? fillTokens(item.text, true) : '',
+        raw: item ? item.text : '',
+        pickup: pkText(), sms: smsUrl(pkText())
+      };
+    },
+    notices: function(){ return cpList.map(function(n){ return { id: n.id, name: n.name, len: n.text.length }; }); },
+    setPw: function(v){ pwSet(v); pkRefresh(); return pwGet(); },
+    restorePickup: function(){ return pkTemplate(); },
+    vaultNorm: normVault
   };
 })();
 </script>
