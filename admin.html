@@ -3579,7 +3579,7 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
     ghPut('schedule.json', b64(text), '예약 마감 날짜 수정').then(function(res){
       if (res && res.content) { SC.sha = res.content.sha; }
       SC.busy = false;
-      toast('마감 날짜를 저장했어요. 1분쯤 뒤 고객 페이지 달력에 반영돼요.');
+      toast('마감 날짜를 저장했어요. 1분에서 몇 분 안에 고객 페이지 달력에 반영돼요.');
     }).catch(function(e){
       SC.busy = false;
       toast('저장하지 못했어요: ' + e.message);
