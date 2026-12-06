@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-06T03:37:02.097Z",
+  "version": "2026-12-06T03:37:07.627Z",
   "site": "https://jjupjjupcake.github.io/jjupjjupcake/",
   "notice": {
     "enabled": false,
@@ -1399,6 +1399,13 @@
       "id": "dmxbailmex9o",
       "cat": "cmxbahfwf97",
       "src": "videos/portfolio/dmxbailmex9o.mp4",
+      "desc": "",
+      "type": "video"
+    },
+    {
+      "id": "dmxbaip0nlmc",
+      "cat": "cmxbahfwf97",
+      "src": "videos/portfolio/dmxbaip0nlmc.mp4",
       "desc": "",
       "type": "video"
     }
