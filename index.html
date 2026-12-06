@@ -5488,7 +5488,7 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
     render();
   }
 
-  /* 오늘·내일을 먼저 골라 둔 뒤 급행이 안 되는 종류를 고르면 막히지 않도록 가장 가까운 예약 가능일로 옮겨요 */
+  /* 오늘과 내일을 먼저 골라 둔 뒤 급행이 안 되는 종류를 고르면 막히지 않도록 가장 가까운 예약 가능일로 옮겨요 */
   function fitDateToKind(){
     if (!state.date) { return; }
     var info = dateInfo(state.date);
