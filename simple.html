@@ -863,7 +863,11 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
     return "";
   }
   function designLabel(d){
-    return (d && d.desc) ? d.desc : (catName(d && d.cat) || "케이크 사진");
+    if(!d){ return "케이크 사진"; }
+    if(d.desc){ return d.desc; }
+    var n = catName(d.cat);
+    if(!n){ return "케이크 사진"; }
+    return /(케이크|디자인|클래스|용돈|얼음소주)/.test(n) ? n : n + " 케이크";
   }
 
   function designScore(d){
@@ -954,7 +958,7 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
     for(var i = 0; i < upto; i++){
       var it = list[i];
       var sel = (st.design && st.design.id === it.id) ? "true" : "false";
-      html += '<button type="button" class="dtile" data-design="' + esc(it.id) + '" aria-pressed="' + sel + '">' +
+      html += '<button type="button" class="dtile" data-design="' + esc(it.id) + '" aria-pressed="' + sel + '" aria-label="' + esc(designLabel(it)) + ' 사진 보기">' +
               '<img src="' + esc(it.src) + '" alt="" loading="lazy" decoding="async">' +
               '<span class="cap">' + esc(designLabel(it)) + '</span>' +
               '<span class="pick-tag">' + (sel === "true" ? "✓ 고른 사진" : "눌러서 크게 보기") + '</span>' +
