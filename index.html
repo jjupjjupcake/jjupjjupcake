@@ -3182,9 +3182,10 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
     return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
   }
 
-  /* 종류별 최소 주문 날짜: 불꽃과 포토는 당일(4시간 뒤)부터, 레터링과 크리스마스는 이틀 뒤부터 */
+  /* 종류별 최소 주문 날짜: 불꽃과 포토는 당일(4시간 뒤)부터, 레터링과 크리스마스는 이틀 뒤부터
+     종류를 고르기 전에도 오늘과 내일을 먼저 고를 수 있도록, 고르지 않은 상태는 급행으로 열어 둬요 */
   function kindLead(){
-    if (!state.sheetMode) { return 2; }
+    if (!state.sheetMode) { return 0; }
     if (state.sheetMode === 'xmas') { return xmasIsFlame() ? 0 : 2; }
     if (state.kind === 'out') { return 0; }
     if (state.kind === 'photo' || state.kind === 'flame') { return 0; }
@@ -4281,6 +4282,7 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
       if (state.kind === 'flame' || state.kind === 'letter') { state.kind = 'photo'; }
     }
     syncKindChips();
+    fitDateToKind();
     render();
     renderCases();
     dPaint();
@@ -4387,7 +4389,7 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
     /* 날짜 안내 */
     var dh = $('dateHint'), dcls = 'hint';
     if (!state.date) {
-      dh.innerHTML = '최소 이틀 전 예약이 원칙이에요. 전날(10,000원 추가)과 당일(30,000원 추가) 급행은 일반 포토 케이크와 불꽃 포토 케이크만 가능해요. 픽업 날짜를 골라 주세요.';
+      dh.innerHTML = '최소 이틀 전 예약이 원칙이에요. 전날(10,000원 추가)과 당일(30,000원 추가) 급행은 일반 포토케이크와 불꽃 포토케이크만 가능해요. 케이크 종류를 고르기 전에도 오늘과 내일을 먼저 골라 두실 수 있어요. 픽업 날짜를 골라 주세요.';
     } else {
       var off = c.dayOff;
       if (c.closed) {
@@ -5466,6 +5468,7 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
       state.plateUp = false;
       toast(T('불꽃 포토케이크는 1호부터 가능해서 1호로 바꿨어요.'));
     }
+    fitDateToKind();
     render();
     renderCases();
   }
@@ -5485,8 +5488,24 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
     render();
   }
 
-  function setDate(v){
-    if (v && v !== state.date) { noteTouch(); if (state.date) { FORM_NOTE.dateN += 1; } }
+  /* 오늘·내일을 먼저 골라 둔 뒤 급행이 안 되는 종류를 고르면 막히지 않도록 가장 가까운 예약 가능일로 옮겨요 */
+  function fitDateToKind(){
+    if (!state.date) { return; }
+    var info = dateInfo(state.date);
+    if (info.allowed || info.closed || info.past) { return; }
+    var lead = kindLead();
+    var pick = '';
+    for (var i = Math.max(lead, 0); i <= 90; i++) {
+      var c = addDaysISO(i);
+      if (!isClosedDate(c)) { pick = c; break; }
+    }
+    if (!pick) { return; }
+    setDate(pick, true);
+    toast('이 케이크는 최소 이틀 전 예약이라 날짜를 ' + korDate(pick) + '로 바꿔 두었어요. 오늘과 내일 급행은 일반 포토케이크와 불꽃 포토케이크만 가능해요.');
+  }
+
+  function setDate(v, quiet){
+    if (v && v !== state.date && !quiet) { noteTouch(); if (state.date) { FORM_NOTE.dateN += 1; } }
     if (v) {
       var info = dateInfo(v);
       if (!info.allowed) {
@@ -5652,6 +5671,7 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
       if (t && t.getAttribute && t.getAttribute('data-xmas')) {
         state.xmas = t.getAttribute('data-xmas');
         applyXmasState();
+        fitDateToKind();
         render();
         dPaint();
       }
@@ -7305,6 +7325,9 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
 
   /* ---------- 워터마크 ---------- */
   var WM_BRAND = '쩝쩝박사케이크';
+  /* 유리알 로고 투명도와 윤곽 색: 미리보기 그림을 캡처해 써도 브랜드가 분명히 남도록 20%로 찍어요 */
+  var WM_GLASS_ALPHA = 0.20;
+  var WM_GLASS_EDGE = '#3A2A30';
   var WM_FONT = '"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
   /* 공식 로고(images/wm-logo.png)를 사진 가운데에 크게, 유리알처럼 옅게 비쳐 보이게 찍어요 */
   var WM_LOGO = new Image();
@@ -7335,9 +7358,31 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
     if (ww > w * 0.82) { ww = w * 0.82; hh = ww / ar; }
     var cx = x + w / 2, cy = y + h / 2;
     var lx = cx - ww / 2, ly = cy - hh / 2;
+    var a = (alpha === undefined ? WM_GLASS_ALPHA : alpha);
+    var side = Math.min(ww, hh);
+    var edge = WM_GLASS_EDGE ? wmTint(WM_GLASS_EDGE) : null;
     ctx.save();
-    /* 케이크 그림이 또렷하게 보이도록 아주 옅게만 비쳐요 */
-    ctx.globalAlpha = (alpha === undefined ? 0.06 : alpha);
+    /* 유리알처럼 보이도록 뒤에 옅은 어두운 번짐과 얇은 윤곽을 먼저 깔아요.
+       흰 크림이나 밝은 사진 위에서도 로고가 떠 보이게 하는 부분이에요. */
+    if (edge) {
+      ctx.shadowColor = 'rgba(40,26,34,.55)';
+      ctx.shadowBlur = Math.max(2, side * 0.028);
+      ctx.globalAlpha = a * 0.45;
+      ctx.drawImage(edge, lx, ly, ww, hh);
+      /* 선 바깥쪽에 얇게 도는 윤곽: 조금씩 밀어 그려 테두리처럼 보이게 해요 */
+      ctx.shadowColor = 'transparent';
+      ctx.shadowBlur = 0;
+      var o = Math.max(1, side * 0.0075);
+      ctx.globalAlpha = a * 0.80;
+      ctx.drawImage(edge, lx - o, ly, ww, hh);
+      ctx.drawImage(edge, lx + o, ly, ww, hh);
+      ctx.drawImage(edge, lx, ly - o, ww, hh);
+      ctx.drawImage(edge, lx, ly + o, ww, hh);
+    }
+    ctx.shadowColor = 'transparent';
+    ctx.shadowBlur = 0;
+    /* 케이크 그림은 확인할 수 있으면서 브랜드는 분명히 남는 정도로 비쳐요 */
+    ctx.globalAlpha = a;
     ctx.drawImage(img, lx, ly, ww, hh);
     ctx.restore();
     return true;
@@ -7374,7 +7419,7 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
   /* 화면에 보이는 미리보기 그림에도 같은 워터마크를 넣어요 */
   function dWmOnCanvas(ctx, W, cx, cy, cakeR, plateBottom, plateRight){
     /* 화면 미리보기: 케이크 전체에 유리알처럼 비치는 로고 */
-    wmCoverRect(ctx, cx - cakeR * 1.32, cy - cakeR * 1.32, cakeR * 2.64, cakeR * 2.64, 0.055, true);
+    wmCoverRect(ctx, cx - cakeR * 1.32, cy - cakeR * 1.32, cakeR * 2.64, cakeR * 2.64, WM_GLASS_ALPHA, true);
   }
 
   /* ---------- 저장 ---------- */
@@ -7533,7 +7578,7 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
     g.drawImage(shot, pad, imgTop, topW, topH);
 
     /* 케이크 그림 가운데에 옅게 비치는 공식 로고 */
-    wmCoverRect(g, pad, imgTop, topW, topH, 0.06, true);
+    wmCoverRect(g, pad, imgTop, topW, topH, WM_GLASS_ALPHA, true);
 
     /* 주문 내용 */
     g.fillStyle = '#4A2E34';
