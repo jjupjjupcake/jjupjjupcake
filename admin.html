@@ -184,6 +184,23 @@ textarea.input{min-height:78px;resize:vertical;line-height:1.55;}
 .cp-del{display:block;width:100%;margin-top:9px;border:1px solid #F3C9C9;background:#FFF4F4;color:#B4363C;
   font-size:12px;font-weight:900;border-radius:11px;padding:10px;cursor:pointer;}
 
+/* 안내서 그림 보내기 */
+.gdlist{display:flex;flex-direction:column;gap:9px;margin-top:12px;}
+.gditem{display:flex;gap:11px;align-items:flex-start;padding:11px;border:1px solid var(--pink-line);
+  border-radius:14px;background:#FFF9FB;}
+.gdthumb{flex:0 0 auto;width:84px;height:118px;padding:0;border:1px solid var(--pink-line);border-radius:10px;
+  background:#fff;overflow:hidden;cursor:pointer;display:block;}
+.gdthumb img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;}
+.gdbody{flex:1 1 auto;min-width:0;}
+.gdbody b{display:block;font-size:13px;font-weight:900;color:#4A2E34;line-height:1.45;word-break:keep-all;}
+.gddesc{display:block;font-size:11.5px;color:var(--muted);font-weight:700;margin-top:4px;
+  line-height:1.5;word-break:keep-all;}
+.gdacts{display:flex;gap:6px;margin-top:9px;}
+.gdacts .btn{flex:1;margin:0;min-height:40px;font-size:11.5px;padding:6px 4px;border-radius:10px;
+  line-height:1.3;text-align:center;}
+.gdnote{font-size:11px;color:var(--muted);font-weight:700;line-height:1.55;margin:10px 0 0;}
+@media (max-width:359px){.gdthumb{width:72px;height:102px;}.gdbody b{font-size:12.5px;}.gdacts .btn{font-size:11px;}}
+
 /* 사진 상세 시트 */
 .sheet{position:fixed;inset:0;z-index:60;background:rgba(32,20,24,.62);display:flex;align-items:flex-end;}
 .sheet-box{width:100%;max-width:560px;margin:0 auto;background:#fff;border-radius:22px 22px 0 0;
@@ -622,6 +639,39 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
     </div>
 
     <div class="pane" data-pane="copy" hidden>
+    <!-- 안내서 그림 보내기 -->
+    <section class="card" id="guideCard">
+      <h2>안내서 그림 보내기</h2>
+      <p class="sub">손님에게 그대로 보내는 안내서 그림이에요. 그림을 누르면 크게 볼 수 있고, 그림 복사를 눌러 카톡 채팅방에 붙여넣거나 카톡으로 보내기를 눌러 바로 보낼 수 있어요.</p>
+
+      <div class="gdlist">
+        <div class="gditem">
+          <button type="button" class="gdthumb" data-guide-view="images/guide-firephoto.png" aria-label="불꽃 포토 케이크 안내서 크게 보기"><img src="images/guide-firephoto-thumb.jpg" alt="불꽃 포토 케이크 사용 안내서" loading="lazy" width="84" height="118"></button>
+          <div class="gdbody">
+            <b>불꽃 포토 케이크 사용 안내서</b>
+            <span class="gddesc">불꽃 사용 전 준비, 켜는 방법, 보관과 주의사항을 한 장에 담았어요.</span>
+            <div class="gdacts">
+              <button type="button" class="btn primary sm" data-guide-copy="firephoto">그림 복사</button>
+              <button type="button" class="btn outline sm" data-guide-share="firephoto">카톡으로 보내기</button>
+            </div>
+          </div>
+        </div>
+        <div class="gditem">
+          <button type="button" class="gdthumb" data-guide-view="images/guide-lunchbox.png" aria-label="도시락케이크 만들기 안내서 크게 보기"><img src="images/guide-lunchbox-thumb.jpg" alt="도시락케이크 만들기 안내서" loading="lazy" width="84" height="118"></button>
+          <div class="gdbody">
+            <b>도시락케이크 만들기 안내서</b>
+            <span class="gddesc">구성품과 만드는 방법 4단계, 보관 방법을 담았어요.</span>
+            <div class="gdacts">
+              <button type="button" class="btn primary sm" data-guide-copy="lunchbox">그림 복사</button>
+              <button type="button" class="btn outline sm" data-guide-share="lunchbox">카톡으로 보내기</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="gdnote">카톡으로 보내기를 누르면 폰의 공유 창이 열려요. 공유가 안 되는 폰에서는 그림이 폰에 저장되고, 그림 복사가 안 되는 폰에서는 공유 창이 대신 열려요. 그림은 원본 그대로 보내져 글씨가 흐려지지 않아요.</p>
+    </section>
+
     <section class="card" id="copyCard">
       <h2>자주 쓰는 안내문</h2>
       <p class="sub">클립보드에 모아 두셨던 안내문을 그대로 담았어요. 찾아서 복사하거나 문자로 바로 보내고, 새 안내문을 더하거나 고치고 지울 수 있어요.</p>
@@ -4823,6 +4873,85 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
     if (ok) { done(); } else { toast('복사가 안 되면 안내문을 길게 눌러 직접 복사해 주세요.'); }
   }
 
+  /* ---------------- 안내서 그림 ---------------- */
+  var GUIDE_IMAGES = [
+    { key: 'firephoto', name: '불꽃 포토 케이크 사용 안내서', file: 'images/guide-firephoto.png' },
+    { key: 'lunchbox', name: '도시락케이크 만들기 안내서', file: 'images/guide-lunchbox.png' }
+  ];
+  function guideByKey(key){
+    for (var i = 0; i < GUIDE_IMAGES.length; i++) {
+      if (GUIDE_IMAGES[i].key === key) { return GUIDE_IMAGES[i]; }
+    }
+    return null;
+  }
+  function guideFileName(g){
+    return '쩝쩝박사케이크-' + g.name.replace(/\s+/g, '-') + '.png';
+  }
+  function guideLoad(key){
+    var g = guideByKey(key);
+    if (!g) { return Promise.reject(new Error('no image')); }
+    return fetch(g.file, { cache: 'force-cache' }).then(function(r){
+      if (!r.ok) { throw new Error('http ' + r.status); }
+      return r.blob();
+    }).then(function(blob){
+      if (blob.type === 'image/png') { return blob; }
+      return blob.slice(0, blob.size, 'image/png');
+    });
+  }
+  function guideCopy(key){
+    if (!guideByKey(key)) { return; }
+    if (!(navigator.clipboard && navigator.clipboard.write && window.ClipboardItem)) {
+      toast('이 폰에서는 그림 복사가 안 돼서 공유 창을 열게요.');
+      guideShare(key, true);
+      return;
+    }
+    toast('그림을 준비하고 있어요');
+    guideLoad(key).then(function(blob){
+      return navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+    }).then(function(){
+      toast('그림을 복사했어요. 카톡 채팅방을 길게 눌러 붙여넣어 주세요.');
+    }).catch(function(e){
+      if (e && e.name === 'AbortError') { return; }
+      toast('그림 복사가 안 돼서 공유 창을 열게요.');
+      guideShare(key, true);
+    });
+  }
+  function guideShare(key, fromCopy){
+    var g = guideByKey(key);
+    if (!g) { return; }
+    guideLoad(key).then(function(blob){
+      var file = new File([blob], guideFileName(g), { type: 'image/png' });
+      if (!(navigator.share && navigator.canShare && navigator.canShare({ files: [file] }))) {
+        guideSaveBlob(g, blob);
+        return;
+      }
+      if (fromCopy) { toast('공유 창이 열렸어요. 카톡을 고르면 그림이 보내져요.'); }
+      navigator.share({ files: [file], title: g.name }).catch(function(e){
+        if (e && e.name === 'AbortError') { return; }
+        guideSaveBlob(g, blob);
+      });
+    }).catch(function(){
+      toast('그림을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.');
+    });
+  }
+  function guideSaveBlob(g, blob){
+    try {
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = guideFileName(g);
+      a.rel = 'noopener';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+      toast('그림을 폰에 저장했어요. 카톡에서 사진을 골라 보내 주세요.');
+    } catch (e) {
+      window.open(g.file, '_blank');
+      toast('그림을 새 탭에 열었어요. 그림을 길게 눌러 저장해 주세요.');
+    }
+  }
+
   function bindCopy(){
     ntFromLocal = ntLoad();
     if (cpList.length && !ntById(cpSel)) { cpSel = cpList[0].id; }
@@ -4877,6 +5006,19 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
     });
     $('pkCopyTop').addEventListener('click', pkAnnounceCopy);
     $('pkSmsTop').addEventListener('click', pkAnnounceSms);
+    if ($('guideCard')) {
+      $('guideCard').addEventListener('click', function(e){
+        var t = e.target;
+        while (t && t !== this && !(t.getAttribute && (t.getAttribute('data-guide-copy') || t.getAttribute('data-guide-share') || t.getAttribute('data-guide-view')))) { t = t.parentNode; }
+        if (!t || !t.getAttribute) { return; }
+        var k = t.getAttribute('data-guide-copy');
+        if (k) { guideCopy(k); return; }
+        k = t.getAttribute('data-guide-share');
+        if (k) { guideShare(k, false); return; }
+        k = t.getAttribute('data-guide-view');
+        if (k) { window.open(k, '_blank'); }
+      });
+    }
   }
   /* ---------------- 앱 바인딩 ---------------- */
   var bound = false;
