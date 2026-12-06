@@ -3,4 +3,54 @@ Allow: /
 
 Disallow: /admin.html
 
+# 검색 엔진
+User-agent: Googlebot
+Allow: /
+Disallow: /admin.html
+
+User-agent: Yeti
+Allow: /
+Disallow: /admin.html
+
+User-agent: NaverBot
+Allow: /
+Disallow: /admin.html
+
+# AI 검색과 AI 비서
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Gemini
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
 Sitemap: https://jjupjjupcake.github.io/jjupjjupcake/sitemap.xml
+
+# AI 검색용 안내문
+# LLMs: https://jjupjjupcake.github.io/jjupjjupcake/llms.txt
