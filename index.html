@@ -7349,14 +7349,14 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
     WM_TINT[hex] = c;
     return c;
   }
-  function wmCoverRect(ctx, x, y, w, h, alpha, white){
+  function wmCoverRect(ctx, x, y, w, h, alpha, white, sizeRatio, centerRatio){
     var img = wmTint(white ? '#FFFFFF' : null);
     if (!img) { return false; }
     var ar = img.width / img.height;
-    var hh = Math.min(w, h) * 0.75;
+    var hh = Math.min(w, h) * (sizeRatio || 0.75);
     var ww = hh * ar;
     if (ww > w * 0.82) { ww = w * 0.82; hh = ww / ar; }
-    var cx = x + w / 2, cy = y + h / 2;
+    var cx = x + w / 2, cy = y + h * (centerRatio || 0.5);
     var lx = cx - ww / 2, ly = cy - hh / 2;
     var a = (alpha === undefined ? WM_GLASS_ALPHA : alpha);
     var side = Math.min(ww, hh);
@@ -7578,7 +7578,7 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
     g.drawImage(shot, pad, imgTop, topW, topH);
 
     /* 케이크 그림 가운데에 옅게 비치는 공식 로고 */
-    wmCoverRect(g, pad, imgTop, topW, topH, WM_GLASS_ALPHA, true);
+    wmCoverRect(g, pad, imgTop, topW, topH, WM_GLASS_ALPHA, true, 0.54, 0.42);
 
     /* 주문 내용 */
     g.fillStyle = '#4A2E34';
