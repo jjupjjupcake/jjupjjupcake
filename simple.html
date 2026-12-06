@@ -145,6 +145,26 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
 }
 .btn-link:active{transform:translateY(1px);}
 
+/* ---------- 참고 사진 올리기 ---------- */
+.ref-up{margin:14px 0 0;padding:13px 14px;border-radius:14px;border:1.5px dashed var(--pink-deep);background:#fff;}
+.ref-up .ref-head{font-size:15px;font-weight:900;color:var(--red-dark);}
+.ref-up .ref-sub{margin:5px 0 0;font-size:13px;font-weight:700;color:var(--ink-soft);line-height:1.55;}
+.ref-up .ref-sub b{color:var(--red-dark);font-weight:900;}
+.ref-input{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
+.ref-pick{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:52px;margin:11px 0 0;padding:11px 12px;border-radius:13px;border:1.5px solid var(--pink-deep);background:var(--pink-soft);color:var(--red-dark);font-size:15px;font-weight:900;line-height:1.35;}
+.ref-pick:active{transform:translateY(1px);}
+.ref-pick:disabled{opacity:.55;}
+.ref-box{display:flex;gap:11px;align-items:flex-start;margin:12px 0 0;padding:10px;border-radius:13px;background:var(--pink-soft);border:1px solid var(--pink-line);}
+.ref-box img{width:74px;height:74px;flex:none;border-radius:10px;object-fit:cover;background:#fff;border:1px solid var(--pink-line);}
+.ref-box .rt{flex:1;min-width:0;font-size:12.5px;font-weight:700;color:var(--ink-soft);line-height:1.5;}
+.ref-box .rt b{display:block;font-size:13.5px;font-weight:900;color:var(--ink);}
+.ref-box .rt a{display:inline-block;margin-top:3px;font-size:12.5px;font-weight:800;color:var(--red);}
+.ref-box .rt button{margin-top:7px;border:1px solid var(--pink-line);background:#fff;color:var(--ink-soft);border-radius:9px;font-size:12px;font-weight:800;padding:6px 9px;min-height:0;}
+.ref-status{margin:10px 0 0;font-size:12.5px;font-weight:800;color:var(--muted);line-height:1.5;}
+.ref-status.on{color:var(--red-dark);}
+.ref-status.ok{color:#2E7D32;}
+.ref-status.err{color:#B4342F;}
+
 /* ---------- 예약 안내 ---------- */
 .guide p{margin:10px 0 0;font-size:14.5px;font-weight:700;color:var(--ink-soft);line-height:1.65;}
 .guide p b{color:var(--red-dark);font-weight:900;}
@@ -358,6 +378,11 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
       <p class="sec-sub" style="margin:0"><b>보고 싶은 사진이 없으신가요?</b><br>직접 원하시는 디자인을 설명해 주셔도 돼요. 사진이나 스케치를 카카오톡으로 보내주시면 가능한지 확인해 드려요.</p>
       <button type="button" class="btn btn-sub" id="skipDesign" style="margin-top:12px">✏️ 사진 없이 직접 설명할게요</button>
     </div>
+
+    <div class="card" style="margin-top:14px">
+      <p class="sec-sub" style="margin:0 0 2px"><b>갖고 계신 사진으로 주문하시나요?</b><br>참고 사진을 올리시면 자동으로 가볍게 줄여 올리고, 주문서에 넣을 <b>사진 링크</b>를 바로 만들어 드려요.</p>
+      <div data-ref-mount></div>
+    </div>
   </section>
 
   <!-- ============ 3단계: 심플 주문서 ============ -->
@@ -474,10 +499,12 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
         <textarea id="fDesign" rows="4" placeholder="예) 분홍 크림에 하트 테두리, 데이지 꽃 2송이, 가운데는 사진으로"></textarea>
       </label>
 
-      <div class="notice-box">
+      <div class="notice-box" id="refNotice">
         <b>사진은 카카오톡으로 따로 보내주세요</b>
         <p>주문서 글에는 사진 파일이 담기지 않아요. 복사해서 보낸 뒤 채팅방에서 <b>+ 버튼</b>을 눌러 사진을 꼭 함께 보내주세요.</p>
       </div>
+
+      <div data-ref-mount></div>
     </section>
 
     <!-- 5 -->
@@ -593,6 +620,34 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
   var KEY = "jjupSimpleOrder_v2";
   var DOW = ["일","월","화","수","목","금","토"];
 
+  /* ---------- 참고 사진 올리기(자동 링크) ---------- */
+  var SUPA = "https://bpwhcrmprdanfdatozqp.supabase.co";
+  var SUPA_KEY = "sb_publishable_mFuX6Hj8Yh5nI2QInXdK6w_jES-E50J";
+  var REF_BUCKET = "order-refs";
+  var REF_MAX = 1000;            /* 긴 변 최대 1000px */
+  var REF_Q = 0.82;              /* JPEG 품질 */
+  var REF_TARGET = 300 * 1024;   /* 300KB 이하가 될 때까지 품질을 낮춰요 */
+  var REF_BUSY = false;
+
+  var REF_TEMPLATE =
+    '<div class="ref-up" data-ref-up>' +
+      '<div class="ref-head">📷 내 참고 사진 올리기</div>' +
+      '<p class="ref-sub">마음에 드는 사진이 있으면 올려 주세요. 올리면 자동으로 <b>사진 링크</b>가 만들어져 주문서에 함께 담겨요. 사진은 올릴 때 자동으로 줄어들어요.</p>' +
+      '<input type="file" class="ref-input" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/*" data-ref-file>' +
+      '<button type="button" class="ref-pick" data-ref-pick>📷 내 참고 사진 올리기 (자동 링크 생성)</button>' +
+      '<div class="ref-box" data-ref-box hidden>' +
+        '<img alt="올린 참고 사진" data-ref-img>' +
+        '<div class="rt">' +
+          '<b data-ref-title>참고 사진 링크가 만들어졌어요</b>' +
+          '<span data-ref-info></span><br>' +
+          '<a data-ref-link href="#" target="_blank" rel="noopener">사진 링크 열기 ↗</a><br>' +
+          '<button type="button" data-ref-remove>사진 지우기</button>' +
+        '</div>' +
+      '</div>' +
+      '<p class="ref-status" data-ref-status></p>' +
+      '<p class="hint" style="margin-top:8px">올린 사진은 링크를 아는 사람이면 볼 수 있어요. 민감한 사진은 카카오톡으로 보내주세요.</p>' +
+    '</div>';
+
   /* ---------- 고를 수 있는 케이크 종류 ---------- */
   var KINDS = {
     flame:  { name:"불꽃 포토케이크", cats:["flame"],  lead:1, note:"불이 타면 아래 사진이 나타나요. 1호부터 가능하고 미니 사이즈는 없어요." },
@@ -635,7 +690,7 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
     name:"", phone:"", date:"", time:"",
     size:"", sheet:"", fill:"",
     msg:"", designText:"", design:null, msgOcc:"",
-    candle:"", candleNo:""
+    candle:"", candleNo:"", refPhoto:null
   };
 
   var SCHED = { closed:[] };
@@ -754,6 +809,7 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
       seg.push(shortDate(st.date) + (st.time ? " " + st.time : ""));
     }
     if(st.design){ seg.push("사진 고름 ✓"); }
+    if(st.refPhoto && st.refPhoto.url){ seg.push("참고 사진 ✓"); }
     if(seg.length){
       el.textContent = seg.join(" · ");
       el.className = "v";
@@ -1023,6 +1079,171 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
     updateLive();
   }
 
+  /* ---------------- 참고 사진: 올리기·압축·링크 ---------------- */
+  function mountRefBlocks(){
+    var mounts = document.querySelectorAll("[data-ref-mount]");
+    for(var i = 0; i < mounts.length; i++){
+      if(!mounts[i].querySelector("[data-ref-up]")){ mounts[i].innerHTML = REF_TEMPLATE; }
+    }
+  }
+  function refStatus(kind, msg){
+    var els = document.querySelectorAll("[data-ref-status]");
+    for(var i = 0; i < els.length; i++){
+      els[i].className = "ref-status" + (kind ? " " + kind : "");
+      els[i].textContent = msg || "";
+    }
+  }
+  function refBusy(on){
+    REF_BUSY = !!on;
+    var btns = document.querySelectorAll("[data-ref-pick]");
+    for(var i = 0; i < btns.length; i++){ btns[i].disabled = REF_BUSY; }
+  }
+  function syncRefPhoto(){
+    var r = st.refPhoto, has = !!(r && r.url);
+    var boxes = document.querySelectorAll("[data-ref-box]");
+    for(var i = 0; i < boxes.length; i++){ boxes[i].hidden = !has; }
+    if(has){
+      var imgs = document.querySelectorAll("[data-ref-img]");
+      for(var j = 0; j < imgs.length; j++){ imgs[j].src = r.url; }
+      var links = document.querySelectorAll("[data-ref-link]");
+      for(var k = 0; k < links.length; k++){ links[k].href = r.url; }
+      var shape = (r.w && r.h) ? (r.w + "×" + r.h + "px") : "";
+      var size = r.kb ? (r.kb + "KB") : "";
+      var desc = [shape, size].filter(Boolean).join(" · ");
+      var infos = document.querySelectorAll("[data-ref-info]");
+      for(var m = 0; m < infos.length; m++){ infos[m].textContent = desc ? ("자동 압축된 사진 · " + desc) : ""; }
+    }
+    updateRefNotice();
+  }
+  function updateRefNotice(){
+    var box = $("refNotice");
+    if(!box){ return; }
+    if(st.refPhoto && st.refPhoto.url){
+      box.innerHTML = "<b>올린 참고 사진은 링크로 함께 담겼어요</b><p>주문서를 복사하면 사진 링크도 같이 들어가요. 인쇄 화질을 위해 원본 사진도 채팅방 <b>+ 버튼</b>으로 함께 보내주시면 더 좋아요.</p>";
+    } else {
+      box.innerHTML = "<b>사진은 카카오톡으로 따로 보내주세요</b><p>주문서 글에는 사진 파일이 담기지 않아요. 복사해서 보낸 뒤 채팅방에서 <b>+ 버튼</b>을 눌러 사진을 꼭 함께 보내주세요.</p>";
+    }
+  }
+  function readRefImage(file, cb){
+    var url = null, img = new Image(), done = false;
+    function finish(value){
+      if(done){ return; }
+      done = true;
+      cb(value, url);
+    }
+    img.onload = function(){ finish(img); };
+    img.onerror = function(){ finish(null); };
+    try{ url = URL.createObjectURL(file); }catch(e){ finish(null); return; }
+    img.src = url;
+  }
+  function refBlob(cv, quality, cb){
+    var called = false;
+    function once(b){ if(called){ return; } called = true; cb(b || null); }
+    try{
+      if(cv.toBlob){ cv.toBlob(function(b){ once(b); }, "image/jpeg", quality); return; }
+    }catch(e){}
+    try{
+      var data = cv.toDataURL("image/jpeg", quality), parts = data.split(",");
+      var bin = atob(parts[1] || ""), arr = new Uint8Array(bin.length);
+      for(var i = 0; i < bin.length; i++){ arr[i] = bin.charCodeAt(i); }
+      once(new Blob([arr], { type:"image/jpeg" }));
+    }catch(e){ once(null); }
+  }
+  function compressRef(file, done){
+    readRefImage(file, function(img, objUrl){
+      function release(){ try{ if(objUrl){ URL.revokeObjectURL(objUrl); } }catch(e){} }
+      if(!img){ release(); done(null, null, "read"); return; }
+      var w = img.naturalWidth || img.width || 0, h = img.naturalHeight || img.height || 0;
+      if(!w || !h){ release(); done(null, null, "read"); return; }
+      var scale = Math.min(1, REF_MAX / Math.max(w, h));
+      var cw = Math.max(1, Math.round(w * scale)), ch = Math.max(1, Math.round(h * scale));
+      var cv = document.createElement("canvas");
+      cv.width = cw; cv.height = ch;
+      var ctx = cv.getContext("2d");
+      var ok = true;
+      try{
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, cw, ch);
+        ctx.drawImage(img, 0, 0, cw, ch);
+      }catch(e){ ok = false; }
+      release();
+      if(!ok){ done(null, null, "encode"); return; }
+      var qs = [REF_Q, 0.72, 0.62, 0.52];
+      function attempt(i){
+        refBlob(cv, qs[i], function(blob){
+          if(!blob){ done(null, null, "encode"); return; }
+          if(blob.size <= REF_TARGET || i === qs.length - 1){
+            done(blob, { w: cw, h: ch, kb: Math.max(1, Math.round(blob.size / 1024)) }, null);
+          } else {
+            attempt(i + 1);
+          }
+        });
+      }
+      attempt(0);
+    });
+  }
+  function refPath(){
+    var nu = "";
+    try{
+      var a = new Uint8Array(4);
+      (window.crypto || window.msCrypto).getRandomValues(a);
+      for(var i = 0; i < a.length; i++){ nu += (a[i] < 16 ? "0" : "") + a[i].toString(16); }
+    }catch(e){ nu = Math.random().toString(16).slice(2, 10); }
+    return isoDay(0) + "/" + Date.now().toString(36) + "-" + nu + ".jpg";
+  }
+  function uploadRef(blob, done){
+    var path = refPath();
+    fetch(SUPA + "/storage/v1/object/" + REF_BUCKET + "/" + path, {
+      method: "POST",
+      headers: {
+        "apikey": SUPA_KEY,
+        "Authorization": "Bearer " + SUPA_KEY,
+        "Content-Type": "image/jpeg",
+        "cache-control": "max-age=31536000",
+        "x-upsert": "false"
+      },
+      body: blob
+    }).then(function(res){
+      if(!res.ok){
+        return res.text().then(function(t){ throw new Error(res.status + " " + String(t || "").slice(0, 160)); });
+      }
+      return res.json().catch(function(){ return {}; });
+    }).then(function(){
+      done(SUPA + "/storage/v1/object/public/" + REF_BUCKET + "/" + path, path, null);
+    }).catch(function(err){
+      done(null, null, err || new Error("upload failed"));
+    });
+  }
+  function handleRefFile(file){
+    if(REF_BUSY || !file){ return; }
+    if(!/^image\//i.test(file.type || "")){ refStatus("err", "사진 파일만 올릴 수 있어요. (JPG·PNG)"); return; }
+    if(file.size > 30 * 1024 * 1024){ refStatus("err", "사진이 너무 커요. 30MB 이하 사진으로 올려 주세요."); return; }
+    refBusy(true);
+    refStatus("on", "사진을 줄이고 있어요…");
+    compressRef(file, function(blob, meta, why){
+      if(!blob){
+        refBusy(false);
+        refStatus("err", why === "read"
+          ? "이 사진은 브라우저에서 읽지 못했어요. JPG로 저장해 다시 올리시거나, 카카오톡으로 보내주세요."
+          : "사진을 줄이지 못했어요. 다른 사진으로 다시 시도해 주세요.");
+        return;
+      }
+      refStatus("on", "사진을 올리고 있어요… (" + meta.kb + "KB)");
+      uploadRef(blob, function(url, path, err){
+        refBusy(false);
+        if(!url){
+          refStatus("err", "사진 링크를 만들지 못했어요. 잠시 후 다시 시도하시거나 카카오톡으로 사진을 보내주세요.");
+          return;
+        }
+        st.refPhoto = { url: url, path: path, w: meta.w, h: meta.h, kb: meta.kb };
+        save(); syncRefPhoto(); updateLive();
+        if(st.step === 4){ syncPreviewText(); }
+        refStatus("ok", "참고 사진 링크가 만들어졌어요. 주문서에 자동으로 담겨요.");
+        toast("참고 사진을 올려 링크를 만들었어요!");
+      });
+    });
+  }
+
   /* ---------------- 3단계: 문구 추천 ---------------- */
   function renderOccTabs(){
     var html = "";
@@ -1087,9 +1308,19 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
     L.push("");
 
     /* 디자인을 맨 위에 크게 - 꼭 받아야 하는 내용이에요 */
-    L.push("★ 디자인: " + (d ? designLabel(d) : (st.designText ? "직접 설명 (아래 4번)" : "사진 없이 상담에서 정할게요")));
-    if(d){
+    var ref = (st.refPhoto && st.refPhoto.url) ? st.refPhoto : null;
+    var designName = "";
+    if(d){ designName = designLabel(d) + (ref ? " + 내가 올린 참고 사진" : ""); }
+    else if(ref){ designName = "내가 올린 참고 사진"; }
+    else if(st.designText){ designName = "직접 설명 (아래 4번)"; }
+    else { designName = "사진 없이 상담에서 정할게요"; }
+
+    L.push("★ 디자인: " + designName);
+    if(d && !ref){
       L.push("   ▸ 사진 링크: " + photoLink(d));
+    }
+    if(ref){
+      L.push("   ▸ 내 참고 사진 링크: " + ref.url);
     }
     L.push("");
 
@@ -1110,7 +1341,11 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
     L.push("4. 원하시는 디자인, 문구");
     L.push("   · 문구: " + (st.msg ? '"' + st.msg + '" (' + charLen(st.msg) + "자)" : "(아직 안 적었어요)"));
     if(st.designText){ L.push("   · 디자인 설명: " + st.designText); }
-    L.push("   · 사진: 카카오톡 채팅방에 + 버튼으로 따로 보냅니다");
+    if(ref){
+      L.push("   · 사진: 위 참고 사진 링크로 함께 보냈어요" + (ref.kb ? " (" + ref.kb + "KB)" : ""));
+    } else {
+      L.push("   · 사진: 카카오톡 채팅방에 + 버튼으로 따로 보냅니다");
+    }
 
     L.push("5. 초 구매: " + (st.candle
       ? (st.candle === "초 구매할게요"
@@ -1133,7 +1368,7 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
     if(!st.date){ miss.push("픽업 날짜"); }
     if(!st.time){ miss.push("픽업 시간"); }
     if(!st.kind && !st.design){ miss.push("케이크 종류"); }
-    if(!st.design && !st.msg && !st.designText){ miss.push("디자인·문구"); }
+    if(!st.design && !(st.refPhoto && st.refPhoto.url) && !st.msg && !st.designText){ miss.push("디자인·문구"); }
     return miss;
   }
 
@@ -1293,6 +1528,31 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
     $("fMsg").addEventListener("input", function(){ st.msg = txt(this.value); updateCount(); save(); });
     $("fDesign").addEventListener("input", function(){ st.designText = txt(this.value); save(); });
     $("fCandleNo").addEventListener("input", function(){ st.candleNo = txt(this.value); save(); });
+
+    /* 참고 사진 올리기 */
+    document.addEventListener("click", function(e){
+      var pick = e.target.closest("[data-ref-pick]");
+      if(pick){
+        e.preventDefault();
+        var up = pick.closest("[data-ref-up]");
+        var inp = up ? up.querySelector("[data-ref-file]") : null;
+        if(inp && !REF_BUSY){ inp.click(); }
+        return;
+      }
+      var rm = e.target.closest("[data-ref-remove]");
+      if(rm){
+        e.preventDefault();
+        st.refPhoto = null; save(); syncRefPhoto(); updateLive(); syncPreviewText();
+        refStatus("", "사진을 지웠어요.");
+      }
+    });
+    document.addEventListener("change", function(e){
+      var inp = e.target.closest("[data-ref-file]");
+      if(!inp){ return; }
+      var f = (inp.files && inp.files[0]) ? inp.files[0] : null;
+      inp.value = "";
+      handleRefFile(f);
+    });
     $("occTabs").addEventListener("click", function(e){
       var b = e.target.closest("[data-msgocc]");
       if(!b){ return; }
@@ -1322,7 +1582,7 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
     $("btnReset").addEventListener("click", function(){
       if(!window.confirm("입력한 내용을 모두 지울까요? 되돌릴 수 없어요.")){ return; }
       for(var k in st){
-        if(k === "design"){ st[k] = null; }
+        if(k === "design" || k === "refPhoto"){ st[k] = null; }
         else if(k === "step"){ st[k] = 1; }
         else if(k === "kindNone"){ st[k] = false; }
         else { st[k] = ""; }
@@ -1377,11 +1637,13 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
     $("candleNoWrap").hidden = (st.candle !== "초 구매할게요");
     paintChips(); paintStep1(); syncPicked(); updateCount();
     updateDateHint(); syncQuick(); updateKindLine(); renderRecChips(); updateLive();
+    syncRefPhoto(); refStatus("", "");
   }
 
   /* ---------------- 시작 ---------------- */
   function init(){
     buildTimes();
+    mountRefBlocks();
     restore();
     buildQuickDates();
     syncForm();
