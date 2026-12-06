@@ -1951,6 +1951,7 @@ details.brief .field{margin-top:2px;}
         if(pd){
           st.design = { id:pd.id, src:pd.src, desc:pd.desc || "", cat:pd.cat };
           save(); syncPicked(); updateLive(); renderPrefillNote();
+          if(st.step === LAST_STEP){ syncPreviewText(); }
         }
       }
       if(st.step === 2){ renderDesignGrid(); }
