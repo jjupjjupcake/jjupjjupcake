@@ -41,6 +41,7 @@ body{
   font-size:17px;line-height:1.6;word-break:keep-all;padding-bottom:104px;
 }
 img{max-width:100%;}
+[hidden]{display:none !important;}
 button{font-family:inherit;cursor:pointer;}
 .page{max-width:560px;margin:0 auto;padding:0 14px 30px;}
 
@@ -171,6 +172,8 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
 
 /* ---------- 디자인 그리드(2단계) ---------- */
 .dgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 0;}
+.peeks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 8px;}
+.peeks .chip{min-height:48px;font-size:14.5px;padding:8px 10px;box-shadow:none;}
 .dtile{
   display:block;padding:0;border:2px solid transparent;border-radius:15px;overflow:hidden;background:#fff;
   box-shadow:0 3px 10px rgba(198,40,40,.07);text-align:left;
@@ -332,11 +335,11 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
     <p class="sec-sub" style="margin:0 2px 6px">마음에 드는 사진을 누르면 크게 볼 수 있어요. 사진을 고르면 <b>내가 고른 사진 링크</b>가 주문서에 함께 담겨요.</p>
 
     <div class="card" style="padding:12px 13px">
-      <div class="chips" style="gap:7px">
-        <button type="button" class="chip" data-peek="design" style="min-height:44px;font-size:14px;padding:8px 12px">🎨 사진 넣어보기</button>
-        <button type="button" class="chip" data-peek="gallery" style="min-height:44px;font-size:14px;padding:8px 12px">📸 실제 케이크 사진</button>
-        <button type="button" class="chip" data-peek="menu" style="min-height:44px;font-size:14px;padding:8px 12px">💰 메뉴와 가격</button>
-        <button type="button" class="chip" data-peek="order" style="min-height:44px;font-size:14px;padding:8px 12px">📖 자세히 보기</button>
+      <div class="peeks">
+        <button type="button" class="chip" data-peek="design">🎨 사진 넣어보기</button>
+        <button type="button" class="chip" data-peek="gallery">📸 실제 케이크 사진</button>
+        <button type="button" class="chip" data-peek="menu">💰 메뉴와 가격</button>
+        <button type="button" class="chip" data-peek="order">📖 자세히 보기</button>
       </div>
       <p class="hint">사진을 넣어보거나 메뉴·가격을 보고 오셔도 <b>적으신 내용은 그대로 남아 있어요.</b></p>
     </div>
@@ -860,7 +863,7 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
     return "";
   }
   function designLabel(d){
-    return (d && d.desc) ? d.desc : (catName(d && d.cat) ? catName(d.cat) + " 디자인" : "케이크 사진");
+    return (d && d.desc) ? d.desc : (catName(d && d.cat) || "케이크 사진");
   }
 
   function designScore(d){
