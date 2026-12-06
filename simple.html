@@ -620,7 +620,7 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
   ];
 
   var st = {
-    step:1, occ:"", kind:"",
+    step:1, occ:"", kind:"", kindNone:false,
     name:"", phone:"", date:"", time:"",
     size:"", sheet:"", fill:"",
     msg:"", designText:"", design:null, msgOcc:"",
@@ -653,6 +653,7 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
     }catch(e){}
     if(!KINDS[st.kind]){ st.kind = ""; }
     if(st.kind === "none"){ st.kind = ""; }
+    st.kindNone = !!st.kindNone && !st.kind;
     if(!OCC[st.occ]){ st.occ = ""; }
   }
 
@@ -776,7 +777,9 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
       return;
     }
     el.className = "hint ok";
-    el.innerHTML = "<b>" + korDate(st.date) + "</b> " + (st.time || "시간을 골라 주세요") + " 픽업으로 적어 두었어요.";
+    el.innerHTML = "<b>" + korDate(st.date) + "</b>" + (st.time
+      ? (" " + st.time + " 픽업으로 적어 두었어요.")
+      : "을 픽업 날짜로 적어 두었어요. 시간을 골라 주세요.");
   }
 
   /* ---------------- 단계 이동 ---------------- */
@@ -811,7 +814,7 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
     var kindBtns = $("kindChips").querySelectorAll("[data-kind]");
     for(var j = 0; j < kindBtns.length; j++){
       var k = kindBtns[j].getAttribute("data-kind");
-      var on = (k === "none") ? (!st.kind) : (st.kind === k);
+      var on = (k === "none") ? !!st.kindNone : (st.kind === k);
       kindBtns[j].setAttribute("aria-pressed", on ? "true" : "false");
     }
   }
@@ -828,8 +831,13 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
     save(); paintStep1(); renderRecChips(); updateLive(); PF.shown = PF.limit;
   }
   function setKind(v){
-    if(v === "none"){ st.kind = ""; }
-    else { st.kind = (st.kind === v) ? "" : v; }
+    if(v === "none"){
+      st.kindNone = !st.kindNone;
+      st.kind = "";
+    } else {
+      st.kindNone = false;
+      st.kind = (st.kind === v) ? "" : v;
+    }
     save(); paintStep1(); updateKindLine(); updateLive(); PF.shown = PF.limit;
   }
 
@@ -845,11 +853,27 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
   }
 
   /* ---------------- 2단계: 추천 디자인 ---------------- */
+  function catName(cat){
+    for(var i = 0; i < PF.categories.length; i++){
+      if(PF.categories[i].id === cat){ return PF.categories[i].name; }
+    }
+    return "";
+  }
+  function designLabel(d){
+    return (d && d.desc) ? d.desc : (catName(d && d.cat) ? catName(d.cat) + " 디자인" : "케이크 사진");
+  }
+
   function designScore(d){
     var s = 0;
     var o = OCC[st.occ], k = KINDS[st.kind];
-    if(o && o.cats.indexOf(d.cat) !== -1){ s += 1; }
-    if(k && k.cats.indexOf(d.cat) !== -1){ s += 1; }
+    if(o){
+      var oi = o.cats.indexOf(d.cat);
+      if(oi === 0){ s += 3; } else if(oi > 0){ s += 1; }
+    }
+    if(k){
+      var ki = k.cats.indexOf(d.cat);
+      if(ki === 0){ s += 3; } else if(ki > 0){ s += 1; }
+    }
     return s;
   }
 
@@ -929,7 +953,7 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
       var sel = (st.design && st.design.id === it.id) ? "true" : "false";
       html += '<button type="button" class="dtile" data-design="' + esc(it.id) + '" aria-pressed="' + sel + '">' +
               '<img src="' + esc(it.src) + '" alt="" loading="lazy" decoding="async">' +
-              '<span class="cap">' + esc(it.desc || "케이크 디자인") + '</span>' +
+              '<span class="cap">' + esc(designLabel(it)) + '</span>' +
               '<span class="pick-tag">' + (sel === "true" ? "✓ 고른 사진" : "눌러서 크게 보기") + '</span>' +
               '</button>';
     }
@@ -954,7 +978,7 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
     PREVIEW.id = id;
     $("previewImg").src = d.src;
     $("previewImg").alt = d.desc || "케이크 디자인";
-    $("previewDesc").textContent = d.desc || "케이크 디자인";
+    $("previewDesc").textContent = designLabel(d);
     $("previewPick").textContent = "🎂 이 사진으로 주문하기";
     $("previewLink").href = photoLink(d);
     $("preview").hidden = false;
@@ -979,7 +1003,7 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
     if(!st.design){ card.hidden = true; return; }
     card.hidden = false;
     $("pickedImg").src = st.design.src || "";
-    $("pickedTitle").textContent = st.design.desc || "고른 디자인";
+    $("pickedTitle").textContent = designLabel(st.design);
     $("pickedLink").href = photoLink(st.design);
     updateLive();
   }
@@ -1048,7 +1072,7 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
     L.push("");
 
     /* 디자인을 맨 위에 크게 - 꼭 받아야 하는 내용이에요 */
-    L.push("★ 디자인: " + (d ? (d.desc || "고른 디자인") : (st.designText ? "직접 설명 (아래 4번)" : "사진 없이 상담에서 정할게요")));
+    L.push("★ 디자인: " + (d ? designLabel(d) : (st.designText ? "직접 설명 (아래 4번)" : "사진 없이 상담에서 정할게요")));
     if(d){
       L.push("   ▸ 사진 링크: " + photoLink(d));
       L.push("   ▸ 디자인 페이지: " + pageLink(d));
@@ -1094,7 +1118,7 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
     if(!st.phone){ miss.push("연락처"); }
     if(!st.date){ miss.push("픽업 날짜"); }
     if(!st.time){ miss.push("픽업 시간"); }
-    if(!st.kind){ miss.push("케이크 종류"); }
+    if(!st.kind && !st.design){ miss.push("케이크 종류"); }
     if(!st.design && !st.msg && !st.designText){ miss.push("디자인·문구"); }
     return miss;
   }
@@ -1159,19 +1183,24 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
   /* ---------------- 전체 화면 보기 ---------------- */
   var peekState = { tab:"order", url:"" };
 
-  function applyTab(){
-    var f = $("peekFrame");
+  function applyTab(attempt){
+    var f = $("peekFrame"), tries = attempt || 0;
+    function retry(){
+      if(tries >= 14){ return; }
+      setTimeout(function(){ applyTab(tries + 1); }, 240);
+    }
     try{
       var d = f.contentDocument, w = f.contentWindow;
-      if(!d || !w){ return; }
+      if(!d || !w || !d.body){ retry(); return; }
       var sp = d.getElementById("splash");
       if(sp && !sp.classList.contains("splash-hide")){ sp.click(); }
-      if(peekState.tab){
-        var t = d.querySelector('.tab[data-tab="' + peekState.tab + '"]');
-        if(t){ t.click(); }
-      }
-      w.scrollTo(0,0);
-    }catch(e){}
+      if(!peekState.tab){ w.scrollTo(0,0); return; }
+      if(d.body.getAttribute("data-tab") === peekState.tab){ w.scrollTo(0,0); return; }
+      var t = d.querySelector('.tab[data-tab="' + peekState.tab + '"]');
+      if(t){ t.click(); }
+      if(d.body.getAttribute("data-tab") === peekState.tab){ w.scrollTo(0,0); }
+      else { retry(); }
+    }catch(e){ retry(); }
   }
   function openPeek(tab, designId){
     var url = designId ? ("index.html?design=" + encodeURIComponent(designId)) : "index.html";
@@ -1281,6 +1310,7 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
       for(var k in st){
         if(k === "design"){ st[k] = null; }
         else if(k === "step"){ st[k] = 1; }
+        else if(k === "kindNone"){ st[k] = false; }
         else { st[k] = ""; }
       }
       try{ localStorage.removeItem(KEY); }catch(e){}
@@ -1311,7 +1341,7 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
       openPeek(b.getAttribute("data-peek"));
     });
     $("peekClose").addEventListener("click", closePeek);
-    $("peekFrame").addEventListener("load", function(){ setTimeout(applyTab, 90); });
+    $("peekFrame").addEventListener("load", function(){ setTimeout(function(){ applyTab(0); }, 90); });
 
     /* Esc */
     document.addEventListener("keydown", function(e){
