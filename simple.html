@@ -52,34 +52,13 @@ button{font-family:inherit;cursor:pointer;}
 .brand img{width:44px;height:auto;flex:none;}
 .brand h1{margin:0;font-size:21px;line-height:1.25;font-weight:900;letter-spacing:-.5px;}
 .brand .sub{margin:1px 0 0;font-size:12.5px;color:var(--ink-soft);font-weight:700;}
-.flow{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:10px 0 0;padding:0;font-size:12px;font-weight:800;color:var(--ink-soft);}
-.flow li{background:#fff;border:1px solid var(--pink-line);border-radius:999px;padding:4px 9px;white-space:nowrap;}
-.flow li+li::before{content:"→";margin-right:5px;color:var(--pink-deep);font-weight:900;}
-.flow li:last-child{background:var(--red);border-color:var(--red);color:#fff;}
 
-/* ---------- 단계 표시 ---------- */
-.steps{display:flex;gap:6px;margin:14px 0 14px;padding:0;list-style:none;}
-.steps li{
-  flex:1;min-width:0;text-align:center;padding:8px 3px 9px;border-radius:12px;
-  background:#fff;border:1.5px solid var(--pink-line);color:var(--muted);
-  font-size:11px;font-weight:800;line-height:1.25;
-}
-.steps li b{display:block;font-size:14px;font-weight:900;color:var(--muted);margin-bottom:1px;}
-.steps li.on{background:var(--pink);border-color:var(--pink-deep);color:var(--red-dark);}
-.steps li.on b{color:var(--red);}
-.steps li.done{background:#fff;border-color:var(--pink-deep);color:var(--ink-soft);}
-.steps li.done b{color:var(--pink-deep);}
-
-/* ---------- 지금까지 고른 것 ---------- */
-.livebar{
-  position:sticky;top:0;z-index:25;display:flex;align-items:center;gap:8px;
-  margin:-2px -14px 14px;padding:9px 16px;
-  background:rgba(255,255,255,.97);border-top:1px solid var(--pink-line);border-bottom:1px solid var(--pink-line);
-  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
-}
-.livebar .k{flex:none;font-size:11px;font-weight:900;color:#fff;background:var(--red);border-radius:999px;padding:3px 8px;}
-.livebar .v{flex:1;min-width:0;font-size:13.5px;font-weight:900;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.livebar .v.empty{color:var(--muted);font-weight:700;}
+/* ---------- 진행 표시 ---------- */
+.prog{display:flex;align-items:center;gap:10px;margin:14px 4px 20px;}
+.prog-num{flex:none;font-size:13px;font-weight:900;color:var(--red);letter-spacing:.2px;}
+.prog-bar{flex:1;height:6px;border-radius:999px;background:#F7DDE6;overflow:hidden;}
+.prog-bar i{display:block;height:100%;width:16.6%;border-radius:999px;background:var(--red);transition:width .25s ease;}
+.prog-cap{flex:none;font-size:12.5px;font-weight:800;color:var(--muted);white-space:nowrap;}
 
 /* ---------- 카드 ---------- */
 .card{background:var(--cream);border:1px solid #FBE7ED;border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 15px;margin:0 0 14px;}
@@ -290,8 +269,30 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
 .step-sec{display:none;}
 .step-sec.on{display:block;animation:fadein .18s ease;}
 @keyframes fadein{from{opacity:.4;transform:translateY(4px);}to{opacity:1;transform:none;}}
-.step-title{margin:0 2px 10px;font-size:22px;font-weight:900;line-height:1.3;letter-spacing:-.4px;color:var(--red-dark);}
-.step-title span{display:block;font-size:13px;font-weight:800;color:var(--muted);letter-spacing:0;margin-top:3px;}
+.step-title{margin:0 2px 16px;font-size:23px;font-weight:900;line-height:1.32;letter-spacing:-.4px;color:var(--red-dark);}
+.step-title span{display:block;font-size:13.5px;font-weight:700;color:var(--muted);letter-spacing:0;margin-top:5px;}
+
+/* ---------- 한 줄 안내와 작은 제목 ---------- */
+.tip{margin:12px 4px 0;font-size:13.5px;font-weight:800;color:var(--ink-soft);line-height:1.55;}
+.minilab{margin:20px 2px 9px;font-size:15px;font-weight:900;color:var(--ink);}
+.minilab span{font-size:12.5px;font-weight:800;color:var(--muted);}
+.mini-title{margin:0 0 11px;font-size:16px;font-weight:900;color:var(--ink);}
+.lab-sub{font-size:12.5px;font-weight:800;color:var(--muted);}
+
+/* ---------- 사진 올리기 강조 카드 ---------- */
+.card.up{border:1.5px dashed var(--pink-deep);background:#fff;}
+.card.up .ref-up{margin:0;padding:0;border:0;background:transparent;}
+.card.up .ref-head{font-size:17px;}
+.card.up .ref-pick{min-height:58px;background:var(--red);border-color:var(--red);color:#fff;font-size:16.5px;box-shadow:0 6px 16px rgba(198,40,40,.18);}
+.chips.kind-row .chip{min-height:44px;font-size:14px;padding:8px 12px;}
+.chips.kind-row .chip .sub{font-size:11px;}
+
+/* ---------- 글로 설명하기 ---------- */
+details.brief{margin:14px 0 0;padding:0 14px;border:1px solid var(--pink-line);border-radius:14px;background:#fff;}
+details.brief summary{display:flex;align-items:center;justify-content:space-between;list-style:none;cursor:pointer;padding:15px 2px;font-size:14.5px;font-weight:900;color:var(--red-dark);}
+details.brief summary::-webkit-details-marker{display:none;}
+details.brief[open] summary{padding-bottom:6px;}
+details.brief .field{margin-top:2px;}
 </style>
 <script type="application/ld+json">
 {
@@ -340,7 +341,7 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
   "potentialAction": {
     "@type": "OrderAction",
     "name": "1분 간편 주문서로 케이크 주문하기",
-    "description": "전화 상담 없이 네 단계만 고르면 주문서가 완성되고, 카카오톡 채널로 바로 보낼 수 있습니다. 앱 설치와 회원가입 없이 1분 남짓이면 주문서가 만들어지고, 픽업은 24시간 비대면 무인으로 받습니다. AI 어시스턴트가 대화에서 정한 기념일, 날짜, 시간, 맛, 사이즈, 레터링 문구, 성함, 연락처를 occasion, date, time, size, flavor, lettering, name, phone 파라미터로 묶으면 미리 채워진 주문서 링크가 즉시 만들어지고, 손님은 링크를 열어 확인한 뒤 카카오톡 채널로 보내면 됩니다.",
+    "description": "전화 상담 없이 여섯 단계만 고르면 주문서가 완성되고, 카카오톡 채널로 바로 보낼 수 있습니다. 앱 설치와 회원가입 없이 1분 남짓이면 주문서가 만들어지고, 픽업은 24시간 비대면 무인으로 받습니다. AI 어시스턴트가 대화에서 정한 기념일, 날짜, 시간, 맛, 사이즈, 레터링 문구, 성함, 연락처를 occasion, date, time, size, flavor, lettering, name, phone 파라미터로 묶으면 미리 채워진 주문서 링크가 즉시 만들어지고, 손님은 링크를 열어 확인한 뒤 카카오톡 채널로 보내면 됩니다.",
     "target": {
       "@type": "EntryPoint",
       "urlTemplate": "https://jjupjjupcake.github.io/jjupjjupcake/simple.html?occasion={occasion}&design={design}&date={date}&time={time}&size={size}&flavor={flavor}&lettering={lettering}&name={name}&phone={phone}&step={step}",
@@ -372,24 +373,12 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
         <p class="sub">대구 두류동, 주문제작 수제 케이크, 간편 주문서</p>
       </div>
     </div>
-    <ol class="flow">
-      <li>주문서 작성</li>
-      <li>상담</li>
-      <li>입금 후 연락</li>
-      <li>예약완료</li>
-    </ol>
   </header>
 
-  <ol class="steps" id="stepBar">
-    <li data-dot="1"><b>1</b>날짜, 케이크</li>
-    <li data-dot="2"><b>2</b>디자인 고르기</li>
-    <li data-dot="3"><b>3</b>주문서 작성</li>
-    <li data-dot="4"><b>4</b>보내기</li>
-  </ol>
-
-  <div class="livebar" id="liveBar" aria-live="polite">
-    <span class="k">고른 것</span>
-    <span class="v empty" id="liveText">아직 고른 게 없어요</span>
+  <div class="prog">
+    <span class="prog-num" id="progNum">1 / 6</span>
+    <span class="prog-bar"><i id="progFill"></i></span>
+    <span class="prog-cap" id="progCap">어떤 날인가요</span>
   </div>
 
   <div class="prefill-note" id="prefillNote" hidden>
@@ -398,13 +387,11 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
     <button type="button" id="prefillNoteClose">확인했어요</button>
   </div>
 
-  <!-- ============ 1단계: 어떤 날인가요? 어떤 케이크를 찾나요? ============ -->
+  <!-- ============ 1단계: 어떤 날인가요 ============ -->
   <section class="step-sec on" data-step="1">
-    <h2 class="step-title">어떤 날인가요?<span>오늘은 어떤 케이크를 찾으시나요?</span></h2>
+    <h2 class="step-title">어떤 날 케이크인가요?<span>하나만 골라 주세요</span></h2>
 
     <div class="card q-card">
-      <p class="ask">🎈 어떤 날인가요?</p>
-      <p class="sec-sub">하나만 골라 주세요. 고르시면 그 날에 어울리는 케이크 사진을 보여드려요.</p>
       <div class="chips" id="occChips" role="group" aria-label="어떤 날인가요">
         <button type="button" class="chip big" data-occ="birth">🎂 생일<span class="sub">생일, 생신</span></button>
         <button type="button" class="chip big" data-occ="parents">🎉 환갑, 칠순, 팔순<span class="sub">부모님 자리</span></button>
@@ -418,88 +405,56 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
         <button type="button" class="chip big" data-occ="all">✨ 그냥 예쁜 케이크<span class="sub">전체 보기</span></button>
       </div>
     </div>
-
-    <div class="card q-card">
-      <p class="ask">🍰 어떤 케이크를 찾으시나요?</p>
-      <p class="sec-sub">잘 모르셔도 괜찮아요. <b>아직 몰라요</b>를 누르시면 사진을 보면서 정하실 수 있어요.</p>
-      <div class="chips" id="kindChips" role="group" aria-label="어떤 케이크를 찾으시나요">
-        <button type="button" class="chip big" data-kind="flame">🔥 불꽃 포토케이크<span class="sub">불 타면 사진이 나타나요</span></button>
-        <button type="button" class="chip big" data-kind="photo">📷 포토케이크<span class="sub">사진을 인쇄해 올려요</span></button>
-        <button type="button" class="chip big" data-kind="letter">✍️ 레터링 케이크<span class="sub">글씨와 그림으로</span></button>
-        <button type="button" class="chip big" data-kind="xmas">🎄 크리스마스 케이크<span class="sub">12월 한정 5종</span></button>
-        <button type="button" class="chip big" data-kind="straw">🍓 생딸기 케이크<span class="sub">겨울 시즌</span></button>
-        <button type="button" class="chip big" data-kind="ice">🍶 얼음소주 케이크<span class="sub">85,000원부터</span></button>
-        <button type="button" class="chip big" data-kind="none">💬 아직 몰라요<span class="sub">사진 보고 정할게요</span></button>
-      </div>
-    </div>
-
-    <p class="hint" style="margin:0 4px 12px">어렵게 생각하지 마세요. 사진을 보고 마음에 드는 걸 고르시면 나머지는 차근차근 알려드려요.</p>
   </section>
 
-  <!-- ============ 2단계: 추천 디자인 ============ -->
+  <!-- ============ 2단계: 어떤 디자인으로 할까요 ============ -->
   <section class="step-sec" data-step="2">
-    <h2 class="step-title">추천 케이크 사진<strong id="gridHead" style="font-size:15px;font-weight:800;color:var(--ink-soft);display:block;margin-top:4px"></strong></h2>
-    <p class="sec-sub" style="margin:0 2px 6px">마음에 드는 사진을 누르면 크게 볼 수 있어요. 사진을 고르면 <b>내가 고른 사진 링크</b>가 주문서에 함께 담겨요.</p>
+    <h2 class="step-title">어떤 디자인으로 할까요?<span>갖고 있는 사진을 올리거나, 사진에서 골라 주세요</span></h2>
 
+    <div class="card up">
+      <div data-ref-mount="full"></div>
+    </div>
+
+    <p class="minilab">케이크 종류 <span>잘 모르시면 넘어가세요</span></p>
+    <div class="chips kind-row" id="kindChips" role="group" aria-label="케이크 종류">
+        <button type="button" class="chip" data-kind="flame">🔥 불꽃 포토케이크</button>
+        <button type="button" class="chip" data-kind="photo">📷 포토케이크</button>
+        <button type="button" class="chip" data-kind="letter">✍️ 레터링</button>
+        <button type="button" class="chip" data-kind="xmas">🎄 크리스마스</button>
+        <button type="button" class="chip" data-kind="straw">🍓 생딸기</button>
+        <button type="button" class="chip" data-kind="ice">🍶 얼음소주</button>
+        <button type="button" class="chip" data-kind="none">💬 아직 몰라요</button>
+    </div>
+
+    <p class="hint" id="gridHead" style="margin:18px 2px 0"></p>
     <div class="dgrid" id="designGrid"></div>
 
     <details class="peek-more" id="peekMore">
-      <summary>상세 가격과 사진 넣어보기가 필요하신가요? <span class="arw">▾</span></summary>
+      <summary>가격과 실제 사진 더 보기 <span class="arw">▾</span></summary>
       <div class="peeks">
         <button type="button" class="chip" data-peek="design">🎨 사진 넣어보기</button>
         <button type="button" class="chip" data-peek="gallery">📸 실제 케이크 사진</button>
         <button type="button" class="chip" data-peek="menu">💰 메뉴와 가격</button>
         <button type="button" class="chip" data-peek="order">📖 자세히 보기</button>
       </div>
-      <p class="hint">보고 오셔도 <b>적으신 내용은 그대로 남아 있어요.</b></p>
     </details>
 
-    <div class="card" style="margin-top:14px">
-      <p class="sec-sub" style="margin:0"><b>보고 싶은 사진이 없으신가요?</b><br>직접 원하시는 디자인을 설명해 주셔도 돼요. 사진이나 스케치를 카카오톡으로 보내주시면 가능한지 확인해 드려요.</p>
-      <button type="button" class="btn btn-sub" id="skipDesign" style="margin-top:12px">✏️ 사진 없이 직접 설명할게요</button>
-    </div>
-
-    <div class="card" style="margin-top:14px">
-      <p class="sec-sub" style="margin:0 0 2px"><b>갖고 계신 사진으로 주문하시나요?</b><br>참고 사진을 올리시면 자동으로 가볍게 줄여 올리고, 주문서에 넣을 <b>사진 링크</b>를 바로 만들어 드려요.</p>
-      <div data-ref-mount></div>
-    </div>
+    <details class="brief" id="designBrief">
+      <summary>사진 없이 글로 설명할까요? <span class="arw">▾</span></summary>
+      <label class="field">
+        <span class="lab">원하시는 디자인, 추가 요청사항</span>
+        <textarea id="fDesign" rows="3" placeholder="예) 분홍 크림에 하트 테두리, 데이지 꽃 2송이"></textarea>
+      </label>
+      <p class="hint" style="margin:0 2px 14px">사진은 카카오톡으로 보내주시면 가능한지 확인해 드려요.</p>
+    </details>
   </section>
 
-  <!-- ============ 3단계: 심플 주문서 ============ -->
+  <!-- ============ 3단계: 언제 픽업하실 건가요 ============ -->
   <section class="step-sec" data-step="3">
-    <h2 class="step-title">간편 주문서<span>다섯 가지만 적어 주세요</span></h2>
+    <h2 class="step-title">언제 픽업하실 건가요?<span>24시간 무인 픽업이라 원하는 시간에 받으실 수 있어요</span></h2>
 
-    <div class="card" id="pickedCard" hidden style="padding:14px">
-      <p class="sec-sub" style="margin:0 0 2px"><b>고른 디자인</b></p>
-      <div class="picked" id="picked" style="margin-top:8px">
-        <img id="pickedImg" alt="고른 디자인 사진">
-        <div class="txt">
-          <b id="pickedTitle"></b>
-          <a id="pickedLink" href="#" target="_blank" rel="noopener">이 디자인 사진 링크 열기 ↗</a>
-        </div>
-        <button type="button" id="pickedChange">바꾸기</button>
-      </div>
-    </div>
-
-    <!-- 1 -->
-    <section class="card">
-      <h2 class="sec-title"><span class="num">1</span>픽업 메모용 성함 / 연락처</h2>
-      <p class="sec-sub">픽업존 비밀번호와 픽업 안내를 보내드릴 때 쓰는 정보예요.</p>
-      <label class="field">
-        <span class="lab">성함</span>
-        <input id="fName" type="text" autocomplete="name" placeholder="예) 김민지" enterkeyhint="next">
-      </label>
-      <label class="field">
-        <span class="lab">연락처</span>
-        <input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="예) 010-1234-5678" enterkeyhint="next">
-      </label>
-    </section>
-
-    <!-- 2 -->
-    <section class="card">
-      <h2 class="sec-title"><span class="num">2</span>픽업 날짜 / 시간<span class="badge">24시간 무인 픽업</span></h2>
-      <p class="sec-sub">최소 이틀 전 예약이 원칙이에요. 전날(+10,000원), 당일(+30,000원) 급행은 포토케이크 종류만 가능해요.</p>
-      <div class="group">
+    <div class="card">
+      <div class="group" style="margin-top:0">
         <h3>빠른 선택</h3>
         <div class="chips" id="dateQuick"></div>
       </div>
@@ -507,20 +462,22 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
         <span class="lab">픽업 날짜</span>
         <input id="fDate" type="date">
       </label>
-      <p class="hint" id="dateHint">달력에서 픽업 날짜를 골라 주세요.</p>
+      <p class="hint" id="dateHint">달력에서 픽업 날짜를 골라 주세요. 최소 이틀 전 예약이 원칙이에요.</p>
       <label class="field">
         <span class="lab">픽업 시간 (30분 단위)</span>
         <select id="fTime"></select>
       </label>
-      <p class="hint">24시간 비대면 무인 픽업이라 원하는 시간에 받으실 수 있어요. 픽업존 비밀번호는 카카오톡 채널로 안내드려요.</p>
-    </section>
+    </div>
 
-    <!-- 3 -->
-    <section class="card">
-      <h2 class="sec-title"><span class="num">3</span>케이크 맛 / 사이즈</h2>
-      <p class="sec-sub" id="kindLine">아래 버튼을 눌러 골라 주세요. 잘 모르시면 비워 두셔도 괜찮아요.</p>
+    <p class="tip">💡 급행은 전날 +10,000원, 당일 +30,000원이고 일반 포토 케이크와 불꽃 포토 케이크만 가능해요.</p>
+  </section>
 
-      <div class="group">
+  <!-- ============ 4단계: 크기와 맛 ============ -->
+  <section class="step-sec" data-step="4">
+    <h2 class="step-title">크기와 맛을 골라주세요<span>잘 모르시면 비워 두셔도 괜찮아요</span></h2>
+
+    <div class="card">
+      <div class="group" style="margin-top:0">
         <h3>사이즈</h3>
         <div class="chips" role="group" aria-label="사이즈">
           <button type="button" class="chip" data-group="size" data-value="미니 12cm">미니<span class="sub">12cm, 1~2인</span></button>
@@ -529,7 +486,7 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
           <button type="button" class="chip" data-group="size" data-value="3호 21cm">3호<span class="sub">21cm, 8~10인</span></button>
           <button type="button" class="chip" data-group="size" data-value="2단 (상담)">2단<span class="sub">2호 이상 상담</span></button>
         </div>
-        <p class="hint" id="sizeHint">인원수는 참고용이에요. 미니 1~2인, 1호 2~4인(가장 인기), 2호 5~7인, 3호 8~10인이고 2단은 상담으로 진행해요.</p>
+        <p class="hint" id="sizeHint">미니 1~2인, 1호 2~4인(가장 인기), 2호 5~7인, 3호 8~10인이에요.</p>
       </div>
 
       <div class="group">
@@ -552,87 +509,88 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
           <button type="button" class="chip" data-group="fill" data-value="얼그레이">얼그레이</button>
           <button type="button" class="chip" data-group="fill" data-value="생딸기 (+10,000원)">생딸기<span class="sub">+10,000원</span></button>
         </div>
-        <p class="hint">생딸기를 고르면 다른 필링은 빠지고 생딸기만 들어가요. 모든 사이즈 +10,000원이에요.</p>
+        <p class="hint">생딸기는 모든 사이즈 +10,000원이에요.</p>
       </div>
-    </section>
+    </div>
 
-    <!-- 4 -->
-    <section class="card">
-      <h2 class="sec-title"><span class="num">4</span>원하시는 디자인, 문구<em class="req">꼭 필요해요</em></h2>
-      <p class="sec-sub">케이크에 넣을 <b>문구</b>와 <b>디자인 설명</b>을 적어 주세요. 자세히 적어 주시면 상담이 빨라요.</p>
-
-      <div class="group">
-        <h3>문구 추천 <span style="font-size:12.5px;font-weight:800;color:var(--muted)">(눌러서 넣기)</span></h3>
-        <div class="occ-tabs" id="occTabs"></div>
-        <div class="rec-chips" id="recChips"></div>
-      </div>
-
-      <label class="field">
-        <span class="lab">케이크에 넣을 문구</span>
-        <input id="fMsg" type="text" maxlength="17" placeholder="예) 생일 축하해 ♥" enterkeyhint="done">
-        <span class="count"><b id="msgCount">0</b> / 17자</span>
-      </label>
-      <p class="hint">1줄 최대 <b>하트 포함 17글자</b>까지 가능해요. 그림은 넣을 수 없어요.</p>
-
-      <label class="field">
-        <span class="lab">원하시는 디자인, 추가 요청사항</span>
-        <textarea id="fDesign" rows="4" placeholder="예) 분홍 크림에 하트 테두리, 데이지 꽃 2송이, 가운데는 사진으로"></textarea>
-      </label>
-
-      <div class="notice-box" id="refNotice">
-        <b>사진은 카카오톡으로 따로 보내주세요</b>
-        <p>주문서 글에는 사진 파일이 담기지 않아요. 복사해서 보낸 뒤 채팅방에서 <b>+ 버튼</b>을 눌러 사진을 꼭 함께 보내주세요.</p>
-      </div>
-
-      <div data-ref-mount></div>
-    </section>
-
-    <!-- 5 -->
-    <section class="card">
-      <h2 class="sec-title"><span class="num">5</span>초 구매</h2>
-      <p class="sec-sub">무인매장으로 현장구매 어렵습니다. 이 링크에서 고르신 후 번호 알려주시고, 결제해주시면 챙겨드려요. (당일구매불가, 최소 하루전까지 연락필수)</p>
-      <a class="btn-link" href="https://m.blog.naver.com/jjupjjupcake/223084634593" target="_blank" rel="noopener">🕯️ 초 목록 보러 가기 (네이버 블로그) ↗</a>
-      <div class="group">
-        <div class="chips" role="group" aria-label="초 구매">
-          <button type="button" class="chip" data-group="candle" data-value="구매 안 함">구매 안 함</button>
-          <button type="button" class="chip" data-group="candle" data-value="초 구매할게요">초 구매할게요</button>
-        </div>
+    <div class="card">
+      <h3 class="mini-title">🕯 초도 필요하세요?</h3>
+      <div class="chips" role="group" aria-label="초 구매">
+        <button type="button" class="chip" data-group="candle" data-value="구매 안 함">구매 안 함</button>
+        <button type="button" class="chip" data-group="candle" data-value="초 구매할게요">초 구매할게요</button>
       </div>
       <label class="field" id="candleNoWrap" hidden>
         <span class="lab">고르신 초 번호</span>
         <input id="fCandleNo" type="text" placeholder="예) 12번">
       </label>
-    </section>
-
-    <section class="card guide">
-      <h2 class="sec-title">예약 안내</h2>
-      <p>1:1 상담 후 주문서 전달완료시 금액 및 결제 방법 안내드립니다.</p>
-      <p><b>입금 후 입금자명 확인 + 예약완료 카톡을 받으셔야 예약 완료입니다.</b></p>
-    </section>
+      <p class="hint">초 목록은 <a href="https://m.blog.naver.com/jjupjjupcake/223084634593" target="_blank" rel="noopener">네이버 블로그</a>에서 보고 번호를 적어 주세요. 당일 구매는 어려워요.</p>
+    </div>
   </section>
 
-  <!-- ============ 4단계: 보내기 ============ -->
-  <section class="step-sec" data-step="4">
-    <h2 class="step-title">주문서 보내기<span>복사해서 카카오톡 채널에 붙여넣어 주세요</span></h2>
+  <!-- ============ 5단계: 케이크 문구와 연락처 ============ -->
+  <section class="step-sec" data-step="5">
+    <h2 class="step-title">케이크 문구와 연락처<span>마지막이에요</span></h2>
 
     <div class="card">
-      <h2 class="sec-title">보내실 주문서</h2>
-      <p class="sec-sub">아래 글이 그대로 복사돼요. 고르신 <b>디자인 사진 링크</b>도 함께 들어가요.</p>
+      <div class="group" style="margin-top:0">
+        <h3>문구 추천 <span class="lab-sub">(눌러서 넣기)</span></h3>
+        <div class="occ-tabs" id="occTabs"></div>
+        <div class="rec-chips" id="recChips"></div>
+      </div>
+      <label class="field">
+        <span class="lab">케이크에 넣을 문구</span>
+        <input id="fMsg" type="text" maxlength="17" placeholder="예) 생일 축하해 ♥" enterkeyhint="done">
+        <span class="count"><b id="msgCount">0</b> / 17자</span>
+      </label>
+      <p class="hint">하트 포함 17글자까지 넣을 수 있어요.</p>
+    </div>
+
+    <div class="card">
+      <h3 class="mini-title">픽업 안내에 쓸 정보</h3>
+      <label class="field" style="margin-top:4px">
+        <span class="lab">성함</span>
+        <input id="fName" type="text" autocomplete="name" placeholder="예) 김민지" enterkeyhint="next">
+      </label>
+      <label class="field">
+        <span class="lab">연락처</span>
+        <input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="예) 010-1234-5678" enterkeyhint="done">
+      </label>
+    </div>
+
+    <div class="card">
+      <div data-ref-mount="compact"></div>
+    </div>
+  </section>
+
+  <!-- ============ 6단계: 주문서 완성 ============ -->
+  <section class="step-sec" data-step="6">
+    <h2 class="step-title">카톡으로 보낼 주문서 완성!<span>복사해서 카카오톡 채널에 붙여넣어 주세요</span></h2>
+
+    <div class="card" id="pickedCard" hidden style="padding:14px">
+      <div class="picked" id="picked" style="margin-top:0">
+        <img id="pickedImg" alt="고른 디자인 사진">
+        <div class="txt">
+          <b id="pickedTitle"></b>
+          <a id="pickedLink" href="#" target="_blank" rel="noopener">이 디자인 사진 링크 열기 ↗</a>
+        </div>
+        <button type="button" id="pickedChange">바꾸기</button>
+      </div>
+    </div>
+
+    <div class="card">
       <pre class="preview-text" id="previewText"></pre>
       <div class="copy-warn" id="copyWarn"></div>
     </div>
 
     <div class="card">
-      <h2 class="sec-title">주문서 + 사진 링크 보내기</h2>
-      <p class="sec-sub">복사한 뒤 카카오톡 채팅방에서 붙여넣기 해주세요. 사진은 <b>+ 버튼</b>으로 함께 보내주세요.</p>
-      <button type="button" class="btn btn-main" id="btnSend" style="margin-top:14px">💬 복사하고 카카오톡 채널로 보내기</button>
-      <button type="button" class="btn btn-sub" id="btnCopy">📋 주문서 + 사진 링크 복사만 하기</button>
+      <button type="button" class="btn btn-main" id="btnSend" style="margin-top:2px">💬 복사하고 카카오톡 채널로 보내기</button>
+      <button type="button" class="btn btn-sub" id="btnCopy">📋 주문서 복사만 하기</button>
       <div id="manual" hidden style="margin-top:14px">
         <p class="hint">자동 복사가 안 되면 아래 내용을 길게 눌러 전체 선택한 뒤 복사해 주세요.</p>
-        <textarea id="manualText" readonly rows="12" style="margin-top:8px"></textarea>
+        <textarea id="manualText" readonly rows="10" style="margin-top:8px"></textarea>
         <button type="button" class="btn btn-sub" id="btnSelectAll" style="margin-top:8px">전체 선택하기</button>
       </div>
-      <button type="button" class="reset" id="btnReset">입력한 내용 처음부터 다시 쓰기</button>
+      <button type="button" class="reset" id="btnReset">처음부터 다시 쓰기</button>
     </div>
 
     <section class="card guide">
@@ -712,7 +670,7 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
   var REF_TEMPLATE =
     '<div class="ref-up" data-ref-up>' +
       '<div class="ref-head">📷 내 참고 사진 올리기</div>' +
-      '<p class="ref-sub">마음에 드는 사진이 있으면 올려 주세요. 올리면 자동으로 <b>사진 링크</b>가 만들어져 주문서에 함께 담겨요. 사진은 올릴 때 자동으로 줄어들어요.</p>' +
+      '<p class="ref-sub">마음에 드는 사진이 있으면 올려 주세요. 올리면 <b>사진 링크</b>가 만들어져 주문서에 함께 담겨요.</p>' +
       '<input type="file" class="ref-input" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/*" data-ref-file>' +
       '<button type="button" class="ref-pick" data-ref-pick>📷 내 참고 사진 올리기 (자동 링크 생성)</button>' +
       '<div class="ref-box" data-ref-box hidden>' +
@@ -725,7 +683,26 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
         '</div>' +
       '</div>' +
       '<p class="ref-status" data-ref-status></p>' +
-      '<p class="hint" style="margin-top:8px">올린 사진은 링크를 아는 사람이면 볼 수 있어요. 민감한 사진은 카카오톡으로 보내주세요.</p>' +
+      '<p class="hint" style="margin-top:8px">올린 사진은 링크를 아는 사람이면 볼 수 있어요.</p>' +
+    '</div>';
+
+  var REF_TEMPLATE_COMPACT =
+    '<div class="ref-up" data-ref-up style="margin:0;padding:0;border:0;background:transparent">' +
+      '<div class="ref-head">📷 내 참고 사진 올리기</div>' +
+      '<p class="ref-sub">사진이 있으면 올려 주세요. 올리면 <b>사진 링크</b>가 만들어져 주문서에 담겨요.</p>' +
+      '<input type="file" class="ref-input" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/*" data-ref-file>' +
+      '<button type="button" class="ref-pick" data-ref-pick>📷 내 참고 사진 올리기 (자동 링크 생성)</button>' +
+      '<div class="ref-box" data-ref-box hidden>' +
+        '<img alt="올린 참고 사진" data-ref-img>' +
+        '<div class="rt">' +
+          '<b data-ref-title>참고 사진 링크가 만들어졌어요</b>' +
+          '<span data-ref-info></span><br>' +
+          '<a data-ref-link href="#" target="_blank" rel="noopener">사진 링크 열기 ↗</a><br>' +
+          '<button type="button" data-ref-remove>사진 지우기</button>' +
+        '</div>' +
+      '</div>' +
+      '<p class="ref-status" data-ref-status></p>' +
+      '<p class="hint" style="margin-top:8px">복사한 뒤 카톡 채팅방에서 + 버튼으로 사진도 함께 보내주세요.</p>' +
     '</div>';
 
   /* ---------- 고를 수 있는 케이크 종류 ---------- */
@@ -801,6 +778,7 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
     if(st.kind === "none"){ st.kind = ""; }
     st.kindNone = !!st.kindNone && !st.kind;
     if(!OCC[st.occ]){ st.occ = ""; }
+    if(!(Number(st.step) >= 1 && Number(st.step) <= LAST_STEP)){ st.step = 1; }
   }
 
   /* ---------------- 날짜 ---------------- */
@@ -920,7 +898,7 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
     }
     if(off < 2){
       el.className = "hint warn";
-      el.innerHTML = "<b>" + korDate(st.date) + "</b>은 급행 주문이에요. 전날 +10,000원, 당일 +30,000원이고 <b>포토케이크 종류만</b> 가능해요. 상담에서 꼭 확인해 주세요.";
+      el.innerHTML = "<b>" + korDate(st.date) + "</b>은 급행 주문이에요. 전날 +10,000원, 당일 +30,000원이고 <b>일반 포토 케이크와 불꽃 포토 케이크만</b> 가능해요. 상담에서 가능 여부를 확인해 드려요.";
       return;
     }
     el.className = "hint ok";
@@ -930,25 +908,30 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
   }
 
   /* ---------------- 단계 이동 ---------------- */
-  var NEXT_LABEL = { 1:"추천 사진 보기 →", 2:"주문서 쓰기 →", 3:"주문서 확인 →", 4:"💬 복사하고 카톡으로 보내기" };
+  var LAST_STEP = 6;
+  var NEXT_LABEL = {
+    1:"디자인 고르기 →", 2:"날짜 고르기 →", 3:"크기와 맛 →",
+    4:"문구와 연락처 →", 5:"주문서 확인 →", 6:"💬 복사하고 카톡으로 보내기"
+  };
+  var STEP_CAP = { 1:"어떤 날인가요", 2:"디자인 고르기", 3:"픽업 날짜와 시간", 4:"크기와 맛", 5:"문구와 연락처", 6:"주문서 보내기" };
 
   function goStep(n){
-    n = Math.max(1, Math.min(4, n));
+    n = Math.max(1, Math.min(LAST_STEP, Number(n) || 1));
     st.step = n; save();
     var secs = document.querySelectorAll(".step-sec");
     for(var i = 0; i < secs.length; i++){
       secs[i].classList.toggle("on", Number(secs[i].getAttribute("data-step")) === n);
     }
-    var dots = $("stepBar").querySelectorAll("li");
-    for(var j = 0; j < dots.length; j++){
-      var d = Number(dots[j].getAttribute("data-dot"));
-      dots[j].className = (d === n ? "on" : (d < n ? "done" : ""));
-    }
+    var fill = $("progFill"), num = $("progNum"), cap = $("progCap");
+    if(fill){ fill.style.width = Math.round(n / LAST_STEP * 100) + "%"; }
+    if(num){ num.textContent = n + " / " + LAST_STEP; }
+    if(cap){ cap.textContent = STEP_CAP[n] || ""; }
     $("navPrev").hidden = (n === 1);
-    $("navNext").textContent = NEXT_LABEL[n];
+    $("navNext").textContent = NEXT_LABEL[n] || NEXT_LABEL[LAST_STEP];
     if(n === 2){ renderDesignGrid(); }
-    if(n === 3){ syncPicked(); }
-    if(n === 4){ syncPreviewText(); }
+    if(n === 3){ syncQuick(); updateDateHint(); }
+    if(n === 5){ updateCount(); }
+    if(n === 6){ syncPicked(); syncPreviewText(); }
     window.scrollTo(0, 0);
   }
 
@@ -1080,7 +1063,7 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
       return;
     }
     if(PF.failed){
-      box.innerHTML = '<div class="grid-empty">사진을 불러오지 못했어요.<br>아래 <b>사진 없이 직접 설명할게요</b>를 눌러 주문서를 쓰실 수 있어요.</div>';
+      box.innerHTML = '<div class="grid-empty">사진을 불러오지 못했어요.<br>아래 <b>사진 없이 글로 설명할까요</b>에 적어 주시면 돼요.</div>';
       $("gridHead").textContent = "";
       return;
     }
@@ -1094,7 +1077,7 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
       : ("전체 디자인 " + list.length + "장");
 
     if(!list.length){
-      box.innerHTML = '<div class="grid-empty">조건에 맞는 사진이 없어요.<br><b>사진 없이 직접 설명할게요</b>를 눌러 주세요.</div>';
+      box.innerHTML = '<div class="grid-empty">조건에 맞는 사진이 없어요.<br>아래 <b>사진 없이 글로 설명할까요</b>에 적어 주세요.</div>';
       return;
     }
 
@@ -1163,7 +1146,9 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
   function mountRefBlocks(){
     var mounts = document.querySelectorAll("[data-ref-mount]");
     for(var i = 0; i < mounts.length; i++){
-      if(!mounts[i].querySelector("[data-ref-up]")){ mounts[i].innerHTML = REF_TEMPLATE; }
+      if(mounts[i].querySelector("[data-ref-up]")){ continue; }
+      var kind = mounts[i].getAttribute("data-ref-mount");
+      mounts[i].innerHTML = (kind === "compact") ? REF_TEMPLATE_COMPACT : REF_TEMPLATE;
     }
   }
   function refStatus(kind, msg){
@@ -1317,7 +1302,7 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
         }
         st.refPhoto = { url: url, path: path, w: meta.w, h: meta.h, kb: meta.kb };
         save(); syncRefPhoto(); updateLive();
-        if(st.step === 4){ syncPreviewText(); }
+        if(st.step === LAST_STEP){ syncPreviewText(); }
         refStatus("ok", "참고 사진 링크가 만들어졌어요. 주문서에 자동으로 담겨요.");
         toast("참고 사진을 올려 링크를 만들었어요!");
       });
@@ -1392,7 +1377,7 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
     var designName = "";
     if(d){ designName = designLabel(d) + (ref ? " + 내가 올린 참고 사진" : ""); }
     else if(ref){ designName = "내가 올린 참고 사진"; }
-    else if(st.designText){ designName = "직접 설명 (아래 4번)"; }
+    else if(st.designText){ designName = "직접 설명 (추가 요청사항 참고)"; }
     else { designName = "사진 없이 상담에서 정할게요"; }
 
     L.push("★ 디자인: " + designName);
@@ -1439,6 +1424,13 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
     L.push("입금 후 입금자명 확인 + 예약완료 카톡을 받으셔야 예약 완료입니다.");
 
     return L.join("\n");
+  }
+
+  function firstMissingStep(){
+    if(!st.date || !st.time){ return 3; }
+    if(!st.name || !st.phone){ return 5; }
+    if(!st.msg && !st.design && !(st.refPhoto && st.refPhoto.url) && !st.designText){ return 5; }
+    return LAST_STEP;
   }
 
   function missingRequired(){
@@ -1585,7 +1577,6 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
       if(!t){ return; }
       openPreview(t.getAttribute("data-design"));
     });
-    $("skipDesign").addEventListener("click", function(){ goStep(3); });
     $("previewClose").addEventListener("click", closePreview);
     $("previewMore").addEventListener("click", closePreview);
     $("previewPick").addEventListener("click", pickCurrent);
@@ -1678,14 +1669,14 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
     /* 이동 */
     $("navPrev").addEventListener("click", function(){ goStep(st.step - 1); });
     $("navNext").addEventListener("click", function(){
-      if(st.step < 3){ goStep(st.step + 1); return; }
-      if(st.step === 3){
+      if(st.step < 5){ goStep(st.step + 1); return; }
+      if(st.step === 5){
         var miss = missingRequired();
         if(miss.length){
           var go = window.confirm("아직 비어 있는 칸이 있어요: " + miss.join(", ") + "\n\n그래도 주문서를 확인할까요?");
           if(!go){ return; }
         }
-        goStep(4);
+        goStep(6);
         return;
       }
       doCopy(true);
@@ -1917,8 +1908,10 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
     if(/^[A-Za-z0-9_-]{1,24}$/.test(did)){ PREFILL.designId = did; }
 
     var req = Number(normVal(q.step));
-    var hasForm = !!(st.name || st.phone || st.date || st.time || st.size || st.sheet || st.fill || st.msg || PREFILL.designId);
-    st.step = (req === 1 || req === 2 || req === 3 || req === 4) ? req : (hasForm ? 3 : 1);
+    /* 예전 4단계 링크도 그대로 열려요. 3(주문서)은 3단계, 4(보내기)는 6단계로 이어 줍니다 */
+    var LEGACY_STEP = { 1:1, 2:2, 3:3, 4:6 };
+    var hasForm = !!(st.name || st.phone || st.date || st.time || st.size || st.sheet || st.fill || st.msg || st.designText || PREFILL.designId);
+    st.step = LEGACY_STEP[req] || (hasForm ? firstMissingStep() : 1);
 
     PREFILL.applied = true;
     save();
