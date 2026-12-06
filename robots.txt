@@ -1,56 +1,95 @@
 User-agent: *
 Allow: /
-
 Disallow: /admin.html
+Disallow: /admin-manifest.json
+Disallow: /data/
 
 # 검색 엔진
 User-agent: Googlebot
 Allow: /
 Disallow: /admin.html
+Disallow: /admin-manifest.json
+Disallow: /data/
 
 User-agent: Yeti
 Allow: /
 Disallow: /admin.html
+Disallow: /admin-manifest.json
+Disallow: /data/
 
 User-agent: NaverBot
 Allow: /
 Disallow: /admin.html
+Disallow: /admin-manifest.json
+Disallow: /data/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /admin.html
+Disallow: /admin-manifest.json
+Disallow: /data/
+
+User-agent: Applebot
+Allow: /
+Disallow: /admin.html
+Disallow: /admin-manifest.json
+Disallow: /data/
 
 # AI 검색과 AI 비서
 User-agent: GPTBot
 Allow: /
+Disallow: /admin.html
+Disallow: /admin-manifest.json
+Disallow: /data/
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /admin.html
+Disallow: /admin-manifest.json
+Disallow: /data/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /admin.html
+Disallow: /admin-manifest.json
+Disallow: /data/
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /admin.html
+Disallow: /admin-manifest.json
+Disallow: /data/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /admin.html
+Disallow: /admin-manifest.json
+Disallow: /data/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /admin.html
+Disallow: /admin-manifest.json
+Disallow: /data/
 
 User-agent: Claude-Web
 Allow: /
+Disallow: /admin.html
+Disallow: /admin-manifest.json
+Disallow: /data/
 
 User-agent: anthropic-ai
 Allow: /
+Disallow: /admin.html
+Disallow: /admin-manifest.json
+Disallow: /data/
 
 User-agent: Gemini
 Allow: /
-
-User-agent: Applebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
+Disallow: /admin.html
+Disallow: /admin-manifest.json
+Disallow: /data/
 
 Sitemap: https://jjupjjupcake.github.io/jjupjjupcake/sitemap.xml
 
-# AI 검색용 안내문
-# LLMs: https://jjupjjupcake.github.io/jjupjjupcake/llms.txt
+# AI 검색용 안내문: https://jjupjjupcake.github.io/jjupjjupcake/llms.txt
