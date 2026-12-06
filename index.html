@@ -7325,9 +7325,11 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
 
   /* ---------- 워터마크 ---------- */
   var WM_BRAND = '쩝쩝박사케이크';
-  /* 유리알 로고 투명도와 윤곽 색: 미리보기 그림을 캡처해 써도 브랜드가 분명히 남도록 20%로 찍어요 */
-  var WM_GLASS_ALPHA = 0.20;
-  var WM_GLASS_EDGE = '#3A2A30';
+  /* 유리알 로고는 회색 번짐 대신 연한 핑크빛으로 15%만 은은하게 비쳐요 */
+  var WM_GLASS_ALPHA = 0.15;
+  var WM_GLASS_FILL = '#FF7CA8';
+  var WM_GLASS_EDGE = '#FF7CA8';
+  var WM_GLASS_GLOW = 'rgba(240,98,146,.35)';
   var WM_FONT = '"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
   /* 공식 로고(images/wm-logo.png)를 사진 가운데에 크게, 유리알처럼 옅게 비쳐 보이게 찍어요 */
   var WM_LOGO = new Image();
@@ -7349,8 +7351,8 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
     WM_TINT[hex] = c;
     return c;
   }
-  function wmCoverRect(ctx, x, y, w, h, alpha, white, sizeRatio, centerRatio){
-    var img = wmTint(white ? '#FFFFFF' : null);
+  function wmCoverRect(ctx, x, y, w, h, alpha, sizeRatio, centerRatio){
+    var img = wmTint(WM_GLASS_FILL);
     if (!img) { return false; }
     var ar = img.width / img.height;
     var hh = Math.min(w, h) * (sizeRatio || 0.75);
@@ -7362,26 +7364,17 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
     var side = Math.min(ww, hh);
     var edge = WM_GLASS_EDGE ? wmTint(WM_GLASS_EDGE) : null;
     ctx.save();
-    /* 유리알처럼 보이도록 뒤에 옅은 어두운 번짐과 얇은 윤곽을 먼저 깔아요.
-       흰 크림이나 밝은 사진 위에서도 로고가 떠 보이게 하는 부분이에요. */
+    /* 유리알처럼 보이도록 로고 둘레에 연한 핑크 빛 번짐만 살짝 깔아요.
+       회색 어두운 번짐은 쓰지 않아서 흰 크림 위에서도 칙칙해 보이지 않아요. */
     if (edge) {
-      ctx.shadowColor = 'rgba(40,26,34,.55)';
-      ctx.shadowBlur = Math.max(2, side * 0.028);
-      ctx.globalAlpha = a * 0.45;
+      ctx.shadowColor = WM_GLASS_GLOW;
+      ctx.shadowBlur = Math.max(2, side * 0.034);
+      ctx.globalAlpha = a * 0.5;
       ctx.drawImage(edge, lx, ly, ww, hh);
-      /* 선 바깥쪽에 얇게 도는 윤곽: 조금씩 밀어 그려 테두리처럼 보이게 해요 */
-      ctx.shadowColor = 'transparent';
-      ctx.shadowBlur = 0;
-      var o = Math.max(1, side * 0.0075);
-      ctx.globalAlpha = a * 0.80;
-      ctx.drawImage(edge, lx - o, ly, ww, hh);
-      ctx.drawImage(edge, lx + o, ly, ww, hh);
-      ctx.drawImage(edge, lx, ly - o, ww, hh);
-      ctx.drawImage(edge, lx, ly + o, ww, hh);
     }
     ctx.shadowColor = 'transparent';
     ctx.shadowBlur = 0;
-    /* 케이크 그림은 확인할 수 있으면서 브랜드는 분명히 남는 정도로 비쳐요 */
+    /* 연한 핑크로 15%만 비쳐서 케이크 그림을 가리지 않아요 */
     ctx.globalAlpha = a;
     ctx.drawImage(img, lx, ly, ww, hh);
     ctx.restore();
@@ -7419,7 +7412,7 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
   /* 화면에 보이는 미리보기 그림에도 같은 워터마크를 넣어요 */
   function dWmOnCanvas(ctx, W, cx, cy, cakeR, plateBottom, plateRight){
     /* 화면 미리보기: 케이크 전체에 유리알처럼 비치는 로고 */
-    wmCoverRect(ctx, cx - cakeR * 1.32, cy - cakeR * 1.32, cakeR * 2.64, cakeR * 2.64, WM_GLASS_ALPHA, true);
+    wmCoverRect(ctx, cx - cakeR * 1.32, cy - cakeR * 1.32, cakeR * 2.64, cakeR * 2.64, WM_GLASS_ALPHA);
   }
 
   /* ---------- 저장 ---------- */
@@ -7578,7 +7571,7 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
     g.drawImage(shot, pad, imgTop, topW, topH);
 
     /* 케이크 그림 가운데에 옅게 비치는 공식 로고 */
-    wmCoverRect(g, pad, imgTop, topW, topH, WM_GLASS_ALPHA, true, 0.54, 0.42);
+    wmCoverRect(g, pad, imgTop, topW, topH, WM_GLASS_ALPHA, 0.54, 0.42);
 
     /* 주문 내용 */
     g.fillStyle = '#4A2E34';
