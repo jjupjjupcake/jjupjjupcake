@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-06T03:35:34.041Z",
+  "version": "2026-12-06T03:36:05.057Z",
   "site": "https://jjupjjupcake.github.io/jjupjjupcake/",
   "notice": {
     "enabled": false,
@@ -69,6 +69,10 @@
     {
       "id": "season",
       "name": "크리스마스, 시즌"
+    },
+    {
+      "id": "cmxbahfwf97",
+      "name": "불꽃 동영상 리뷰"
     }
   ],
   "designs": [
