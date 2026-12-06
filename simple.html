@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#FCE4EC">
 <meta name="format-detection" content="telephone=no">
 <title>쩝쩝박사케이크 | 간편 주문서</title>
-<meta name="description" content="쩝쩝박사케이크 간편 주문서. 어떤 날인지 고르고, 추천 케이크 사진을 골라, 성함과 픽업 날짜·시간, 맛과 사이즈, 레터링 문구를 적으면 주문서와 사진 링크가 복사돼요.">
+<meta name="description" content="쩝쩝박사케이크 간편 주문서. 어떤 날인지 고르고, 추천 케이크 사진을 골라, 성함과 픽업 날짜와 시간, 맛과 사이즈, 레터링 문구를 적으면 주문서와 사진 링크가 복사돼요.">
 <link rel="canonical" href="https://jjupjjupcake.github.io/jjupjjupcake/simple.html">
 <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
@@ -126,7 +126,7 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
 .chip:active{transform:translateY(1px);}
 .chip.big{min-height:60px;font-size:17px;padding:12px 16px;}
 
-/* ---------- 날짜·케이크 질문 ---------- */
+/* ---------- 날짜, 케이크 질문 ---------- */
 .ask{margin:0 0 10px;font-size:17.5px;font-weight:900;color:var(--red-dark);}
 .q-card{margin:0 0 12px;padding:16px 14px;}
 .q-card .group:first-of-type{margin-top:10px;}
@@ -295,7 +295,7 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
       <img src="images/jjup-mark.png" alt="" width="44" height="50">
       <div>
         <h1>쩝쩝박사케이크</h1>
-        <p class="sub">대구 두류동, 주문제작 수제 케이크 · 간편 주문서</p>
+        <p class="sub">대구 두류동, 주문제작 수제 케이크, 간편 주문서</p>
       </div>
     </div>
     <ol class="flow">
@@ -307,7 +307,7 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
   </header>
 
   <ol class="steps" id="stepBar">
-    <li data-dot="1"><b>1</b>날짜·케이크</li>
+    <li data-dot="1"><b>1</b>날짜, 케이크</li>
     <li data-dot="2"><b>2</b>디자인 고르기</li>
     <li data-dot="3"><b>3</b>주문서 작성</li>
     <li data-dot="4"><b>4</b>보내기</li>
@@ -326,15 +326,15 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
       <p class="ask">🎈 어떤 날인가요?</p>
       <p class="sec-sub">하나만 골라 주세요. 고르시면 그 날에 어울리는 케이크 사진을 보여드려요.</p>
       <div class="chips" id="occChips" role="group" aria-label="어떤 날인가요">
-        <button type="button" class="chip big" data-occ="birth">🎂 생일<span class="sub">생일·생신</span></button>
-        <button type="button" class="chip big" data-occ="parents">🎉 환갑·칠순·팔순<span class="sub">부모님 자리</span></button>
-        <button type="button" class="chip big" data-occ="christmas">🎄 크리스마스·연말<span class="sub">12월 시즌</span></button>
-        <button type="button" class="chip big" data-occ="couple">💕 연인·기념일<span class="sub">100일·프로포즈</span></button>
-        <button type="button" class="chip big" data-occ="grad">🎓 졸업·승진·새 출발<span class="sub">합격·취업·개업</span></button>
-        <button type="button" class="chip big" data-occ="kids">👶 아이 자리<span class="sub">첫돌·어린이</span></button>
+        <button type="button" class="chip big" data-occ="birth">🎂 생일<span class="sub">생일, 생신</span></button>
+        <button type="button" class="chip big" data-occ="parents">🎉 환갑, 칠순, 팔순<span class="sub">부모님 자리</span></button>
+        <button type="button" class="chip big" data-occ="christmas">🎄 크리스마스, 연말<span class="sub">12월 시즌</span></button>
+        <button type="button" class="chip big" data-occ="couple">💕 연인, 기념일<span class="sub">100일, 프로포즈</span></button>
+        <button type="button" class="chip big" data-occ="grad">🎓 졸업, 승진, 새 출발<span class="sub">합격, 취업, 개업</span></button>
+        <button type="button" class="chip big" data-occ="kids">👶 아이 자리<span class="sub">첫돌, 어린이</span></button>
         <button type="button" class="chip big" data-occ="straw">🍓 겨울 생딸기<span class="sub">시즌 한정</span></button>
-        <button type="button" class="chip big" data-occ="ice">🍶 얼음소주<span class="sub">환갑·칠순 선물</span></button>
-        <button type="button" class="chip big" data-occ="flower">🌹 꽃·리본·티아라<span class="sub">꾸밈 많은 디자인</span></button>
+        <button type="button" class="chip big" data-occ="ice">🍶 얼음소주<span class="sub">환갑, 칠순 선물</span></button>
+        <button type="button" class="chip big" data-occ="flower">🌹 꽃, 리본, 티아라<span class="sub">꾸밈 많은 디자인</span></button>
         <button type="button" class="chip big" data-occ="all">✨ 그냥 예쁜 케이크<span class="sub">전체 보기</span></button>
       </div>
     </div>
@@ -364,7 +364,7 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
     <div class="dgrid" id="designGrid"></div>
 
     <details class="peek-more" id="peekMore">
-      <summary>상세 가격·사진 넣어보기가 필요하신가요? <span class="arw">▾</span></summary>
+      <summary>상세 가격과 사진 넣어보기가 필요하신가요? <span class="arw">▾</span></summary>
       <div class="peeks">
         <button type="button" class="chip" data-peek="design">🎨 사진 넣어보기</button>
         <button type="button" class="chip" data-peek="gallery">📸 실제 케이크 사진</button>
@@ -418,7 +418,7 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
     <!-- 2 -->
     <section class="card">
       <h2 class="sec-title"><span class="num">2</span>픽업 날짜 / 시간<span class="badge">24시간 무인 픽업</span></h2>
-      <p class="sec-sub">최소 이틀 전 예약이 원칙이에요. 전날(+10,000원)·당일(+30,000원) 급행은 포토케이크 종류만 가능해요.</p>
+      <p class="sec-sub">최소 이틀 전 예약이 원칙이에요. 전날(+10,000원), 당일(+30,000원) 급행은 포토케이크 종류만 가능해요.</p>
       <div class="group">
         <h3>빠른 선택</h3>
         <div class="chips" id="dateQuick"></div>
@@ -443,10 +443,10 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
       <div class="group">
         <h3>사이즈</h3>
         <div class="chips" role="group" aria-label="사이즈">
-          <button type="button" class="chip" data-group="size" data-value="미니 12cm">미니<span class="sub">12cm · 1~2인</span></button>
-          <button type="button" class="chip" data-group="size" data-value="1호 16cm">1호<span class="sub">16cm · 2~4인 · 인기</span></button>
-          <button type="button" class="chip" data-group="size" data-value="2호 19cm">2호<span class="sub">19cm · 5~7인</span></button>
-          <button type="button" class="chip" data-group="size" data-value="3호 21cm">3호<span class="sub">21cm · 8~10인</span></button>
+          <button type="button" class="chip" data-group="size" data-value="미니 12cm">미니<span class="sub">12cm, 1~2인</span></button>
+          <button type="button" class="chip" data-group="size" data-value="1호 16cm">1호<span class="sub">16cm, 2~4인, 인기</span></button>
+          <button type="button" class="chip" data-group="size" data-value="2호 19cm">2호<span class="sub">19cm, 5~7인</span></button>
+          <button type="button" class="chip" data-group="size" data-value="3호 21cm">3호<span class="sub">21cm, 8~10인</span></button>
           <button type="button" class="chip" data-group="size" data-value="2단 (상담)">2단<span class="sub">2호 이상 상담</span></button>
         </div>
         <p class="hint" id="sizeHint">인원수는 참고용이에요. 미니 1~2인, 1호 2~4인(가장 인기), 2호 5~7인, 3호 8~10인이고 2단은 상담으로 진행해요.</p>
@@ -495,7 +495,7 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
       <p class="hint">1줄 최대 <b>하트 포함 17글자</b>까지 가능해요. 그림은 넣을 수 없어요.</p>
 
       <label class="field">
-        <span class="lab">원하시는 디자인 · 추가 요청사항</span>
+        <span class="lab">원하시는 디자인, 추가 요청사항</span>
         <textarea id="fDesign" rows="4" placeholder="예) 분홍 크림에 하트 테두리, 데이지 꽃 2송이, 가운데는 사진으로"></textarea>
       </label>
 
@@ -563,10 +563,10 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
   </section>
 
   <div class="foot">
-    <b>쩝쩝박사케이크</b> · 대구 달서구 두류동 밤골길 8, 1층<br>
+    <b>쩝쩝박사케이크</b>, 대구 달서구 두류동 밤골길 8, 1층<br>
     상담 오전 10시 ~ 밤 8시 (카카오톡 채널)<br>
-    <a href="http://pf.kakao.com/_hxfYxjb/chat" target="_blank" rel="noopener">카카오톡 채널</a> ·
-    <a href="https://talk.naver.com/W7230JD" target="_blank" rel="noopener">네이버 톡톡</a> ·
+    <a href="http://pf.kakao.com/_hxfYxjb/chat" target="_blank" rel="noopener">카카오톡 채널</a>
+    <a href="https://talk.naver.com/W7230JD" target="_blank" rel="noopener">네이버 톡톡</a>
     <a href="https://www.instagram.com/jjupjjupcake/" target="_blank" rel="noopener">인스타그램</a>
     <br><br>적으신 내용은 이 휴대폰에만 저장돼요. 다른 곳으로 보내지 않아요.
   </div>
@@ -655,21 +655,21 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
     letter: { name:"레터링 케이크",   cats:["photo","heart","flower"], lead:2, note:"크림으로 글씨와 그림을 직접 그려요. 1호 50,000원부터예요." },
     xmas:   { name:"크리스마스 케이크", cats:["season"], lead:2, note:"12월에만 파는 라인업 5종이에요. 25일 앞뒤 픽업은 일찍 마감돼요." },
     straw:  { name:"생딸기 케이크",   cats:["straw"],  lead:2, note:"겨울 시즌에만 나와요. 모든 사이즈 +10,000원이에요." },
-    ice:    { name:"얼음소주 케이크", cats:["ice"],    lead:2, note:"무설탕 얼음과 소주가 들어가요. 환갑·칠순에 많이 찾으세요." },
+    ice:    { name:"얼음소주 케이크", cats:["ice"],    lead:2, note:"무설탕 얼음과 소주가 들어가요. 환갑, 칠순에 많이 찾으세요." },
     none:   { name:"",                cats:[],         lead:2, note:"사진을 보고 정하셔도 돼요." }
   };
 
   /* ---------- 어떤 날인가요 (portfolio 분류로 이어져요) ---------- */
   var OCC = {
     birth:     { name:"생일", cats:["birthday","flame"], msg:"birth" },
-    parents:   { name:"환갑·칠순·팔순", cats:["gahun","birthday"], msg:"parents" },
-    christmas: { name:"크리스마스·연말", cats:["season","flame"], msg:"christmas" },
-    couple:    { name:"연인·기념일", cats:["heart","birthday"], msg:"couple" },
-    grad:      { name:"졸업·승진·새 출발", cats:["job","heart"], msg:"grad" },
+    parents:   { name:"환갑, 칠순, 팔순", cats:["gahun","birthday"], msg:"parents" },
+    christmas: { name:"크리스마스, 연말", cats:["season","flame"], msg:"christmas" },
+    couple:    { name:"연인, 기념일", cats:["heart","birthday"], msg:"couple" },
+    grad:      { name:"졸업, 승진, 새 출발", cats:["job","heart"], msg:"grad" },
     kids:      { name:"아이 자리", cats:["birthday"], msg:"kids" },
     straw:     { name:"겨울 생딸기", cats:["straw"], msg:"christmas" },
     ice:       { name:"얼음소주", cats:["ice"], msg:"parents" },
-    flower:    { name:"꽃·리본·티아라", cats:["flower"], msg:"couple" },
+    flower:    { name:"꽃, 리본, 티아라", cats:["flower"], msg:"couple" },
     all:       { name:"그냥 예쁜 케이크", cats:[], msg:"birth" }
   };
 
@@ -680,7 +680,7 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
     { k:"parents",   n:"부모님", items:["엄마 아빠 사랑해요","건강하게 오래오래","태어나주셔서 감사해요","환갑 진심으로 축하드려요","제일 멋진 우리 엄마"] },
     { k:"friend",    n:"친구", items:["너랑이라서 좋았어","고마운 친구야 ♥","앞으로도 잘 부탁해","우정 영원히 ♥","웃는 얼굴이 제일 예뻐"] },
     { k:"kids",      n:"아이", items:["우리 아기 첫 생일 ♥","건강하게 자라줘","네가 있어 참 좋아","하루하루가 선물이야","사랑해 아가 ♥"] },
-    { k:"grad",      n:"졸업·새출발", items:["합격을 진심으로 축하해","새 출발을 응원해 ♥","수고했어 정말 고마워","승진 축하해 ♥","졸업 축하해 ♥"] },
+    { k:"grad",      n:"졸업, 새출발", items:["합격을 진심으로 축하해","새 출발을 응원해 ♥","수고했어 정말 고마워","승진 축하해 ♥","졸업 축하해 ♥"] },
     { k:"christmas", n:"크리스마스", items:["메리 크리스마스 ♥","즐거운 성탄 보내요","따뜻한 연말 보내 ♥","산타가 왔어요 ♥","해피 뉴 이어 ♥"] },
     { k:"newyear",   n:"새해", items:["새해 복 많이 받으세요","좋은 일만 가득하길","새해 첫날 축하해","올해도 잘 부탁해","행복한 한 해 보내"] }
   ];
@@ -811,7 +811,7 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
     if(st.design){ seg.push("사진 고름 ✓"); }
     if(st.refPhoto && st.refPhoto.url){ seg.push("참고 사진 ✓"); }
     if(seg.length){
-      el.textContent = seg.join(" · ");
+      el.textContent = seg.join(", ");
       el.className = "v";
     } else {
       el.textContent = "아직 고른 게 없어요";
@@ -872,7 +872,7 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
     window.scrollTo(0, 0);
   }
 
-  /* ---------------- 1단계: 날짜·케이크 ---------------- */
+  /* ---------------- 1단계: 날짜, 케이크 ---------------- */
   function paintStep1(){
     var occBtns = $("occChips").querySelectorAll("[data-occ]");
     for(var i = 0; i < occBtns.length; i++){
@@ -1010,7 +1010,7 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
     if(st.occ && OCC[st.occ]){ head.push(OCC[st.occ].name); }
     if(st.kind && KINDS[st.kind] && KINDS[st.kind].name){ head.push(KINDS[st.kind].name); }
     $("gridHead").textContent = head.length
-      ? (head.join(" · ") + "에 어울리는 사진 " + list.length + "장")
+      ? (head.join(", ") + "에 어울리는 사진 " + list.length + "장")
       : ("전체 디자인 " + list.length + "장");
 
     if(!list.length){
@@ -1079,7 +1079,7 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
     updateLive();
   }
 
-  /* ---------------- 참고 사진: 올리기·압축·링크 ---------------- */
+  /* ---------------- 참고 사진: 올리기, 압축, 링크 ---------------- */
   function mountRefBlocks(){
     var mounts = document.querySelectorAll("[data-ref-mount]");
     for(var i = 0; i < mounts.length; i++){
@@ -1109,9 +1109,9 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
       for(var k = 0; k < links.length; k++){ links[k].href = r.url; }
       var shape = (r.w && r.h) ? (r.w + "×" + r.h + "px") : "";
       var size = r.kb ? (r.kb + "KB") : "";
-      var desc = [shape, size].filter(Boolean).join(" · ");
+      var desc = [shape, size].filter(Boolean).join(", ");
       var infos = document.querySelectorAll("[data-ref-info]");
-      for(var m = 0; m < infos.length; m++){ infos[m].textContent = desc ? ("자동 압축된 사진 · " + desc) : ""; }
+      for(var m = 0; m < infos.length; m++){ infos[m].textContent = desc ? ("자동 압축된 사진, " + desc) : ""; }
     }
     updateRefNotice();
   }
@@ -1216,7 +1216,7 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
   }
   function handleRefFile(file){
     if(REF_BUSY || !file){ return; }
-    if(!/^image\//i.test(file.type || "")){ refStatus("err", "사진 파일만 올릴 수 있어요. (JPG·PNG)"); return; }
+    if(!/^image\//i.test(file.type || "")){ refStatus("err", "사진 파일만 올릴 수 있어요. (JPG, PNG)"); return; }
     if(file.size > 30 * 1024 * 1024){ refStatus("err", "사진이 너무 커요. 30MB 이하 사진으로 올려 주세요."); return; }
     refBusy(true);
     refStatus("on", "사진을 줄이고 있어요…");
@@ -1336,15 +1336,15 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
     if(st.size){ taste.push(st.size); }
     if(st.sheet){ taste.push(st.sheet); }
     if(st.fill){ taste.push(st.fill); }
-    L.push("3. 케이크 맛 / 사이즈: " + (taste.length ? taste.join(" · ") : "-"));
+    L.push("3. 케이크 맛 / 사이즈: " + (taste.length ? taste.join(", ") : "-"));
 
     L.push("4. 원하시는 디자인, 문구");
-    L.push("   · 문구: " + (st.msg ? '"' + st.msg + '" (' + charLen(st.msg) + "자)" : "(아직 안 적었어요)"));
-    if(st.designText){ L.push("   · 디자인 설명: " + st.designText); }
+    L.push("   - 문구: " + (st.msg ? '"' + st.msg + '" (' + charLen(st.msg) + "자)" : "(아직 안 적었어요)"));
+    if(st.designText){ L.push("   - 디자인 설명: " + st.designText); }
     if(ref){
-      L.push("   · 사진: 위 참고 사진 링크로 함께 보냈어요" + (ref.kb ? " (" + ref.kb + "KB)" : ""));
+      L.push("   - 사진: 위 참고 사진 링크로 함께 보냈어요" + (ref.kb ? " (" + ref.kb + "KB)" : ""));
     } else {
-      L.push("   · 사진: 카카오톡 채팅방에 + 버튼으로 따로 보냅니다");
+      L.push("   - 사진: 카카오톡 채팅방에 + 버튼으로 따로 보냅니다");
     }
 
     L.push("5. 초 구매: " + (st.candle
@@ -1368,7 +1368,7 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
     if(!st.date){ miss.push("픽업 날짜"); }
     if(!st.time){ miss.push("픽업 시간"); }
     if(!st.kind && !st.design){ miss.push("케이크 종류"); }
-    if(!st.design && !(st.refPhoto && st.refPhoto.url) && !st.msg && !st.designText){ miss.push("디자인·문구"); }
+    if(!st.design && !(st.refPhoto && st.refPhoto.url) && !st.msg && !st.designText){ miss.push("디자인, 문구"); }
     return miss;
   }
 
