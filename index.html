@@ -11766,7 +11766,7 @@ textarea.winput{min-height:84px;resize:vertical;line-height:1.5;font-weight:700;
     /* 링크로 새 주문서를 시작해요. 저장돼 있던 값이 섞이지 않게 먼저 비워요 */
     try { API.resetOrder(true); } catch (e) {}
     try { API.refClear(); } catch (e) {}
-    W.photo = null;
+    W.photo = null; W.tab = 'shop'; W.cat = ''; W.shown = 8;
 
     var occ = pickAlias(OCC_ALIAS, q.get('occasion'));
     if (occ) {
