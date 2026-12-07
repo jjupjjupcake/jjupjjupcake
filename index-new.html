@@ -1941,7 +1941,7 @@ textarea.winput{min-height:84px;resize:vertical;line-height:1.5;font-weight:700;
         <input type="text" class="winput" id="wMsg" placeholder="예) 생일 축하해 ♥">
       </label>
       <div class="wcount"><b id="wMsgCount">0</b> / <span id="wMsgMax">17</span>자</div>
-      <p class="whint">하트 포함 17글자까지 들어가요. 기호와 글자만 쓸 수 있어요.</p>
+      <p class="whint">하트도 한 글자로 세요. 기호와 글자만 쓸 수 있어요.</p>
     </div>
 
     <div class="wcard">
@@ -9062,7 +9062,6 @@ textarea.winput{min-height:84px;resize:vertical;line-height:1.5;font-weight:700;
     "눌러서 넣기": "Tap to add",
     "문구 상황": "Message occasion",
     "케이크에 넣을 문구": "Message on the cake",
-    "하트 포함 17글자까지 들어가요. 기호와 글자만 쓸 수 있어요.": "Up to 17 characters including hearts. Letters and symbols only.",
     "초 구매": "Candles",
     "선택": "Optional",
     "구매 안 함": "No candles",
@@ -9133,7 +9132,8 @@ textarea.winput{min-height:84px;resize:vertical;line-height:1.5;font-weight:700;
     "상담에서 정할게요": "We will decide in the chat",
     "없음": "None",
     "사진 없음": "No photo",
-    "전체 사진": "All photos"
+    "전체 사진": "All photos",
+    "하트도 한 글자로 세요. 기호와 글자만 쓸 수 있어요.": "Hearts count as one character. Letters and symbols only."
   },
   "ja": {
     "사진 고르기": "写真を選ぶ",
@@ -9259,7 +9259,6 @@ textarea.winput{min-height:84px;resize:vertical;line-height:1.5;font-weight:700;
     "눌러서 넣기": "押して入れる",
     "문구 상황": "メッセージの場面",
     "케이크에 넣을 문구": "ケーキに入れるメッセージ",
-    "하트 포함 17글자까지 들어가요. 기호와 글자만 쓸 수 있어요.": "ハートを含め17文字まで入ります。記号と文字だけ使えます。",
     "초 구매": "ろうそく",
     "선택": "任意",
     "구매 안 함": "買わない",
@@ -9330,7 +9329,8 @@ textarea.winput{min-height:84px;resize:vertical;line-height:1.5;font-weight:700;
     "상담에서 정할게요": "相談で決めます",
     "없음": "なし",
     "사진 없음": "写真なし",
-    "전체 사진": "すべての写真"
+    "전체 사진": "すべての写真",
+    "하트도 한 글자로 세요. 기호와 글자만 쓸 수 있어요.": "ハートも1文字として数えます。記号と文字だけ使えます。"
   },
   "zh": {
     "사진 고르기": "选择照片",
@@ -9456,7 +9456,6 @@ textarea.winput{min-height:84px;resize:vertical;line-height:1.5;font-weight:700;
     "눌러서 넣기": "点击填入",
     "문구 상황": "文字场合",
     "케이크에 넣을 문구": "蛋糕上的文字",
-    "하트 포함 17글자까지 들어가요. 기호와 글자만 쓸 수 있어요.": "含爱心最多17个字。只能使用符号和文字。",
     "초 구매": "蜡烛",
     "선택": "可选",
     "구매 안 함": "不购买",
@@ -9527,7 +9526,8 @@ textarea.winput{min-height:84px;resize:vertical;line-height:1.5;font-weight:700;
     "상담에서 정할게요": "咨询后决定",
     "없음": "无",
     "사진 없음": "没有照片",
-    "전체 사진": "全部照片"
+    "전체 사진": "全部照片",
+    "하트도 한 글자로 세요. 기호와 글자만 쓸 수 있어요.": "爱心也算一个字。只能使用符号和文字。"
   },
   "es": {
     "사진 고르기": "Elegir foto",
@@ -9653,7 +9653,6 @@ textarea.winput{min-height:84px;resize:vertical;line-height:1.5;font-weight:700;
     "눌러서 넣기": "Toca para poner",
     "문구 상황": "Ocasión del mensaje",
     "케이크에 넣을 문구": "Mensaje en la tarta",
-    "하트 포함 17글자까지 들어가요. 기호와 글자만 쓸 수 있어요.": "Hasta 17 caracteres con corazones. Solo letras y símbolos.",
     "초 구매": "Velas",
     "선택": "Opcional",
     "구매 안 함": "Sin velas",
@@ -9724,7 +9723,8 @@ textarea.winput{min-height:84px;resize:vertical;line-height:1.5;font-weight:700;
     "상담에서 정할게요": "Lo decidimos en el chat",
     "없음": "Ninguno",
     "사진 없음": "Sin foto",
-    "전체 사진": "Todas las fotos"
+    "전체 사진": "Todas las fotos",
+    "하트도 한 글자로 세요. 기호와 글자만 쓸 수 있어요.": "Los corazones cuentan como un carácter. Solo letras y símbolos."
   }
 };
   for (var _wl in I18N_WIZ) {
@@ -11315,8 +11315,9 @@ textarea.winput{min-height:84px;resize:vertical;line-height:1.5;font-weight:700;
       var k = keys[i], s = sz[k];
       if (!s) { continue; }
       var on = (S.sheetMode === 'xmas') ? (S.xmasSize === k) : (S.size === k);
+      var sub = esc(s.cm) + ((SIZE_PEOPLE[k] && s.cm !== '상담') ? ', ' + SIZE_PEOPLE[k] : '');
       html += '<button type="button" data-wsize="' + k + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
-              esc(s.label) + '<small>' + esc(s.cm) + (SIZE_PEOPLE[k] ? ', ' + SIZE_PEOPLE[k] : '') + '</small></button>';
+              esc(s.label) + '<small>' + sub + '</small></button>';
     }
     box.innerHTML = html;
     $('wSizeHint').textContent = (S.sheetMode === 'xmas')
@@ -11410,7 +11411,7 @@ textarea.winput{min-height:84px;resize:vertical;line-height:1.5;font-weight:700;
     if (off === 0) { el.className = 'whint warn'; el.innerHTML = '<b>' + korDate(S.date) + '</b>은 당일 픽업이에요. 30,000원이 추가되고 일반 포토케이크와 불꽃 포토케이크만 가능해요.'; return; }
     if (off === 1) { el.className = 'whint warn'; el.innerHTML = '<b>' + korDate(S.date) + '</b>은 전날 픽업이에요. 10,000원이 추가되고 일반 포토케이크와 불꽃 포토케이크만 가능해요.'; return; }
     el.className = 'whint ok';
-    el.innerHTML = '<b>' + korDate(S.date) + '</b>' + (S.time ? ' ' + S.time + ' 픽업으로 적어 두었어요.' : '을 픽업 날짜로 적어 두었어요. 시간을 골라 주세요.');
+    el.innerHTML = '<b>' + korDate(S.date) + '</b> 픽업으로 적어 두었어요.' + (S.time ? ' ' + S.time + '에 받으실 수 있어요.' : ' 시간을 골라 주세요.');
   }
 
   /* ---------------- 5단계 ---------------- */
@@ -11581,7 +11582,7 @@ textarea.winput{min-height:84px;resize:vertical;line-height:1.5;font-weight:700;
   function designTitle(){
     var r = API.refInfo(), p = W.photo;
     var t = '';
-    if (r) { t = (catName(r.cat) || '케이크') + ' 사진 #' + noOf({ id:r.id, cat:r.cat }) + (r.desc ? ' ' + r.desc : ''); }
+    if (r) { t = '#' + noOf({ id:r.id, cat:r.cat }) + ' ' + (r.desc || ((catName(r.cat) || '케이크') + ' 케이크 사진')); }
     if (p) { t = t ? t + ' + 내가 올린 참고 사진' : '내가 올린 참고 사진'; }
     return t || '사진 없음';
   }
@@ -11623,6 +11624,13 @@ textarea.winput{min-height:84px;resize:vertical;line-height:1.5;font-weight:700;
     return L.join('\n');
   }
 
+  function firstMissing(){
+    if (!(API.refInfo() || (W.photo && W.photo.url))) { return 1; }
+    if (!S.sheetMode) { return 2; }
+    if (!S.date || !S.time) { return 4; }
+    if (!nameOk(S.name) || !phoneOk(S.phone)) { return 5; }
+    return 6;
+  }
   function missing(){
     var m = [];
     if (!S.name) { m.push('성함'); }
@@ -11748,6 +11756,11 @@ textarea.winput{min-height:84px;resize:vertical;line-height:1.5;font-weight:700;
     for (var i = 0; i < keys.length; i++) { if (q.has(keys[i])) { found = true; } }
     if (!found) { return false; }
 
+    /* 링크로 새 주문서를 시작해요. 저장돼 있던 값이 섞이지 않게 먼저 비워요 */
+    try { API.resetOrder(true); } catch (e) {}
+    try { API.refClear(); } catch (e) {}
+    W.photo = null;
+
     var occ = pickAlias(OCC_ALIAS, q.get('occasion'));
     if (occ) {
       W.occasion = occ;
@@ -11772,7 +11785,9 @@ textarea.winput{min-height:84px;resize:vertical;line-height:1.5;font-weight:700;
     var did = norm(q.get('design'));
     if (/^[A-Za-z0-9_-]{1,24}$/.test(did)) { W.designId = did; }
     var req = Number(norm(q.get('step')));
-    if (req >= 1 && req <= LAST_STEP) { W.step = req; }
+    var need = firstMissing();
+    if (req >= 1 && req <= LAST_STEP) { W.step = Math.min(req, need); }
+    else { W.step = need; }
 
     try { if (history.replaceState) { history.replaceState(null, document.title, location.pathname + location.hash); } } catch (e) {}
     return true;
