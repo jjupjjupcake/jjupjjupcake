@@ -11294,6 +11294,16 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
     });
   }
 
+  /* ---------------- 아래 버튼 보이기 ---------------- */
+  function syncNav(){
+    var nav = $('wizNav'), wiz = $('wiz');
+    if (!nav || !wiz) { return; }
+    if (document.body.getAttribute('data-tab') !== 'order') { nav.style.display = 'none'; return; }
+    var r = wiz.getBoundingClientRect();
+    var show = r.top < (window.innerHeight - 120) && r.bottom > 120;
+    nav.style.display = show ? '' : 'none';
+  }
+
   /* ---------------- 단계 이동 ---------------- */
   function goStep(n, quiet){
     n = Math.max(1, Math.min(LAST_STEP, Number(n) || 1));
@@ -11314,7 +11324,7 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
     if (n === 4) { buildTimes(); paintDate(); }
     if (n === 5) { paintMsg(); }
     if (n === 6) { renderRows(); }
-    refreshAmount(); refreshNext();
+    refreshAmount(); refreshNext(); syncNav();
     saveW();
     if (!quiet) {
       var top = $('wiz').getBoundingClientRect().top + (window.pageYOffset || 0) - 8;
@@ -12033,6 +12043,8 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
     var nav = $('wizNav');
     if (nav && nav.parentNode !== document.body) { document.body.appendChild(nav); }
     bind();
+    window.addEventListener('scroll', syncNav, { passive:true });
+    window.addEventListener('resize', syncNav);
     loadW();
     var hadParams = false;
     try { hadParams = applyParams(); } catch (e) { hadParams = false; }
@@ -12043,6 +12055,7 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
     goStep(W.step, true);
     refreshAmount();
     loadPF();
+    syncNav();
     if (hadParams && S.date) { setTimeout(function(){ updateDateHint(); refreshAmount(); }, 60); }
 
   }
