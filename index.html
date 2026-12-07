@@ -11079,9 +11079,11 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
       var need = firstMissing();
       var go = Math.min(W.reqStep || need, need);
       W.reqStep = 0;
-      if (go !== W.step) { goStep(go, true); }
-      else { renderPicked(); refreshNext(); }
+      if (go !== W.step) { goStep(go, true); return; }
     }
+    renderPicked(); refreshNext();
+    if (W.step === 1) { renderGrid(); }
+    if (W.step === 6) { renderRows(); }
   }
 
   function renderCats(){
@@ -11143,6 +11145,7 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
     if (!d) { return; }
     API.refSet({ id:d.id, cat:d.cat, src:d.src, desc:d.desc || '' });
     renderGrid(); renderPicked(); refreshNext(); saveW();
+    if (W.step === 6) { renderRows(); }
   }
   function renderPicked(){
     var box = $('wPicked');
