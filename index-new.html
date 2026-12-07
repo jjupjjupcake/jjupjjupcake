@@ -10870,7 +10870,7 @@ textarea.winput{min-height:84px;resize:vertical;line-height:1.5;font-weight:700;
   var WKEY = 'jjup_wiz_v1';
   var WTTL = 2 * 60 * 60 * 1000;
 
-  var W = { step:1, tab:'shop', cat:'', shown:8, photo:null, occasion:'', designId:'' };
+  var W = { step:1, tab:'shop', cat:'', shown:8, photo:null, occasion:'', designId:'', reqStep:0 };
   var PFW = { list:[], cats:[], loaded:false, failed:false };
   var BUSY = false;
   var LAST_STEP = 6;
@@ -10985,7 +10985,7 @@ textarea.winput{min-height:84px;resize:vertical;line-height:1.5;font-weight:700;
     if (!d) { return '케이크 사진'; }
     if (d.desc) { return d.desc; }
     var n = catName(d.cat);
-    return /(케이크|디자인|클래스|용돈|얼음소주)/.test(n) ? n : n + ' 케이크';
+    return n + ' ' + noOf(d) + '번';
   }
   function photoUrl(d){ return SITE + num(d && d.src); }
   function loadPF(){
@@ -11011,6 +11011,13 @@ textarea.winput{min-height:84px;resize:vertical;line-height:1.5;font-weight:700;
       var d = byId(W.designId);
       W.designId = '';
       if (d) { setRef(d); }
+    }
+    if (W.reqStep || W.step > 1) {
+      var need = firstMissing();
+      var go = Math.min(W.reqStep || need, need);
+      W.reqStep = 0;
+      if (go !== W.step) { goStep(go, true); }
+      else { renderPicked(); refreshNext(); }
     }
   }
 
@@ -11785,9 +11792,8 @@ textarea.winput{min-height:84px;resize:vertical;line-height:1.5;font-weight:700;
     var did = norm(q.get('design'));
     if (/^[A-Za-z0-9_-]{1,24}$/.test(did)) { W.designId = did; }
     var req = Number(norm(q.get('step')));
-    var need = firstMissing();
-    if (req >= 1 && req <= LAST_STEP) { W.step = Math.min(req, need); }
-    else { W.step = need; }
+    W.reqStep = (req >= 1 && req <= LAST_STEP) ? req : 0;
+    W.step = Math.min(W.reqStep || firstMissing(), firstMissing());
 
     try { if (history.replaceState) { history.replaceState(null, document.title, location.pathname + location.hash); } } catch (e) {}
     return true;
