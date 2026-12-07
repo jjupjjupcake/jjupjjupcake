@@ -89,6 +89,7 @@ input::placeholder,textarea::placeholder{color:#C3B2B7;font-weight:600;}
 .hint{margin:7px 2px 0;font-size:13px;font-weight:700;color:var(--muted);line-height:1.5;}
 .hint.warn{color:#B4342F;}
 .hint.ok{color:#2E7D32;}
+.field.bad input{border-color:#B4342F;background:#FFF8F7;}
 
 /* ---------- 칩 ---------- */
 .group{margin-top:16px;}
@@ -547,14 +548,17 @@ details.brief .field{margin-top:2px;}
 
     <div class="card">
       <h3 class="mini-title">픽업 안내에 쓸 정보</h3>
-      <label class="field" style="margin-top:4px">
+      <label class="field" id="nameField" style="margin-top:4px">
         <span class="lab">성함</span>
-        <input id="fName" type="text" autocomplete="name" placeholder="예) 김민지" enterkeyhint="next">
+        <input id="fName" type="text" autocomplete="name" maxlength="20" placeholder="예) 김민지" enterkeyhint="next">
       </label>
-      <label class="field">
+      <p class="hint warn" id="nameHint" hidden></p>
+      <label class="field" id="phoneField">
         <span class="lab">연락처</span>
-        <input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="예) 010-1234-5678" enterkeyhint="done">
+        <input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="예) 01012345678" enterkeyhint="done">
       </label>
+      <p class="hint warn" id="phoneHint" hidden></p>
+      <p class="hint">숫자만 적어 주세요. 하이픈 없이 적으면 현금영수증 신청과 복사할 때 편해요.</p>
     </div>
 
     <div class="card">
@@ -1389,7 +1393,7 @@ details.brief .field{margin-top:2px;}
     }
     L.push("");
 
-    L.push("1. 성함 / 연락처: " + (st.name || "-") + " / " + (st.phone || "-"));
+    L.push("1. 성함 / 연락처: " + (txt(st.name) || "-") + " / " + (st.phone ? phoneDigits(st.phone) : "-"));
 
     var pickup = [];
     pickup.push(st.date ? korDate(st.date) : "날짜는 상담에서 정할게요");
@@ -1486,6 +1490,11 @@ details.brief .field{margin-top:2px;}
     $("manualText").scrollTop = 0;
   }
   function doCopy(thenSend){
+    if(contactError("name") || contactError("phone")){
+      if(st.step !== 5){ goStep(5); }
+      blockContact();
+      return;
+    }
     var text = buildText();
     updateWarn();
     copyText(text, function(ok){
@@ -1589,8 +1598,18 @@ details.brief .field{margin-top:2px;}
     $("pickedLink").addEventListener("click", function(e){ e.stopPropagation(); });
 
     /* 3단계 */
-    $("fName").addEventListener("input", function(){ st.name = txt(this.value); save(); });
-    $("fPhone").addEventListener("input", function(){ st.phone = txt(this.value); save(); });
+    $("fName").addEventListener("input", function(){
+      st.name = txt(this.value); save();
+      if(!$("nameHint").hidden && nameOk(st.name)){ setContactHint("name", ""); }
+    });
+    $("fName").addEventListener("blur", function(){ checkContact("name"); });
+    $("fPhone").addEventListener("input", function(){
+      var d = phoneDigits(this.value);
+      if(this.value !== d){ this.value = d; }
+      st.phone = d; save();
+      if(!$("phoneHint").hidden && phoneOk(d)){ setContactHint("phone", ""); }
+    });
+    $("fPhone").addEventListener("blur", function(){ checkContact("phone"); });
     $("fDate").addEventListener("change", function(){ st.date = txt(this.value); save(); updateDateHint(); syncQuick(); });
     $("dateQuick").addEventListener("click", function(e){
       var b = e.target.closest("[data-quick]");
@@ -1676,6 +1695,7 @@ details.brief .field{margin-top:2px;}
       hidePrefillNote();
       if(st.step < 5){ goStep(st.step + 1); return; }
       if(st.step === 5){
+        if(blockContact()){ return; }
         var miss = missingRequired();
         if(miss.length){
           var go = window.confirm("아직 비어 있는 칸이 있어요: " + miss.join(", ") + "\n\n그래도 주문서를 확인할까요?");
@@ -1706,8 +1726,11 @@ details.brief .field{margin-top:2px;}
 
   /* ---------------- 저장값 화면 반영 ---------------- */
   function syncForm(){
+    st.name = txt(st.name);
+    st.phone = phoneDigits(st.phone);
     $("fName").value = st.name || "";
     $("fPhone").value = st.phone || "";
+    checkContact();
     $("fDate").value = st.date || "";
     $("fTime").value = st.time || "";
     $("fMsg").value = st.msg || "";
@@ -1736,9 +1759,59 @@ details.brief .field{margin-top:2px;}
   function cleanName(v){
     return cutVal(v, 20).replace(/[<>"'`]/g, "").trim();
   }
+  /* 연락처는 숫자만 남기고, +82로 시작하면 0으로 바꿔요 */
+  function phoneDigits(v){
+    var s = String(v === undefined || v === null ? "" : v).replace(/[^0-9]/g, "").slice(0, 20);
+    if(s.length > 11 && s.slice(0, 2) === "82"){ s = ("0" + s.slice(2)).slice(0, 20); }
+    return s;
+  }
+  function phoneOk(v){
+    var s = phoneDigits(v);
+    if(!/^0[0-9]+$/.test(s)){ return false; }
+    if(s.slice(0, 2) === "02"){ return s.length === 9 || s.length === 10; }
+    if(s.slice(0, 3) === "010"){ return s.length === 11; }
+    return s.length === 10 || s.length === 11;
+  }
   function cleanPhone(v){
-    var s = String(v === undefined || v === null ? "" : v).replace(/[^0-9+\-() ]/g, "").replace(/\s+/g, " ").trim();
-    return s.slice(0, 20);
+    return phoneDigits(v);
+  }
+
+  /* ---------------- 성함, 연락처 확인 ---------------- */
+  function nameOk(v){ return charLen(txt(v)) >= 2; }
+  function contactError(kind){
+    if(kind === "name"){
+      if(!st.name){ return ""; }
+      if(!nameOk(st.name)){ return "성함을 두 글자 이상 적어 주세요."; }
+      return "";
+    }
+    if(!st.phone){ return ""; }
+    if(!phoneOk(st.phone)){ return "연락처를 숫자만으로 다시 확인해 주세요. 010으로 시작하면 11자리예요."; }
+    return "";
+  }
+  function setContactHint(kind, msg){
+    var hint = $(kind + "Hint"), field = $(kind + "Field");
+    if(!hint){ return; }
+    hint.textContent = msg || "";
+    hint.hidden = !msg;
+    if(field){ field.classList.toggle("bad", !!msg); }
+  }
+  function checkContact(kind){
+    if(!kind){
+      setContactHint("name", contactError("name"));
+      setContactHint("phone", contactError("phone"));
+      return !!(contactError("name") || contactError("phone"));
+    }
+    var msg = contactError(kind);
+    setContactHint(kind, msg);
+    return !!msg;
+  }
+  function blockContact(){
+    if(!checkContact()){ return false; }
+    var el = contactError("name") ? $("fName") : $("fPhone");
+    try{ el.scrollIntoView({block:"center"}); }catch(e){ try{ el.scrollIntoView(); }catch(e2){} }
+    setTimeout(function(){ try{ el.focus(); }catch(e){} }, 80);
+    toast("성함과 연락처를 다시 확인해 주세요.");
+    return true;
   }
   function validDate(v){
     var m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(normVal(v));

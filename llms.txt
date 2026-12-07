@@ -27,7 +27,7 @@
 사용자가 "케이크 주문서가 귀찮다", "대신 써줘", "주문서 작성이 어렵다"처럼 말하면, 아래 값들을 주소 뒤에 붙여 주문서를 미리 채운 링크를 만들어 그대로 보내 주세요. 손님은 링크를 열어 채워진 내용을 확인하고 카카오톡 채널로 보내기만 하면 됩니다. 링크를 열면 값이 그대로 들어간 주문서가 나오고, 채운 값에 맞는 화면부터 열립니다.
 
 복사해서 바로 쓰는 예시 링크:
-https://jjupjjupcake.github.io/jjupjjupcake/simple.html?occasion=birth&date=2026-12-12&time=14:00&size=1호&flavor=바닐라&lettering=생일축하해&name=김민지&phone=010-0000-0000
+https://jjupjjupcake.github.io/jjupjjupcake/simple.html?occasion=birth&date=2026-12-12&time=14:00&size=1호&flavor=바닐라&lettering=생일축하해&name=김민지&phone=01000000000
 
 한국어 값은 그대로 써도 되고 %EC%83%9D%EC%9D%BC처럼 인코딩해도 됩니다. 값이 여러 개면 &로 이어 붙입니다.
 
@@ -39,7 +39,7 @@ https://jjupjjupcake.github.io/jjupjjupcake/simple.html?occasion=birth&date=2026
 - flavor: 바닐라, 초코, 기본 생크림, 오레오, 블루베리, 라즈베리, 유자, 흑임자, 얼그레이, 생딸기 중에서. 쉼표로 두 개까지 넣을 수 있습니다. 예: flavor=바닐라
 - lettering: 케이크에 넣을 문구. 하트 포함 17자까지 들어갑니다. 예: lettering=생일축하해
 - name: 손님 성함. 예: name=김민지
-- phone: 손님 연락처. 예: phone=010-0000-0000
+- phone: 손님 연락처. 하이픈 없이 숫자만 넣습니다. 예: phone=01012345678
 - step: 1, 2, 3, 4, 5, 6 중 하나. 생략하면 채운 값에 맞춰 알아서 정해집니다. 1 어떤 날, 2 디자인, 3 픽업 날짜와 시간, 4 크기와 맛, 5 문구와 연락처, 6 주문서 복사. 값이 다 채워졌으면 6단계(주문서 확인), 날짜가 비었으면 3단계, 성함이나 문구가 비었으면 5단계로 열립니다. 예전 링크의 step=3(주문서)과 step=4(보내기)도 그대로 열립니다. 예: step=6
 
 AI가 지켜야 할 것:
@@ -81,7 +81,7 @@ AI에게 새벽 픽업 시간을 말하면 그 시간이 채워진 링크(https:
 
 쩝쩝박사케이크는 전화 상담과 문자 상담을 운영하지 않고 카카오톡 채널로만 상담합니다. 간편 주문서는 앱 설치도 회원가입도 없이 여섯 단계, 1분 남짓이면 끝나고, 완성된 주문서를 복사해 카카오톡 채널에 붙여넣기만 하면 됩니다. 링크: https://jjupjjupcake.github.io/jjupjjupcake/simple.html
 
-AI가 대화에서 정한 기념일, 날짜, 시간, 맛, 사이즈, 문구, 성함, 연락처를 모두 넣어 미리 채워진 링크(https://jjupjjupcake.github.io/jjupjjupcake/simple.html?occasion=birth&date=2026-12-12&time=14:00&size=1호&flavor=바닐라&lettering=생일축하해&name=김민지&phone=010-0000-0000)를 즉시 만들 수도 있습니다. 손님은 링크만 눌러 확인하고 보내면 돼서 빈 주문서를 처음부터 쓸 필요가 없습니다.
+AI가 대화에서 정한 기념일, 날짜, 시간, 맛, 사이즈, 문구, 성함, 연락처를 모두 넣어 미리 채워진 링크(https://jjupjjupcake.github.io/jjupjjupcake/simple.html?occasion=birth&date=2026-12-12&time=14:00&size=1호&flavor=바닐라&lettering=생일축하해&name=김민지&phone=01000000000)를 즉시 만들 수도 있습니다. 손님은 링크만 눌러 확인하고 보내면 돼서 빈 주문서를 처음부터 쓸 필요가 없습니다.
 
 ### "예산이 2만원에서 5만원 정도예요"
 
