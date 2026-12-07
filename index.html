@@ -1581,13 +1581,14 @@ textarea.winput{min-height:84px;resize:vertical;line-height:1.5;font-weight:700;
 .wmanual textarea{width:100%;min-height:120px;padding:10px;border:1px solid var(--pink-line);border-radius:10px;background:#fff;font-family:inherit;font-size:12.5px;font-weight:600;line-height:1.55;}
 
 /* 아래 고정 버튼 */
-.wiz-nav{position:fixed;left:0;right:0;bottom:calc(65px + env(safe-area-inset-bottom));z-index:38;background:rgba(255,253,250,.98);border-top:1px solid #F3DDE4;box-shadow:0 -6px 16px rgba(198,40,40,.07);padding:9px 14px;}
+.wiz-nav{position:fixed;left:0;right:0;bottom:calc(70px + env(safe-area-inset-bottom));z-index:38;background:rgba(255,253,250,.98);border-top:1px solid #F3DDE4;box-shadow:0 -6px 16px rgba(198,40,40,.07);padding:9px 14px;}
 .wiz-nav-in{display:flex;gap:9px;max-width:540px;margin:0 auto;}
 .wiz-nav .wbtn{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:15px;border:0;font-size:16px;font-weight:900;line-height:1.3;padding:10px 12px;text-align:center;}
 .wiz-nav .wbtn.main{flex:1;background:var(--red);color:#fff;box-shadow:0 6px 16px rgba(198,40,40,.2);}
 .wiz-nav .wbtn.prev{flex:0 0 92px;background:#fff;color:var(--red);border:1.5px solid var(--pink-deep);font-size:15px;}
 .wiz-nav .wbtn[hidden]{display:none;}
-@media (min-width:620px){.wiz-nav{bottom:calc(65px + env(safe-area-inset-bottom));}}
+body:not([data-tab="order"]) .wiz-nav{display:none;}
+@media (min-width:620px){.wiz-nav{left:50%;right:auto;transform:translateX(-50%);width:540px;}}
 
 </style>
 </head>
@@ -11956,6 +11957,9 @@ textarea.winput{min-height:84px;resize:vertical;line-height:1.5;font-weight:700;
   /* ---------------- 시작 ---------------- */
   function init(){
     if (!$('wiz')) { return; }
+    /* 패널에 걸린 애니메이션 때문에 fixed 가 패널 기준이 돼요. 아래 버튼은 body 로 옮겨 화면에 고정해요 */
+    var nav = $('wizNav');
+    if (nav && nav.parentNode !== document.body) { document.body.appendChild(nav); }
     bind();
     loadW();
     var hadParams = false;
