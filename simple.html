@@ -1810,7 +1810,7 @@ details.brief .field{margin-top:2px;}
     var el = contactError("name") ? $("fName") : $("fPhone");
     try{ el.scrollIntoView({block:"center"}); }catch(e){ try{ el.scrollIntoView(); }catch(e2){} }
     setTimeout(function(){ try{ el.focus(); }catch(e){} }, 80);
-    toast("성함과 연락처를 다시 확인해 주세요.");
+    toast(contactError("name") || contactError("phone"));
     return true;
   }
   function validDate(v){
