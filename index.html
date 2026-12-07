@@ -1403,7 +1403,7 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
 
 /* ===== 한 페이지 주문서 ===== */
 /* ===== 한 페이지 주문서 (스모어형 단계) ===== */
-.wiz{padding:0 0 104px;}
+.wiz{padding:0 0 44px;}
 .wiz [hidden]{display:none !important;}
 .wiz-prog{display:flex;align-items:center;gap:9px;margin:2px 2px 14px;}
 .wiz-prog .n{flex:none;font-size:12.5px;font-weight:900;color:var(--red);letter-spacing:.02em;}
@@ -1824,9 +1824,11 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
     <h2 class="wtitle">크기와 맛을 골라 주세요.<span>잘 모르시면 그대로 두셔도 돼요. 고르는 대로 예상 금액이 바로 바뀌어요.</span></h2>
 
     <div class="wcard">
-      <div class="wlab">사이즈 <span>인원에 맞춰 고르세요</span></div>
-      <div class="wchips" id="wSizes" role="group" aria-label="사이즈"></div>
-      <p class="whint" id="wSizeHint">미니 1~2인, 1호 2~4인(가장 인기), 2호 5~7인, 3호 8~10인이에요.</p>
+      <div id="wSizeBlock">
+        <div class="wlab">사이즈 <span>인원에 맞춰 고르세요</span></div>
+        <div class="wchips" id="wSizes" role="group" aria-label="사이즈"></div>
+        <p class="whint" id="wSizeHint">미니 1~2인, 1호 2~4인(가장 인기), 2호 5~7인, 3호 8~10인이에요.</p>
+      </div>
 
       <div class="wlab">케이크 맛 (시트)</div>
       <div class="wchips" role="group" aria-label="시트 맛">
@@ -11312,12 +11314,16 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
       if (!x || !x.sizes) {
         box.innerHTML = '';
         box.hidden = true;
+        var sb = $('wSizeBlock');
+        if (sb) { sb.hidden = true; }
         $('wSizeHint').textContent = '사이즈는 고른 라인업에 정해져 있어요.';
         return;
       }
       keys = ['mini','s1'];
     }
     box.hidden = false;
+    var sblock = $('wSizeBlock');
+    if (sblock) { sblock.hidden = false; }
     var sz = API.sizes();
     for (var i = 0; i < keys.length; i++) {
       var k = keys[i], s = sz[k];
