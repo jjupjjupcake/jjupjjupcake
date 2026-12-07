@@ -11726,7 +11726,7 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
     html += row('사진', '<span>' + esc(designTitle()) + '</span>', r ? '<span>가게 디자인 사진 링크가 주문서에 담겨요</span>' : (p ? '<span>올린 사진 링크가 주문서에 담겨요</span>' : ''));
     html += row('케이크', '<span>' + esc(kindLabel()) + '</span><span> / </span><span>' + esc(sizeLabel()) + '</span>', '<span>' + esc(sheetLabel()) + '</span><span>, </span><span>' + esc(fillLabel()) + '</span>');
     html += row('픽업', '<span>' + esc(S.date ? korDate(S.date) : '미정') + '</span> <span>' + esc(S.time || '') + '</span>', '<span>24시간 무인 픽업</span>');
-    html += row('문구', S.msg ? '<span>“' + esc(S.msg) + '”</span>' : '<span>상담에서 정할게요</span>', '<span>' + clen(S.msg) + '</span>');
+    html += row('문구', S.msg ? '<span>“' + esc(S.msg) + '”</span>' : '<span>상담에서 정할게요</span>', '<span>' + clen(S.msg) + ' / ' + API.limit() + '자</span>');
     html += row('초', S.candle === 'use' ? ('<span>구매할게요</span> <span>' + esc(S.candleNo || '') + '</span>') : '<span>구매 안 함</span>', '');
     if (S.extra && S.extra.trim()) { html += row('요청', '<span>' + esc(S.extra.trim()) + '</span>', ''); }
     box.innerHTML = html;
