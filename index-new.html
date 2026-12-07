@@ -1404,6 +1404,7 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
 /* ===== 한 페이지 주문서 ===== */
 /* ===== 한 페이지 주문서 (스모어형 단계) ===== */
 .wiz{padding:0 0 104px;}
+.wiz [hidden]{display:none !important;}
 .wiz-prog{display:flex;align-items:center;gap:9px;margin:2px 2px 14px;}
 .wiz-prog .n{flex:none;font-size:12.5px;font-weight:900;color:var(--red);letter-spacing:.02em;}
 .wiz-prog .bar{flex:1;height:7px;border-radius:999px;background:#F7DDE6;overflow:hidden;}
@@ -9131,7 +9132,8 @@ textarea.winput{min-height:84px;resize:vertical;line-height:1.5;font-weight:700;
     "미정": "Not set",
     "상담에서 정할게요": "We will decide in the chat",
     "없음": "None",
-    "사진 없음": "No photo"
+    "사진 없음": "No photo",
+    "전체 사진": "All photos"
   },
   "ja": {
     "사진 고르기": "写真を選ぶ",
@@ -9327,7 +9329,8 @@ textarea.winput{min-height:84px;resize:vertical;line-height:1.5;font-weight:700;
     "미정": "未定",
     "상담에서 정할게요": "相談で決めます",
     "없음": "なし",
-    "사진 없음": "写真なし"
+    "사진 없음": "写真なし",
+    "전체 사진": "すべての写真"
   },
   "zh": {
     "사진 고르기": "选择照片",
@@ -9523,7 +9526,8 @@ textarea.winput{min-height:84px;resize:vertical;line-height:1.5;font-weight:700;
     "미정": "未定",
     "상담에서 정할게요": "咨询后决定",
     "없음": "无",
-    "사진 없음": "没有照片"
+    "사진 없음": "没有照片",
+    "전체 사진": "全部照片"
   },
   "es": {
     "사진 고르기": "Elegir foto",
@@ -9719,7 +9723,8 @@ textarea.winput{min-height:84px;resize:vertical;line-height:1.5;font-weight:700;
     "미정": "Sin definir",
     "상담에서 정할게요": "Lo decidimos en el chat",
     "없음": "Ninguno",
-    "사진 없음": "Sin foto"
+    "사진 없음": "Sin foto",
+    "전체 사진": "Todas las fotos"
   }
 };
   for (var _wl in I18N_WIZ) {
@@ -11043,7 +11048,7 @@ textarea.winput{min-height:84px;resize:vertical;line-height:1.5;font-weight:700;
       return;
     }
     var list = catList();
-    head.textContent = (W.cat ? catName(W.cat) + ' 사진 ' : '전체 사진 ') + list.length + '장';
+    head.innerHTML = '<span>' + esc(W.cat ? catName(W.cat) : '전체 사진') + '</span> <b>' + list.length + '</b>';
     if (!list.length) {
       grid.innerHTML = '<div class="wgrid-empty">이 분류에 사진이 아직 없어요. 다른 분류를 골라 주세요.</div>';
       return;
@@ -11058,7 +11063,7 @@ textarea.winput{min-height:84px;resize:vertical;line-height:1.5;font-weight:700;
               '<span class="tag">' + (on ? '✓ 고른 사진' : '눌러서 고르기') + '</span></button>';
     }
     if (upto < list.length) {
-      html += '<button type="button" class="wmore" id="wMore">사진 더 보기 (' + upto + ' / ' + list.length + ')</button>';
+      html += '<button type="button" class="wmore" id="wMore"><span>사진 더 보기</span> <small>' + upto + ' / ' + list.length + '</small></button>';
     }
     grid.innerHTML = html;
   }
