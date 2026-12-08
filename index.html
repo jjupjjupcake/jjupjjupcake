@@ -571,6 +571,62 @@ input[type="number"]{max-width:130px;}
 .info-list.visit-info .k{display:block;flex:none;padding:0 0 2px;font-size:12.5px;}
 .info-list.visit-info .v{display:block;}
 
+/* ---------- 출강 강사 이력 클릭 보기 (시안 2026-12-08) ---------- */
+.visit-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none;}
+.visit-chips li{font-size:11.5px;font-weight:800;color:#8A5B65;background:#FFF2F5;border:1px solid var(--pink-line);border-radius:999px;padding:4px 9px;line-height:1.35;word-break:keep-all;}
+.visit-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:10px 0 4px;padding:13px 14px;background:#FFF2F5;border:1px solid var(--pink-deep);border-radius:13px;font-family:inherit;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent;}
+.visit-toggle:active{background:#FFEAF0;}
+.visit-toggle .vt-t{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.visit-toggle .vt-t b{font-size:14px;font-weight:900;color:#4A2E34;letter-spacing:-.01em;}
+.visit-toggle .vt-t small{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:-.01em;}
+.visit-toggle .chev{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#fff;border:1px solid var(--pink-deep);font-size:10px;line-height:1;color:var(--red);transition:transform .18s;}
+.visit-toggle[aria-expanded="true"] .chev{transform:rotate(180deg);}
+.visit-history{margin-top:10px;padding:15px 14px 4px;background:#fff;border:1px solid var(--pink-line);border-radius:14px;}
+.visit-history[hidden]{display:none;}
+.vh-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;}
+.vh-kicker{margin:0;font-size:11px;font-weight:900;color:var(--red);letter-spacing:.02em;}
+.vh-name{margin:2px 0 0;font-size:20px;font-weight:900;color:#4A2E34;letter-spacing:-.01em;line-height:1.3;}
+.vh-role{margin:4px 0 0;font-size:12px;font-weight:700;color:#8A5B65;line-height:1.5;word-break:keep-all;text-wrap:balance;}
+.vh-badge{flex:0 0 auto;font-size:10.5px;font-weight:900;color:#B04246;background:#FFF0F4;border:1px solid var(--pink-deep);border-radius:999px;padding:3px 9px;white-space:nowrap;}
+.vh-sec{margin-top:14px;padding-top:12px;border-top:1px dashed #F3D3D6;}
+.vh-h{display:flex;align-items:center;gap:6px;margin:0 0 6px;font-size:12.5px;font-weight:900;color:#4A3136;line-height:1.45;}
+.vh-h::before{content:"";flex:0 0 auto;width:3px;height:11px;border-radius:2px;background:var(--pink-deep);}
+.vh-list{list-style:none;margin:0;padding:0;}
+.vh-list li{padding:5px 0;font-size:12.8px;color:var(--ink-soft);line-height:1.5;word-break:keep-all;overflow-wrap:break-word;}
+.vh-list li b{display:block;font-size:13px;font-weight:900;color:#4A2E34;letter-spacing:-.01em;}
+.vh-list li span{display:block;margin-top:1px;font-size:11.8px;color:var(--muted);}
+.vh-tags{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 0;padding:0;list-style:none;}
+.vh-tags li{font-size:11.5px;font-weight:800;color:#7A4B54;background:#FFF7F9;border:1px solid var(--pink-line);border-radius:999px;padding:4px 9px;line-height:1.35;word-break:keep-all;}
+.vh-foot{display:none;margin:16px 0 0;padding-top:12px;border-top:1px solid #DDD;font-size:11px;line-height:1.6;color:#555;}
+.vh-print{margin:16px 0 12px;padding-top:14px;border-top:1px solid var(--pink-line);}
+.vh-print .btn-note{margin:8px 0 0;}
+.vh-close-row{display:flex;justify-content:center;margin:2px 0 8px;}
+.vh-close{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:9px 12px;font-family:inherit;font-size:12px;font-weight:800;color:#8A5B65;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.vh-close .chev{font-size:8px;color:var(--red);line-height:1;}
+#visitPrintRoot{display:none;}
+@media print{
+  @page{size:A4;margin:16mm 15mm;}
+  body.printing-visit > *{display:none !important;}
+  body.printing-visit #visitPrintRoot{display:block !important;}
+  #visitPrintRoot .visit-history{border:0;border-radius:0;padding:0;margin:0;background:#fff;}
+  #visitPrintRoot .visit-history[hidden]{display:block !important;}
+  #visitPrintRoot .vh-print{display:none !important;}
+  #visitPrintRoot .vh-foot{display:block !important;}
+  html.printing-visit,body.printing-visit{background:#fff !important;}
+  #visitPrintRoot .vh-badge{display:none !important;}
+  #visitPrintRoot .vh-name{font-size:26px;}
+  #visitPrintRoot .vh-kicker{font-size:12px;}
+  #visitPrintRoot .vh-role{font-size:14px;}
+  #visitPrintRoot .vh-h{font-size:14px;margin-bottom:8px;}
+  #visitPrintRoot .vh-sec{margin-top:20px;padding-top:16px;}
+  #visitPrintRoot .vh-list li{padding:7px 0;font-size:13.5px;}
+  #visitPrintRoot .vh-list li b{font-size:14.5px;}
+  #visitPrintRoot .vh-list li span{font-size:12.5px;}
+  #visitPrintRoot .vh-tags li{font-size:12.5px;padding:5px 11px;}
+  #visitPrintRoot .vh-tags li{background:#fff;border:1px solid #ccc;color:#333;}
+  #visitPrintRoot .vh-sec{break-inside:avoid;}
+}
+
 /* ---------- FAQ ---------- */
 .search-wrap{position:relative;margin-bottom:12px;}
 .search-wrap .input{padding-left:40px;background:#fff;}
@@ -678,6 +734,42 @@ body[data-tab="faq"] .ribbon,body[data-tab="menu"] .ribbon,body[data-tab="design
   display:block;margin:8px auto 0;padding:5px 4px;text-align:center;
   font-size:12px;font-weight:700;color:#7A5A12;line-height:1.5;
   text-decoration:underline;text-underline-offset:3px;
+}
+
+/* ---------- 시안 A: 상단 컴팩트 채팅 버튼 ---------- */
+.brand{position:relative;z-index:1;display:flex;align-items:center;gap:12px;}
+.brand>div:last-of-type{min-width:0;}
+.chat-mini{
+  margin-left:auto;flex:0 0 auto;display:flex;align-items:center;gap:6px;
+  padding:8px 11px;border-radius:15px;text-decoration:none;
+  background:linear-gradient(180deg,#FFE94A,#FEE500 62%,#F0D200);
+  color:#3A1D1D;box-shadow:0 6px 14px rgba(190,155,0,.34);
+  line-height:1.12;
+}
+.chat-mini:active{transform:translateY(1px);box-shadow:0 3px 8px rgba(190,155,0,.3);}
+.chat-mini .ic{font-size:15px;line-height:1;}
+.chat-mini .tx{display:flex;flex-direction:column;gap:1px;text-align:left;}
+.chat-mini .tx b{font-size:12.5px;font-weight:900;letter-spacing:-.03em;white-space:nowrap;}
+.chat-mini .tx i{font-style:normal;font-size:9.5px;font-weight:800;color:#6B4A00;letter-spacing:-.02em;}
+.chat-naver{
+  position:relative;z-index:1;display:block;margin:10px 0 0;
+  text-align:center;font-size:11px;font-weight:700;color:#8A5B65;
+  text-decoration:underline;text-underline-offset:3px;
+}
+@media (max-width:370px){
+  .brand{gap:10px;}
+  .brand h1{font-size:18.5px;}
+  .chat-mini{padding:7px 9px;}
+  .chat-mini .tx b{font-size:11.5px;}
+}
+@media (max-width:345px){
+  .brand{gap:8px;}
+  .brand-badge{width:64px;height:64px;border-radius:20px;}
+  .brand-badge img{width:48px;}
+  .brand h1{font-size:16.5px;white-space:nowrap;}
+  .chat-mini{padding:7px 8px;gap:5px;}
+  .chat-mini .tx b{font-size:11px;}
+  .chat-mini .tx i{font-size:9px;}
 }
 
 /* ---------- 주문 흐름 ---------- */
@@ -1550,6 +1642,8 @@ textarea.winput{min-height:84px;resize:vertical;line-height:1.5;font-weight:700;
 .wfield.bad .winput{border-color:#B4342F;background:#FFF8F7;}
 .whint{margin:8px 2px 0;font-size:12.8px;font-weight:700;color:var(--muted);line-height:1.55;}
 .whint b{color:#8A2B33;font-weight:900;}
+.wxnote{margin:10px 0 0;padding:11px 12px;border-radius:12px;background:#FFF7F9;border:1px solid var(--pink-line);font-size:12px;font-weight:700;line-height:1.62;color:#7A4B54;word-break:keep-all;}
+.wxnote[hidden]{display:none;}
 .whint.warn{color:#B4342F;}
 .whint.ok{color:#2E7D32;}
 .wcount{margin:6px 2px 0;font-size:12px;font-weight:900;color:var(--muted);text-align:right;}
@@ -1611,6 +1705,7 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
 </style>
 </head>
 <body>
+<div id="visitPrintRoot" aria-hidden="true"></div>
 <div class="splash" id="splash" data-no-i18n aria-hidden="true">
   <div class="splash-in">
     <img class="splash-logo" src="images/jjup-mark.png" alt="쩝쩝박사케이크 JJUP 로고" width="533" height="601">
@@ -1623,6 +1718,15 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
 (function(){
   var el = document.getElementById('splash');
   if (!el) { return; }
+  /* 홈 화면 아이콘(앱)으로 열면 폰이 이미 앱 아이콘 인트로를 보여 주므로 페이지 인트로는 건너뜁니다.
+     (두 로고가 겹쳐 보이던 원인) */
+  try {
+    var mm = window.matchMedia ? window.matchMedia.bind(window) : null;
+    var asApp = (mm && (mm('(display-mode: standalone)').matches || mm('(display-mode: minimal-ui)').matches))
+      || navigator.standalone === true
+      || /android-app:\/\//.test(document.referrer || '');
+    if (asApp) { if (el.parentNode) { el.parentNode.removeChild(el); } return; }
+  } catch (e) {}
   /* 언어를 바꾸느라 새로 불러온 때는 인트로를 건너뛰어요 */
   try {
     if (sessionStorage.getItem('jjup_lang_state')) {
@@ -1671,6 +1775,10 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
       <div>
         <h1>쩝쩝박사케이크</h1>
       </div>
+      <a class="chat-mini" href="http://pf.kakao.com/_hxfYxjb/chat" target="_blank" rel="noopener" aria-label="바로 채팅하기, 카카오톡 채널">
+        <span class="ic" aria-hidden="true">💬</span>
+        <span class="tx"><b>바로 채팅</b><i>카카오톡</i></span>
+      </a>
     </div>
     <div class="langbar" role="group" aria-label="Language" data-no-i18n>
       <button type="button" class="lang-btn" data-lang="ko" aria-pressed="true"><span class="gl" aria-hidden="true">🌐</span>한국어</button>
@@ -1685,6 +1793,7 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
       <span>카카오톡 채널 상담</span>
       <span>매장 앞 주차</span>
     </div>
+    <a class="chat-naver" href="https://talk.naver.com/W7230JD" target="_blank" rel="noopener">카카오톡이 없으시면 네이버 톡톡으로 채팅하기</a>
     <div class="notice-banner" id="noticeBanner" hidden>
       <span class="notice-kicker" id="noticeKicker">시즌 안내</span>
       <h2 class="notice-title" id="noticeTitle"></h2>
@@ -1692,20 +1801,6 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
       <img class="notice-img" id="noticeImg" alt="" hidden>
     </div>
 
-    <div class="easy-chat" id="easyChat">
-      <p class="easy-chat-lead">
-        입력이 어려우신가요?
-        <b>아래 버튼을 누르면 바로 채팅으로<br>주문하실 수 있어요.</b>
-      </p>
-      <a class="easy-chat-main" href="http://pf.kakao.com/_hxfYxjb/chat" target="_blank" rel="noopener">
-        <span class="ico" aria-hidden="true">💬</span>
-        <span class="txt">
-          <b>바로 채팅하기</b>
-          <small>(카카오톡)</small>
-        </span>
-      </a>
-      <a class="easy-chat-sub" href="https://talk.naver.com/W7230JD" target="_blank" rel="noopener">카카오톡이 없다면 네이버 톡톡으로 채팅하기</a>
-    </div>
 
   </header>
 
@@ -1815,6 +1910,7 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
       </button>
     </div>
 
+    <div class="wxnote" id="wXmasNote" hidden></div>
     <div class="wxmas" id="wXmas" hidden></div>
 
     <div class="wamt" data-wamt hidden></div>
@@ -1834,6 +1930,8 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
 
   <section class="wstep" data-wstep="3">
     <h2 class="wtitle">크기와 맛을 골라 주세요.<span>잘 모르시면 그대로 두셔도 돼요. 고르는 대로 예상 금액이 바로 바뀌어요.</span></h2>
+
+    <div class="wxnote" id="wXmasFixedNote" hidden></div>
 
     <div class="wcard">
       <div id="wSizeBlock">
@@ -1880,7 +1978,7 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
       </div>
     </details>
 
-    <details class="wdet">
+    <details class="wdet" id="wDecoDet">
       <summary><span>자세히 보기: 추가 꾸미기와 케이크 색</span><span class="arw">▾</span></summary>
       <div class="body">
         <p><b>리본, 꽃, 파츠</b>는 개수만큼 예상 금액에 더해져요.</p>
@@ -3158,21 +3256,77 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
         <div class="visit-teacher">
           <p class="visit-kicker">대표 강사</p>
           <p class="visit-name">권현정</p>
-          <p class="visit-h">전문 자격 및 전공</p>
-          <ul class="visit-list">
-            <li>2급 미술실기교사 (교육인적자원부, 현 교육부)</li>
+          <ul class="visit-chips" aria-label="대표 자격">
+            <li>미술실기교사 2급</li>
             <li>아동요리지도사 1급</li>
             <li>푸드아트심리상담사</li>
-            <li>아동미술 부전공 / 인테리어디자인 전공 (성적우수상, 실내건축디자인대전 입상)</li>
-            <li>바리스타 1급</li>
           </ul>
-          <p class="visit-h">주요 출강 및 강의 경력</p>
-          <ul class="visit-list">
-            <li>현) 쩝쩝박사케이크 대표 (2021 ~, 특허청 등록 상표)</li>
-            <li>현) 퍼니쿡앤아트 아카데미 강사</li>
-            <li>초등학교 교육복지실(동주초, 효림초) 푸드&amp;아트테라피 출강</li>
-            <li>공공기관(우암동복합청사) 그림책 푸드&amp;아트테라피 출강</li>
-          </ul>
+        </div>
+
+        <button type="button" class="visit-toggle" id="visitToggle" aria-expanded="false" aria-controls="visitHistory">
+          <span class="vt-t"><b>강사 이력 및 자격 보기</b><small>자격 4개, 전공과 수상, 출강 경력</small></span>
+          <span class="chev" aria-hidden="true">&#9662;</span>
+        </button>
+
+        <div class="visit-history" id="visitHistory" role="region" aria-labelledby="visitToggle" hidden>
+          <div class="vh-top">
+            <div>
+              <p class="vh-kicker">출강 강사 이력</p>
+              <p class="vh-name">권현정</p>
+              <p class="vh-role">미술 교원자격, 아동요리, 푸드아트 전문 강사</p>
+            </div>
+            <span class="vh-badge">기관 제출용</span>
+          </div>
+
+          <div class="vh-sec">
+            <p class="vh-h">자격</p>
+            <ul class="vh-list">
+              <li><b>미술실기교사 2급</b><span>교육인적자원부, 현 교육부</span></li>
+              <li><b>아동요리지도사 1급</b></li>
+              <li><b>푸드아트심리상담사</b></li>
+              <li><b>바리스타 1급</b></li>
+            </ul>
+          </div>
+
+          <div class="vh-sec">
+            <p class="vh-h">전공과 수상</p>
+            <ul class="vh-list">
+              <li><b>인테리어디자인 전공, 아동미술 부전공</b></li>
+              <li><b>성적우수상</b></li>
+              <li><b>실내건축디자인대전 입상</b></li>
+            </ul>
+          </div>
+
+          <div class="vh-sec">
+            <p class="vh-h">출강과 강의 경력</p>
+            <ul class="vh-list">
+              <li><b>현) 쩝쩝박사케이크 대표</b><span>2021 ~, 특허청 등록 상표</span></li>
+              <li><b>현) 퍼니쿡앤아트 아카데미 강사</b></li>
+              <li><b>초등학교 교육복지실 푸드&amp;아트테라피 출강</b><span>동주초, 효림초</span></li>
+              <li><b>공공기관 그림책 푸드&amp;아트테라피 출강</b><span>우암동복합청사</span></li>
+            </ul>
+          </div>
+
+          <div class="vh-sec">
+            <p class="vh-h">진행할 수 있는 수업</p>
+            <ul class="vh-tags">
+              <li>크림 데코 케이크</li>
+              <li>식용 포토 케이크</li>
+              <li>와인잔 케이크</li>
+              <li>그림책 푸드&amp;아트테라피</li>
+            </ul>
+          </div>
+
+          <p class="vh-foot">쩝쩝박사케이크<br>대구 달서구 밤골길 8 1층<br>카카오톡 채널 pf.kakao.com/_hxfYxjb</p>
+
+          <div class="vh-print">
+            <button type="button" class="btn btn-ghost" id="visitPrint">이력서 인쇄하기, PDF로 저장</button>
+            <p class="btn-note">기관에 보내실 때 쓰는 이력서 한 장으로 정리돼요.</p>
+          </div>
+
+          <div class="vh-close-row">
+            <button type="button" class="vh-close" id="visitClose"><span class="chev" aria-hidden="true">&#9650;</span>이력 접어 두기</button>
+          </div>
         </div>
 
         <p class="visit-h">기관 맞춤 케이크 클래스 안내</p>
@@ -4078,12 +4232,16 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
     return Math.max(0, Math.min(99, Math.floor(v || 0)));
   }
   function decoTotal(){
+    /* 크리스마스 라인업은 정해진 디자인이라 추가 꾸미기가 없어요 */
+    if (state.sheetMode === 'xmas') { return 0; }
     var t = 0;
     for (var i = 0; i < DECO.length; i++) { t += decoVal(DECO[i].id) * DECO[i].unit; }
     return t;
   }
   function decoList(){
     var out = [];
+    /* 크리스마스 라인업은 정해진 디자인이라 추가 꾸미기가 없어요 */
+    if (state.sheetMode === 'xmas') { return out; }
     for (var i = 0; i < DECO.length; i++) {
       var d = DECO[i], q = decoVal(d.id);
       if (q > 0) { out.push({id:d.id, n:d.n, unit:d.unit, unitName:d.unitName, q:q, v:q*d.unit}); }
@@ -4464,7 +4622,7 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
         /* 크리스마스 더블 불꽃은 시즌 할인가에 타는 종이 손글씨가 포함돼 있어요 */
         r.lines.push({l: state.flamePaper === 'calendar' ? '타는 종이 달력 그리기' : '타는 종이 손글씨', v:'시즌 가격에 포함'});
       }
-      if (state.straw && !xi.straw) {
+      if (state.straw && !xi.straw && xi.kind === 'flame') {
         xp += 10000;
         r.lines.push({l:'생딸기 변경', v:'+ 10,000원'});
       }
@@ -9882,6 +10040,10 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
   var I18N_EXTRA6 = {"ja":{"2026 크리스마스 라인업 5종.":"2026 クリスマスラインアップ5種。","2026 크리스마스 라인업 5종. 사진 속 별 모양초와 미니초는 촬영 연출용이라 기본 제공되지 않아요.":"2026 クリスマスラインアップ5種。写真の中の星形ろうそくやミニろうそくは撮影演出用で基本ではお付けしません。"},"zh":{"2026 크리스마스 라인업 5종.":"2026圣诞系列5种。","2026 크리스마스 라인업 5종. 사진 속 별 모양초와 미니초는 촬영 연출용이라 기본 제공되지 않아요.":"2026圣诞系列5种。照片中的星星蜡烛和迷你蜡烛是拍摄用，不基本提供。"},"es":{"2026 크리스마스 라인업 5종.":"Línea de Navidad 2026, cinco tartas.","2026 크리스마스 라인업 5종. 사진 속 별 모양초와 미니초는 촬영 연출용이라 기본 제공되지 않아요.":"Línea de Navidad 2026, cinco tartas. Las velas de estrella y mini de la foto son de atrezo y no vienen incluidas."}};
   for (var _sx in I18N_EXTRA6) { if (I18N[_sx]) { for (var _sk in I18N_EXTRA6[_sx]) { if (I18N[_sx][_sk] === undefined) { I18N[_sx][_sk] = I18N_EXTRA6[_sx][_sk]; } } } }
 
+  /* 화면 문장 번역 7 (크리스마스 라인업 안내) */
+  var I18N_EXTRA7 = {"en":{"정해진 디자인 그대로 제작되어 특별 할인가로 안내되는 케이크예요. 색상 변경이나 추가 꾸미기 없이 그대로 제작되며, 불꽃 디자인만 생딸기 변경이 가능해요.":"This cake is made exactly as the set design, which is why it comes at a special price. It is made as is, with no colour change or extra decoration, and only the burn-away design can be switched to fresh strawberry.","정해진 디자인 그대로 제작되어 특별 할인가로 안내되는 케이크예요. 색상 변경이나 추가 꾸미기 없이 그대로 제작되며, 불꽃 디자인만 생딸기 변경이 가능해요. 위에서 고르신 사진과는 다르게 라인업 디자인대로 제작돼요.":"This cake is made exactly as the set design, which is why it comes at a special price. It is made as is, with no colour change or extra decoration, and only the burn-away design can be switched to fresh strawberry. It will be made in the lineup design, not the photo you chose above."},"ja":{"정해진 디자인 그대로 제작되어 특별 할인가로 안내되는 케이크예요. 색상 변경이나 추가 꾸미기 없이 그대로 제작되며, 불꽃 디자인만 생딸기 변경이 가능해요.":"決まったデザインのまま作るため、特別価格でご案内しているケーキです。色の変更や追加の飾りはできず、そのままお作りし、フレイムデザインのみ生いちごに変更できます。","정해진 디자인 그대로 제작되어 특별 할인가로 안내되는 케이크예요. 색상 변경이나 추가 꾸미기 없이 그대로 제작되며, 불꽃 디자인만 생딸기 변경이 가능해요. 위에서 고르신 사진과는 다르게 라인업 디자인대로 제작돼요.":"決まったデザインのまま作るため、特別価格でご案内しているケーキです。色の変更や追加の飾りはできず、そのままお作りし、フレイムデザインのみ生いちごに変更できます。上で選んだ写真とは異なり、ラインアップのデザインのままお作りします。"},"zh":{"정해진 디자인 그대로 제작되어 특별 할인가로 안내되는 케이크예요. 색상 변경이나 추가 꾸미기 없이 그대로 제작되며, 불꽃 디자인만 생딸기 변경이 가능해요.":"这款蛋糕按固定图案原样制作，因此以特别优惠价提供。不能更改颜色，也不能加装饰，只做原样，只有火焰图案可以换成新鲜草莓。","정해진 디자인 그대로 제작되어 특별 할인가로 안내되는 케이크예요. 색상 변경이나 추가 꾸미기 없이 그대로 제작되며, 불꽃 디자인만 생딸기 변경이 가능해요. 위에서 고르신 사진과는 다르게 라인업 디자인대로 제작돼요.":"这款蛋糕按固定图案原样制作，因此以特别优惠价提供。不能更改颜色，也不能加装饰，只做原样，只有火焰图案可以换成新鲜草莓。会按系列图案制作，和您上面选的照片不一样。"},"es":{"정해진 디자인 그대로 제작되어 특별 할인가로 안내되는 케이크예요. 색상 변경이나 추가 꾸미기 없이 그대로 제작되며, 불꽃 디자인만 생딸기 변경이 가능해요.":"Es una tarta que se hace tal como viene en el diseño fijado, por eso se ofrece a precio especial. No admite cambio de color ni decoración extra, se hace tal cual, y solo el diseño de llama puede cambiarse a fresa fresca.","정해진 디자인 그대로 제작되어 특별 할인가로 안내되는 케이크예요. 색상 변경이나 추가 꾸미기 없이 그대로 제작되며, 불꽃 디자인만 생딸기 변경이 가능해요. 위에서 고르신 사진과는 다르게 라인업 디자인대로 제작돼요.":"Es una tarta que se hace tal como viene en el diseño fijado, por eso se ofrece a precio especial. No admite cambio de color ni decoración extra, se hace tal cual, y solo el diseño de llama puede cambiarse a fresa fresca. Se hará con el diseño de la línea, no con la foto que eligió arriba."}};
+  for (var _ux in I18N) { if (I18N_EXTRA7[_ux]) { for (var _uk in I18N_EXTRA7[_ux]) { if (I18N[_ux][_uk] === undefined) { I18N[_ux][_uk] = I18N_EXTRA7[_ux][_uk]; } } } }
+
   var I18N_EXTRA7 = {"en":{"오늘 픽업은 지금 시각에서 4시간 뒤인 @@부터 고를 수 있어요. 그보다 이른 시간은 고를 수 없게 막아 두었어요.":"For today you can choose from @@, four hours from now. Earlier times are blocked."},"ja":{"오늘 픽업은 지금 시각에서 4시간 뒤인 @@부터 고를 수 있어요. 그보다 이른 시간은 고를 수 없게 막아 두었어요.":"今日の受け取りは今から4時間後の@@から選べます。それより早い時間は選べないようにしています。"},"zh":{"오늘 픽업은 지금 시각에서 4시간 뒤인 @@부터 고를 수 있어요. 그보다 이른 시간은 고를 수 없게 막아 두었어요.":"今天取货可从现在的4小时后@@开始选择。更早的时间已设置为不可选。"},"es":{"오늘 픽업은 지금 시각에서 4시간 뒤인 @@부터 고를 수 있어요. 그보다 이른 시간은 고를 수 없게 막아 두었어요.":"Para hoy puedes elegir desde las @@, cuatro horas desde ahora. Las horas anteriores están bloqueadas."}};
   for (var _tx in I18N_EXTRA7) { if (I18N[_tx]) { for (var _tk in I18N_EXTRA7[_tx]) { if (I18N[_tx][_tk] === undefined) { I18N[_tx][_tk] = I18N_EXTRA7[_tx][_tk]; } } } }
   var I18N_EXTRA8 = {"en":{"입력한 내용은 이 휴대폰에만 자동 저장되고, 2시간이 지나면 자동으로 비워져요.":"Saved only on this phone, and cleared automatically after 2 hours.","지금까지 적은 내용을 모두 지울까요?":"Clear everything you have entered?","2시간이 지나서 입력 내용을 비워 두었어요.":"Two hours have passed, so I cleared what you had entered."},"ja":{"입력한 내용은 이 휴대폰에만 자동 저장되고, 2시간이 지나면 자동으로 비워져요.":"入力内容はこの携帯にだけ自動保存され、2時間が過ぎると自動で消えます。","2시간이 지나서 입력 내용을 비워 두었어요.":"2時間が過ぎたので、入力内容を消しました。"},"zh":{"입력한 내용은 이 휴대폰에만 자동 저장되고, 2시간이 지나면 자동으로 비워져요.":"输入内容只保存在这台手机上，2小时后会自动清空。","2시간이 지나서 입력 내용을 비워 두었어요.":"已过2小时，输入内容已自动清空。"},"es":{"입력한 내용은 이 휴대폰에만 자동 저장되고, 2시간이 지나면 자동으로 비워져요.":"Se guarda solo en este teléfono y se borra automáticamente después de 2 horas.","2시간이 지나서 입력 내용을 비워 두었어요.":"Han pasado 2 horas, así que borré lo que había escrito."}};
@@ -11225,7 +11387,7 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
   var SUPA = 'https://bpwhcrmprdanfdatozqp.supabase.co';
   var SUPA_KEY = 'sb_publishable_mFuX6Hj8Yh5nI2QInXdK6w_jES-E50J';
   var REF_BUCKET = 'order-refs';
-  var REF_MAX = 1000, REF_Q = 0.82, REF_TARGET = 300 * 1024;
+  var REF_MAX = 1600, REF_Q = 0.90, REF_TARGET = 600 * 1024;
 
   function upStatus(kind, msg){
     var el = $('wUpStatus');
@@ -11244,7 +11406,7 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
     var shape = (p.w && p.h) ? (p.w + '×' + p.h + 'px') : '';
     var size = p.kb ? (p.kb + 'KB') : '';
     var d = [shape, size].filter(Boolean).join(', ');
-    $('wPhotoInfo').textContent = d ? ('자동 압축된 사진, ' + d) : '';
+    $('wPhotoInfo').textContent = d ? ((p.raw ? '원본 사진 그대로 올림, ' : '자동 압축된 사진, ') + d) : '';
     renderPicked(); refreshNext();
   }
   function readImage(file, cb){
@@ -11272,6 +11434,12 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
       if (!img) { rel(); done(null, null, 'read'); return; }
       var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
       if (!w || !h) { rel(); done(null, null, 'read'); return; }
+      /* 이미 용량과 크기가 충분히 작은 JPG는 다시 저장하지 않고 원본 그대로 올려요 */
+      if (/^image\/jpe?g$/i.test(file.type || '') && file.size <= REF_TARGET && Math.max(w, h) <= REF_MAX) {
+        rel();
+        done(file, { w:w, h:h, kb:Math.max(1, Math.round(file.size/1024)), raw:true }, null);
+        return;
+      }
       var sc = Math.min(1, REF_MAX / Math.max(w, h));
       var cw = Math.max(1, Math.round(w * sc)), ch = Math.max(1, Math.round(h * sc));
       var cv = document.createElement('canvas');
@@ -11281,7 +11449,7 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
       catch (e) { ok = false; }
       rel();
       if (!ok) { done(null, null, 'encode'); return; }
-      var qs = [REF_Q, 0.72, 0.62, 0.52];
+      var qs = [REF_Q, 0.88, 0.80, 0.72];
       (function attempt(i){
         toBlob(cv, qs[i], function(b){
           if (!b) { done(null, null, 'encode'); return; }
@@ -11307,7 +11475,7 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
       headers:{
         apikey: SUPA_KEY,
         Authorization: 'Bearer ' + SUPA_KEY,
-        'Content-Type': 'image/jpeg',
+        'Content-Type': (blob && blob.type) || 'image/jpeg',
         'cache-control': 'max-age=31536000',
         'x-upsert': 'false'
       },
@@ -11336,7 +11504,7 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
       upload(blob, function(url, path, err){
         BUSY = false; if (btn) { btn.disabled = false; }
         if (!url) { upStatus('err', '사진 링크를 만들지 못했어요. 잠시 후 다시 시도해 주세요.'); return; }
-        W.photo = { url:url, path:path, w:meta.w, h:meta.h, kb:meta.kb };
+        W.photo = { url:url, path:path, w:meta.w, h:meta.h, kb:meta.kb, raw:!!meta.raw };
         saveW(); syncPhoto();
         upStatus('ok', '참고 사진 링크가 만들어졌어요. 주문서에 함께 담겨요.');
       });
@@ -11406,6 +11574,7 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
     API.saveDraft();
   }
   function paintKinds(){
+    paintXmasRules();
     var cur = currentKindKey();
     var b = document.querySelectorAll('#wiz [data-wkind]');
     for (var i = 0; i < b.length; i++) { b[i].setAttribute('aria-pressed', b[i].getAttribute('data-wkind') === cur ? 'true' : 'false'); }
@@ -11428,7 +11597,39 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
 
   /* ---------------- 3단계 ---------------- */
   var SIZE_PEOPLE = { mini:'1~2인', s1:'2~4인', s2:'5~7인', s3:'8~10인', tier2:'상담' };
+  var XMAS_FIXED_NOTE = '정해진 디자인 그대로 제작되어 특별 할인가로 안내되는 케이크예요. 색상 변경이나 추가 꾸미기 없이 그대로 제작되며, 불꽃 디자인만 생딸기 변경이 가능해요.';
+  var XMAS_FIXED_NOTE2 = ' 위에서 고르신 사진과는 다르게 라인업 디자인대로 제작돼요.';
+  function xmasNoteText(){
+    var r = API.refInfo(), p = W.photo;
+    return XMAS_FIXED_NOTE + ((r || (p && p.url)) ? XMAS_FIXED_NOTE2 : '');
+  }
+  function currentXmas(){
+    var list = API.xmas ? API.xmas() : [];
+    for (var i = 0; i < list.length; i++) { if (list[i].id === S.xmas) { return list[i]; } }
+    return null;
+  }
+  /* 크리스마스 라인업: 추가 꾸미기와 색상 칸을 숨기고, 생딸기는 불꽃 라인업에서만 보여 줘요 */
+  function paintXmasRules(){
+    var on = (S.sheetMode === 'xmas');
+    var det = $('wDecoDet');
+    if (det) { det.hidden = on; }
+    var txt = on ? xmasNoteText() : '';
+    var n1 = $('wXmasNote'), n2 = $('wXmasFixedNote');
+    if (n1) { n1.hidden = !on; if (on) { n1.textContent = txt; } }
+    if (n2) { n2.hidden = !on; if (on) { n2.textContent = txt; } }
+    var x = on ? currentXmas() : null;
+    var canStraw = !on || !!(x && x.kind === 'flame' && !x.straw);
+    var sbtn = document.querySelector('#wFill [data-wfill="생딸기"]');
+    if (sbtn) { sbtn.style.display = canStraw ? '' : 'none'; }
+    if (!canStraw && S.straw) {
+      S.straw = false;
+      paintTaste();
+      refreshAmount();
+    }
+  }
+
   function paintSizes(){
+    paintXmasRules();
     var box = $('wSizes');
     if (!box) { return; }
     var html = '', keys = ['mini','s1','s2','s3','tier2'];
@@ -11711,6 +11912,8 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
   function sheetLabel(){ return (S.sheet || '바닐라') + ' 시트'; }
   function decoLines(){
     var out = [], D = API.deco();
+    /* 크리스마스 라인업은 추가 꾸미기가 없어요 */
+    if (S.sheetMode === 'xmas') { return out; }
     for (var i = 0; i < D.length; i++) {
       var q = Number(S.deco[D[i].id] || 0);
       if (q > 0) { out.push(D[i].n + ' ' + q + D[i].unitName + ' (+' + money(q * D[i].unit) + '원)'); }
@@ -11737,9 +11940,11 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
     L.push('1. 성함 / 연락처: ' + (S.name || '-') + ' / ' + (S.phone ? digits(S.phone) : '-'));
     L.push('2. 픽업 날짜 / 시간: ' + (S.date ? korDate(S.date) : '상담에서 정할게요') + ' ' + (S.time || '') + ' (24시간 무인 픽업)');
     L.push('3. 케이크: ' + kindLabel() + ' / ' + sizeLabel() + ' / ' + S.sheet + ' 시트, ' + fillLabel());
-    L.push('   - 색: 바탕 ' + (API.colors()[S.body] || API.colors().white).name + ', 테두리와 꾸밈 ' + (API.colors()[S.color] || API.colors().white).name);
-    var dl = decoLines();
-    if (dl.length) { L.push('   - 추가 꾸미기: ' + dl.join(', ')); }
+    if (S.sheetMode !== 'xmas') {
+      L.push('   - 색: 바탕 ' + (API.colors()[S.body] || API.colors().white).name + ', 테두리와 꾸밈 ' + (API.colors()[S.color] || API.colors().white).name);
+      var dl = decoLines();
+      if (dl.length) { L.push('   - 추가 꾸미기: ' + dl.join(', ')); }
+    }
     if (S.plateUp) { L.push('   - 더 큰 케이크 판으로 변경 (+1,000원)'); }
     L.push('4. 문구: ' + (S.msg ? '"' + S.msg + '" (' + clen(S.msg) + '자)' : '(상담에서 정할게요)'));
     L.push('5. 초 구매: ' + (S.candle === 'use' ? ('초 구매할게요' + (S.candleNo ? ' ' + S.candleNo : ' (번호는 채팅으로 알려드릴게요)')) : '구매 안 함'));
@@ -12126,5 +12331,61 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
 
 </script>
 <script src="track.js?v=1" defer></script>
+
+<script>
+(function(){
+  var btn = document.getElementById('visitToggle');
+  var panel = document.getElementById('visitHistory');
+  var printBtn = document.getElementById('visitPrint');
+  var root = document.getElementById('visitPrintRoot');
+  if (!btn || !panel) { return; }
+  var lbl = btn.querySelector('.vt-t b');
+  var lblOpen = '강사 이력 접어 두기';
+  var lblClosed = lbl ? lbl.textContent : '';
+  function setOpen(open){
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    panel.hidden = !open;
+    if (lbl) { lbl.textContent = open ? lblOpen : lblClosed; }
+  }
+  btn.addEventListener('click', function(){
+    setOpen(btn.getAttribute('aria-expanded') !== 'true');
+  });
+  function clearPrint(){
+    document.body.classList.remove('printing-visit');
+    if (root) { root.innerHTML = ''; }
+  }
+  window.addEventListener('afterprint', clearPrint);
+  var closeBtn = document.getElementById('visitClose');
+  if (closeBtn) {
+    closeBtn.addEventListener('click', function(){
+      setOpen(false);
+      var r = btn.getBoundingClientRect();
+      window.scrollTo({ top: r.top + window.scrollY - 130, behavior: 'smooth' });
+      btn.focus({ preventScroll: true });
+    });
+  }
+  function preparePrint(){
+    if (!panel || !root) { return false; }
+    var c = panel.cloneNode(true);
+    c.removeAttribute('id');
+    c.removeAttribute('hidden');
+    c.removeAttribute('aria-labelledby');
+    var pb = c.querySelector('.vh-print');
+    if (pb && pb.parentNode) { pb.parentNode.removeChild(pb); }
+    var pc = c.querySelector('.vh-close-row');
+    if (pc && pc.parentNode) { pc.parentNode.removeChild(pc); }
+    root.innerHTML = '';
+    root.appendChild(c);
+    document.body.classList.add('printing-visit');
+    return true;
+  }
+  window.__visitPreparePrint = preparePrint;
+  if (printBtn && root) {
+    printBtn.addEventListener('click', function(){
+      if (preparePrint()) { window.print(); setTimeout(clearPrint, 600); }
+    });
+  }
+})();
+</script>
 </body>
 </html>
