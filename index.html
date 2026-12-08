@@ -1941,7 +1941,7 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
       </div>
 
       <div class="wlab">케이크 맛 (시트)</div>
-      <div class="wchips" role="group" aria-label="시트 맛">
+      <div class="wchips" id="wSheetChips" role="group" aria-label="시트 맛">
         <button type="button" data-wsheet="바닐라" aria-pressed="true">바닐라</button>
         <button type="button" data-wsheet="초코" aria-pressed="false">초코<small>+3,000원</small></button>
       </div>
@@ -1955,9 +1955,9 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
         <button type="button" data-wfill="유자" aria-pressed="false">유자</button>
         <button type="button" data-wfill="흑임자" aria-pressed="false">흑임자</button>
         <button type="button" data-wfill="얼그레이" aria-pressed="false">얼그레이</button>
-        <button type="button" data-wfill="생딸기" aria-pressed="false">생딸기<small>+10,000원</small></button>
+        <button type="button" data-wfill="생딸기" aria-pressed="false">생딸기<small id="wStrawAdd">+10,000원</small></button>
       </div>
-      <p class="whint">생딸기를 고르면 다른 필링은 꺼지고 생딸기 필링 하나만 들어가요. 모든 사이즈 10,000원이 추가돼요.</p>
+      <p class="whint" id="wFillHint">생딸기를 고르면 다른 필링은 꺼지고 생딸기 필링 하나만 들어가요. 모든 사이즈 10,000원이 추가돼요.</p>
     </div>
 
     <div class="wamt" data-wamt hidden></div>
@@ -1968,8 +1968,9 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
         <ul>
           <li>미니 12cm는 1~2인, 1호 16cm는 2~4인, 2호 19cm는 5~7인, 3호 21cm는 8~10인이에요.</li>
           <li>2단 케이크는 2호 이상에서 상담으로 진행해요.</li>
-          <li>초코 시트는 3,000원이 추가돼요.</li>
-          <li>생딸기 필링은 모든 사이즈 10,000원이 추가돼요.</li>
+          <li id="wSheetAddNote">초코 시트는 3,000원이 추가돼요.</li>
+          <li id="wStrawAddNote">생딸기 필링은 모든 사이즈 10,000원이 추가돼요.</li>
+          <li id="wXmasTasteNote" hidden>크리스마스 라인업은 바닐라 시트와 정해진 크림으로 만들고, 더블 불꽃 포토케이크만 생딸기로 바꿀 수 있어요 (+10,000원). 생딸기가 들어가는 라인업은 생딸기가 기본으로 들어가요.</li>
           <li>기본은 100% 동물성 생크림이고, 겉 크림은 이탈리안 머랭 버터크림이에요.</li>
           <li>급행은 전날 10,000원, 당일 30,000원이 추가돼요. 일반 포토케이크와 불꽃 포토케이크만 가능해요.</li>
           <li>레터링과 생딸기, 크리스마스 케이크는 최소 이틀 전까지 예약해 주세요.</li>
@@ -4617,7 +4618,7 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
       r.fixed = true;
       if (xi.sizes) { xp = xi.sizes[state.xmasSize] || xi.sizes.s1; }
       r.lines.push({l: xi.n, v: won(xp) + '원'});
-      if (state.sheet === '초코') { xp += 3000; r.lines.push({l:'초코시트', v:'+ 3,000원'}); }
+      /* 크리스마스 라인업은 바닐라 시트로 고정이라 초코 추가금이 없어요 */
       if (xi.kind === 'flame' && state.flamePaper !== 'none') {
         /* 크리스마스 더블 불꽃은 시즌 할인가에 타는 종이 손글씨가 포함돼 있어요 */
         r.lines.push({l: state.flamePaper === 'calendar' ? '타는 종이 달력 그리기' : '타는 종이 손글씨', v:'시즌 가격에 포함'});
@@ -4626,7 +4627,7 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
         xp += 10000;
         r.lines.push({l:'생딸기 변경', v:'+ 10,000원'});
       }
-      if (state.straw) {
+      if (state.straw && !xi.straw) {
         r.lines.push({l:'생딸기 연출', v: state.strawLook === 'show' ? '겉으로 보이게' : '겉은 크림으로 덮음'});
       }
       if (state.topper === 'merry' && xi.topper) {
@@ -4783,6 +4784,18 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
     }
     state.straw = !!xi.straw;
     if (!xi.topper) { state.topper = 'none'; }
+    normalizeXmasTaste();
+  }
+
+  /* 크리스마스 라인업은 맛이 정해져 있어요: 바닐라 시트, 기본 생크림,
+     생딸기는 불꽃 라인업에서만 골라요 (생딸기 라인업은 기본 포함) */
+  function normalizeXmasTaste(){
+    if (state.sheetMode !== 'xmas') { return; }
+    var xi = xmasById(state.xmas) || XMAS[0];
+    state.sheet = '바닐라';
+    state.fill = '기본 생크림';
+    state.plateUp = false;
+    if (xi.kind !== 'flame') { state.straw = !!xi.straw; }
   }
 
   function syncSheet(){
@@ -5036,6 +5049,7 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
       }
     }
     if (state.fill === '딸기') { state.fill = '기본 생크림'; }
+    if (state.sheetMode === 'xmas') { normalizeXmasTaste(); }
     if (state.kind === 'flame' && state.size === 'mini') { state.size = 's1'; state.plateUp = false; }
     /* 불꽃 포토케이크는 불꽃이 타오르는 구조라 윗면 테두리를 쉘(조개)로 고정해요 */
     if (state.kind === 'flame' && design.top !== 'shell') {
@@ -11032,6 +11046,7 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
     setSheet: setSheet,
     setXmas: function(id){ state.xmas = id; applyXmasState(); render(); },
     setXmasSize: function(v){ state.xmasSize = v; applyXmasState(); render(); },
+    xmasTaste: normalizeXmasTaste,
     setTopper: function(v){ state.topper = v; render(); },
     setStrawLook: function(v){ state.strawLook = v; render(); },
     setPlateMsg: function(v){ state.plateMsg = v; $('plateMsgInput').value = v; },
@@ -11113,7 +11128,7 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
       for (var i = 0; i < XMAS.length; i++) {
         var x = XMAS[i];
         if (x.cls) { continue; }
-        out.push({ id:x.id, n:x.n, s:x.s || '', sz:x.sz || '', price:x.price, sizes:x.sizes || null, kind:x.kind, shots:x.shots || [] });
+        out.push({ id:x.id, n:x.n, s:x.s || '', sz:x.sz || '', price:x.price, sizes:x.sizes || null, kind:x.kind, straw:!!x.straw, topper:!!x.topper, shots:x.shots || [] });
       }
       return out;
     },
@@ -11568,9 +11583,12 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
   function pickKind(key){
     var k = KIND_OF[key];
     if (!k) { return; }
+    var wasXmas = (S.sheetMode === 'xmas');
     if (key === 'xmas') { S.sheetMode = 'xmas'; API.setXmas(S.xmas || 'flame-double'); }
     else { S.sheetMode = k.mode; S.kind = k.kind; }
-    paintKinds(); paintSizes(); refreshAmount(); refreshNext();
+    /* 크리스마스에서 다른 케이크로 바꾸면 라인업에 맞춰 두었던 필링은 풀어요 */
+    if (wasXmas && key !== 'xmas') { S.straw = false; }
+    paintKinds(); paintSizes(); paintTaste(); refreshAmount(); refreshNext();
     API.saveDraft();
   }
   function paintKinds(){
@@ -11608,8 +11626,13 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
     for (var i = 0; i < list.length; i++) { if (list[i].id === S.xmas) { return list[i]; } }
     return null;
   }
-  /* 크리스마스 라인업: 추가 꾸미기와 색상 칸을 숨기고, 생딸기는 불꽃 라인업에서만 보여 줘요 */
+  /* 크리스마스 라인업은 바닐라 시트와 기본 생크림으로 고정해요 (불꽃만 생딸기 선택) */
+  function normalizeXmasTaste(){
+    if (API.xmasTaste) { API.xmasTaste(); }
+  }
+  /* 크리스마스 라인업: 추가 꾸미기와 색상 칸을 숨기고, 시트와 필링은 정해진 대로만 보여 줘요 */
   function paintXmasRules(){
+    normalizeXmasTaste();
     var on = (S.sheetMode === 'xmas');
     var det = $('wDecoDet');
     if (det) { det.hidden = on; }
@@ -11617,15 +11640,47 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
     var n1 = $('wXmasNote'), n2 = $('wXmasFixedNote');
     if (n1) { n1.hidden = !on; if (on) { n1.textContent = txt; } }
     if (n2) { n2.hidden = !on; if (on) { n2.textContent = txt; } }
+
+    /* 시트는 바닐라로 고정이라 초코 칸을 숨기고, 필링은 기본 생크림과
+       생딸기(불꽃 라인업의 추가금, 생딸기 라인업은 기본 포함)만 보여 줘요 */
     var x = on ? currentXmas() : null;
+    var inc = !!(x && x.straw);
     var canStraw = !on || !!(x && x.kind === 'flame' && !x.straw);
-    var sbtn = document.querySelector('#wFill [data-wfill="생딸기"]');
-    if (sbtn) { sbtn.style.display = canStraw ? '' : 'none'; }
-    if (!canStraw && S.straw) {
-      S.straw = false;
-      paintTaste();
-      refreshAmount();
+    var sheetBtns = document.querySelectorAll('#wiz [data-wsheet]');
+    for (var si = 0; si < sheetBtns.length; si++) {
+      var sv = sheetBtns[si].getAttribute('data-wsheet');
+      sheetBtns[si].style.display = (!on || sv === '바닐라') ? '' : 'none';
     }
+    var fillBtns = document.querySelectorAll('#wiz [data-wfill]');
+    for (var fi = 0; fi < fillBtns.length; fi++) {
+      var fv = fillBtns[fi].getAttribute('data-wfill'), show = true;
+      if (on) {
+        if (fv === '생딸기') { show = canStraw || inc; }
+        else if (fv === '기본 생크림') { show = !inc; }
+        else { show = false; }
+      }
+      fillBtns[fi].style.display = show ? '' : 'none';
+      if (on && fv === '생딸기' && inc) {
+        fillBtns[fi].disabled = true;
+        fillBtns[fi].setAttribute('aria-disabled', 'true');
+      } else {
+        fillBtns[fi].disabled = false;
+        fillBtns[fi].removeAttribute('aria-disabled');
+      }
+    }
+    var add = $('wStrawAdd');
+    if (add) { add.textContent = inc ? '기본 포함' : '+10,000원'; }
+    var hint = $('wFillHint');
+    if (hint) {
+      hint.textContent = !on
+        ? '생딸기를 고르면 다른 필링은 꺼지고 생딸기 필링 하나만 들어가요. 모든 사이즈 10,000원이 추가돼요.'
+        : (inc ? '이 라인업은 생딸기가 기본으로 들어가요. 다른 크림 맛은 고를 수 없어요.'
+               : '기본은 생크림으로 만들고, 생딸기로 바꾸시면 10,000원이 추가돼요.');
+    }
+    var sa = $('wSheetAddNote'), sr = $('wStrawAddNote'), xn = $('wXmasTasteNote');
+    if (sa) { sa.hidden = on; }
+    if (sr) { sr.hidden = on; }
+    if (xn) { xn.hidden = !on; }
   }
 
   function paintSizes(){
@@ -11664,6 +11719,7 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
       : '미니 1~2인, 1호 2~4인(가장 인기), 2호 5~7인, 3호 8~10인이에요.';
   }
   function paintTaste(){
+    normalizeXmasTaste();
     var sb = document.querySelectorAll('#wiz [data-wsheet]');
     for (var i = 0; i < sb.length; i++) { sb[i].setAttribute('aria-pressed', sb[i].getAttribute('data-wsheet') === S.sheet ? 'true' : 'false'); }
     var fb = document.querySelectorAll('#wiz [data-wfill]');
@@ -12163,7 +12219,7 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
       if (kd) { pickKind(kd.getAttribute('data-wkind')); return; }
 
       var xm = closest('#wiz [data-wxmas]');
-      if (xm) { API.setXmas(xm.getAttribute('data-wxmas')); paintKinds(); paintSizes(); refreshAmount(); return; }
+      if (xm) { API.setXmas(xm.getAttribute('data-wxmas')); paintKinds(); paintSizes(); paintTaste(); refreshAmount(); API.saveDraft(); return; }
 
       var sz = closest('#wiz [data-wsize]');
       if (sz) {
