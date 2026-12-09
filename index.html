@@ -1597,6 +1597,7 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
 .wkind[aria-pressed="true"] .ck{display:block;}
 .wkind.is-locked{opacity:.45;filter:grayscale(.6);}
 .wkind.is-locked .tx em{color:var(--ink-soft);}
+#wSizes button.is-locked{opacity:.45;filter:grayscale(.6);}
 #wPickedDrop{margin-left:6px;}
 
 .wxmas{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px;}
@@ -11775,7 +11776,10 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
       if (!s) { continue; }
       var on = (S.sheetMode === 'xmas') ? (S.xmasSize === k) : (S.size === k);
       var sub = esc(s.cm) + ((SIZE_PEOPLE[k] && s.cm !== '상담') ? ', ' + SIZE_PEOPLE[k] : '');
-      html += '<button type="button" data-wsize="' + k + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+      /* 불꽃 포토케이크는 1호부터라 미니는 고를 수 없어요 */
+      var offSize = !!(S.sheetMode !== 'xmas' && S.kind === 'flame' && k === 'mini');
+      html += '<button type="button" data-wsize="' + k + '" aria-pressed="' + (on ? 'true' : 'false') + '"' +
+              (offSize ? ' aria-disabled="true" class="is-locked" title="불꽃 포토케이크는 1호부터 가능해요"' : '') + '>' +
               esc(s.label) + '<small>' + sub + '</small></button>';
     }
     box.innerHTML = html;
@@ -12297,6 +12301,7 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
       var sz = closest('#wiz [data-wsize]');
       if (sz) {
         var sv = sz.getAttribute('data-wsize');
+        if (S.sheetMode !== 'xmas' && S.kind === 'flame' && sv === 'mini') { API.toast('불꽃 포토케이크는 미니 사이즈가 없어요. 1호부터 고르실 수 있어요.'); return; }
         if (S.sheetMode === 'xmas') { S.xmasSize = sv; API.setXmas(S.xmas); }
         else { S.size = sv; }
         paintSizes(); paintTaste(); refreshAmount(); API.saveDraft(); return;
