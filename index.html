@@ -11584,10 +11584,10 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
   /* ---------------- 2단계 ---------------- */
   var KIND_OF = { photo:{mode:'photo', kind:'photo'}, flame:{mode:'flame', kind:'flame'}, letter:{mode:'letter', kind:'letter'}, xmas:{mode:'xmas', kind:'flame'}, ice:{mode:'other', kind:'ice'} };
   /* 가게 디자인은 폴더에 따라 만드는 케이크가 정해져 있어요.
-     불꽃 디자인 폴더는 불꽃 포토케이크, 포토 케이크 폴더는 포토케이크,
+     불꽃 디자인 폴더와 불꽃 동영상 리뷰 폴더는 불꽃 포토케이크, 포토 케이크 폴더는 포토케이크,
      얼음소주 폴더는 얼음소주 케이크, 크리스마스 시즌 폴더는 크리스마스 케이크로 주문하고,
      나머지 폴더는 모두 일반 레터링 케이크로 주문해요. */
-  var DESIGN_KIND = { flame:'flame', photo:'photo', ice:'ice', season:'xmas' };
+  var DESIGN_KIND = { flame:'flame', photo:'photo', ice:'ice', season:'xmas', cmxbahfwf97:'flame' };
   function kindOfDesign(d){
     if (!d) { return ''; }
     return DESIGN_KIND[d.cat] || 'letter';
