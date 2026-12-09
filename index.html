@@ -1595,6 +1595,9 @@ body[data-lang]:not([data-lang="ko"]) .tabbar-inner{gap:3px;}
 .wkind .ck{position:absolute;right:11px;top:11px;display:none;width:20px;height:20px;border-radius:50%;background:var(--red);color:#fff;font-size:12px;font-weight:900;line-height:20px;text-align:center;}
 .wkind[aria-pressed="true"]{border-color:var(--red);background:#FFF8F9;box-shadow:0 6px 16px rgba(198,40,40,.12);}
 .wkind[aria-pressed="true"] .ck{display:block;}
+.wkind.is-locked{opacity:.45;filter:grayscale(.6);}
+.wkind.is-locked .tx em{color:var(--ink-soft);}
+#wPickedDrop{margin-left:6px;}
 
 .wxmas{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px;}
 .wxmas button{display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:14px;border:1.5px solid var(--pink-line);background:#fff;text-align:left;}
@@ -1866,6 +1869,7 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
         <b id="wPickedTitle"></b>
         <a id="wPickedLink" href="#" target="_blank" rel="noopener">사진 링크 열기 ↗</a>
         <br><button type="button" class="chg" id="wPickedChg">바꾸기</button>
+        <button type="button" class="chg" id="wPickedDrop" hidden>가게 디자인 빼기</button>
       </div>
     </div>
 
@@ -1910,6 +1914,7 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
       </button>
     </div>
 
+    <p class="whint" id="wKindLock" hidden></p>
     <div class="wxnote" id="wXmasNote" hidden></div>
     <div class="wxmas" id="wXmas" hidden></div>
 
@@ -11372,6 +11377,7 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
   function setRef(d){
     if (!d) { return; }
     API.refSet({ id:d.id, cat:d.cat, src:d.src, desc:d.desc || '' });
+    applyDesignLock();
     renderGrid(); renderPicked(); refreshNext(); saveW();
     if (W.step === 6) { renderRows(); }
   }
@@ -11388,12 +11394,14 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
       t.textContent = '#' + noOf({ id:r.id, cat:r.cat }) + ' ' + (r.desc || ((catName(r.cat) || '케이크') + ' 케이크 사진')) + (p ? ' + 내가 올린 사진' : '');
       a.href = photoUrl(d);
       a.hidden = false;
+      if ($('wPickedDrop')) { $('wPickedDrop').hidden = false; }
     } else {
       img.src = p.url;
       img.alt = '올린 참고 사진';
       t.textContent = '내가 올린 참고 사진';
       a.href = p.url;
       a.hidden = false;
+      if ($('wPickedDrop')) { $('wPickedDrop').hidden = true; }
     }
     box.hidden = false;
   }
@@ -11574,28 +11582,85 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
 
   /* ---------------- 2단계 ---------------- */
   var KIND_OF = { photo:{mode:'photo', kind:'photo'}, flame:{mode:'flame', kind:'flame'}, letter:{mode:'letter', kind:'letter'}, xmas:{mode:'xmas', kind:'flame'}, ice:{mode:'other', kind:'ice'} };
+  /* 가게 디자인은 폴더에 따라 만드는 케이크가 정해져 있어요.
+     불꽃 디자인 폴더는 불꽃 포토케이크, 포토 케이크 폴더는 포토케이크,
+     얼음소주 폴더는 얼음소주 케이크, 크리스마스 시즌 폴더는 크리스마스 케이크로 주문하고,
+     나머지 폴더는 모두 일반 레터링 케이크로 주문해요. */
+  var DESIGN_KIND = { flame:'flame', photo:'photo', ice:'ice', season:'xmas' };
+  function kindOfDesign(d){
+    if (!d) { return ''; }
+    return DESIGN_KIND[d.cat] || 'letter';
+  }
+  /* 가게 디자인을 골랐을 때만 종류를 잠그고, 내 사진만 올린 주문은 잠그지 않아요. */
+  function lockedKindKey(){
+    var r = API.refInfo();
+    return r ? kindOfDesign(r) : '';
+  }
+  function kindLabelOf(key){
+    if (key === 'xmas') { return '크리스마스 케이크'; }
+    var K = API.kinds();
+    return (K[key] && K[key].label) ? K[key].label : '';
+  }
   function currentKindKey(){
     var m = S.sheetMode;
     if (m === 'xmas') { return 'xmas'; }
     if (m === 'other') { return S.kind === 'ice' ? 'ice' : ''; }
     return (m === 'photo' || m === 'flame' || m === 'letter') ? m : '';
   }
-  function pickKind(key){
+  /* 종류를 실제로 바꾸는 부분만 따로 뒀어요. 고객이 누를 때와 디자인에 맞춰 잠글 때 함께 써요. */
+  function setKindKey(key){
     var k = KIND_OF[key];
-    if (!k) { return; }
+    if (!k) { return false; }
     var wasXmas = (S.sheetMode === 'xmas');
     if (key === 'xmas') { S.sheetMode = 'xmas'; API.setXmas(S.xmas || 'flame-double'); }
     else { S.sheetMode = k.mode; S.kind = k.kind; }
     /* 크리스마스에서 다른 케이크로 바꾸면 라인업에 맞춰 두었던 필링은 풀어요 */
     if (wasXmas && key !== 'xmas') { S.straw = false; }
+    /* 불꽃 포토케이크는 미니 사이즈가 없고, 더 큰 판으로도 바꾸지 않아요 */
+    if (S.kind === 'flame' && S.size === 'mini') { S.size = 's1'; S.plateUp = false; }
+    return true;
+  }
+  function pickKind(key){
+    var lock = lockedKindKey();
+    if (lock && key !== lock) {
+      API.toast('고르신 가게 디자인은 ' + kindLabelOf(lock) + '로만 주문할 수 있어요. 다른 종류로 주문하시려면 1단계에서 가게 디자인을 빼 주세요.');
+      return;
+    }
+    if (!setKindKey(key)) { return; }
     paintKinds(); paintSizes(); paintTaste(); refreshAmount(); refreshNext();
     API.saveDraft();
+  }
+  /* 가게 디자인을 골랐을 때 그 디자인 종류로 맞춰요. 이전에 골라 둔 종류가 남아 있으면 바로 잡아요. */
+  function applyDesignLock(){
+    var lock = lockedKindKey();
+    if (lock && currentKindKey() !== lock) {
+      setKindKey(lock);
+      paintSizes(); paintTaste(); refreshAmount(); refreshNext();
+    }
+    paintKinds();
   }
   function paintKinds(){
     paintXmasRules();
     var cur = currentKindKey();
+    var lock = lockedKindKey();
     var b = document.querySelectorAll('#wiz [data-wkind]');
-    for (var i = 0; i < b.length; i++) { b[i].setAttribute('aria-pressed', b[i].getAttribute('data-wkind') === cur ? 'true' : 'false'); }
+    for (var i = 0; i < b.length; i++) {
+      var key = b[i].getAttribute('data-wkind');
+      b[i].setAttribute('aria-pressed', key === cur ? 'true' : 'false');
+      var off = !!(lock && key !== lock);
+      b[i].setAttribute('aria-disabled', off ? 'true' : 'false');
+      b[i].classList.toggle('is-locked', off);
+    }
+    var lk = $('wKindLock');
+    if (lk) {
+      if (lock) {
+        lk.hidden = false;
+        lk.innerHTML = '고르신 가게 디자인은 <b>' + esc(kindLabelOf(lock)) + '</b>로만 만들 수 있어요. 다른 종류로 주문하시려면 1단계에서 <b>가게 디자인을 빼거나</b> 내 사진을 올려 주세요.';
+      } else {
+        lk.hidden = true;
+        lk.innerHTML = '';
+      }
+    }
     var box = $('wXmas');
     if (!box) { return; }
     if (S.sheetMode !== 'xmas') { box.hidden = true; box.innerHTML = ''; return; }
@@ -12218,6 +12283,14 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
       var kd = closest('#wiz [data-wkind]');
       if (kd) { pickKind(kd.getAttribute('data-wkind')); return; }
 
+      /* 가게 디자인 선택을 빼면 내 사진 주문이라 종류를 다시 자유롭게 골라요 */
+      if (closest('#wPickedDrop')) {
+        try { API.refClear(); } catch (e) {}
+        applyDesignLock(); renderGrid(); renderPicked(); refreshNext(); refreshAmount(); saveW();
+        API.toast('가게 디자인 선택을 뺐어요. 이제 케이크 종류를 자유롭게 고를 수 있어요.');
+        return;
+      }
+
       var xm = closest('#wiz [data-wxmas]');
       if (xm) { API.setXmas(xm.getAttribute('data-wxmas')); paintKinds(); paintSizes(); paintTaste(); refreshAmount(); API.saveDraft(); return; }
 
@@ -12373,7 +12446,7 @@ body:not([data-tab="order"]) .wiz-nav{display:none;}
   window.__wiz = {
     goStep: goStep,
     step: function(){ return W.step; },
-    designPicked: function(){ W.tab = 'shop'; paintTabs(); renderPicked(); renderGrid(); goStep(1); },
+    designPicked: function(){ W.tab = 'shop'; paintTabs(); applyDesignLock(); renderPicked(); renderGrid(); goStep(1); },
     text: buildText,
     state: W
   };
