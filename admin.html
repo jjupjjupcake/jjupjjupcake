@@ -199,7 +199,31 @@ textarea.input{min-height:78px;resize:vertical;line-height:1.55;}
 .gdacts .btn{flex:1;margin:0;min-height:40px;font-size:11.5px;padding:6px 4px;border-radius:10px;
   line-height:1.3;text-align:center;}
 .gdnote{font-size:11px;color:var(--muted);font-weight:700;line-height:1.55;margin:10px 0 0;}
-@media (max-width:359px){.gdthumb{width:72px;height:102px;}.gdbody b{font-size:12.5px;}.gdacts .btn{font-size:11px;}}
+.gdthumb.full{height:auto;background:#FFF9FB;}
+.gdthumb.full img{height:auto;object-fit:contain;object-position:top center;}
+.gdname{display:block;width:100%;margin:0;padding:0;border:0;background:none;font:inherit;text-align:left;cursor:pointer;}
+.gdpx{display:inline-block;margin-top:7px;font-size:10.5px;font-weight:900;color:#A97D88;
+  background:#fff;border:1px solid var(--pink-line);border-radius:6px;padding:2px 7px;letter-spacing:.01em;}
+.gdtext{margin-top:11px;padding:11px 12px 12px;border:1px solid var(--pink-line);border-radius:13px;background:#FFF9FB;}
+.gdtext p{margin:0 0 9px;font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.55;word-break:keep-all;}
+.gdtext p b{color:#8A5B65;font-weight:900;}
+.gdtext .btn{width:100%;margin:0;}
+@media (max-width:359px){.gdthumb{width:72px;height:102px;}.gdthumb.full{height:auto;}.gdbody b{font-size:12.5px;}.gdacts .btn{font-size:11px;}}
+
+/* 안내서 크게 보기 */
+.gdview{position:fixed;inset:0;z-index:65;background:#FDF6F8;display:flex;flex-direction:column;}
+.gdview-top{flex:0 0 auto;display:flex;align-items:center;gap:9px;background:#fff;
+  border-bottom:1px solid var(--pink-line);padding:calc(10px + env(safe-area-inset-top)) 13px 10px;}
+.gdview-top b{flex:1;min-width:0;font-size:13.5px;font-weight:900;color:#4A2E34;line-height:1.35;word-break:keep-all;}
+.gdview-tabs{flex:0 0 auto;display:flex;gap:6px;background:#fff;padding:8px 13px 10px;border-bottom:1px solid var(--pink-line);}
+.gdview-tabs button{flex:1;min-height:38px;border:1px solid var(--pink-line);background:#FFF9FB;color:#8A5B65;
+  font-size:12.5px;font-weight:900;border-radius:10px;cursor:pointer;font-family:inherit;}
+.gdview-tabs button.on{background:var(--pink);border-color:var(--pink-deep);color:var(--red);}
+.gdview-body{flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;padding:10px 13px;}
+.gdview-body img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--pink-line);background:#fff;}
+.gdview-acts{flex:0 0 auto;display:flex;gap:7px;background:#fff;border-top:1px solid var(--pink-line);
+  padding:10px 13px calc(10px + env(safe-area-inset-bottom));}
+.gdview-acts .btn{flex:1;margin:0;min-height:48px;}
 
 /* 사진 상세 시트 */
 .sheet{position:fixed;inset:0;z-index:60;background:rgba(32,20,24,.62);display:flex;align-items:flex-end;}
@@ -642,34 +666,61 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
     <!-- 안내서 그림 보내기 -->
     <section class="card" id="guideCard">
       <h2>안내서 그림 보내기</h2>
-      <p class="sub">손님에게 그대로 보내는 안내서 그림이에요. 그림을 누르면 크게 볼 수 있고, 그림 복사를 눌러 카톡 채팅방에 붙여넣거나 카톡으로 보내기를 눌러 바로 보낼 수 있어요.</p>
+      <p class="sub">손님에게 그대로 보내는 안내서 그림이에요. 그림을 누르면 크게 볼 수 있고, 저장을 눌러 폰에 저장한 뒤 카톡에서 사진을 골라 보내면 글씨가 흐려지지 않아요.</p>
 
       <div class="gdlist">
         <div class="gditem">
-          <button type="button" class="gdthumb" data-guide-view="images/guide-firephoto.png" aria-label="불꽃 포토 케이크 안내서 크게 보기"><img src="images/guide-firephoto-thumb.jpg" alt="불꽃 포토 케이크 사용 안내서" loading="lazy" width="84" height="118"></button>
+          <button type="button" class="gdthumb full" data-guide-view="firephoto" data-guide-page="0" aria-label="불꽃 포토 케이크 사용 안내서 1장 크게 보기"><img src="images/guide-firephoto-1.png" alt="불꽃 포토 안내서 1장 표지와 사용 전 준비" loading="lazy" width="84" height="130"></button>
           <div class="gdbody">
-            <b>불꽃 포토 케이크 사용 안내서</b>
-            <span class="gddesc">불꽃 사용 전 준비, 켜는 방법, 보관과 주의사항을 한 장에 담았어요.</span>
+            <button type="button" class="gdname" data-guide-view="firephoto" data-guide-page="0"><b>1장 표지와 사용 전 준비</b></button>
+            <span class="gddesc">영상 촬영 준비, 실내 사용, 불꽃을 붙이는 도구</span>
+            <span class="gdpx">1080×1674</span>
             <div class="gdacts">
-              <button type="button" class="btn primary sm" data-guide-copy="firephoto">그림 복사</button>
-              <button type="button" class="btn outline sm" data-guide-share="firephoto">카톡으로 보내기</button>
+              <button type="button" class="btn primary sm" data-guide-save="firephoto" data-guide-page="0">저장</button>
             </div>
           </div>
         </div>
         <div class="gditem">
-          <button type="button" class="gdthumb" data-guide-view="images/guide-lunchbox.png" aria-label="도시락케이크 만들기 안내서 크게 보기"><img src="images/guide-lunchbox-thumb.jpg" alt="도시락케이크 만들기 안내서" loading="lazy" width="84" height="118"></button>
+          <button type="button" class="gdthumb full" data-guide-view="firephoto" data-guide-page="1" aria-label="불꽃 포토 케이크 사용 안내서 2장 크게 보기"><img src="images/guide-firephoto-2.png" alt="불꽃 포토 안내서 2장 불꽃 태우는 방법" loading="lazy" width="84" height="102"></button>
           <div class="gdbody">
-            <b>도시락케이크 만들기 안내서</b>
+            <button type="button" class="gdname" data-guide-view="firephoto" data-guide-page="1"><b>2장 불꽃 태우는 방법</b></button>
+            <span class="gddesc">불이 붙은 뒤 연출, 다 탄 뒤 정리, 포토 종이</span>
+            <span class="gdpx">1080×1305</span>
+            <div class="gdacts">
+              <button type="button" class="btn primary sm" data-guide-save="firephoto" data-guide-page="1">저장</button>
+            </div>
+          </div>
+        </div>
+        <div class="gditem">
+          <button type="button" class="gdthumb full" data-guide-view="firephoto" data-guide-page="2" aria-label="불꽃 포토 케이크 사용 안내서 3장 크게 보기"><img src="images/guide-firephoto-3.png" alt="불꽃 포토 안내서 3장 보관과 주의사항" loading="lazy" width="84" height="119"></button>
+          <div class="gdbody">
+            <button type="button" class="gdname" data-guide-view="firephoto" data-guide-page="2"><b>3장 보관과 주의사항</b></button>
+            <span class="gddesc">보관 방법, 시식 팁, 주의사항</span>
+            <span class="gdpx">1080×1532</span>
+            <div class="gdacts">
+              <button type="button" class="btn primary sm" data-guide-save="firephoto" data-guide-page="2">저장</button>
+            </div>
+          </div>
+        </div>
+        <div class="gditem">
+          <button type="button" class="gdthumb" data-guide-view="lunchbox" aria-label="도시락케이크 만들기 안내서 크게 보기"><img src="images/guide-lunchbox-thumb.jpg" alt="도시락케이크 만들기 안내서" loading="lazy" width="84" height="118"></button>
+          <div class="gdbody">
+            <button type="button" class="gdname" data-guide-view="lunchbox"><b>도시락케이크 만들기 안내서</b></button>
             <span class="gddesc">구성품과 만드는 방법 4단계, 보관 방법을 담았어요.</span>
             <div class="gdacts">
-              <button type="button" class="btn primary sm" data-guide-copy="lunchbox">그림 복사</button>
+              <button type="button" class="btn primary sm" data-guide-save="lunchbox">저장</button>
               <button type="button" class="btn outline sm" data-guide-share="lunchbox">카톡으로 보내기</button>
             </div>
           </div>
         </div>
       </div>
 
-      <p class="gdnote">카톡으로 보내기를 누르면 폰의 공유 창이 열려요. 공유가 안 되는 폰에서는 그림이 폰에 저장되고, 그림 복사가 안 되는 폰에서는 공유 창이 대신 열려요. 그림은 원본 그대로 보내져 글씨가 흐려지지 않아요.</p>
+      <div class="gdtext">
+        <p><b>그림이 카톡에 빗금으로 뜨면</b><br>그림 대신 글씨만 보내 주세요. 아래 버튼을 누르면 안내서 전문이 복사되고, 카톡에 붙여넣으면 돼요.</p>
+        <button type="button" class="btn outline" data-guide-text="firephoto">글씨만 복사</button>
+      </div>
+
+      <p class="gdnote">저장을 눌러 폰에 저장한 뒤 카톡에서 사진을 골라 보내면 원본 그대로 보내져 글씨가 흐려지지 않아요. 카톡으로 보내기를 누르면 폰의 공유 창이 열려요. 공유가 안 되는 폰에서는 그림이 폰에 저장돼요.</p>
     </section>
 
     <section class="card" id="copyCard">
@@ -862,6 +913,21 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
     <div class="ed-bar ed-last">
       <button type="button" class="btn ghost" id="edPrev">이전 사진</button>
       <button type="button" class="btn primary" id="edNext">이 사진 확인</button>
+    </div>
+  </div>
+
+  <div class="gdview" id="gdView" role="dialog" aria-modal="true" aria-label="안내서 크게 보기" hidden>
+    <div class="gdview-top">
+      <b id="gdViewTitle">불꽃 포토 케이크 사용 안내서</b>
+      <button type="button" class="sheet-x" id="gdViewClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="gdview-tabs" id="gdViewTabs" role="tablist" aria-label="안내서 장 고르기" hidden></div>
+    <div class="gdview-body" id="gdViewBody">
+      <img id="gdViewImg" alt="">
+    </div>
+    <div class="gdview-acts">
+      <button type="button" class="btn primary" id="gdViewSave">저장</button>
+      <button type="button" class="btn outline" id="gdViewText">글씨만 복사</button>
     </div>
   </div>
 
@@ -4874,23 +4940,111 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
   }
 
   /* ---------------- 안내서 그림 ---------------- */
-  var GUIDE_IMAGES = [
-    { key: 'firephoto', name: '불꽃 포토 케이크 사용 안내서', file: 'images/guide-firephoto.png' },
-    { key: 'lunchbox', name: '도시락케이크 만들기 안내서', file: 'images/guide-lunchbox.png' }
+  var GUIDE_TEXT = [
+    "불꽃 포토 케이크 사용 안내서",
+    "",
+    "안녕하세요, 쩝쩝박사케이크입니다.",
+    "불꽃 포토 케이크는 특별한 순간을 더욱 빛나게 연출해 주는 케이크입니다.",
+    "사용 전 아래 안내를 꼭 확인해 주세요.",
+    "",
+    "",
+    "1. 사용 전 준비사항",
+    "",
+    "불을 붙이기 전, 영상 촬영 준비를 미리 해 주세요.",
+    "",
+    "불꽃이 순간적으로 타오르기 때문에 사진보다 영상 촬영이 잘 어울립니다.",
+    "핸드폰 녹화를 미리 켜 두고 기다리시면 가장 예쁜 장면을 담을 수 있어요.",
+    "",
+    "🎁 파티 후 이벤트 영상을 쩝쩝박사케이크 인스타그램 업로드에 동의해 주시고 영상을 전달해 주시면,",
+    "도시락케이크 만들기 키트(18,000원 상당)를 무료로 드려요.",
+    "",
+    "- 실내에서도 사용할 수 있어요",
+    "불꽃이 짧고 타는데나 그을음이 거의 없어 실내 사용에도 무리가 없습니다.",
+    "단, 천장이 낮지 않은 곳에서 사용하시고 바람이 없는 공간에서 사용해 주세요.",
+    "",
+    "- 불을 붙이는 도구",
+    "긴 생일초, 성냥, 일반 라이터를 사용해 주세요.",
+    "토치는 케이크 표면을 녹일 수 있어 권장하지 않습니다.",
+    "",
+    "",
+    "2. 불꽃 태우는 방법",
+    "",
+    "사진 종이 가장자리에 긴 초나 성냥, 라이터로 불을 붙여 주세요.",
+    "",
+    "불꽃은 3~5초 안에 빠르게 타오르며 사그라듭니다.",
+    "손으로 만지지 말고 안전거리를 유지해 주세요.",
+    "",
+    "불이 붙은 직후, 영상 속에서 사진 종이 위를 지나가는 불꽃 연출이 하이라이트입니다!",
+    "",
+    "🕯 불꽃이 다 탄 뒤에는 테두리 사이에 끼어 있는 종이 테두리를 걷어내고 드세요.",
+    "종이는 드시면 안 되고, 종이가 닿은 크림 테두리와 떨어진 재도 살짝 걷어낸 뒤 드시면 돼요.",
+    "",
+    "♥ 이벤트가 끝난 뒤에도 맛있게",
+    "",
+    "",
+    "3. 포토 종이와 식용 안전성",
+    "",
+    "포토 종이는 전분으로 만든 식용 종이입니다.",
+    "국내 인증을 받은 식용 색소만 사용해 안전하게 드실 수 있습니다.",
+    "마시멜로처럼 달콤한 맛이 나며, 태우지 않은 부위는 모두 드셔도 됩니다.",
+    "",
+    "",
+    "4. 보관 및 시식 팁",
+    "",
+    "본 제품은 버터크림 케이크입니다.",
+    "- 이벤트 연출은 냉장고에서 꺼내자마자 하시는 것이 가장 좋습니다.",
+    "- 불꽃 종이는 실내와 냉장고의 온도 차로 표면이 약간 젖을 수 있지만, 점화에는 전혀 지장이 없습니다.",
+    "",
+    "연출 후에는 약 20분 정도 실온에 꺼내 두었다가 드시면 버터크림이 부드럽게 녹아 풍미가 더 살아납니다.",
+    "",
+    "- 보관 방법",
+    "반드시 상자에 넣은 채 냉장 보관해 주세요.",
+    "습기나 직사광선을 피해 주세요.",
+    "냉동 보관은 권장하지 않습니다.",
+    "",
+    "⚠️ 불꽃이 붙는 부위에 사진 인쇄를 요청하신 경우, 연소 시 검은 그을음이 사진 표면에 떨어질 수 있습니다.",
+    "",
+    "",
+    "5. 주의사항",
+    "",
+    "- 어린이와 함께 사용할 경우 반드시 보호자가 불을 붙여 주세요.",
+    "- 불을 붙이기 전 주변의 인화성 물질이나 커튼 등은 반드시 치워 주세요.",
+    "- 케이크 표면이나 데코에 직접 불이 닿지 않도록 주의해 주세요.",
+    "",
+    "",
+    "궁금한 점은 카카오채널로 편하게 문의해 주세요.",
+  ].join('\n');
+
+  var GUIDES = [
+    { key: 'firephoto', name: '불꽃 포토 케이크 사용 안내서', text: GUIDE_TEXT, pages: [
+      { label: '1장', name: '표지와 사용 전 준비', file: 'images/guide-firephoto-1.png' },
+      { label: '2장', name: '불꽃 태우는 방법과 포토 종이', file: 'images/guide-firephoto-2.png' },
+      { label: '3장', name: '보관과 주의사항', file: 'images/guide-firephoto-3.png' }
+    ] },
+    { key: 'lunchbox', name: '도시락케이크 만들기 안내서', text: '', pages: [
+      { label: '', name: '', file: 'images/guide-lunchbox.png' }
+    ] }
   ];
   function guideByKey(key){
-    for (var i = 0; i < GUIDE_IMAGES.length; i++) {
-      if (GUIDE_IMAGES[i].key === key) { return GUIDE_IMAGES[i]; }
+    for (var i = 0; i < GUIDES.length; i++) {
+      if (GUIDES[i].key === key) { return GUIDES[i]; }
     }
     return null;
   }
-  function guideFileName(g){
-    return '쩝쩝박사케이크-' + g.name.replace(/\s+/g, '-') + '.png';
-  }
-  function guideLoad(key){
+  function guidePage(key, idx){
     var g = guideByKey(key);
-    if (!g) { return Promise.reject(new Error('no image')); }
-    return fetch(g.file, { cache: 'force-cache' }).then(function(r){
+    if (!g) { return null; }
+    var i = parseInt(idx, 10);
+    if (!(i >= 0 && i < g.pages.length)) { i = 0; }
+    return g.pages[i];
+  }
+  function guideFileName(g, p){
+    return '쩝쩝박사케이크-' + g.name.replace(/\s+/g, '-') + (p.label ? '-' + p.label : '') + '.png';
+  }
+  function guideLoad(key, idx){
+    var p = guidePage(key, idx);
+    if (!p) { return Promise.reject(new Error('no image')); }
+    return fetch(p.file, { cache: 'force-cache' }).then(function(r){
       if (!r.ok) { throw new Error('http ' + r.status); }
       return r.blob();
     }).then(function(blob){
@@ -4898,48 +5052,40 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
       return blob.slice(0, blob.size, 'image/png');
     });
   }
-  function guideCopy(key){
-    if (!guideByKey(key)) { return; }
-    if (!(navigator.clipboard && navigator.clipboard.write && window.ClipboardItem)) {
-      toast('이 폰에서는 그림 복사가 안 돼서 공유 창을 열게요.');
-      guideShare(key, true);
-      return;
-    }
-    toast('그림을 준비하고 있어요');
-    guideLoad(key).then(function(blob){
-      return navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
-    }).then(function(){
-      toast('그림을 복사했어요. 카톡 채팅방을 길게 눌러 붙여넣어 주세요.');
-    }).catch(function(e){
-      if (e && e.name === 'AbortError') { return; }
-      toast('그림 복사가 안 돼서 공유 창을 열게요.');
-      guideShare(key, true);
+  function guideSave(key, idx){
+    var g = guideByKey(key), p = guidePage(key, idx);
+    if (!p) { return; }
+    toast('그림을 저장하고 있어요');
+    guideLoad(key, idx).then(function(blob){
+      guideSaveBlob(g, p, blob);
+    }).catch(function(){
+      window.open(p.file, '_blank');
+      toast('그림을 새 탭에 열었어요. 그림을 길게 눌러 저장해 주세요.');
     });
   }
-  function guideShare(key, fromCopy){
-    var g = guideByKey(key);
-    if (!g) { return; }
-    guideLoad(key).then(function(blob){
-      var file = new File([blob], guideFileName(g), { type: 'image/png' });
+  function guideShare(key, idx){
+    var g = guideByKey(key), p = guidePage(key, idx);
+    if (!p) { return; }
+    guideLoad(key, idx).then(function(blob){
+      var file = new File([blob], guideFileName(g, p), { type: 'image/png' });
       if (!(navigator.share && navigator.canShare && navigator.canShare({ files: [file] }))) {
-        guideSaveBlob(g, blob);
+        guideSaveBlob(g, p, blob);
         return;
       }
-      if (fromCopy) { toast('공유 창이 열렸어요. 카톡을 고르면 그림이 보내져요.'); }
-      navigator.share({ files: [file], title: g.name }).catch(function(e){
+      navigator.share({ files: [file], title: g.name + (p.label ? ' ' + p.label : '') }).catch(function(e){
         if (e && e.name === 'AbortError') { return; }
-        guideSaveBlob(g, blob);
+        guideSaveBlob(g, p, blob);
       });
     }).catch(function(){
       toast('그림을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.');
     });
   }
-  function guideSaveBlob(g, blob){
+  function guideSaveBlob(g, p, blob){
     try {
       var url = URL.createObjectURL(blob);
       var a = document.createElement('a');
       a.href = url;
-      a.download = guideFileName(g);
+      a.download = guideFileName(g, p);
       a.rel = 'noopener';
       document.body.appendChild(a);
       a.click();
@@ -4947,9 +5093,67 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
       setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
       toast('그림을 폰에 저장했어요. 카톡에서 사진을 골라 보내 주세요.');
     } catch (e) {
-      window.open(g.file, '_blank');
+      window.open(p.file, '_blank');
       toast('그림을 새 탭에 열었어요. 그림을 길게 눌러 저장해 주세요.');
     }
+  }
+  function guideTextCopy(){
+    copyTextSafe(GUIDE_TEXT, function(){
+      toast('안내서 글씨를 복사했어요. 카톡에 붙여넣어 주세요.');
+    });
+  }
+  var gdKey = 'firephoto', gdIdx = 0;
+  function openGuide(key, idx){
+    var g = guideByKey(key);
+    if (!g) { return; }
+    gdKey = key;
+    gdIdx = parseInt(idx, 10);
+    if (!(gdIdx >= 0 && gdIdx < g.pages.length)) { gdIdx = 0; }
+    guidePaint();
+    $('gdView').hidden = false;
+    $('gdViewBody').scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeGuide(){
+    $('gdView').hidden = true;
+    document.body.style.overflow = '';
+  }
+  function guidePaint(){
+    var g = guideByKey(gdKey);
+    if (!g) { return; }
+    var p = g.pages[gdIdx];
+    var title = g.name;
+    if (p.label) { title += ' ' + p.label; }
+    $('gdViewTitle').textContent = title;
+    $('gdViewImg').src = p.file;
+    $('gdViewImg').alt = g.name + (p.label ? ' ' + p.label : '') + (p.name ? ' ' + p.name : '');
+    $('gdViewText').hidden = !g.text;
+    var tabs = $('gdViewTabs');
+    if (g.pages.length > 1) {
+      tabs.hidden = false;
+      var h = '';
+      for (var i = 0; i < g.pages.length; i++) {
+        h += '<button type="button" role="tab" aria-selected="' + (i === gdIdx ? 'true' : 'false') + '"' +
+             ' class="' + (i === gdIdx ? 'on' : '') + '" data-gdtab="' + i + '">' + esc(g.pages[i].label) + '</button>';
+      }
+      tabs.innerHTML = h;
+    } else {
+      tabs.hidden = true;
+      tabs.innerHTML = '';
+    }
+  }
+  function bindGuideViewer(){
+    $('gdViewClose').addEventListener('click', closeGuide);
+    $('gdViewTabs').addEventListener('click', function(e){
+      var t = e.target;
+      while (t && t !== this && !(t.getAttribute && t.getAttribute('data-gdtab'))) { t = t.parentNode; }
+      if (!t || !t.getAttribute) { return; }
+      gdIdx = parseInt(t.getAttribute('data-gdtab'), 10) || 0;
+      guidePaint();
+      $('gdViewBody').scrollTop = 0;
+    });
+    $('gdViewSave').addEventListener('click', function(){ guideSave(gdKey, gdIdx); });
+    $('gdViewText').addEventListener('click', guideTextCopy);
   }
 
   function bindCopy(){
@@ -5009,16 +5213,17 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
     if ($('guideCard')) {
       $('guideCard').addEventListener('click', function(e){
         var t = e.target;
-        while (t && t !== this && !(t.getAttribute && (t.getAttribute('data-guide-copy') || t.getAttribute('data-guide-share') || t.getAttribute('data-guide-view')))) { t = t.parentNode; }
-        if (!t || !t.getAttribute) { return; }
-        var k = t.getAttribute('data-guide-copy');
-        if (k) { guideCopy(k); return; }
-        k = t.getAttribute('data-guide-share');
-        if (k) { guideShare(k, false); return; }
-        k = t.getAttribute('data-guide-view');
-        if (k) { window.open(k, '_blank'); }
+        while (t && t !== this && !(t.hasAttribute && (t.hasAttribute('data-guide-view') || t.hasAttribute('data-guide-save') ||
+            t.hasAttribute('data-guide-share') || t.hasAttribute('data-guide-text')))) { t = t.parentNode; }
+        if (!t || !t.hasAttribute || t === this) { return; }
+        var page = parseInt(t.getAttribute('data-guide-page') || '0', 10) || 0;
+        if (t.hasAttribute('data-guide-view')) { openGuide(t.getAttribute('data-guide-view'), page); return; }
+        if (t.hasAttribute('data-guide-save')) { guideSave(t.getAttribute('data-guide-save'), page); return; }
+        if (t.hasAttribute('data-guide-share')) { guideShare(t.getAttribute('data-guide-share'), page); return; }
+        if (t.hasAttribute('data-guide-text')) { guideTextCopy(); }
       });
     }
+    bindGuideViewer();
   }
   /* ---------------- 앱 바인딩 ---------------- */
   var bound = false;
