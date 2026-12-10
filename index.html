@@ -2686,7 +2686,7 @@ body{background:#F7E2EB;color:#33101A;}
   ], {duration:TOTAL, fill:'both', easing:'linear'});
   fadeA.pause(); fadeA.currentTime = 0;
 
-  var done = false, started = 0, raf = 0;
+  var done = false, started = 0, raf = 0, reveal = false;
 
   var lastT = 0;
   function render(t){
@@ -2702,6 +2702,10 @@ body{background:#F7E2EB;color:#33101A;}
     if (!started) { started = now; }
     var t = now - started;
     render(t);
+    /* 마지막 440ms 는 오프닝이 서서히 걷히는 구간이에요. 이때 메인 화면을 미리 그려 두어야
+       오프닝이 다 걷힌 순간 첫 화면이 빈 화면 없이 바로 이어지고, 금빛 여운도 첫 화면 위에서 돕니다.
+       아직 오프닝이 화면을 완전히 덮고 있어서 로고가 먼저 비치는 일은 없습니다. */
+    if (!reveal && t >= TOTAL - 440) { reveal = true; html.classList.add('jjup-intro-done'); }
     if (t < TOTAL) { raf = requestAnimationFrame(tick); }
     else { stop(); }
   }
@@ -2726,7 +2730,7 @@ body{background:#F7E2EB;color:#33101A;}
 
   function play(){
     if (!el) { return; }
-    done = false; started = 0; raf = 0;
+    done = false; started = 0; raf = 0; reveal = false;
     stopAfter();
     el.style.display = ''; el.removeAttribute('aria-hidden');
     el.style.opacity = '';
