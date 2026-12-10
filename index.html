@@ -2319,6 +2319,16 @@ body{background:#F7E2EB;color:#33101A;}
     html.classList.remove('jjup-intro-lock');
   }
 
+  /* 첫 화면 맨 아래 '오프닝 다시 보기'. 이번 방문에 오프닝을 이미 봤거나 건너뛰었어도 다시 틀 수 있게,
+     오프닝을 건너뛸지 정하는 판단보다 먼저 받아 둬요. */
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if (!t || t.id !== 'hlReplayIntro') { return; }
+    window.scrollTo(0, 0);
+    if (window.__jjupIntro && window.__jjupIntro.play) { window.__jjupIntro.play(); return; }
+    location.href = location.pathname + '?intro=1';
+  });
+
   if (!forced && !frozen && !lasting) {
     /* 홈 화면 아이콘(앱)으로 열면 폰이 앱 아이콘 인트로를 먼저 보여 주므로 겹치지 않게 건너뛰어요. */
     try {
@@ -2454,15 +2464,6 @@ body{background:#F7E2EB;color:#33101A;}
   }
 
   window.__jjupIntro = { play: play, skip: skip, frame: render };
-
-  /* 첫 화면 맨 아래 '오프닝 다시 보기' (이 스크립트가 먼저 돌아도 되도록 문서에서 받아요) */
-  document.addEventListener('click', function(e){
-    var t = e.target;
-    if (t && t.id === 'hlReplayIntro') {
-      window.scrollTo(0, 0);
-      play();
-    }
-  });
 
   if (frozen) {
     render(freezeT);
