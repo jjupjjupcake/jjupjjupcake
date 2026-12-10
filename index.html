@@ -2501,6 +2501,8 @@ body{background:#F7E2EB;color:#33101A;}
   var agCtx = (agCv && agCv.getContext) ? agCv.getContext('2d') : null;
   var ag = [], agW = 0, agH = 0, agRaf = 0;
 
+  var AG_GOLD = ['255,246,222', '247,226,183', '232,204,155'];
+
   function seedAfter(){
     if (!agCtx) { return; }
     var W = window.innerWidth || 390, H = window.innerHeight || 844;
@@ -2509,9 +2511,9 @@ body{background:#F7E2EB;color:#33101A;}
     agCv.width = Math.round(W * dpr);
     agCv.height = Math.round(H * dpr);
     try { agCtx.setTransform(dpr, 0, 0, dpr, 0, 0); } catch (e) { agCtx.scale(dpr, dpr); }
-    var n = Math.round(W * H / 3000);
-    if (n < 100) { n = 100; }
-    if (n > 180) { n = 180; }
+    var n = Math.round(W * H / 2600);
+    if (n < 110) { n = 110; }
+    if (n > 190) { n = 190; }
     var seed = 20261212;
     function R(){ seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
     ag = [];
@@ -2520,11 +2522,11 @@ body{background:#F7E2EB;color:#33101A;}
       ag.push({
         ang: R() * Math.PI * 2,               /* 동그란 띠 위의 시작 각도 */
         band: 0.86 + R() * 0.34,              /* 띠 두께 (1 = 기준 원) */
-        r: big ? (2.2 + R() * 1.5) : (1.2 + R() * 1.1),
+        r: big ? (2.4 + R() * 1.6) : (1.3 + R() * 1.2),
         tone: R() < 0.34 ? 0 : (R() < 0.72 ? 1 : 2),
         tw: 1.4 + R() * 2.4,
         ph: R() * Math.PI * 2,
-        peak: 0.58 + R() * 0.38,
+        peak: 0.68 + R() * 0.32,
         trail: R() * 0.6                     /* 조금 늦게 출발하는 편차 */
       });
     }
@@ -2552,13 +2554,13 @@ body{background:#F7E2EB;color:#33101A;}
       var rad = rBase * (0.92 + t * 0.09);
       var a0 = spin - t * 0.22;
       var len = Math.PI * (0.34 + 0.10 * t);
-      agCtx.strokeStyle = 'rgba(' + GOLD_MID + ',' + (0.22 * fade).toFixed(3) + ')';
+      agCtx.strokeStyle = 'rgba(' + GOLD_MID + ',' + (0.26 * fade).toFixed(3) + ')';
       agCtx.lineWidth = t === 0 ? 6 : (t === 1 ? 4 : 2.2);
       agCtx.lineCap = 'round';
       agCtx.beginPath();
       agCtx.arc(cx, cy, rad, a0, a0 + len);
       agCtx.stroke();
-      agCtx.strokeStyle = 'rgba(255,249,235,' + (0.18 * fade).toFixed(3) + ')';
+      agCtx.strokeStyle = 'rgba(255,249,235,' + (0.22 * fade).toFixed(3) + ')';
       agCtx.lineWidth = t === 0 ? 2.4 : 1.4;
       agCtx.beginPath();
       agCtx.arc(cx, cy, rad, a0 + len * 0.25, a0 + len * 0.85);
@@ -2577,11 +2579,11 @@ body{background:#F7E2EB;color:#33101A;}
       var spark = tw > 0 ? tw * tw * tw : 0;
       var a = q.peak * fade * (0.5 + 0.5 * spark);
       if (a <= 0.012) { continue; }
-      var rgb = GOLD[q.tone];
-      var hr = q.r * (3.8 + 2.2 * spark);
+      var rgb = AG_GOLD[q.tone];
+      var hr = q.r * (4.0 + 2.4 * spark);
       var gr = agCtx.createRadialGradient(x, y, 0, x, y, hr);
-      gr.addColorStop(0, 'rgba(' + GOLD_MID + ',' + (a * 0.5).toFixed(3) + ')');
-      gr.addColorStop(0.45, 'rgba(' + GOLD_MID + ',' + (a * 0.15).toFixed(3) + ')');
+      gr.addColorStop(0, 'rgba(' + GOLD_MID + ',' + (a * 0.55).toFixed(3) + ')');
+      gr.addColorStop(0.45, 'rgba(' + GOLD_MID + ',' + (a * 0.17).toFixed(3) + ')');
       gr.addColorStop(1, 'rgba(' + GOLD_MID + ',0)');
       agCtx.fillStyle = gr;
       agCtx.beginPath(); agCtx.arc(x, y, hr, 0, Math.PI * 2); agCtx.fill();
