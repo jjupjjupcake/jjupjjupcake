@@ -2771,6 +2771,7 @@ body{background:#F7E2EB;color:#33101A;}
         </div>
         <input type="text" class="winput" id="wFlameText" maxlength="24" placeholder="예: 생일 축하해 ♥" aria-label="타는 종이에 쓸 메모" style="margin-top:10px" hidden>
         <input type="date" class="winput" id="wFlameDate" aria-label="타는 종이에 쓸 날짜" style="margin-top:10px" hidden>
+        <p class="whint" id="wFlameDateHint" hidden>달력에 표시할 날짜를 골라 주세요. 12월 25일이면 12/25를 고르시면 돼요.</p>
         <div class="tape-warn" id="wFlamePenNote" style="margin-top:10px">
           <b>타는 종이 위 글씨는 얇은 펜으로 직접 써 드리고, 달력은 직접 펜으로 그려 드려요.</b>
           달력은 손그림 달력으로 넣어 드리고, 두꺼운 글씨나 사진 인쇄 같은 건 어렵습니다.
@@ -11008,7 +11009,8 @@ body{background:#F7E2EB;color:#33101A;}
       "상담에서 안내":"By consultation",
       "생딸기 연출":"Strawberry style",
       "겉으로 보이게":"Strawberries visible",
-      "겉은 크림으로 덮음":"Covered with cream"
+      "겉은 크림으로 덮음":"Covered with cream",
+      "달력에 표시할 날짜를 골라 주세요. 12월 25일이면 12/25를 고르시면 돼요.":"Choose the date to mark on the calendar. For 25 December, pick 12/25."
     },
     "ja":{
       "앞면 포토 추가 3,000원":"前面フォト追加 +3,000ウォン",
@@ -11023,7 +11025,8 @@ body{background:#F7E2EB;color:#33101A;}
       "상담에서 안내":"ご相談でご案内",
       "생딸기 연출":"生いちごの見せ方",
       "겉으로 보이게":"外から見えるように",
-      "겉은 크림으로 덮음":"外はクリームで覆う"
+      "겉은 크림으로 덮음":"外はクリームで覆う",
+      "달력에 표시할 날짜를 골라 주세요. 12월 25일이면 12/25를 고르시면 돼요.":"カレンダーに印をつける日付を選んでください。12月25日なら12/25を選びます。"
     },
     "zh":{
       "앞면 포토 추가 3,000원":"正面照片 +3,000韩元",
@@ -11038,7 +11041,8 @@ body{background:#F7E2EB;color:#33101A;}
       "상담에서 안내":"咨询后告知",
       "생딸기 연출":"草莓呈现",
       "겉으로 보이게":"外面可见",
-      "겉은 크림으로 덮음":"外面用奶油覆盖"
+      "겉은 크림으로 덮음":"外面用奶油覆盖",
+      "달력에 표시할 날짜를 골라 주세요. 12월 25일이면 12/25를 고르시면 돼요.":"请选择要在日历上标注的日期。例如12月25日就选12/25。"
     },
     "es":{
       "앞면 포토 추가 3,000원":"Foto frontal +₩3,000",
@@ -11053,7 +11057,8 @@ body{background:#F7E2EB;color:#33101A;}
       "상담에서 안내":"Por consulta",
       "생딸기 연출":"Estilo de fresa",
       "겉으로 보이게":"Fresas a la vista",
-      "겉은 크림으로 덮음":"Cubierto con crema"
+      "겉은 크림으로 덮음":"Cubierto con crema",
+      "달력에 표시할 날짜를 골라 주세요. 12월 25일이면 12/25를 고르시면 돼요.":"Elige la fecha que quieres marcar en el calendario. Para el 25 de diciembre, elige 12/25."
     }
   };
   for (var _y1 in I18N_WSTEP3) { if (I18N[_y1]) { for (var _y2 in I18N_WSTEP3[_y1]) { if (I18N[_y1][_y2] === undefined) { I18N[_y1][_y2] = I18N_WSTEP3[_y1][_y2]; } } } }
@@ -12943,6 +12948,7 @@ body{background:#F7E2EB;color:#33101A;}
       var ti = $('wFlameText'), dt = $('wFlameDate');
       if (ti) { ti.hidden = (S.flamePaper !== 'text'); if (ti.value !== (S.flameText || '')) { ti.value = S.flameText || ''; } }
       if (dt) { dt.hidden = (S.flamePaper !== 'calendar'); if (dt.value !== (S.flameDate || '')) { dt.value = S.flameDate || ''; } }
+      if ($('wFlameDateHint')) { $('wFlameDateHint').hidden = (S.flamePaper !== 'calendar'); }
       if ($('wFlameXmasNote')) { $('wFlameXmasNote').hidden = (S.sheetMode !== 'xmas'); }
       /* 앞면 사진은 일반 불꽃 포토케이크에서만 가격이 잡혀 있어 그때만 보여 드려요 */
       if ($('wFrontBlock')) { $('wFrontBlock').hidden = (S.sheetMode !== 'flame'); }
