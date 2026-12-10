@@ -2899,7 +2899,23 @@ body{background:#F7E2EB;color:#33101A;}
     </details>
   </section>
 
+  <style>
+  /* 6단계 마지막 확인: 아직 주문이 끝난 게 아니라는 경고와 두 단계 복사 버튼 */
+  .wfinalalert{margin:2px 0 14px;padding:16px 16px 15px;border-radius:16px;background:#D91E36;color:#fff;box-shadow:0 10px 24px rgba(217,30,54,.28);}
+  .wfinalalert b{display:block;font-size:18px;font-weight:900;line-height:1.35;letter-spacing:-.3px;}
+  .wfinalalert span{display:block;margin-top:7px;font-size:13.5px;font-weight:700;line-height:1.6;}
+  .wstep2note{margin:2px 0 0;padding:12px 13px;border-radius:14px;background:#FFF1F3;border:1.5px solid #F3A6B4;color:#B3122B;font-size:14px;font-weight:900;line-height:1.55;text-align:center;}
+  .wstep2hint{margin:0;text-align:center;font-size:12px;font-weight:700;color:#8D7B80;line-height:1.45;}
+  .wbtns .b.step2{background:#EDE7E9;color:#9C8F93;border:2px solid #EDE7E9;box-shadow:none;cursor:not-allowed;}
+  .wbtns .b.step2.on{background:#D91E36;color:#fff;border:2px solid #D91E36;box-shadow:0 8px 18px rgba(217,30,54,.3);cursor:pointer;}
+  .wbtns .b.step2.on:hover{background:#C0142C;}
+  </style>
+
   <section class="wstep" data-wstep="6">
+    <div class="wfinalalert" role="alert">
+      <b>아직 주문 완료가 아닙니다!</b>
+      <span>카톡으로 주문서를 보내고 입금까지 해야 예약이 확정됩니다. 카톡을 안 보내시면 예약이 되지 않아요.</span>
+    </div>
     <h2 class="wtitle">주문서가 완성됐어요.<span>복사해서 카카오톡 채널에 붙여넣어 주세요.</span></h2>
 
     <div class="wcard" id="wRowsCard">
@@ -2927,8 +2943,10 @@ body{background:#F7E2EB;color:#33101A;}
         <textarea id="wManualText" readonly></textarea>
       </div>
       <div class="wbtns">
-        <button type="button" class="b main" id="wSend">💬 복사하고 카카오톡 채널로 보내기</button>
-        <button type="button" class="b sub" id="wCopyOnly">📋 주문서만 복사하기</button>
+        <button type="button" class="b main" id="wCopyStep">📋 1단계. 주문서 글자 복사하기</button>
+        <div class="wstep2note" id="wStep2Note" hidden>복사됐어요! 이제 아래 빨간 버튼을 눌러 카톡 채팅창에 꼭 붙여넣기(전송) 해주세요!</div>
+        <button type="button" class="b step2" id="wOpenKakao" disabled aria-disabled="true">💬 2단계. 카톡 열어서 붙여넣기</button>
+        <p class="wstep2hint" id="wStep2Hint">1단계 복사를 마치면 이 버튼이 빨갛게 켜져요.</p>
         <button type="button" class="b ghost" id="wReset">처음부터 다시 쓰기</button>
       </div>
       <p class="whint">주문서 글만 복사돼요. 사진은 카카오톡 채팅방에서 + 버튼으로 함께 보내주셔야 해요.</p>
@@ -3810,7 +3828,7 @@ body{background:#F7E2EB;color:#33101A;}
           <button type="button" class="btn btn-ghost" id="dSave">1. 만든 그림 저장하기</button>
           <button type="button" class="btn btn-primary" id="dApply" style="margin-top:9px">2. 이 그림으로 주문서 쓰기</button>
           <div class="photo-warn" style="text-align:left">
-            <b>3. 주문서 복사하고 카톡 열기까지 이어서 해주세요.</b> 주문서 탭에서 <b>주문서 복사하고 카톡 열기</b>를 누르고, 카톡방에 붙여넣은 뒤 <b>+ 버튼</b>으로 저장한 그림도 함께 보내주세요.
+            <b>3. 복사와 카톡 전송까지 두 단계로 해주세요.</b> 주문서 탭에서 <b>1단계 주문서 글자 복사하기</b>를 누르고, <b>2단계 카톡 열어서 붙여넣기</b>를 눌러 카톡방에 붙여넣은 뒤 <b>+ 버튼</b>으로 저장한 그림도 함께 보내주세요.
           </div>
           <p class="btn-note" id="dPriceNote">지금 그림 기준 예상 금액을 계산하고 있어요.</p>
         </div>
@@ -10901,6 +10919,64 @@ body{background:#F7E2EB;color:#33101A;}
   var i18nMiss = {};
   var i18nMissA = {};
 
+  /* 6단계 두 단계 복사 안내 (2026-12-10) */
+  var I18N_STEP6 = {
+    en: {
+      '아직 주문 완료가 아닙니다!': 'Your order is not finished yet!',
+      '카톡으로 주문서를 보내고 입금까지 해야 예약이 확정됩니다. 카톡을 안 보내시면 예약이 되지 않아요.':
+        'The booking is confirmed only after you send the order on KakaoTalk and pay. If you do not send it, it is not booked.',
+      '1단계. 주문서 글자 복사하기': 'Step 1. Copy the order text',
+      '2단계. 카톡 열어서 붙여넣기': 'Step 2. Open KakaoTalk and paste',
+      '복사됐어요! 이제 아래 빨간 버튼을 눌러 카톡 채팅창에 꼭 붙여넣기(전송) 해주세요!':
+        'Copied! Now press the red button below and be sure to paste (send) it in the KakaoTalk chat!',
+      '1단계 복사를 마치면 이 버튼이 빨갛게 켜져요.': 'This button turns red once you finish step 1.',
+      '3. 복사와 카톡 전송까지 두 단계로 해주세요. 주문서 탭에서 1단계 주문서 글자 복사하기를 누르고, 2단계 카톡 열어서 붙여넣기를 눌러 카톡방에 붙여넣은 뒤 + 버튼으로 저장한 그림도 함께 보내주세요.':
+        '3. Copy and send to KakaoTalk in two steps. In the order tab press Step 1. Copy the order text, then Step 2. Open KakaoTalk and paste, paste it in the chat, and send the saved picture with the + button.'
+    },
+    ja: {
+      '아직 주문 완료가 아닙니다!': 'まだ注文は完了していません！',
+      '카톡으로 주문서를 보내고 입금까지 해야 예약이 확정됩니다. 카톡을 안 보내시면 예약이 되지 않아요.':
+        'カカオトークで注文書を送り、入金までして初めて予約が確定します。送らないと予約になりません。',
+      '1단계. 주문서 글자 복사하기': 'ステップ1. 注文書の文をコピー',
+      '2단계. 카톡 열어서 붙여넣기': 'ステップ2. カカオトークを開いて貼り付け',
+      '복사됐어요! 이제 아래 빨간 버튼을 눌러 카톡 채팅창에 꼭 붙여넣기(전송) 해주세요!':
+        'コピーしました！下の赤いボタンを押して、カカオトークのチャットに必ず貼り付け（送信）してください！',
+      '1단계 복사를 마치면 이 버튼이 빨갛게 켜져요.': 'ステップ1が終わるとこのボタンが赤く点きます。',
+      '3. 복사와 카톡 전송까지 두 단계로 해주세요. 주문서 탭에서 1단계 주문서 글자 복사하기를 누르고, 2단계 카톡 열어서 붙여넣기를 눌러 카톡방에 붙여넣은 뒤 + 버튼으로 저장한 그림도 함께 보내주세요.':
+        '3. コピーとカカオトーク送信を二段階で行ってください。注文タブでステップ1. 注文書の文をコピーを押し、ステップ2. カカオトークを開いて貼り付けを押してチャットに貼り付け、+ボタンで保存した画像も一緒に送ってください。'
+    },
+    zh: {
+      '아직 주문 완료가 아닙니다!': '还没有完成订购！',
+      '카톡으로 주문서를 보내고 입금까지 해야 예약이 확정됩니다. 카톡을 안 보내시면 예약이 되지 않아요.':
+        '在KakaoTalk发送订单并完成付款后预订才会确定。不发送就无法预订。',
+      '1단계. 주문서 글자 복사하기': '第1步. 复制订单文字',
+      '2단계. 카톡 열어서 붙여넣기': '第2步. 打开KakaoTalk并粘贴',
+      '복사됐어요! 이제 아래 빨간 버튼을 눌러 카톡 채팅창에 꼭 붙여넣기(전송) 해주세요!':
+        '已复制！请按下面的红色按钮，务必粘贴（发送）到KakaoTalk聊天窗口！',
+      '1단계 복사를 마치면 이 버튼이 빨갛게 켜져요.': '完成第1步后，这个按钮会变红。',
+      '3. 복사와 카톡 전송까지 두 단계로 해주세요. 주문서 탭에서 1단계 주문서 글자 복사하기를 누르고, 2단계 카톡 열어서 붙여넣기를 눌러 카톡방에 붙여넣은 뒤 + 버튼으로 저장한 그림도 함께 보내주세요.':
+        '3. 请分两步复制并发送到KakaoTalk。在订单标签按第1步. 复制订单文字，再按第2步. 打开KakaoTalk并粘贴，粘贴到聊天后也用+按钮发送保存的图片。'
+    },
+    es: {
+      '아직 주문 완료가 아닙니다!': '¡Tu pedido aún no está completo!',
+      '카톡으로 주문서를 보내고 입금까지 해야 예약이 확정됩니다. 카톡을 안 보내시면 예약이 되지 않아요.':
+        'La reserva se confirma solo cuando envías el pedido por KakaoTalk y pagas. Si no lo envías, no queda reservado.',
+      '1단계. 주문서 글자 복사하기': 'Paso 1. Copiar el texto del pedido',
+      '2단계. 카톡 열어서 붙여넣기': 'Paso 2. Abrir KakaoTalk y pegar',
+      '복사됐어요! 이제 아래 빨간 버튼을 눌러 카톡 채팅창에 꼭 붙여넣기(전송) 해주세요!':
+        '¡Copiado! Ahora pulsa el botón rojo de abajo y pega (envía) el texto en el chat de KakaoTalk.',
+      '1단계 복사를 마치면 이 버튼이 빨갛게 켜져요.': 'Este botón se pone rojo al terminar el paso 1.',
+      '3. 복사와 카톡 전송까지 두 단계로 해주세요. 주문서 탭에서 1단계 주문서 글자 복사하기를 누르고, 2단계 카톡 열어서 붙여넣기를 눌러 카톡방에 붙여넣은 뒤 + 버튼으로 저장한 그림도 함께 보내주세요.':
+        '3. Copia y envía a KakaoTalk en dos pasos. En la pestaña de pedido pulsa Paso 1. Copiar el texto del pedido, luego Paso 2. Abrir KakaoTalk y pegar, pega en el chat y envía la imagen guardada con el botón +.'
+    }
+  };
+  for (var _s6x in I18N_STEP6) {
+    if (!I18N[_s6x]) { continue; }
+    for (var _s6k in I18N_STEP6[_s6x]) {
+      if (I18N[_s6x][_s6k] === undefined) { I18N[_s6x][_s6k] = I18N_STEP6[_s6x][_s6k]; }
+    }
+  }
+
   function i18nKey(v){ return String(v == null ? '' : v).replace(/\s+/g, ' ').trim(); }
   function escHtml(s){
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -12147,8 +12223,26 @@ body{background:#F7E2EB;color:#33101A;}
     box.innerHTML = html;
   }
 
+  /* 전체 사진에서는 대표 불꽃 포토케이크를 맨 앞에 보여 줘요.
+     (크리스마스 예약처럼 분류를 먼저 고른 경우는 그 분류 그대로 보여 줘요.) */
+  var LEAD_DESIGN_IDS = ['fl01'];
   function catList(){
-    if (!W.cat) { return PFW.list; }
+    if (!W.cat) {
+      var lead = [], rest = [], i, j, hit;
+      for (j = 0; j < LEAD_DESIGN_IDS.length; j++) {
+        for (i = 0; i < PFW.list.length; i++) {
+          if (PFW.list[i].id === LEAD_DESIGN_IDS[j]) { lead.push(PFW.list[i]); break; }
+        }
+      }
+      for (i = 0; i < PFW.list.length; i++) {
+        hit = false;
+        for (j = 0; j < LEAD_DESIGN_IDS.length; j++) {
+          if (PFW.list[i].id === LEAD_DESIGN_IDS[j]) { hit = true; break; }
+        }
+        if (!hit) { rest.push(PFW.list[i]); }
+      }
+      return lead.concat(rest);
+    }
     var out = [];
     for (var i = 0; i < PFW.list.length; i++) { if (PFW.list[i].cat === W.cat) { out.push(PFW.list[i]); } }
     return out;
@@ -12938,7 +13032,10 @@ body{background:#F7E2EB;color:#33101A;}
     html += row('초', S.candle === 'use' ? ('<span>구매할게요</span> <span>' + esc(S.candleNo || '') + '</span>') : '<span>구매 안 함</span>', '');
     if (S.extra && S.extra.trim()) { html += row('요청', '<span>' + esc(S.extra.trim()) + '</span>', ''); }
     box.innerHTML = html;
-    $('wPrevText').textContent = buildText();
+    var body = buildText();
+    $('wPrevText').textContent = body;
+    /* 복사한 뒤 주문 내용이 바뀌면 옛 글이 되니 2단계를 다시 잠가요. */
+    if (LAST_COPY_TEXT && body !== LAST_COPY_TEXT) { LAST_COPY_TEXT = ''; setStage2(false); }
     var miss = missing();
     var warn = $('wCopyWarn');
     if (miss.length) { warn.hidden = false; warn.innerHTML = '아직 비어 있는 칸이 있어요: <b>' + miss.join(', ') + '</b><br>그대로 보내셔도 되고, 채팅방에서 빠진 내용을 함께 적어 주셔도 돼요.'; }
@@ -12961,7 +13058,24 @@ body{background:#F7E2EB;color:#33101A;}
       navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback);
     } else { fallback(); }
   }
-  function doCopy(send){
+  var LAST_COPY_TEXT = '';
+  function openKakao(){
+    var w = window.open(KAKAO, '_blank');
+    if (!w) { location.href = KAKAO; }
+  }
+  /* 2단계 카톡 버튼은 1단계 복사를 마쳐야 빨갛게 켜져요. */
+  function setStage2(on){
+    var b = $('wOpenKakao'), n = $('wStep2Note'), h = $('wStep2Hint');
+    if (b) {
+      b.disabled = !on;
+      b.setAttribute('aria-disabled', on ? 'false' : 'true');
+      b.className = 'b step2' + (on ? ' on' : '');
+    }
+    if (n) { n.hidden = !on; }
+    if (h) { h.hidden = !!on; }
+  }
+  /* 1단계: 주문서 글자만 복사해요. 카톡은 아직 열지 않아요. */
+  function doCopyStep1(){
     if (nameErr() || phoneErr() || !nameOk(S.name) || !phoneOk(S.phone)) {
       goStep(5);
       checkContact();
@@ -12972,17 +13086,15 @@ body{background:#F7E2EB;color:#33101A;}
     }
     var text = buildText();
     copyText(text, function(ok){
-      if (ok) { API.toast(send ? '주문서를 복사했어요. 카카오톡에 붙여넣어 주세요.' : '주문서를 복사했어요.'); }
-      else {
+      LAST_COPY_TEXT = text;
+      if (ok) {
+        setStage2(true);
+        API.toast('주문서 글자를 복사했어요. 이제 아래 빨간 2단계 버튼을 눌러 주세요.');
+      } else {
         $('wManual').hidden = false;
         $('wManualText').value = text;
-        API.toast('자동 복사가 안 돼요. 아래 칸의 글을 길게 눌러 복사해 주세요.');
-      }
-      if (send) {
-        setTimeout(function(){
-          var w = window.open(KAKAO, '_blank');
-          if (!w) { location.href = KAKAO; }
-        }, 240);
+        setStage2(true);
+        API.toast('자동 복사가 안 돼요. 아래 칸의 글을 길게 눌러 복사한 뒤 2단계를 눌러 주세요.');
       }
     });
   }
@@ -13221,8 +13333,12 @@ body{background:#F7E2EB;color:#33101A;}
       goStep(W.step + 1);
     });
 
-    $('wSend').addEventListener('click', function(){ doCopy(true); });
-    $('wCopyOnly').addEventListener('click', function(){ doCopy(false); });
+    $('wCopyStep').addEventListener('click', doCopyStep1);
+    $('wOpenKakao').addEventListener('click', function(){
+      if (this.disabled) { return; }
+      API.toast('카톡 채팅창을 열었어요. 채팅창을 길게 눌러 붙여넣기 해 주세요.');
+      openKakao();
+    });
     $('wManualText').addEventListener('focus', function(){ try { this.select(); } catch (e) {} });
     $('wReset').addEventListener('click', function(){
       if (!window.confirm('입력한 내용을 모두 지울까요? 되돌릴 수 없어요.')) { return; }
@@ -13232,6 +13348,8 @@ body{background:#F7E2EB;color:#33101A;}
       clearW();
       upStatus('', '');
       $('wManual').hidden = true;
+      LAST_COPY_TEXT = '';
+      setStage2(false);
       paintTabs(); renderCats(); renderGrid(); renderPicked(); syncPhoto(); paintKinds(); paintSizes(); paintTaste(); paintDate(); paintMsg();
       goStep(1, true);
       API.toast('처음부터 다시 쓸 수 있어요.');
