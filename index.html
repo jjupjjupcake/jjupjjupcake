@@ -2295,7 +2295,8 @@ body{background:#F7E2EB;color:#33101A;}
 /* 첫 인트로: 매장 간판 리본 오프닝 (v4, .ai 원본)
    연핑크 화면 한가운데에 간판과 같은 리본이 있고 위아래로 빨간 세로 리본 줄이 이어져요.
    줄과 리본이 바깥으로 스르르 풀려 나가면 흰 로고 화면으로 바뀌고, 공식 로고를 그대로 보여 줘요.
-   2.6초 뒤 저절로 넘어가고, 화면을 누르면 바로 넘어가요. 한 번 본 뒤에는 세션 동안 다시 틀지 않아요.
+   2.6초 뒤 저절로 넘어가고, 화면을 누르면 바로 넘어가요. 들어올 때마다 보여 주되, 언어를 바꾸거나
+   움직임 줄이기를 켠 분, 주문 링크로 바로 들어온 때는 건너뛰어요.
    다시 보려면 주소 끝에 ?intro=1 을 붙이거나, 첫 화면 맨 아래 '오프닝 다시 보기'를 눌러 주세요.
    시안 캡처용: ?intro=freeze&t=900 처럼 시간(ms)을 주면 그 순간에 멈춰 있어요. */
 (function(){
@@ -2330,18 +2331,9 @@ body{background:#F7E2EB;color:#33101A;}
   });
 
   if (!forced && !frozen && !lasting) {
-    /* 홈 화면 아이콘(앱)으로 열면 폰이 앱 아이콘 인트로를 먼저 보여 주므로 겹치지 않게 건너뛰어요. */
-    try {
-      var mm = window.matchMedia ? window.matchMedia.bind(window) : null;
-      var asApp = (mm && (mm('(display-mode: standalone)').matches || mm('(display-mode: minimal-ui)').matches))
-        || navigator.standalone === true
-        || /android-app:\/\//.test(document.referrer || '');
-      if (asApp) { hide(); return; }
-    } catch (e) {}
+    /* 주소로 들어오거나 홈 화면 아이콘으로 열거나 새로고침할 때마다 리본 오프닝을 보여 줘요. */
     /* 언어를 바꾸느라 새로 불러온 때는 건너뛰어요. */
     try { if (sessionStorage.getItem('jjup_lang_state')) { hide(); return; } } catch (e) {}
-    /* 세션에 한 번만 */
-    try { if (sessionStorage.getItem('jjup_intro_v4')) { hide(); return; } } catch (e) {}
     /* 움직임 줄이기를 켠 분에게는 인트로를 보여 주지 않아요. */
     try {
       if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { hide(); return; }
@@ -2750,9 +2742,86 @@ body{background:#F7E2EB;color:#33101A;}
         <button type="button" data-wfill="생딸기" aria-pressed="false">생딸기<small id="wStrawAdd">+10,000원</small></button>
       </div>
       <p class="whint" id="wFillHint">생딸기를 고르면 다른 필링은 꺼지고 생딸기 필링 하나만 들어가요. 모든 사이즈 10,000원이 추가돼요.</p>
+
+      <div id="wStrawLookField" hidden>
+        <div class="wlab">생딸기가 겉으로 보이게 할까요? <span>둘 중 하나</span></div>
+        <div class="pic-choice" id="wStrawLookChips">
+          <button type="button" class="pic-choice-btn" data-wstrawlook="show" aria-pressed="false">
+            <img src="images/straw-visible.jpg" alt="옆면으로 생딸기가 보이게 만든 케이크" loading="lazy">
+            <span>딸기가 겉으로 보이게</span>
+          </button>
+          <button type="button" class="pic-choice-btn" data-wstrawlook="hide" aria-pressed="true">
+            <img src="images/straw-hidden-plain.jpg" alt="크림으로 덮어 딸기가 겉으로 보이지 않는 케이크" loading="lazy">
+            <span>안 보이게, 크림으로 덮기</span>
+          </button>
+        </div>
+        <div class="tape-warn" id="wStrawTapeWarn" hidden>
+          <b>옆면 디자인은 넣을 수 없어요</b>
+          옆면에 투명 띠지를 둘러야 해서 옆면 디자인(리본, 그림 등)은 들어가지 않아요
+        </div>
+        <p class="whint" id="wStrawLookHint">기본은 크림으로 깔끔하게 덮어 드려요. 딸기가 겉으로 보이게 원하시면 첫 번째를 골라 주세요. 둘 다 생딸기 변경 금액은 같아요.</p>
+      </div>
+
+      <div id="wFlameOpts" hidden>
+        <div class="wlab">윗면 타는 종이 <span>달력 그리기, 손글씨 메모</span></div>
+        <div class="wchips" id="wPaperChips" role="group" aria-label="윗면 타는 종이">
+          <button type="button" data-wpaper="none" aria-pressed="true">불타는 종이 민무늬 (+0원)</button>
+          <button type="button" data-wpaper="text" aria-pressed="false">손글씨 메모 (+1,000원)</button>
+          <button type="button" data-wpaper="calendar" aria-pressed="false">달력 그리기 (+1,000원)</button>
+        </div>
+        <input type="text" class="winput" id="wFlameText" maxlength="24" placeholder="예: 생일 축하해 ♥" aria-label="타는 종이에 쓸 메모" style="margin-top:10px" hidden>
+        <input type="date" class="winput" id="wFlameDate" aria-label="타는 종이에 쓸 날짜" style="margin-top:10px" hidden>
+        <div class="tape-warn" id="wFlamePenNote" style="margin-top:10px">
+          <b>타는 종이 위 글씨는 얇은 펜으로 직접 써 드리고, 달력은 직접 펜으로 그려 드려요.</b>
+          달력은 손그림 달력으로 넣어 드리고, 두꺼운 글씨나 사진 인쇄 같은 건 어렵습니다.
+        </div>
+        <p class="whint" id="wFlameXmasNote" hidden>시즌 할인가에 타는 종이 손글씨가 포함되어 있어 메모나 달력을 골라도 추가금이 없어요</p>
+
+        <div id="wFrontBlock" hidden>
+          <div class="wlab">앞면 꾸미기 <span>사진 추가, 타는 종이 덮기</span></div>
+          <p class="whint" id="wFrontLead" style="margin-top:0">사진을 한 장 더 넣고 싶으실 때만 골라 주세요.</p>
+          <div class="wchips" id="wFrontChips" role="group" aria-label="앞면 꾸미기">
+            <button type="button" data-wfront="none" aria-pressed="true">안 함 (기본)</button>
+            <button type="button" data-wfront="photo" aria-pressed="false">앞면 포토 추가 (+3,000원)</button>
+          </div>
+          <div id="wFrontCoverWrap" hidden style="margin-top:10px">
+            <div class="wlab" style="margin-top:0">앞면 사진 위를 어떻게 할까요?</div>
+            <div class="wchips" id="wFrontCoverChips" role="group" aria-label="앞면 사진 위">
+              <button type="button" data-wfrontcover="none" aria-pressed="true">앞면 사진만 바로 보이게 (+0원)</button>
+              <button type="button" data-wfrontcover="flame" aria-pressed="false">앞면 사진도 타는 종이로 덮기 (+1,000원)</button>
+            </div>
+          </div>
+          <div class="tape-warn" id="wFrontGuide" hidden style="margin-top:10px">
+            <b>앞면 포토 추가 3,000원</b>
+            <span>불꽃이 다 탄 뒤 앞면에 일반 사진을 가로 12cm × 세로 6cm 크기로 넣어 드려요. 앞면에 넣을 사진은 카카오톡 채팅방으로 따로 보내주세요.</span>
+          </div>
+        </div>
+
+        <div class="care-warn" id="wFlameCareNote" style="margin-top:12px">
+          <b>드시기 전에 꼭 확인해 주세요</b>
+          불꽃 포토케이크를 드실 때는 테두리와 테두리 사이에 종이가 끼어 있으니 반드시 걷어내고 드세요(드시면 안 돼요). 불꽃 종이가 닿는 부분의 크림 테두리를 걷어내시고, 만약 아랫면 크림 위에 떨어진 종이 재가 있다면 살짝 걷어낸 뒤 드세요.
+        </div>
+      </div>
+
+      <div id="wTopperField" hidden>
+        <div class="wlab">앞면 메리 크리스마스 토퍼 <span>선택</span></div>
+        <div class="wchips" id="wTopperChips" role="group" aria-label="앞면 메리 크리스마스 토퍼">
+          <button type="button" data-wtopper="none" aria-pressed="true">넣지 않음</button>
+          <button type="button" data-wtopper="merry" aria-pressed="false">메리 크리스마스 넣기</button>
+        </div>
+        <p class="whint">불꽃이 다 탄 뒤 앞면에 세우는 기성품 토퍼예요. 메리 크리스마스 기성품 1종은 매장에서 준비해 드리고, 다른 아크릴 토퍼를 원하시면 필요하신 날 3일 전까지 매장으로 아크릴 토퍼를 전달해 주셔야 해요. 사이즈는 가로 12cm, 세로 6cm(6×12)로 제작하시면 되고, 불에 타지 않는 재질이거나 불에 타지 않도록 직접 처리해서 가져오시면 돼요.</p>
+      </div>
+
+      <label class="wfield" id="wPlateMsgField" hidden>
+        <span>바닥판 문구</span>
+        <input type="text" class="winput" id="wPlateMsg" placeholder="비워 두시면 위 문구를 그대로 바닥판에 써 드려요" aria-label="바닥판 문구">
+      </label>
+      <p class="whint" id="wPlateMsgHint" hidden>바닥판은 글씨와 하트만 가능해요. 다른 문구를 원하시면 여기에 적어 주세요.</p>
     </div>
 
     <div class="wamt" data-wamt hidden></div>
+
+    <p class="whint" id="wDraftNote">쓰시던 주문서는 이 폰에만 2시간 동안 저장돼요. 나갔다가 다시 들어와도 이어서 쓰실 수 있어요.</p>
 
     <details class="wdet">
       <summary><span>자세히 보기: 인원수와 맛, 추가금</span><span class="arw">▾</span></summary>
@@ -4935,7 +5004,10 @@ body{background:#F7E2EB;color:#33101A;}
   }
   function saveDraftNow(){
     if (!draftReady) { return; }
-    try { localStorage.setItem(DRAFT_KEY, JSON.stringify({ v:1, at: Date.now(), s: draftData() })); } catch (e) {}
+    /* 아무것도 고르지 않은 빈 주문서는 저장하지 않아요 (지운 뒤 옛 내용이 되살아나지 않게) */
+    var d = draftData();
+    if (!hasDraftContent(d)) { dropDraft(); return; }
+    try { localStorage.setItem(DRAFT_KEY, JSON.stringify({ v:1, at: Date.now(), s: d })); } catch (e) {}
   }
   function saveDraftSoon(){
     if (!draftReady) { return; }
@@ -4944,7 +5016,14 @@ body{background:#F7E2EB;color:#33101A;}
   }
   function hasDraftContent(s){
     if (!s) { return false; }
-    return !!(s.name || s.phone || s.date || s.msg || s.extra || s.candleNo || s.plateMsg);
+    if (s.name || s.phone || s.date || s.msg || s.extra || s.candleNo || s.plateMsg) { return true; }
+    /* 아직 연락처를 안 적었어도 고른 종류와 옵션은 2시간 동안 남겨 둬요 */
+    if (s.sheetMode || s.straw || s.plateUp) { return true; }
+    if (s.flamePaper && s.flamePaper !== 'none') { return true; }
+    if (s.front && s.front !== 'none') { return true; }
+    if (s.strawLook === 'show') { return true; }
+    if (s.topper === 'merry') { return true; }
+    return false;
   }
   function restoreDraft(){
     var j = null;
@@ -10914,6 +10993,71 @@ body{background:#F7E2EB;color:#33101A;}
   var I18N_TOAST = {"en":{"공유창을 열지 못했어요. 아래 그림을 꾹 눌러 저장해 주세요.":"Could not open the share window. Press and hold the picture below to save it.","그 사진 느낌으로 주문서를 채웠어요. 색은 3번 색에서 바로 바꿀 수 있어요.":"Filled the order form from that photo. You can change the colour with option 3.","그림을 만들지 못했어요. 화면의 케이크 그림을 길게 눌러 저장해 주세요.":"Could not make the picture. Press and hold the cake picture on screen to save it.","그림을 주문서에 넣었어요. 사이즈, 색, 테두리, 타는 종이 옵션이 그대로 담겼어요. 이제 주문서 복사하고 카톡 열기를 눌러 주세요.":"Picture added to the order. Size, colour, border and paper are as set. Now press Copy order and open KakaoTalk.","링크를 복사하지 못했어요.":"Could not copy the link.","문구를 넣었어요. 필요하면 고쳐 쓰세요.":"Message added. Edit it if you like.","불꽃 포토케이크는 1호부터 가능해서 1호로 바꿨어요.":"Burn-away photo cakes start from No.1, so it was switched to No.1.","불꽃 포토케이크는 1호부터 가능해요.":"Burn-away photo cakes start from No.1.","불꽃 포토케이크는 [불 탄 뒤 사진]을 눌러 사진을 올릴 수 있어요.":"For a burn-away photo cake, tap [photo after burning] to upload a photo.","불꽃 포토케이크는 윗면 테두리를 쉘(조개) 테두리로만 만들 수 있어요.":"A burn-away photo cake can only have a shell border on top.","사진 파일만 올릴 수 있어요.":"Only photo files can be uploaded.","사진을 읽지 못했어요. 다른 사진으로 해보세요.":"Could not read the photo. Try another one.","사진을 케이크 위에 올렸어요. 한 손가락으로 끌어 옮기고 두 손가락으로 벌려 크기를 맞춰 보세요.":"Photo placed on the cake. Drag with one finger and pinch to resize.","아래 칸의 주문서를 길게 눌러 복사해 주세요.":"Press and hold the order below to copy it.","이 브라우저에서는 자동 저장이 안 돼요. 화면의 케이크 그림을 길게 눌러 저장해 주세요.":"This browser cannot auto-save. Press and hold the cake picture on screen to save it.","이 사진 링크를 복사했어요. 카카오톡에 붙여넣기 해 보세요.":"Copied the photo link. Try pasting it on KakaoTalk.","입력한 내용을 모두 지웠어요. 처음부터 다시 쓰시면 돼요.":"Cleared everything you entered. Start again when ready.","자동 저장이 막혔어요. 아래 그림을 꾹 눌러 저장해 주세요.":"Auto-save was blocked. Press and hold the picture below to save it.","종류를 바꿨어요. 위 카드와 금액이 함께 바뀌어요.":"Type changed. The card above and the price change with it.","주문서의 2. 앞면 꾸미기에서 앞면 사진을 고를 수 있어요.":"You can choose the front photo under 2. Front decoration in the order form.","지난 날짜예요. 오늘 이후로 골라 주세요.":"That date has passed. Pick a date from today on.","참고 디자인을 뺐어요.":"Reference design removed.","참고 디자인을 주문서에 담았어요.":"Reference design added to the order.","케이크 종류를 먼저 골라 주세요.":"Please choose the cake type first.","케이크를 먼저 골라 주세요.":"Please choose a cake first.","픽업 날짜를 먼저 골라 주세요.":"Please choose a pickup date first.","픽업 날짜를 아직 고르지 않았어요. 3단계에서 다시 확인할 수 있어요.":"You have not chosen a pickup date yet. You can check again in step 3."},"ja":{"공유창을 열지 못했어요. 아래 그림을 꾹 눌러 저장해 주세요.":"共有画面を開けませんでした。下の絵を長押しして保存してください。","그 사진 느낌으로 주문서를 채웠어요. 색은 3번 색에서 바로 바꿀 수 있어요.":"その写真の雰囲気で注文書を埋めました。色は3番の色ですぐ変えられます。","그림을 만들지 못했어요. 화면의 케이크 그림을 길게 눌러 저장해 주세요.":"絵を作れませんでした。画面のケーキの絵を長押しして保存してください。","그림을 주문서에 넣었어요. 사이즈, 색, 테두리, 타는 종이 옵션이 그대로 담겼어요. 이제 주문서 복사하고 카톡 열기를 눌러 주세요.":"絵を注文書に入れました。サイズ、色、フチ、燃える紙の設定がそのまま入っています。注文書をコピーしてカカオを開くを押してください。","링크를 복사하지 못했어요.":"リンクをコピーできませんでした。","문구를 넣었어요. 필요하면 고쳐 쓰세요.":"メッセージを入れました。必要なら直してください。","불꽃 포토케이크는 1호부터 가능해서 1호로 바꿨어요.":"フレイムフォトケーキは1号からなので1号に変えました。","불꽃 포토케이크는 1호부터 가능해요.":"フレイムフォトケーキは1号からです。","불꽃 포토케이크는 [불 탄 뒤 사진]을 눌러 사진을 올릴 수 있어요.":"フレイムフォトケーキは[燃えたあとの写真]を押して写真を上げられます。","불꽃 포토케이크는 윗면 테두리를 쉘(조개) 테두리로만 만들 수 있어요.":"フレイムフォトケーキは上面のフチをシェル(貝)フチのみで作れます。","사진 파일만 올릴 수 있어요.":"写真ファイルだけ上げられます。","사진을 읽지 못했어요. 다른 사진으로 해보세요.":"写真を読み込めませんでした。別の写真でお試しください。","사진을 케이크 위에 올렸어요. 한 손가락으로 끌어 옮기고 두 손가락으로 벌려 크기를 맞춰 보세요.":"写真をケーキの上に載せました。一本指で動かし、二本指で広げて大きさを合わせてください。","아래 칸의 주문서를 길게 눌러 복사해 주세요.":"下の欄の注文書を長押ししてコピーしてください。","이 브라우저에서는 자동 저장이 안 돼요. 화면의 케이크 그림을 길게 눌러 저장해 주세요.":"このブラウザでは自動保存ができません。画面のケーキの絵を長押しして保存してください。","이 사진 링크를 복사했어요. 카카오톡에 붙여넣기 해 보세요.":"この写真リンクをコピーしました。カカオトークに貼り付けてみてください。","입력한 내용을 모두 지웠어요. 처음부터 다시 쓰시면 돼요.":"入力した内容をすべて消しました。最初から書き直してください。","자동 저장이 막혔어요. 아래 그림을 꾹 눌러 저장해 주세요.":"自動保存が止められました。下の絵を長押しして保存してください。","종류를 바꿨어요. 위 카드와 금액이 함께 바뀌어요.":"種類を変えました。上のカードと金額も一緒に変わります。","주문서의 2. 앞면 꾸미기에서 앞면 사진을 고를 수 있어요.":"注文書の2. 前面飾りで前面の写真を選べます。","지난 날짜예요. 오늘 이후로 골라 주세요.":"過ぎた日付です。今日以降で選んでください。","참고 디자인을 뺐어요.":"参考デザインを外しました。","참고 디자인을 주문서에 담았어요.":"参考デザインを注文書に入れました。","케이크 종류를 먼저 골라 주세요.":"先にケーキの種類を選んでください。","케이크를 먼저 골라 주세요.":"先にケーキを選んでください。","픽업 날짜를 먼저 골라 주세요.":"先に受け取り日を選んでください。","픽업 날짜를 아직 고르지 않았어요. 3단계에서 다시 확인할 수 있어요.":"受け取り日がまだ選ばれていません。3段階でもう一度確認できます。"},"zh":{"공유창을 열지 못했어요. 아래 그림을 꾹 눌러 저장해 주세요.":"无法打开分享窗口。请长按下面图片保存。","그 사진 느낌으로 주문서를 채웠어요. 색은 3번 색에서 바로 바꿀 수 있어요.":"已按那张照片的感觉填好订单表。颜色可在3号颜色中更改。","그림을 만들지 못했어요. 화면의 케이크 그림을 길게 눌러 저장해 주세요.":"无法生成图片。请长按屏幕上的蛋糕图片保存。","그림을 주문서에 넣었어요. 사이즈, 색, 테두리, 타는 종이 옵션이 그대로 담겼어요. 이제 주문서 복사하고 카톡 열기를 눌러 주세요.":"已把图片放入订单表，尺寸、颜色、边框、燃烧纸设置都照原样。请按复制订单并打开KakaoTalk。","링크를 복사하지 못했어요.":"无法复制链接。","문구를 넣었어요. 필요하면 고쳐 쓰세요.":"已放入文字，需要的话可以改。","불꽃 포토케이크는 1호부터 가능해서 1호로 바꿨어요.":"火焰照片蛋糕从1号开始，已改为1号。","불꽃 포토케이크는 1호부터 가능해요.":"火焰照片蛋糕从1号开始。","불꽃 포토케이크는 [불 탄 뒤 사진]을 눌러 사진을 올릴 수 있어요.":"火焰照片蛋糕请按[燃烧后的照片]上传照片。","불꽃 포토케이크는 윗면 테두리를 쉘(조개) 테두리로만 만들 수 있어요.":"火焰照片蛋糕顶部只能用贝壳边框。","사진 파일만 올릴 수 있어요.":"只能上传照片文件。","사진을 읽지 못했어요. 다른 사진으로 해보세요.":"无法读取照片，请换一张试试。","사진을 케이크 위에 올렸어요. 한 손가락으로 끌어 옮기고 두 손가락으로 벌려 크기를 맞춰 보세요.":"照片已放到蛋糕上。用一根手指拖动，两指张开放大调整大小。","아래 칸의 주문서를 길게 눌러 복사해 주세요.":"请长按下面的订单表复制。","이 브라우저에서는 자동 저장이 안 돼요. 화면의 케이크 그림을 길게 눌러 저장해 주세요.":"此浏览器无法自动保存。请长按屏幕上的蛋糕图片保存。","이 사진 링크를 복사했어요. 카카오톡에 붙여넣기 해 보세요.":"已复制照片链接，试着粘贴到KakaoTalk。","입력한 내용을 모두 지웠어요. 처음부터 다시 쓰시면 돼요.":"已清空所有输入，请从头再填。","자동 저장이 막혔어요. 아래 그림을 꾹 눌러 저장해 주세요.":"自动保存被阻止，请长按下面图片保存。","종류를 바꿨어요. 위 카드와 금액이 함께 바뀌어요.":"已更换种类，上面卡片和金额会一起变化。","주문서의 2. 앞면 꾸미기에서 앞면 사진을 고를 수 있어요.":"在订单表的2. 正面装饰中可选择正面照片。","지난 날짜예요. 오늘 이후로 골라 주세요.":"已过期的日期，请选今天以后。","참고 디자인을 뺐어요.":"已移除参考图案。","참고 디자인을 주문서에 담았어요.":"已把参考图案放入订单表。","케이크 종류를 먼저 골라 주세요.":"请先选择蛋糕种类。","케이크를 먼저 골라 주세요.":"请先选择蛋糕。","픽업 날짜를 먼저 골라 주세요.":"请先选择取货日期。","픽업 날짜를 아직 고르지 않았어요. 3단계에서 다시 확인할 수 있어요.":"还没有选择取货日期，可在第3步再确认。"},"es":{"공유창을 열지 못했어요. 아래 그림을 꾹 눌러 저장해 주세요.":"No se abrió la ventana de compartir. Mantén pulsada la imagen de abajo para guardarla.","그 사진 느낌으로 주문서를 채웠어요. 색은 3번 색에서 바로 바꿀 수 있어요.":"Rellené el pedido con esa foto. Puedes cambiar el color en la opción 3.","그림을 만들지 못했어요. 화면의 케이크 그림을 길게 눌러 저장해 주세요.":"No se pudo crear la imagen. Mantén pulsada la tarta en pantalla para guardarla.","그림을 주문서에 넣었어요. 사이즈, 색, 테두리, 타는 종이 옵션이 그대로 담겼어요. 이제 주문서 복사하고 카톡 열기를 눌러 주세요.":"Imagen añadida al pedido con tamaño, color, borde y papel tal como están. Ahora pulsa Copiar pedido y abrir KakaoTalk.","링크를 복사하지 못했어요.":"No se pudo copiar el enlace.","문구를 넣었어요. 필요하면 고쳐 쓰세요.":"Mensaje añadido. Cámbialo si quieres.","불꽃 포토케이크는 1호부터 가능해서 1호로 바꿨어요.":"La tarta de foto con llama empieza en el n.º 1, así que se cambió al n.º 1.","불꽃 포토케이크는 1호부터 가능해요.":"La tarta de foto con llama empieza en el n.º 1.","불꽃 포토케이크는 [불 탄 뒤 사진]을 눌러 사진을 올릴 수 있어요.":"En la tarta con llama, pulsa [foto tras arder] para subir una foto.","불꽃 포토케이크는 윗면 테두리를 쉘(조개) 테두리로만 만들 수 있어요.":"La tarta con llama solo admite borde de concha arriba.","사진 파일만 올릴 수 있어요.":"Solo se pueden subir archivos de foto.","사진을 읽지 못했어요. 다른 사진으로 해보세요.":"No se pudo leer la foto. Prueba con otra.","사진을 케이크 위에 올렸어요. 한 손가락으로 끌어 옮기고 두 손가락으로 벌려 크기를 맞춰 보세요.":"Foto colocada en la tarta. Arrástrala con un dedo y pellizca para ajustar el tamaño.","아래 칸의 주문서를 길게 눌러 복사해 주세요.":"Mantén pulsado el pedido de abajo para copiarlo.","이 브라우저에서는 자동 저장이 안 돼요. 화면의 케이크 그림을 길게 눌러 저장해 주세요.":"Este navegador no guarda solo. Mantén pulsada la tarta en pantalla para guardarla.","이 사진 링크를 복사했어요. 카카오톡에 붙여넣기 해 보세요.":"Enlace de la foto copiado. Prueba a pegarlo en KakaoTalk.","입력한 내용을 모두 지웠어요. 처음부터 다시 쓰시면 돼요.":"Se borró todo lo escrito. Empieza de nuevo cuando quieras.","자동 저장이 막혔어요. 아래 그림을 꾹 눌러 저장해 주세요.":"El guardado automático se bloqueó. Mantén pulsada la imagen de abajo para guardarla.","종류를 바꿨어요. 위 카드와 금액이 함께 바뀌어요.":"Tipo cambiado. La tarjeta de arriba y el importe cambian también.","주문서의 2. 앞면 꾸미기에서 앞면 사진을 고를 수 있어요.":"Puedes elegir la foto frontal en 2. Decoración frontal del pedido.","지난 날짜예요. 오늘 이후로 골라 주세요.":"Esa fecha ya pasó. Elige una desde hoy.","참고 디자인을 뺐어요.":"Diseño de referencia quitado.","참고 디자인을 주문서에 담았어요.":"Diseño de referencia añadido al pedido.","케이크 종류를 먼저 골라 주세요.":"Elige primero el tipo de tarta.","케이크를 먼저 골라 주세요.":"Elige primero una tarta.","픽업 날짜를 먼저 골라 주세요.":"Elige primero la fecha de recogida.","픽업 날짜를 아직 고르지 않았어요. 3단계에서 다시 확인할 수 있어요.":"Aún no has elegido la fecha de recogida. Puedes revisarlo en el paso 3."}};
   for (var _ux in I18N_TOAST) { if (I18N[_ux]) { for (var _uk in I18N_TOAST[_ux]) { if (I18N[_ux][_uk] === undefined) { I18N[_ux][_uk] = I18N_TOAST[_ux][_uk]; } } } }
 
+  /* 6단계 주문서에 되살린 생딸기 겉모습과 불꽃 옵션 문구 (2026-12-11) */
+  var I18N_WSTEP3 = {
+    "en":{
+      "앞면 포토 추가 3,000원":"Front photo +₩3,000",
+      "불꽃이 다 탄 뒤 앞면에 일반 사진을 가로 12cm × 세로 6cm 크기로 넣어 드려요. 앞면에 넣을 사진은 카카오톡 채팅방으로 따로 보내주세요.":"After the paper burns away we put one more photo on the front, 12cm wide by 6cm tall. Send that front photo separately in the KakaoTalk chat.",
+      "쓰시던 주문서는 이 폰에만 2시간 동안 저장돼요. 나갔다가 다시 들어와도 이어서 쓰실 수 있어요.":"The order you are writing is kept only on this phone for 2 hours. If you leave and come back, you can carry on where you stopped.",
+      "윗면 타는 종이 손글씨 메모":"Top burning paper: handwritten note",
+      "윗면 타는 종이 달력 그리기":"Top burning paper: calendar drawing",
+      "앞면 타는 종이 덮기":"Cover the front photo with burning paper",
+      "타는 종이 손글씨":"Burning paper note",
+      "시즌 가격에 포함":"Included in the season price",
+      "메리 크리스마스 기성품 토퍼":"Merry Christmas ready-made topper",
+      "상담에서 안내":"By consultation",
+      "생딸기 연출":"Strawberry style",
+      "겉으로 보이게":"Strawberries visible",
+      "겉은 크림으로 덮음":"Covered with cream"
+    },
+    "ja":{
+      "앞면 포토 추가 3,000원":"前面フォト追加 +3,000ウォン",
+      "불꽃이 다 탄 뒤 앞면에 일반 사진을 가로 12cm × 세로 6cm 크기로 넣어 드려요. 앞면에 넣을 사진은 카카오톡 채팅방으로 따로 보내주세요.":"紙が燃えたあと、前面に12cm×6cmの写真をもう1枚入れます。前面用の写真はカカオトークのチャットで別にお送りください。",
+      "쓰시던 주문서는 이 폰에만 2시간 동안 저장돼요. 나갔다가 다시 들어와도 이어서 쓰실 수 있어요.":"書きかけの注文書はこのスマホに2時間だけ保存されます。出てから戻っても続きから書けます。",
+      "윗면 타는 종이 손글씨 메모":"上面の燃える紙 手書きメモ",
+      "윗면 타는 종이 달력 그리기":"上面の燃える紙 カレンダー描き",
+      "앞면 타는 종이 덮기":"前面の写真も燃える紙で覆う",
+      "타는 종이 손글씨":"燃える紙 手書き",
+      "시즌 가격에 포함":"シーズン価格に含む",
+      "메리 크리스마스 기성품 토퍼":"メリークリスマス既製品トッパー",
+      "상담에서 안내":"ご相談でご案内",
+      "생딸기 연출":"生いちごの見せ方",
+      "겉으로 보이게":"外から見えるように",
+      "겉은 크림으로 덮음":"外はクリームで覆う"
+    },
+    "zh":{
+      "앞면 포토 추가 3,000원":"正面照片 +3,000韩元",
+      "불꽃이 다 탄 뒤 앞면에 일반 사진을 가로 12cm × 세로 6cm 크기로 넣어 드려요. 앞면에 넣을 사진은 카카오톡 채팅방으로 따로 보내주세요.":"纸烧完后，我们会在正面再放一张12cm×6cm的照片。正面照片请另外通过KakaoTalk聊天发送。",
+      "쓰시던 주문서는 이 폰에만 2시간 동안 저장돼요. 나갔다가 다시 들어와도 이어서 쓰실 수 있어요.":"正在填写的订单只保存在这台手机上，保存2小时。离开后再回来可以接着填写。",
+      "윗면 타는 종이 손글씨 메모":"顶部燃烧纸 手写留言",
+      "윗면 타는 종이 달력 그리기":"顶部燃烧纸 画日历",
+      "앞면 타는 종이 덮기":"正面照片也用燃烧纸覆盖",
+      "타는 종이 손글씨":"燃烧纸 手写",
+      "시즌 가격에 포함":"含在季节价中",
+      "메리 크리스마스 기성품 토퍼":"圣诞快乐现成插牌",
+      "상담에서 안내":"咨询后告知",
+      "생딸기 연출":"草莓呈现",
+      "겉으로 보이게":"外面可见",
+      "겉은 크림으로 덮음":"外面用奶油覆盖"
+    },
+    "es":{
+      "앞면 포토 추가 3,000원":"Foto frontal +₩3,000",
+      "불꽃이 다 탄 뒤 앞면에 일반 사진을 가로 12cm × 세로 6cm 크기로 넣어 드려요. 앞면에 넣을 사진은 카카오톡 채팅방으로 따로 보내주세요.":"Cuando el papel se quema ponemos otra foto en el frontal, de 12 cm de ancho por 6 cm de alto. Envía esa foto frontal aparte en el chat de KakaoTalk.",
+      "쓰시던 주문서는 이 폰에만 2시간 동안 저장돼요. 나갔다가 다시 들어와도 이어서 쓰실 수 있어요.":"El pedido que escribes se guarda solo en este teléfono durante 2 horas. Si sales y vuelves, puedes seguir donde lo dejaste.",
+      "윗면 타는 종이 손글씨 메모":"Papel superior: nota escrita a mano",
+      "윗면 타는 종이 달력 그리기":"Papel superior: calendario dibujado",
+      "앞면 타는 종이 덮기":"Cubrir la foto frontal con papel",
+      "타는 종이 손글씨":"Papel: nota escrita",
+      "시즌 가격에 포함":"Incluido en el precio de temporada",
+      "메리 크리스마스 기성품 토퍼":"Tope Merry Christmas",
+      "상담에서 안내":"Por consulta",
+      "생딸기 연출":"Estilo de fresa",
+      "겉으로 보이게":"Fresas a la vista",
+      "겉은 크림으로 덮음":"Cubierto con crema"
+    }
+  };
+  for (var _y1 in I18N_WSTEP3) { if (I18N[_y1]) { for (var _y2 in I18N_WSTEP3[_y1]) { if (I18N[_y1][_y2] === undefined) { I18N[_y1][_y2] = I18N_WSTEP3[_y1][_y2]; } } } }
+
   var i18nSkip = 0;
   var i18nMo = null;
   var i18nMiss = {};
@@ -12761,6 +12905,70 @@ body{background:#F7E2EB;color:#33101A;}
       var id = di[d].getAttribute('data-deco-input');
       di[d].value = Number(S.deco[id] || 0);
     }
+    paintExtras();
+  }
+  /* 옛 상세 주문서에만 있던 생딸기 겉모습과 불꽃 포토 옵션을 6단계 주문서에도 붙여요.
+     금액은 기존 calc()가 그대로 계산해요 (생딸기 겉모습은 0원, 타는 종이는 +1,000원, 크리스마스 더블 불꽃은 시즌 가격 포함). */
+  function xmasItem(){
+    var list = API.xmas ? API.xmas() : [];
+    for (var i = 0; i < list.length; i++) { if (list[i].id === S.xmas) { return list[i]; } }
+    return null;
+  }
+  function strawBuiltIn(){
+    var x = xmasItem();
+    return !!(S.sheetMode === 'xmas' && x && x.straw);
+  }
+  function flameOn(){
+    if (!S.sheetMode) { return false; }
+    if (S.sheetMode === 'flame') { return S.kind === 'flame'; }
+    if (S.sheetMode === 'xmas') { var x = xmasItem(); return !!(x && x.kind === 'flame'); }
+    return false;
+  }
+  function paintExtras(){
+    var strawOn = !!(S.sheetMode && S.straw && !strawBuiltIn());
+    if ($('wStrawLookField')) { $('wStrawLookField').hidden = !strawOn; }
+    var sl = document.querySelectorAll('#wStrawLookChips [data-wstrawlook]');
+    for (var i = 0; i < sl.length; i++) {
+      sl[i].setAttribute('aria-pressed', sl[i].getAttribute('data-wstrawlook') === (S.strawLook || 'hide') ? 'true' : 'false');
+    }
+    if ($('wStrawTapeWarn')) { $('wStrawTapeWarn').hidden = !(strawOn && S.strawLook === 'show'); }
+
+    var fl = flameOn();
+    if ($('wFlameOpts')) { $('wFlameOpts').hidden = !fl; }
+    if (fl) {
+      var pc = document.querySelectorAll('#wPaperChips [data-wpaper]');
+      for (var p = 0; p < pc.length; p++) {
+        pc[p].setAttribute('aria-pressed', pc[p].getAttribute('data-wpaper') === (S.flamePaper || 'none') ? 'true' : 'false');
+      }
+      var ti = $('wFlameText'), dt = $('wFlameDate');
+      if (ti) { ti.hidden = (S.flamePaper !== 'text'); if (ti.value !== (S.flameText || '')) { ti.value = S.flameText || ''; } }
+      if (dt) { dt.hidden = (S.flamePaper !== 'calendar'); if (dt.value !== (S.flameDate || '')) { dt.value = S.flameDate || ''; } }
+      if ($('wFlameXmasNote')) { $('wFlameXmasNote').hidden = (S.sheetMode !== 'xmas'); }
+      /* 앞면 사진은 일반 불꽃 포토케이크에서만 가격이 잡혀 있어 그때만 보여 드려요 */
+      if ($('wFrontBlock')) { $('wFrontBlock').hidden = (S.sheetMode !== 'flame'); }
+      var fc = document.querySelectorAll('#wFrontChips [data-wfront]');
+      for (var f = 0; f < fc.length; f++) {
+        fc[f].setAttribute('aria-pressed', fc[f].getAttribute('data-wfront') === (S.front || 'none') ? 'true' : 'false');
+      }
+      if ($('wFrontCoverWrap')) { $('wFrontCoverWrap').hidden = (S.front !== 'photo'); }
+      var cc = document.querySelectorAll('#wFrontCoverChips [data-wfrontcover]');
+      for (var c = 0; c < cc.length; c++) {
+        cc[c].setAttribute('aria-pressed', (S.frontCover ? 'flame' : 'none') === cc[c].getAttribute('data-wfrontcover') ? 'true' : 'false');
+      }
+      if ($('wFrontGuide')) { $('wFrontGuide').hidden = (S.front !== 'photo'); }
+    }
+
+    var x = xmasItem();
+    if ($('wTopperField')) { $('wTopperField').hidden = !(S.sheetMode === 'xmas' && x && x.topper); }
+    var tb = document.querySelectorAll('#wTopperChips [data-wtopper]');
+    for (var t = 0; t < tb.length; t++) {
+      tb[t].setAttribute('aria-pressed', tb[t].getAttribute('data-wtopper') === (S.topper || 'none') ? 'true' : 'false');
+    }
+
+    var letterOn = (S.sheetMode === 'letter');
+    if ($('wPlateMsgField')) { $('wPlateMsgField').hidden = !letterOn; }
+    if ($('wPlateMsgHint')) { $('wPlateMsgHint').hidden = !letterOn; }
+    if ($('wPlateMsg') && $('wPlateMsg').value !== (S.plateMsg || '')) { $('wPlateMsg').value = S.plateMsg || ''; }
   }
   function fillColors(){
     var body = $('wBody'), color = $('wColor');
@@ -13018,6 +13226,28 @@ body{background:#F7E2EB;color:#33101A;}
       var dl = decoLines();
       if (dl.length) { L.push('   - 추가 꾸미기: ' + dl.join(', ')); }
     }
+    if (S.straw && !strawBuiltIn()) {
+      L.push('   - 생딸기: ' + (S.strawLook === 'show' ? '겉으로 보이게 (옆면 투명 띠지)' : '겉으로 안 보이게 (크림으로 덮음)'));
+    }
+    if (flameOn()) {
+      var paperTxt = '그대로 (민무늬, +0원)';
+      var paperEnd = (S.sheetMode === 'xmas') ? ' (시즌 가격에 포함)' : ' (+1,000원)';
+      if (S.flamePaper === 'text') { paperTxt = '손글씨 메모' + (S.flameText ? ' "' + S.flameText + '"' : '') + paperEnd; }
+      if (S.flamePaper === 'calendar') { paperTxt = '달력 그리기' + (S.flameDate ? ' ' + S.flameDate : '') + paperEnd; }
+      L.push('   - 윗면 타는 종이: ' + paperTxt);
+      if (S.sheetMode === 'flame') {
+        if (S.front === 'photo') {
+          L.push('   - 앞면 꾸미기: 앞면 포토 추가 (+3,000원)' + (S.frontCover ? ', 앞면 사진도 타는 종이로 덮기 (+1,000원)' : ', 앞면 사진만 바로 보이게 (+0원)'));
+          L.push('   - 앞면에 넣을 사진은 카톡 채팅방으로 따로 보내주세요.');
+        } else {
+          L.push('   - 앞면 꾸미기: 안 함 (기본)');
+        }
+      }
+    }
+    if (S.sheetMode === 'xmas' && S.topper === 'merry') { L.push('   - 앞면 토퍼: 메리 크리스마스 기성품 토퍼 (금액은 상담에서 안내)'); }
+    if (S.sheetMode === 'letter') {
+      L.push('   - 바닥판: ' + ((S.plateMsg || '').trim() ? '"' + S.plateMsg.trim() + '"' : '위 문구 그대로 레터링') + ' (바닥판은 글씨와 하트만 가능, 그림 불가)');
+    }
     if (S.plateUp) { L.push('   - 더 큰 케이크 판으로 변경 (+1,000원)'); }
     L.push('4. 문구: ' + (S.msg ? '"' + S.msg + '" (' + clen(S.msg) + '자)' : '(상담에서 정할게요)'));
     L.push('5. 초 구매: ' + (S.candle === 'use' ? ('초 구매할게요' + (S.candleNo ? ' ' + S.candleNo : ' (번호는 채팅으로 알려드릴게요)')) : '구매 안 함'));
@@ -13067,6 +13297,15 @@ body{background:#F7E2EB;color:#33101A;}
     var html = '';
     html += row('사진', '<span>' + esc(designTitle()) + '</span>', r ? '<span>가게 디자인 사진 링크가 주문서에 담겨요</span>' : (p ? '<span>올린 사진 링크가 주문서에 담겨요</span>' : ''));
     html += row('케이크', '<span>' + esc(kindLabel()) + '</span><span> / </span><span>' + esc(sizeLabel()) + '</span>', '<span>' + esc(sheetLabel()) + '</span><span>, </span><span>' + esc(fillLabel()) + '</span>');
+    var optList = [];
+    if (S.straw && !strawBuiltIn()) { optList.push('생딸기 ' + (S.strawLook === 'show' ? '겉으로 보이게' : '크림으로 덮기')); }
+    if (flameOn()) {
+      if (S.flamePaper !== 'none') { optList.push('타는 종이 ' + (S.flamePaper === 'calendar' ? '달력 그리기' : '손글씨 메모') + (S.sheetMode === 'xmas' ? ' (시즌 포함)' : ' (+1,000원)')); }
+      if (S.sheetMode === 'flame' && S.front === 'photo') { optList.push('앞면 포토 추가 (+3,000원)' + (S.frontCover ? ', 타는 종이로 덮기 (+1,000원)' : '')); }
+    }
+    if (S.sheetMode === 'xmas' && S.topper === 'merry') { optList.push('메리 크리스마스 토퍼'); }
+    if (S.sheetMode === 'letter' && (S.plateMsg || '').trim()) { optList.push('바닥판 문구 "' + S.plateMsg.trim() + '"'); }
+    if (optList.length) { html += row('옵션', '<span>' + esc(optList.join(' / ')) + '</span>', ''); }
     html += row('픽업', '<span>' + esc(S.date ? korDate(S.date) : '미정') + '</span> <span>' + esc(S.time || '') + '</span>', '<span>24시간 무인 픽업</span>');
     html += row('문구', S.msg ? '<span>“' + esc(S.msg) + '”</span>' : '<span>상담에서 정할게요</span>', '<span>' + clen(S.msg) + ' / ' + API.limit() + '자</span>');
     html += row('초', S.candle === 'use' ? ('<span>구매할게요</span> <span>' + esc(S.candleNo || '') + '</span>') : '<span>구매 안 함</span>', '');
@@ -13348,6 +13587,52 @@ body{background:#F7E2EB;color:#33101A;}
     });
     $('wPhone').addEventListener('blur', function(){ setHint('phone', phoneErr()); });
     $('wExtra').addEventListener('input', function(){ S.extra = this.value; API.saveDraft(); });
+
+    var wsl = document.querySelectorAll('#wiz [data-wstrawlook]');
+    for (var wq1 = 0; wq1 < wsl.length; wq1++) {
+      wsl[wq1].addEventListener('click', function(){
+        S.strawLook = this.getAttribute('data-wstrawlook') === 'show' ? 'show' : 'hide';
+        paintExtras(); refreshAmount(); API.saveDraft();
+      });
+    }
+    var wpp = document.querySelectorAll('#wiz [data-wpaper]');
+    for (var wq2 = 0; wq2 < wpp.length; wq2++) {
+      wpp[wq2].addEventListener('click', function(){
+        S.flamePaper = this.getAttribute('data-wpaper') || 'none';
+        paintExtras(); refreshAmount(); API.saveDraft();
+      });
+    }
+    if ($('wFlameText')) {
+      $('wFlameText').addEventListener('input', function(){ S.flameText = this.value; API.saveDraft(); });
+    }
+    if ($('wFlameDate')) {
+      $('wFlameDate').addEventListener('change', function(){ S.flameDate = this.value; API.saveDraft(); });
+    }
+    var wfc = document.querySelectorAll('#wiz [data-wfront]');
+    for (var wq3 = 0; wq3 < wfc.length; wq3++) {
+      wfc[wq3].addEventListener('click', function(){
+        S.front = this.getAttribute('data-wfront') === 'photo' ? 'photo' : 'none';
+        if (S.front !== 'photo') { S.frontCover = false; }
+        paintExtras(); refreshAmount(); API.saveDraft();
+      });
+    }
+    var wcc = document.querySelectorAll('#wiz [data-wfrontcover]');
+    for (var wq4 = 0; wq4 < wcc.length; wq4++) {
+      wcc[wq4].addEventListener('click', function(){
+        S.frontCover = this.getAttribute('data-wfrontcover') === 'flame';
+        paintExtras(); refreshAmount(); API.saveDraft();
+      });
+    }
+    var wtp = document.querySelectorAll('#wiz [data-wtopper]');
+    for (var wq5 = 0; wq5 < wtp.length; wq5++) {
+      wtp[wq5].addEventListener('click', function(){
+        S.topper = this.getAttribute('data-wtopper') === 'merry' ? 'merry' : 'none';
+        paintExtras(); refreshAmount(); API.saveDraft();
+      });
+    }
+    if ($('wPlateMsg')) {
+      $('wPlateMsg').addEventListener('input', function(){ S.plateMsg = this.value; API.saveDraft(); });
+    }
 
     $('wPrev').addEventListener('click', function(){ goStep(W.step - 1); });
     $('wNext').addEventListener('click', function(){
