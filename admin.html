@@ -1128,9 +1128,9 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
   function toast(msg){
     var t = $('toast');
     t.textContent = msg;
-    t.className = 'show';
+    t.className = 'toast show';
     clearTimeout(toast._t);
-    toast._t = setTimeout(function(){ t.className = ''; }, 3200);
+    toast._t = setTimeout(function(){ t.className = 'toast'; }, 3200);
   }
   function esc(s){
     return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
