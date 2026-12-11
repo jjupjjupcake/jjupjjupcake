@@ -2379,13 +2379,18 @@ body{background:#F7E2EB;color:#33101A;}
     location.href = location.pathname + '?intro=1';
   });
 
+  /* 움직임 줄이기를 켠 분에게도 리본은 보여 줘요. 대신 줄이 날아가고 리본이 도는 움직임만 빼고,
+     리본이 잠깐 머물다 부드럽게 사라지면서 로고가 나타나게 해요. */
+  var CALM = false;
+  try { CALM = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
+
   if (!forced && !frozen && !lasting) {
     /* 주소로 들어오거나 홈 화면 아이콘으로 열거나 새로고침할 때마다 리본 오프닝을 보여 줘요. */
-    /* 언어를 바꾸느라 새로 불러온 때는 건너뛰어요. */
-    try { if (sessionStorage.getItem('jjup_lang_state')) { hide(); return; } } catch (e) {}
-    /* 움직임 줄이기를 켠 분에게는 인트로를 보여 주지 않아요. */
+    /* 언어를 바꾸느라 방금 새로 불러온 때만 건너뛰어요.
+       30초가 지난 값은 예전에 남아 있던 것으로 보고 무시해 리본을 다시 보여 줘요. */
     try {
-      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { hide(); return; }
+      var langBox = JSON.parse(sessionStorage.getItem('jjup_lang_state') || 'null');
+      if (langBox && langBox.at && (Date.now() - Number(langBox.at)) < 30000) { hide(); return; }
     } catch (e) {}
     /* 주문 링크로 바로 들어온 때도 건너뛰어요. */
     if (/[?&](occasion|design|date|time|size|flavor|lettering|name|phone|step)=/.test(qs)) { hide(); return; }
@@ -2508,6 +2513,27 @@ body{background:#F7E2EB;color:#33101A;}
 
   /* 첫 프레임부터 리본은 제자리에 있고 위아래 세로 줄도 닫힌 채로 보여요.
      460ms 동안 아주 짧게 숨을 고른 뒤, 줄이 바깥으로 빠지고 리본이 매듭 풀리듯 열려요. */
+  if (CALM) {
+    /* 움직임 줄이기: 세로 줄과 리본은 제자리에 둔 채 천천히 흐려지며 걷혀요. */
+    K('.ji-strip.t', [
+      {offset:0, opacity:1},
+      {offset:f(700), opacity:1},
+      {offset:f(1300), opacity:0, easing:'cubic-bezier(.4,0,.7,1)'},
+      {offset:1, opacity:0}
+    ]);
+    K('.ji-strip.b', [
+      {offset:0, opacity:1},
+      {offset:f(700), opacity:1},
+      {offset:f(1300), opacity:0, easing:'cubic-bezier(.4,0,.7,1)'},
+      {offset:1, opacity:0}
+    ]);
+    K('.ji-bow', [
+      {offset:0, opacity:1},
+      {offset:f(760), opacity:1},
+      {offset:f(1400), opacity:0, easing:'cubic-bezier(.4,0,.7,1)'},
+      {offset:1, opacity:0}
+    ]);
+  } else {
   K('.ji-strip.t', [
     {offset:0, transform:'translateX(-50%) scaleY(1)'},
     {offset:f(460), transform:'translateX(-50%) scaleY(1)', easing:'cubic-bezier(.45,.02,.55,.98)'},
@@ -2529,6 +2555,7 @@ body{background:#F7E2EB;color:#33101A;}
     {offset:f(1320), opacity:0, transform:'translate(-50%,-50%) scale(1.12) rotate(-3.0deg)'},
     {offset:1, opacity:0, transform:'translate(-50%,-50%) scale(1.12) rotate(-3.0deg)'}
   ]);
+  }
 
   /* 1160ms: 줄이 다 빠지면 로고 뒤로 흰 빛이 서서히 번져요 (가장자리는 연핑크 그대로) */
   K('.ji-glow', [
@@ -2554,6 +2581,7 @@ body{background:#F7E2EB;color:#33101A;}
   fadeA.pause(); fadeA.currentTime = 0;
 
   var done = false, started = 0, raf = 0, reveal = false;
+  var calmDrawn = false;
 
   var lastT = 0;
   function render(t){
@@ -2562,6 +2590,11 @@ body{background:#F7E2EB;color:#33101A;}
       try { A[i].currentTime = t; } catch (e) {}
     }
     try { fadeA.currentTime = t; } catch (e) {}
+    /* 움직임 줄이기에서는 윤슬을 흔들지 않고 한 장면으로만 그려요. */
+    if (CALM) {
+      if (!calmDrawn) { calmDrawn = true; drawShimmer(600); }
+      return;
+    }
     drawShimmer(t);
   }
 
@@ -2597,7 +2630,7 @@ body{background:#F7E2EB;color:#33101A;}
 
   function play(){
     if (!el) { return; }
-    done = false; started = 0; raf = 0; reveal = false;
+    done = false; started = 0; raf = 0; reveal = false; calmDrawn = false;
     el.style.display = ''; el.removeAttribute('aria-hidden');
     el.style.opacity = '';
     /* 스크립트가 도는 동안에는 CSS 안전장치가 끼어들지 않게 꺼요 */
@@ -2616,7 +2649,30 @@ body{background:#F7E2EB;color:#33101A;}
     raf = requestAnimationFrame(tick);
   }
 
-  window.__jjupIntro = { play: play, skip: skip, frame: render };
+  /* 홈 화면 아이콘으로 앱을 다시 열거나 다른 화면에 다녀와서 이 탭이 다시 보일 때,
+     첫 화면에 있으면 리본 오프닝을 처음부터 다시 보여 줘요. */
+  var awayAt = 0;
+  function replayOnReturn(){
+    if (frozen || lasting) { return; }
+    var bd = document.body;
+    if (!bd) { return; }
+    /* 주문서를 쓰는 중이면 화면을 가리지 않아요. 첫 화면에서만 다시 보여 줘요. */
+    if (!bd.classList.contains('home-landing')) { return; }
+    play();
+  }
+  document.addEventListener('visibilitychange', function(){
+    if (document.visibilityState === 'hidden') { awayAt = Date.now(); return; }
+    if (!awayAt) { return; }
+    var away = Date.now() - awayAt;
+    awayAt = 0;
+    if (away < 30000) { return; }
+    replayOnReturn();
+  });
+  window.addEventListener('pageshow', function(e){
+    if (e && e.persisted) { replayOnReturn(); }
+  });
+
+  window.__jjupIntro = { play: play, skip: skip, frame: render, replay: replayOnReturn };
 
   window.addEventListener('resize', function(){
     seedShimmer();
@@ -11915,7 +11971,8 @@ body{background:#F7E2EB;color:#33101A;}
   function restoreAfterLang(){
     var box = null;
     try { box = JSON.parse(sessionStorage.getItem(LANG_STATE_KEY) || 'null'); } catch (e) { box = null; }
-    if (!box) { return; }
+    /* 값이 깨져 있어도 남은 값을 지워, 다음에 들어올 때 오프닝이 계속 건너뛰지 않게 해요. */
+    if (!box) { try { sessionStorage.removeItem(LANG_STATE_KEY); } catch (e) {} return; }
     try { sessionStorage.removeItem(LANG_STATE_KEY); } catch (e) {}
     if (Date.now() - (box.at || 0) > 120000) { return; }
     if (box.photo && box.photo.src) {
