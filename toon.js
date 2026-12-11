@@ -457,10 +457,14 @@
       var cost = softCost(px, py) + nearCost(s, px, py);
       /* 가까운 자리만 맴돌지 않고 화면 위아래를 고루 걷도록 멀리 가는 쪽을 살짝 미룹니다 */
       if (s && Math.abs(py - s.y) < 110 && Math.abs(px - s.x) < 150) { cost += 0.18; }
+      if (free) {
+        /* 빈 구간을 고른 때는 그 구간 안에서 가장 덜 가리는 자리로 정합니다 */
+        if (cost < 1.2) { best = { x: px, y: py }; break; }
+        if (cost < bestCost) { bestCost = cost; best = { x: px, y: py }; }
+        continue;
+      }
       if (cost < bestCost) { bestCost = cost; best = { x: px, y: py }; }
       if (cost < 0.03) { break; }
-      /* 빈 구간을 고른 때는 글자와 조금 겹쳐도 그 구간에서 자리를 잡습니다 */
-      if (free && cost < 0.5) { break; }
     }
     if (!best) { best = { x: 14 + Math.random() * (vw - 66), y: b.bottom - 4 }; }
     return best;
@@ -519,12 +523,13 @@
         cycleTalk(2400); return;
       }
       var vis = sprites.filter(function (s) {
-        return s.el.style.display !== 'none' && !s.el.classList.contains('jt-running');
+        var still = s.wait > 0 || (Math.abs(s.tx - s.x) < 6 && Math.abs(s.ty - s.y) < 6);
+        return s.el.style.display !== 'none' && !s.el.classList.contains('jt-running') && still;
       });
-      if (!vis.length) { cycleTalk(2600); return; }
+      if (!vis.length) { cycleTalk(1400); return; }
       var s = vis[(Math.random() * vis.length) | 0];
-      /* 글자를 많이 덮는 자리에 서 있을 때는 잠깐 쉬고 나중에 말합니다 */
-      if (softCost(s.x, s.y) > 0.8) { cycleTalk(2400); return; }
+      /* 버튼이나 입력칸 위에 서 있을 때는 말하지 않고 지나갑니다 */
+      if (hitBox(s.x, s.y, 36, 38, roam.avoid.hard)) { cycleTalk(1600); return; }
       var pool = linesFor(s);
       if (!pool || !pool.length) { cycleTalk(2800); return; }
       s.ti = (s.ti || 0) + 1;
