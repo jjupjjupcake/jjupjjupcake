@@ -7,12 +7,14 @@
 <!-- 오프닝이 끝나기 전에는 흰 화면도, 메인 로고도 단 1프레임도 먼저 그려지지 않게 head 첫머리에서 막아요. -->
 <style id="jjupBootCss">
 html.jjup-boot{background:#F7E2EB}
-html.jjup-boot>body>.app{visibility:hidden}
+html.jjup-boot body{background:#F7E2EB}
+html.jjup-boot .app{visibility:hidden}
+html.jjup-boot.jjup-intro-done .app{visibility:visible}
 </style>
 <script>document.documentElement.classList.add('jjup-boot');</script>
 <noscript><style>
 .jjup-intro{display:none !important}
-html.jjup-boot>body>.app{visibility:visible !important;animation:none !important}
+html.jjup-boot .app{visibility:visible !important;animation:none !important}
 </style></noscript>
 <meta name="theme-color" content="#FCE4EC">
 <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png">
@@ -1476,8 +1478,8 @@ details.fold .field>.label:first-child{margin-top:0;}
 html.jjup-intro-lock,html.jjup-intro-lock body{overflow:hidden !important;}
 /* 오프닝이 화면을 덮고 있는 동안에는 메인 화면(첫 시작 사진 로고)을 아예 그리지 않아요.
    그래서 어떤 폰에서도 로고가 먼저 번쩍이고 리본이 뒤늦게 뜨는 일이 없습니다. */
-html.jjup-boot>body>.app{visibility:hidden;animation:jjupBootFail 1ms linear 4400ms forwards;}
-html.jjup-boot.jjup-intro-done>body>.app{visibility:visible;animation:none;}
+html.jjup-boot .app{visibility:hidden;animation:jjupBootFail 1ms linear 4400ms forwards;}
+html.jjup-boot.jjup-intro-done .app{visibility:visible;animation:none;}
 @keyframes jjupBootFail{from{visibility:hidden}to{visibility:visible}}
 /* 스크립트가 막혀도 오프닝이 화면을 영영 가리지 않게 하는 안전장치 */
 @keyframes jjupIntroFail{0%,95%{visibility:visible}100%{visibility:hidden}}
@@ -1550,6 +1552,9 @@ html.jjup-boot.jjup-intro-done>body>.app{visibility:visible;animation:none;}
   cursor:pointer;
 }
 .jjup-intro[data-frozen="1"] .ji-skip{display:none;}
+/* 오프닝이 끝나기 전에는 첫 화면의 동그라미 로고와 위쪽 머리말도 먼저 그리지 않아요. */
+html.jjup-boot:not(.jjup-intro-done) .brand,html.jjup-boot:not(.jjup-intro-done) .brand-badge{visibility:hidden;}
+html.jjup-boot.jjup-intro-done .brand,html.jjup-boot.jjup-intro-done .brand-badge{visibility:visible;}
 @media (max-width:359px){ .jjup-intro{--ji-band:42px} }
 .hl-replay{margin:20px 0 0;text-align:center;}
 .hl-replay button{
@@ -2180,6 +2185,7 @@ body[data-tab="gallery"] .brand h1{font-size:16px;letter-spacing:.08em;}
 }
 .wiz-nav .wbtn.main{background:linear-gradient(133deg,#EC5E8C,#E60044);box-shadow:0 8px 18px rgba(200,32,60,.18);}
 .wiz-nav .wbtn.prev{background:#FFFFFF;border:1px solid #F8DCE8;color:var(--v2-rose-ink);font-size:13px;}
+.wiz-nav .wbtn.prev[data-home="1"]{flex:0 0 auto;min-width:98px;white-space:nowrap;}
 
 /* 복사할 주문서 글 */
 .wprev{
@@ -5707,6 +5713,9 @@ body{background:#F7E2EB;color:#33101A;}
       r.amount = r.blocked ? null : xp;
       return r;
     }
+
+    /* 종류 값이 비어 있거나 예전 저장값이면 금액 없이 넘어가요 (화면이 멈추지 않게) */
+    if (!k) { r.needKind = true; return r; }
 
     /* 클래스 */
     if (k.perPerson) {
@@ -12410,6 +12419,19 @@ body{background:#F7E2EB;color:#33101A;}
   var W = { step:1, tab:'shop', cat:'', shown:8, photo:null, occasion:'', designId:'', reqStep:0 };
   var PFW = { list:[], cats:[], loaded:false, failed:false };
   var BUSY = false;
+  /* 폰의 뒤로 가기와 브라우저의 뒤로 가기가 주문서 안에서도 이어지도록 기록을 남겨요.
+     다음으로 넘어갈 때마다 기록을 쌓고, 이전 버튼과 뒤로 가기는 그 기록을 그대로 되짚어요. */
+  var HIST_ON = !!(window.history && history.pushState && history.replaceState && history.go);
+  function histState(){ try { return (HIST_ON && history.state) ? history.state : null; } catch (e) { return null; } }
+  function histHome(){ var st = histState(); return (st && st.jjupHome) ? 1 : 0; }
+  function histPush(step){ if (!HIST_ON) { return; } try { history.pushState({ jjupStep: step, jjupHome: histHome() }, '', location.href); } catch (e) {} }
+  function histReplace(step){ if (!HIST_ON) { return; } try { history.replaceState({ jjupStep: step, jjupHome: histHome() }, '', location.href); } catch (e) {} }
+  /* 지금 화면과 기록이 같은 단계를 가리킬 때만 기록을 되짚어요. 어긋나 있으면 화면만 옮겨요. */
+  function histAligned(){ var st = histState(); return !!(st && Number(st.jjupStep) === W.step); }
+  function showLanding(){
+    if (window.__landing && window.__landing.show) { window.__landing.show(); return true; }
+    return false;
+  }
   var LAST_STEP = 6;
   var STEP_CAP = { 1:'사진 고르기', 2:'케이크 종류', 3:'크기와 맛', 4:'픽업 날짜', 5:'문구와 연락처', 6:'확인과 복사' };
   var NEXT_LABEL = { 1:'다음: 케이크 종류', 2:'다음: 크기와 맛', 3:'다음: 픽업 날짜', 4:'다음: 문구와 연락처', 5:'주문서 확인' };
@@ -12553,7 +12575,7 @@ body{background:#F7E2EB;color:#33101A;}
       var need = firstMissing();
       var go = Math.min(W.reqStep || need, need);
       W.reqStep = 0;
-      if (go !== W.step) { goStep(go, true); return; }
+      if (go !== W.step) { goStep(go, true, true); return; }
     }
     renderPicked(); refreshNext();
     if (W.step === 1) { renderGrid(); }
@@ -12804,8 +12826,15 @@ body{background:#F7E2EB;color:#33101A;}
   }
 
   /* ---------------- 단계 이동 ---------------- */
-  function goStep(n, quiet){
+  function goStep(n, quiet, noHist){
     n = Math.max(1, Math.min(LAST_STEP, Number(n) || 1));
+    var wasStep = W.step;
+    /* 뒤로 가는 이동은 쌓아 둔 기록을 한 칸씩 되짚어요. 폰의 뒤로 가기와 이전 버튼이 같은 순서로 움직여요. */
+    if (!noHist && n < wasStep && histAligned()) {
+      var from = wasStep, to = n;
+      setTimeout(function(){ if (W.step === from) { histReplace(to); goStep(to, quiet, true); } }, 260);
+      try { history.go(to - from); return; } catch (e) { histReplace(to); }
+    }
     W.step = n;
     var secs = document.querySelectorAll('#wiz .wstep');
     for (var i = 0; i < secs.length; i++) {
@@ -12815,7 +12844,10 @@ body{background:#F7E2EB;color:#33101A;}
     if (fill) { fill.style.width = Math.round(n / LAST_STEP * 100) + '%'; }
     if (numEl) { numEl.textContent = n + ' / ' + LAST_STEP; }
     if (cap) { cap.textContent = STEP_CAP[n] || ''; }
-    $('wPrev').hidden = (n === 1);
+    var prevBtn = $('wPrev');
+    prevBtn.hidden = false;
+    prevBtn.textContent = (n === 1) ? '← 처음으로' : '← 이전';
+    prevBtn.setAttribute('data-home', (n === 1) ? '1' : '0');
     var nx = $('wNext');
     if (n === LAST_STEP) { nx.hidden = true; } else { nx.hidden = false; nx.textContent = NEXT_LABEL[n] || '다음'; }
     if (n === 2) { paintKinds(); }
@@ -12824,6 +12856,9 @@ body{background:#F7E2EB;color:#33101A;}
     if (n === 5) { paintMsg(); }
     if (n === 6) { renderRows(); }
     refreshAmount(); refreshNext(); syncNav();
+    if (!noHist && n !== wasStep) {
+      if (n > wasStep) { histPush(n); } else { histReplace(n); }
+    }
     saveW();
     if (!quiet) {
       var top = $('wiz').getBoundingClientRect().top + (window.pageYOffset || 0) - 8;
@@ -13801,7 +13836,16 @@ body{background:#F7E2EB;color:#33101A;}
       $('wPlateMsg').addEventListener('input', function(){ S.plateMsg = this.value; API.saveDraft(); });
     }
 
-    $('wPrev').addEventListener('click', function(){ goStep(W.step - 1); });
+    $('wPrev').addEventListener('click', function(){
+      if (W.step <= 1) {
+        var st0 = histState();
+        if (st0 && Number(st0.jjupStep) === 1 && st0.jjupHome) { try { history.back(); return; } catch (e) {} }
+        if (st0 && st0.jjupApp) { try { history.back(); return; } catch (e) {} }
+        showLanding();
+        return;
+      }
+      goStep(W.step - 1);
+    });
     $('wNext').addEventListener('click', function(){
       if (W.step === 1 && !(API.refInfo() || (W.photo && W.photo.url))) {
         API.toast('케이크 사진을 먼저 골라 주세요. 가게 디자인에서 고르거나 내 사진을 올리면 돼요.');
@@ -13843,7 +13887,7 @@ body{background:#F7E2EB;color:#33101A;}
       LAST_COPY_TEXT = '';
       setStage2(false);
       paintTabs(); renderCats(); renderGrid(); renderPicked(); syncPhoto(); paintKinds(); paintSizes(); paintTaste(); paintDate(); paintMsg();
-      goStep(1, true);
+      goStep(1, true, true);
       API.toast('처음부터 다시 쓸 수 있어요.');
     });
   }
@@ -13855,6 +13899,16 @@ body{background:#F7E2EB;color:#33101A;}
     var nav = $('wizNav');
     if (nav && nav.parentNode !== document.body) { document.body.appendChild(nav); }
     bind();
+    /* 폰의 뒤로 가기: 주문서 기록이 있으면 그 단계로, 첫 기록이면 첫 화면으로 돌아가요. */
+    window.addEventListener('popstate', function(e){
+      var st = e.state || null;
+      if (st && (st.jjupStep || st.jjupApp)) {
+        if (window.__landing && window.__landing.hide) { window.__landing.hide(); }
+        if (st.jjupStep) { goStep(Number(st.jjupStep), false, true); }
+        return;
+      }
+      showLanding();
+    });
     window.addEventListener('scroll', syncNav, { passive:true });
     window.addEventListener('resize', syncNav);
     loadW();
@@ -13874,6 +13928,7 @@ body{background:#F7E2EB;color:#33101A;}
 
   window.__wiz = {
     goStep: goStep,
+    pickKind: pickKind,
     step: function(){ return W.step; },
     designPicked: function(){ W.tab = 'shop'; paintTabs(); applyDesignLock(); renderPicked(); renderGrid(); goStep(1); },
     text: buildText,
@@ -13960,16 +14015,39 @@ body{background:#F7E2EB;color:#33101A;}
     var entered = false;
 
     function leaveLanding(){ document.body.classList.remove('home-landing'); }
+    /* 첫 화면을 떠날 때마다 기록을 하나 남겨 두면 폰의 뒤로 가기로 첫 화면에 다시 닿아요. */
+    function pushApp(st){
+      st = st || { jjupApp:1 };
+      st.jjupHome = 1;
+      try {
+        var cur = history.state;
+        if (cur && (cur.jjupStep || cur.jjupApp)) { history.replaceState(st, '', location.href); }
+        else { history.pushState(st, '', location.href); }
+      } catch (e) {}
+    }
+    function showFirst(){
+      entered = false;
+      document.body.classList.add('home-landing');
+      window.scrollTo(0, 0);
+    }
+    window.__landing = { show: showFirst, hide: function(){ entered = true; leaveLanding(); } };
 
     function enter(step, kind){
       entered = true;
-      if (kind) { try { J.pickKind(kind); } catch (e) {} }
+      if (kind) {
+        try {
+          if (window.__wiz && window.__wiz.pickKind) { window.__wiz.pickKind(kind); }
+          else { J.pickKind(kind); }
+        } catch (e) {}
+      }
       if (kind === 'xmas') {
         try { window.__wiz.state.cat = 'season'; } catch (e) {}
       }
       leaveLanding();
       try { J.goTab('order'); } catch (e) {}
-      if (step) { try { J.goStep(step, true); } catch (e) {} }
+      if (window.__wiz && window.__wiz.goStep) { try { window.__wiz.goStep(step || 1, true, true); } catch (e) {} }
+      else if (step) { try { J.goStep(step, true); } catch (e) {} }
+      pushApp({ jjupStep: step || 1 });
       window.scrollTo(0, 0);
       if (kind === 'xmas') {
         setTimeout(function(){
@@ -13989,10 +14067,10 @@ body{background:#F7E2EB;color:#33101A;}
     }
     click('hlXmas',  function(){ enter(1, 'xmas'); });
     click('hlOrder', function(){ enter(1); });
-    click('hlPhoto', function(){ leaveLanding(); J.goTab('design'); });
-    click('hlDesigns', function(){ leaveLanding(); J.openGallery(); });
-    click('hlFaq',   function(){ leaveLanding(); J.goTab('faq'); });
-    click('hlMore',  function(){ leaveLanding(); J.openGallery(); });
+    click('hlPhoto', function(){ leaveLanding(); pushApp(); J.goTab('design'); });
+    click('hlDesigns', function(){ leaveLanding(); pushApp(); J.openGallery(); });
+    click('hlFaq',   function(){ leaveLanding(); pushApp(); J.goTab('faq'); });
+    click('hlMore',  function(){ leaveLanding(); pushApp(); J.openGallery(); });
 
     var photos = L.querySelectorAll('.hl-photos a[data-cat]');
     for (var i = 0; i < photos.length; i++) {
@@ -14000,6 +14078,7 @@ body{background:#F7E2EB;color:#33101A;}
         e.preventDefault();
         var cat = this.getAttribute('data-cat');
         leaveLanding();
+        pushApp();
         J.goTab('gallery');
         try { J.openGalleryCat(cat); } catch (err) {}
       });
@@ -14011,11 +14090,13 @@ body{background:#F7E2EB;color:#33101A;}
     for (var t = 0; t < tabs.length; t++) {
       (function(tb){
         tb.addEventListener('click', function(){
+          var wasLanding = document.body.classList.contains('home-landing');
           setTimeout(function(){
             if (tb.getAttribute('data-tab') === 'order') {
               if (!entered) { document.body.classList.add('home-landing'); window.scrollTo(0, 0); }
             } else {
               leaveLanding();
+              if (wasLanding) { pushApp(); }
             }
           }, 30);
         });
