@@ -1,0 +1,429 @@
+/* ==========================================================================
+   쩝쩝박사케이크 캐릭터 안내 레이어 (시안)
+   - 동동체 말풍선 + 3가족 캐릭터(쩌쩌비, 바쏘아, 체리본)
+   - 캐릭터/말풍선/점선 링은 전부 pointer-events:none → 뒤쪽 원래 버튼이 그대로 눌림
+   - 버튼을 가리키는 손가락과 화살표는 쓰지 않음
+   ========================================================================== */
+@font-face {
+  font-family: 'Cafe24Dongdong';
+  src: url('assets/Cafe24Dongdong.woff') format('woff'),
+       url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_twelve@1.1/Cafe24Dongdong.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --jt-ink: #4A3136;
+  --jt-red: #C62828;
+  --jt-rose: #A8384A;
+  --jt-line: #F3DDE4;
+  --jt-pink: #FFF2F5;
+  --jt-pink2: #FFE8EF;
+  --jt-dong: 'Cafe24Dongdong', 'Apple SD Gothic Neo', sans-serif;
+}
+
+/* ---------- 궁금한 점 안 미니 웹툰 ---------- */
+.jt-card {
+  margin: 4px 14px 14px;
+  padding: 14px 13px 13px;
+  border: 1px solid #F7D3DE;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #FFF8FA 0%, #FFF1F5 100%);
+  box-shadow: 0 6px 16px rgba(198, 40, 40, .05);
+}
+.jt-head { margin: 0 2px 11px; }
+.jt-kicker {
+  display: inline-block; margin-bottom: 6px; padding: 3px 9px;
+  border-radius: 999px; background: #FFE1E8; color: var(--jt-red);
+  font-size: 10.5px; font-weight: 800; letter-spacing: .01em;
+}
+.jt-title { margin: 0 0 3px; font-size: 15.5px; font-weight: 900; color: var(--jt-ink); letter-spacing: -.01em; }
+.jt-sub { margin: 0; font-size: 11.5px; line-height: 1.5; color: #8A6A71; }
+
+.jt-cuts { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.jt-cut {
+  position: relative; display: flex; align-items: center; gap: 9px;
+  padding: 10px 11px 10px 10px; background: #fff;
+  border: 1px solid #F8DEE6; border-radius: 15px; overflow: hidden;
+}
+.jt-cut::before {           /* 컷 안 배경 점선 느낌 */
+  content: ''; position: absolute; inset: 5px; border-radius: 11px;
+  border: 1px dashed #FBE4EB; pointer-events: none;
+}
+.jt-no {
+  position: absolute; top: 7px; left: 8px; z-index: 2;
+  width: 17px; height: 17px; border-radius: 50%;
+  background: var(--jt-red); color: #fff; font-size: 10px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+}
+.jt-fig { position: relative; flex: none; width: 46px; height: 46px; margin-left: 8px; }
+.jt-fig img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+/* 컷 안에서 캐릭터가 통통 걸어 다님 */
+.jt-fig .jt-walk {
+  animation: jt-walk 6.2s ease-in-out infinite alternate,
+             jt-hop 1.15s ease-in-out infinite;
+}
+.jt-fig.d2 .jt-walk { animation-duration: 7.4s, 1.4s; animation-delay: -1.2s, -.4s; }
+.jt-fig.d3 .jt-walk { animation-duration: 5.4s, 1.05s; animation-delay: -.6s, -.8s; }
+@keyframes jt-walk {
+  0%   { transform: translateX(-4px); }
+  50%  { transform: translateX(9px); }
+  100% { transform: translateX(-4px); }
+}
+@keyframes jt-hop { 0%, 100% { margin-bottom: 0; } 50% { margin-bottom: 3px; } }
+
+.jt-say {
+  position: relative; flex: 1 1 auto; min-width: 0; word-break: keep-all;
+  padding: 8px 10px 9px; border-radius: 13px;
+  background: #FFF6F9; border: 1px solid #FBD7E1;
+  font-family: var(--jt-dong); font-size: 12.5px; line-height: 1.46; color: var(--jt-ink);
+  letter-spacing: 0;
+}
+.jt-say::before {
+  content: ''; position: absolute; left: -4px; top: 16px; width: 8px; height: 8px;
+  background: #FFF6F9; border-left: 1px solid #FBD7E1; border-bottom: 1px solid #FBD7E1;
+  transform: rotate(45deg);
+}
+.jt-say b { color: var(--jt-red); font-weight: 400; }
+
+.jt-foot {
+  margin: 9px 2px 0; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 3px;
+  font-size: 11px; color: #9A7C83; text-align: center; line-height: 1.45;
+}
+.jt-foot .jt-fl { display: flex; align-items: center; gap: 5px; }
+.jt-foot .jt-dot { width: 4px; height: 4px; border-radius: 50%; background: #E9A7B8; }
+
+/* ---------- 스마트 Q&A ---------- */
+.jt-qa { margin: 0 14px 16px; padding: 14px 13px 13px; border: 1px solid #F7D3DE; border-radius: 20px; background: #fff; }
+.jt-qa .jt-head { margin-bottom: 9px; }
+.jt-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.jt-chip {
+  appearance: none; border: 1px solid #F6CBD8; background: #FFF7FA; color: var(--jt-rose);
+  border-radius: 999px; padding: 7px 11px; font-size: 11.5px; font-weight: 800;
+  font-family: inherit; cursor: pointer;
+}
+.jt-chip:active { background: #FFE9F0; }
+.jt-ask { display: flex; align-items: center; gap: 6px; }
+.jt-input {
+  flex: 1 1 auto; min-width: 0; height: 40px; padding: 0 12px;
+  border: 1px solid #F1D4DD; border-radius: 12px; background: #FFF9FB;
+  font-family: inherit; font-size: 13px; color: var(--jt-ink);
+}
+.jt-input::placeholder { color: #B9A0A7; font-size: 12px; }
+.jt-mic, .jt-send {
+  flex: none; height: 40px; border-radius: 12px; border: 1px solid #F1D4DD;
+  background: #FFF3F7; color: var(--jt-rose); font-size: 15px; font-family: inherit;
+  cursor: pointer;
+}
+.jt-mic { width: 42px; }
+.jt-mic.on { background: #C62828; color: #fff; border-color: #C62828; }
+.jt-send { padding: 0 12px; font-size: 12px; font-weight: 900; background: #C62828; color: #fff; border-color: #C62828; }
+.jt-micnote { margin: 7px 2px 0; font-size: 10.5px; line-height: 1.5; color: #A98C93; }
+
+.jt-log { display: grid; gap: 9px; margin-top: 11px; }
+.jt-ans { display: flex; align-items: flex-end; gap: 7px; animation: jt-pop .28s ease both; }
+@keyframes jt-pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.jt-ans.me { justify-content: flex-end; }
+.jt-ans .jt-avatar { flex: none; width: 40px; height: 40px; }
+.jt-ans .jt-avatar img { width: 100%; height: 100%; object-fit: contain; }
+.jt-bub {
+  max-width: 275px; padding: 9px 11px; border-radius: 13px;
+  background: #FFF2F7; border: 1px solid #FBD3DF;
+  font-family: var(--jt-dong); font-size: 13px; line-height: 1.45; color: var(--jt-ink);
+}
+.jt-ans.me .jt-bub { background: #FFF9FB; border-color: #F1DDE3; font-family: inherit; font-size: 12.5px; font-weight: 700; color: #7A5A62; }
+.jt-cta {
+  display: block; width: 100%; margin-top: 8px; padding: 10px 12px;
+  border: 0; border-radius: 11px; background: var(--jt-red); color: #fff;
+  font-family: inherit; font-size: 12.5px; font-weight: 900; cursor: pointer;
+  box-shadow: 0 3px 9px rgba(198, 40, 40, .18);
+}
+.jt-hint { margin: 7px 0 0; font-size: 10.5px; color: #A98C93; }
+
+/* ---------- 주문서 마지막 한마디 ---------- */
+.jt-orderline {
+  display: flex; align-items: flex-end; gap: 8px;
+  margin: 12px 0 4px; padding: 10px 11px;
+  border: 1px dashed #F3B9C8; border-radius: 15px; background: #FFF8FA;
+}
+.jt-orderline .jt-avatar { flex: none; width: 52px; height: 52px; }
+.jt-orderline .jt-avatar img { width: 100%; height: 100%; object-fit: contain; animation: jt-hop 1.5s ease-in-out infinite; display: block; }
+.jt-orderline .jt-bub { position: relative; max-width: none; flex: 1 1 auto; font-size: 12.5px; text-align: left; word-break: keep-all; }
+.jt-orderline .jt-bub::before {
+  content: ''; position: absolute; left: -4px; bottom: 16px; width: 8px; height: 8px;
+  background: #FFF2F7; border-left: 1px solid #FBD3DF; border-bottom: 1px solid #FBD3DF;
+  transform: rotate(45deg);
+}
+/* 6단계 복사 안내에 덧붙는 두 번째 문장 */
+.jt-orderline .jt-line2 {
+  margin: 8px 0 0; padding-top: 8px; border-top: 1px dashed #F3B9C8;
+  font-size: 12px; line-height: 1.5; color: var(--jt-ink); word-break: keep-all;
+}
+/* 3단계 바쏘아 안내 카드 */
+.jt-orderline--note { margin: 2px 0 12px; }
+.jt-orderline[hidden] { display: none; }
+.jt-orderline--note .jt-bub { font-size: 12.5px; line-height: 1.5; }
+.jt-steps { display: flex; gap: 4px; margin: 8px 0 0; flex-wrap: wrap; }
+.jt-step {
+  padding: 4px 7px; border-radius: 999px; background: #fff; border: 1px solid #F6CBD8;
+  font-size: 9.5px; font-weight: 800; color: var(--jt-rose); white-space: nowrap;
+}
+.jt-step b { color: var(--jt-red); }
+
+/* ---------- 돌아다니는 캐릭터 ---------- */
+#jtStage {
+  position: fixed; inset: 0; z-index: 38;
+  pointer-events: none;      /* ★ 뒤쪽 버튼이 그대로 눌리도록 */
+  overflow: hidden; contain: layout style;
+}
+#jtStage, #jtStage * { pointer-events: none !important; }
+.jt-sprite { position: absolute; width: 38px; transform: translate3d(0, 0, 0); will-change: transform; }
+.jt-sprite img { display: block; width: 100%; filter: drop-shadow(0 2px 3px rgba(198, 40, 40, .10)); }
+.jt-sprite::after {          /* 바닥 그림자: 페이지 위를 걷는 느낌 */
+  content: ''; position: absolute; left: 50%; bottom: -3px; width: 26px; height: 5px;
+  margin-left: -13px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(198, 40, 40, .16), rgba(198, 40, 40, 0));
+}
+.jt-sprite .jt-bub {
+  position: absolute; bottom: calc(100% + 8px); left: 50%;
+  width: max-content; max-width: 214px;
+  transform: translate(-50%, 4px);
+  padding: 8px 10px; border-radius: 12px; background: #fff;
+  border: 1.5px solid #F3B9C8; box-shadow: 0 5px 14px rgba(198, 40, 40, .12);
+  font-family: var(--jt-dong); font-size: 12.5px; line-height: 1.42; color: var(--jt-ink);
+  opacity: 0; transition: opacity .35s ease, transform .35s ease;
+  white-space: normal; text-align: center; word-break: keep-all;
+}
+.jt-sprite .jt-bub::after {
+  content: ''; position: absolute; left: 50%; bottom: -5px; width: 9px; height: 9px;
+  margin-left: -4.5px; background: #fff; border-right: 1.5px solid #F3B9C8; border-bottom: 1.5px solid #F3B9C8;
+  transform: rotate(45deg);
+}
+.jt-sprite.show .jt-bub { opacity: 1; transform: translate(-50%, 0); }
+.jt-sprite.walk img { animation: jt-hop 1.1s ease-in-out infinite; }
+
+/* ---------- 뒤로 가기 ---------- */
+.jt-back {
+  position: fixed; left: 10px; bottom: calc(76px + env(safe-area-inset-bottom));
+  z-index: 47; display: none; align-items: center; justify-content: center;
+  width: 40px; height: 40px; padding: 0; border-radius: 50%;
+  border: 1px solid #F0B6C6; background: rgba(255, 255, 255, .96);
+  color: var(--jt-rose); font-family: inherit; font-size: 17px; font-weight: 900;
+  box-shadow: 0 5px 14px rgba(198, 40, 40, .16); cursor: pointer;
+}
+.jt-back.on { display: inline-flex; }
+.jt-back span { font-size: 14px; line-height: 1; }
+
+.jt-nap {
+  position: fixed; right: 8px; bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 47;
+  width: 26px; height: 26px; padding: 0; border-radius: 50%;
+  border: 1px solid #F3DDE4; background: rgba(255, 255, 255, .9);
+  font-size: 12px; line-height: 1; opacity: .62; cursor: pointer;
+}
+
+/* ---------- 가리키는 안내 ---------- */
+.jt-ring {
+  position: fixed; z-index: 39; pointer-events: none !important;
+  border: 2.5px dashed #E2465A; border-radius: 16px;
+  box-shadow: 0 0 0 4px rgba(226, 70, 90, .12);
+  animation: jt-ring 1.4s ease-in-out infinite;
+}
+@keyframes jt-ring {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(226, 70, 90, .10); }
+  50% { box-shadow: 0 0 0 9px rgba(226, 70, 90, .16); }
+}
+.jt-point { position: fixed; z-index: 39; width: 54px; pointer-events: none !important; }
+.jt-point img { width: 100%; display: block; }
+.jt-point .jt-bub {
+  position: absolute; bottom: calc(100% + 6px); left: 50%; width: max-content; max-width: 220px;
+  transform: translateX(-50%); padding: 8px 11px; border-radius: 12px; background: #fff;
+  border: 1.5px solid #F3B9C8; box-shadow: 0 5px 14px rgba(198, 40, 40, .12);
+  font-family: var(--jt-dong); font-size: 12.5px; line-height: 1.4; color: var(--jt-ink); text-align: center;
+  word-break: keep-all;      /* 낱말 중간에서 줄이 바뀌지 않게 */
+}
+/* 캐릭터와 따로 떨어져 화면 빈 자리에 놓는 말풍선 */
+.jt-point .jt-bub--free {
+  position: fixed; left: auto; right: auto; bottom: auto; height: auto;
+  transform: none; text-align: left;
+}
+
+/* ---------- 상표 및 저작권 안내 ---------- */
+.jt-notice {
+  margin: 4px 14px 18px; padding: 11px 12px;
+  border: 1px dashed #F0C3CF; border-radius: 13px; background: #FFF8FA;
+  font-size: 10.5px; line-height: 1.62; color: #8A6A71;
+  text-align: left; word-break: keep-all;
+}
+/* 홈페이지 기존 상표 및 저작권 안내(footer, 브랜드 이야기)에 덧붙는 문장 */
+.tm-note .tm-copy { display: block; margin-top: 5px; line-height: 1.6; color: #8A6A71; }
+.story-tm .tm-copy { display: block; margin-top: 5px; line-height: 1.6; color: #8A6A71; }
+
+/* ---------- 등장 연출: 체리 하트 발자국 ---------- */
+#jtPaws {
+  position: fixed; inset: 0; z-index: 38; overflow: hidden;
+  pointer-events: none !important;
+}
+#jtPaws, #jtPaws * { pointer-events: none !important; }
+.jt-pawwrap {
+  position: absolute; width: var(--jt-paw-size, 8px); height: var(--jt-paw-size, 8px);
+  margin-top: calc(var(--jt-paw-size, 8px) / -2);
+  margin-left: calc(var(--jt-paw-size, 8px) / -2);
+  opacity: 0; transform: rotate(var(--jt-paw-rot, 0deg));
+  animation: jt-paw 2.2s ease-out .15s forwards;
+}
+.jt-pawwrap svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 1px 1px rgba(198, 40, 40, .14)); }
+/* 캐릭터가 지나간 뒤 잠시 또렷하다가, 멸어지면 서르르 흐려져 사라집니다 */
+@keyframes jt-paw {
+  0%   { opacity: 0; transform: rotate(var(--jt-paw-rot, 0deg)) scale(.55); }
+  10%  { opacity: .95; transform: rotate(var(--jt-paw-rot, 0deg)) scale(1); }
+  45%  { opacity: .86; }
+  100% { opacity: 0; transform: rotate(var(--jt-paw-rot, 0deg)) scale(.94); }
+}
+/* 뛰어오는 동안에는 말풍선을 잠깜 숨겼다가 도착하면 보여 줍니다 */
+.jt-point.jt-running .jt-bub { opacity: 0; }
+.jt-point .jt-bub { transition: opacity .32s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  .jt-pawwrap { animation: none !important; opacity: 0 !important; }
+}
+
+/* 지금 눌러야 하는 단계 칩을 같은 빨간색으로 켜 줍니다 */
+.jt-step--on { background: #C62828; border-color: #C62828; color: #fff; }
+.jt-step--on b { color: #FFE1E8; }
+.jt-point--small { width: 42px; z-index: 42; }
+.jt-point--small img { filter: drop-shadow(0 2px 3px rgba(198, 40, 40, .18)); }
+.jt-point--small .jt-bub {
+  font-size: 12px; padding: 6px 9px; max-width: 176px; white-space: nowrap;
+}
+.jt-point--small .jt-bub b { color: var(--jt-red); font-weight: 400; }
+.jt-point.jt-below .jt-bub { bottom: auto; top: calc(100% + 8px); }
+.jt-point.jt-below .jt-bub::after {
+  content: ''; position: absolute; left: 50%; top: -5px; width: 8px; height: 8px;
+  margin-left: -4px; background: #fff; border-left: 1.5px solid #F3B9C8; border-top: 1.5px solid #F3B9C8;
+  transform: rotate(45deg);
+}
+.jt-ring--btn { z-index: 41; border-radius: 18px; border-width: 2px; }
+.jt-ring--dim { opacity: .28; }
+
+/* 첫 화면 주문서 쓰기 안내
+   말풍선은 버튼 글자를 가리지 않도록 버튼 목록 위 빈 자리에 따로 놓고,
+   캐릭터는 주문서 버튼 오른쪽 끝에 섭니다. 가리키는 손가락은 쓰지 않습니다. */
+.jt-point--land { width: 50px; z-index: 42; }
+.jt-point--land .jt-bub,
+.jt-point--small.jt-point--land .jt-bub {
+  position: fixed; left: auto; right: auto; bottom: auto;
+  white-space: normal; max-width: none; width: max-content;
+  transform: none; font-size: 12px; line-height: 1.42;
+  padding: 8px 11px; text-align: left; border-radius: 14px;
+}
+.jt-point--land .jt-bub b { color: var(--jt-red); font-weight: 400; }
+
+@media (prefers-reduced-motion: reduce) {
+  .jt-fig .jt-walk, .jt-sprite.walk img, .jt-orderline .jt-avatar img, .jt-ring { animation: none !important; }
+}
+
+/* ---------- 캐릭터 탭(쩌쩌비네) ---------- */
+body.jt-six-tabs .tabbar-inner { gap: 3px; }
+body.jt-six-tabs .tab { font-size: 9.4px; padding: 6px 0; letter-spacing: -.04em; }
+body.jt-six-tabs .tab .ico { font-size: 16px; }
+
+.jt-more { margin: 0 14px 14px; }
+.jt-more-btn {
+  width: 100%; padding: 11px 12px; border-radius: 13px;
+  border: 1px dashed #F0B6C6; background: #FFF7FA; color: var(--jt-rose);
+  font-family: var(--jt-dong); font-size: 13px; font-weight: 400; cursor: pointer;
+}
+
+.jt-meet { padding-bottom: 6px; }
+.jt-me {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 12px 11px; margin: 0 0 8px; background: #fff;
+  border: 1px solid #F8DEE6; border-radius: 15px;
+}
+.jt-me-fig { position: relative; flex: none; width: 64px; height: 64px; }
+.jt-me-fig img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.jt-me-fig .jt-walk { animation: jt-walk 6.6s ease-in-out infinite alternate, jt-hop 1.3s ease-in-out infinite; }
+.jt-me-fig.d2 .jt-walk { animation-duration: 7.8s, 1.5s; animation-delay: -1s, -.5s; }
+.jt-me-fig.d3 .jt-walk { animation-duration: 5.8s, 1.15s; animation-delay: -.4s, -.9s; }
+.jt-me-body { min-width: 0; flex: 1 1 auto; }
+.jt-me-top { display: flex; align-items: baseline; gap: 6px; margin-bottom: 4px; }
+.jt-me-top b { font-size: 14px; font-weight: 900; color: var(--jt-ink); letter-spacing: -.02em; }
+.jt-me-top span { font-size: 10.5px; font-weight: 800; color: #B27C88; }
+.jt-me-line {
+  margin: 0 0 7px; font-family: var(--jt-dong); font-size: 12.5px; line-height: 1.5; color: var(--jt-ink); word-break: keep-all;
+}
+.jt-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.jt-tags span {
+  padding: 3px 7px; border-radius: 999px; background: #FFF1F6; border: 1px solid #FBD7E2;
+  font-size: 9.5px; font-weight: 800; color: #B2727F;
+}
+.jt-say-note {
+  margin: 2px 18px 18px; font-size: 10.5px; line-height: 1.55; color: #A98C93; text-align: center;
+}
+
+/* ---------- 바통 터치 (하이파이브) ---------- */
+.jt-burst {
+  position: fixed; z-index: 39; width: 0; height: 0; pointer-events: none !important;
+}
+.jt-burst .jb-clap {
+  position: absolute; left: 50%; top: -26px; transform: translate(-50%, 0) scale(.4) rotate(-8deg);
+  font-family: var(--jt-dong); font-size: 21px; color: #E2465A;
+  text-shadow: 0 2px 0 #fff, 0 0 8px rgba(255, 214, 102, .9);
+  opacity: 0; transition: transform .45s cubic-bezier(.2, 1.6, .4, 1), opacity .25s ease;
+}
+.jt-burst .jb-ray {
+  position: absolute; left: -18px; top: -18px; width: 36px; height: 36px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 222, 128, .95), rgba(255, 222, 128, 0));
+  opacity: 0; transform: scale(.5); transition: transform .45s ease, opacity .35s ease;
+}
+.jt-burst.go .jb-clap { opacity: 1; transform: translate(-50%, -12px) scale(1) rotate(-8deg); }
+.jt-burst.go .jb-ray { opacity: 1; transform: scale(1.6); }
+
+/* 머리 콩! 하고 외치는 말풍선 */
+.jt-shout {
+  position: fixed; z-index: 41; transform: translate(-50%, 6px) scale(.6);
+  padding: 7px 13px; border-radius: 999px; background: #fff;
+  border: 2px solid #E2465A; color: #C62828;
+  font-family: var(--jt-dong); font-size: 15px; line-height: 1.2; white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(198, 40, 40, .18);
+  opacity: 0; pointer-events: none !important;
+  transition: transform .3s cubic-bezier(.2, 1.7, .4, 1), opacity .2s ease;
+}
+.jt-shout.go { opacity: 1; transform: translate(-50%, -6px) scale(1); }
+.jt-shout.out { opacity: 0; transform: translate(-50%, -22px) scale(.92); }
+.jt-burst .jb-star {
+  position: absolute; left: 50%; top: -30px; margin-left: 14px;
+  font-size: 15px; color: #FFC64B; opacity: 0;
+  transition: transform .5s ease, opacity .3s ease;
+}
+.jt-burst.go .jb-star { opacity: 1; transform: translate(10px, -10px) scale(1.2); }
+
+/* 뿅뿅뿅 하트 */
+.jt-hearts { position: fixed; z-index: 41; width: 0; height: 0; pointer-events: none !important; }
+.jt-hearts i {
+  position: absolute; left: 0; top: 0; font-style: normal; font-size: 22px; color: #E8365F;
+  font-family: 'Apple SD Gothic Neo', system-ui, sans-serif;
+  text-shadow: 0 0 3px #fff, 0 1px 0 #fff, 0 -1px 0 #fff, 1px 0 0 #fff, -1px 0 0 #fff, 0 2px 4px rgba(198, 40, 40, .25);
+  opacity: 0; transform: translate(-50%, 0) scale(.4);
+}
+.jt-hearts i:nth-child(1) { animation: jt-heart-a 1.15s ease-out forwards; }
+.jt-hearts i:nth-child(2) { animation: jt-heart-b 1.25s ease-out forwards; font-size: 15px; color: #FF8FA9; }
+.jt-hearts i:nth-child(3) { animation: jt-heart-c 1.2s ease-out forwards; font-size: 17px; }
+@keyframes jt-heart-a { 0% { opacity: 0; transform: translate(-50%, 2px) scale(.4); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(-150%, -52px) scale(1.35) rotate(-16deg); } }
+@keyframes jt-heart-b { 0% { opacity: 0; transform: translate(-50%, 2px) scale(.4); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(-38%, -42px) scale(1) rotate(10deg); } }
+@keyframes jt-heart-c { 0% { opacity: 0; transform: translate(-50%, 2px) scale(.4); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -40px) scale(1.05) rotate(2deg); } }
+
+/* 쩌쩌비네 탭에서는 떠 있는 채팅 배너를 잠시 숨김 (웹툰과 내용이 겹쳐서)
+   ※ 라이브 반영 때는 이 줄을 빼고 배너 위치만 조정해도 됩니다. */
+body[data-tab="play"] #easyChat,
+body[data-tab="play"] .easy-chat { display: none !important; }
+
+/* 쩌쩌비네 탭도 다른 탭처럼 머리말을 가볍게 (주문서용 큰 사진은 숨김) */
+body[data-tab="play"] .hero { padding: 15px 18px 14px !important; }
+body[data-tab="play"] .hero-tags,
+body[data-tab="play"] .hero-photo { display: none !important; }
+
+/* 캡처와 실제 사용 모두에서 부드러운 스크롤 애니메이션 중 잔상이 남지 않게 */
+html { scroll-behavior: auto !important; }
