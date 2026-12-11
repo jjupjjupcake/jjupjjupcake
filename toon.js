@@ -1081,7 +1081,10 @@
     document.addEventListener('pointermove', move, { passive: true, capture: true });
     document.addEventListener('pointerup', up, { passive: true, capture: true });
     document.addEventListener('pointercancel', function () { t.moved = true; t.at = 0; }, { passive: true, capture: true });
+    /* 포인터 사건이 없는 예전 브라우저에서는 손가락 사건으로 받습니다 */
+    document.addEventListener('touchstart', down, { passive: true, capture: true });
     document.addEventListener('touchmove', move, { passive: true, capture: true });
+    document.addEventListener('touchend', up, { passive: true, capture: true });
     document.addEventListener('click', click, { passive: true, capture: true });
     document.addEventListener('focusin', focus, true);
 
