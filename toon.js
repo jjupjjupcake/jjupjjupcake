@@ -161,11 +161,141 @@
     ]
   };
 
+  /* -------------------------------------- 돌아다니는 자리와 그 자리 대사 */
+  /* 캐릭터가 화면 어디를 지나고 있느냐에 따라 그 자리에 맞는 말을 합니다.
+     가운뎃점과 우는 얼굴 글자는 쓰지 않습니다. */
+  var ZONE_TALK = {
+    hero: {
+      jjeo: [{ k: 'happy', t: '어서 오세요! 오늘 케이크 보러 오셨어요?' }],
+      mom: [{ k: 'happy', t: '천천히 둘러보고 가세요!' }],
+      cherry: [{ k: 'happy', t: '안녕하세요! 나는 체리본이에요!' }]
+    },
+    xmas: {
+      jjeo: [{ k: 'warn', t: '12월 24일이랑 25일 픽업은 일찍 마감돼요!' }],
+      mom: [{ k: 'happy', t: '크리스마스 케이크는 리본까지 챙겨 드려요!' }],
+      cherry: [{ k: 'cry', t: '크리스마스 예약은 서둘러야 해요!' }]
+    },
+    order: {
+      jjeo: [{ k: 'happy', t: '주문서는 다섯 가지만 고르면 끝나요!' }],
+      mom: [{ k: 'happy', t: '사진부터 고르면 예상 금액이 바로 나와요!' }],
+      cherry: [{ k: 'cry', t: '주문서는 카톡으로 꼭 보내 주세요!' }]
+    },
+    photo: {
+      jjeo: [{ k: 'happy', t: '갖고 계신 사진으로 먼저 그려 볼 수 있어요!' }],
+      mom: [{ k: 'happy', t: '사진을 올리면 케이크에 어떻게 올지 보여 드려요!' }],
+      cherry: [{ k: 'happy', t: '사진은 카톡에서 + 버튼으로 보내 주세요!' }]
+    },
+    photos: {
+      jjeo: [{ k: 'happy', t: '요즘 만든 케이크들이에요!' }],
+      mom: [{ k: 'happy', t: '누르면 크게 볼 수 있어요!' }],
+      cherry: [{ k: 'happy', t: '마음에 드는 디자인은 골라 두세요!' }]
+    },
+    links: {
+      jjeo: [{ k: 'happy', t: '디자인이랑 궁금한 점은 여기서 볼 수 있어요!' }],
+      mom: [{ k: 'happy', t: '천천히 하나씩 눌러 보세요!' }],
+      cherry: [{ k: 'happy', t: '궁금한 건 궁금한 점에서 찾아보세요!' }]
+    },
+    info: {
+      jjeo: [{ k: 'happy', t: '매장은 대구 달서구 두류동 밤골길 8이에요!' }],
+      mom: [{ k: 'happy', t: '매일 오전 10시부터 밤 8시까지 상담돼요!' }],
+      cherry: [{ k: 'happy', t: '픽업은 24시간 비대면으로 돼요!' }]
+    },
+    step: {
+      jjeo: [{ k: 'happy', t: '고르는 대로 예상 금액이 바로 나와요!' }],
+      mom: [{ k: 'happy', t: '크림 색은 케이크 사진을 보고 골라 주세요!' }],
+      cherry: [{ k: 'cry', t: '마지막에 복사해서 카톡으로 보내 주세요!' }]
+    },
+    menu: {
+      jjeo: [{ k: 'happy', t: '대표 메뉴랑 시작 금액은 여기 있어요!' }],
+      mom: [{ k: 'happy', t: '사이즈는 1호부터 있어요!' }],
+      cherry: [{ k: 'warn', t: '급행은 하루 전까지만 돼요!' }]
+    },
+    review: {
+      jjeo: [{ k: 'happy', t: '생딸기 케이크 실제 사진이에요!' }],
+      mom: [{ k: 'happy', t: '크림이 꽉 차서 맛있어요!' }],
+      cherry: [{ k: 'happy', t: '후기도 읽어 보세요!' }]
+    },
+    visit: {
+      jjeo: [{ k: 'happy', t: '어린이집이나 유치원 출강도 해요!' }],
+      mom: [{ k: 'happy', t: '기관 수업은 미리 상담해 주세요!' }],
+      cherry: [{ k: 'happy', t: '아이들이랑 같이 만드는 수업이에요!' }]
+    },
+    brand: {
+      jjeo: [{ k: 'happy', t: '케이크보다 오래 남는 마음으로 만들어요!' }],
+      mom: [{ k: 'happy', t: '우리 가족이 하나씩 만들었어요!' }],
+      cherry: [{ k: 'happy', t: '이름에 담긴 이야기도 읽어 보세요!' }]
+    },
+    faq: {
+      jjeo: [{ k: 'happy', t: '궁금한 건 여기서 검색해 보세요!' }],
+      mom: [{ k: 'happy', t: '보관은 이틀까지가 제일 맛있어요!' }],
+      cherry: [{ k: 'happy', t: '무인 픽업은 24시간 언제든 돼요!' }]
+    },
+    search: {
+      jjeo: [{ k: 'happy', t: '찾는 말을 넣으면 바로 나와요!' }],
+      mom: [{ k: 'happy', t: '픽업이나 보관도 여기서 물어보세요!' }],
+      cherry: [{ k: 'happy', t: '모르는 건 저한테 물어봐도 돼요!' }]
+    },
+    gallery: {
+      jjeo: [{ k: 'happy', t: '지난 케이크들을 폴더별로 모았어요!' }],
+      mom: [{ k: 'happy', t: '마음에 드는 사진을 눌러 크게 보세요!' }],
+      cherry: [{ k: 'happy', t: '지난 케이크들 구경하고 가세요!' }]
+    },
+    design: {
+      jjeo: [{ k: 'happy', t: '갖고 계신 사진으로 미리 볼 수 있어요!' }],
+      mom: [{ k: 'happy', t: '사진을 올리면 바로 보여 드려요!' }],
+      cherry: [{ k: 'happy', t: '저장은 주문서에 자동으로 안 들어가요!' }]
+    },
+    meet: {
+      jjeo: [{ k: 'happy', t: '케이크는 내가 제일 잘 알아!' }],
+      mom: [{ k: 'happy', t: '포장은 내가 예쁘게 해 줄게!' }],
+      cherry: [{ k: 'happy', t: '나는 체리랑 왕리본이 합쳐져서 태어났어!' }]
+    },
+    webtoon: {
+      jjeo: [{ k: 'happy', t: '새벽에도 문 앞 비번으로 꺼내 갈 수 있어요!' }],
+      mom: [{ k: 'cry', t: '너무 일찍 오면 아직 단장 중일 수 있어요!' }],
+      cherry: [{ k: 'happy', t: '먹기 20분 전에 꺼내 두면 부드러워져요!' }]
+    },
+    notice: {
+      jjeo: [{ k: 'warn', t: '우리 로고와 캐릭터는 소중히 지켜 주세요!' }],
+      mom: [{ k: 'warn', t: '무단 도용은 안 돼요!' }],
+      cherry: [{ k: 'cry', t: '우리 가족은 저작권으로 지켜지고 있어요!' }]
+    }
+  };
+
+  /* 화면에 보이는 구역: [찾을 자리, 그 자리에서 할 말] */
+  var ZONES = [
+    ['#hlXmas', 'xmas'],
+    ['#hlOrder', 'order'],
+    ['#hlPhoto', 'photo'],
+    ['.hl-links', 'links'],
+    ['#hlMore', 'links'],
+    ['#hlPhotos', 'photos'],
+    ['.hl-info', 'info'],
+    ['#wiz .wstep.on', 'step'],
+    ['#strawReview', 'review'],
+    ['#classVisit', 'visit'],
+    ['#brandStory', 'brand'],
+    ['#faqCats', 'faq'],
+    ['#faqCard', 'faq'],
+    ['#faqSearch', 'search'],
+    ['#galleryFolders', 'gallery'],
+    ['#galleryView', 'gallery'],
+    ['#panel-design .panel-head', 'design'],
+    ['.jt-meet', 'meet'],
+    ['.jt-card', 'webtoon'],
+    ['#panel-menu .card', 'menu']
+  ];
+
+  var roam = { zones: [], zoneAt: 0, avoid: { at: 0, hard: [], soft: [] }, scrollAt: 0, frames: 0, fr: 0 };
+  var HARD_SEL = 'a,button,input,textarea,select,summary,[role="button"],.tab,.jt-point,.jt-ring,.jt-shout,.jt-back,.jt-nap,.hl-line';
+  var SOFT_SEL = 'p,h1,h2,h3,h4,li,.hl-line,.wtitle,.panel-title,.jt-title,.jt-say,.jt-me-line';
+
   function buildStage() {
     stage = document.createElement('div');
     stage.id = 'jtStage';
     stage.setAttribute('aria-hidden', 'true');
     document.body.appendChild(stage);
+    var b = bounds();
     var vw = window.innerWidth;
     ['jjeo', 'mom', 'cherry'].forEach(function (c, i) {
       var el = document.createElement('div');
@@ -173,74 +303,255 @@
       el.innerHTML = '<img src="' + BASE + c + '-happy.png" alt="">' +
         '<div class="jt-bub"></div>';
       stage.appendChild(el);
-      var y0 = laneY() + i * 7;
-      var x0 = 90 + i * (vw - 170) / 3;
+      var x0 = clamp(24 + i * (vw - 120) / 3, 14, vw - 52);
+      var y0 = clamp(b.top + 30 + i * 46, b.top, b.bottom);
       var s = {
         el: el, imgEl: el.querySelector('img'), bub: el.querySelector('.jt-bub'),
-        char: c, x: x0, y: y0, tx: x0, ty: y0, wait: 400 * i, flip: 1, lane: i
+        char: c, x: x0, y: y0, tx: x0, ty: y0, wait: 500 * i, flip: 1, lane: i,
+        zone: '', ti: 0
       };
       s.el.style.display = 'none';
       sprites.push(s);
     });
     requestAnimationFrame(step);
-    cycleTalk(1200);
+    cycleTalk(1400);
+    /* 검수용: 주소에 roamtest=1을 붙였을 때만 열리는 작은 창 */
+    if (/[?&]roamtest=1(\b|&|$)/.test(location.search)) {
+      window.__jtRoam = { sprites: sprites, bubbleFor: bubbleFor, bounds: bounds, zoneSpots: zoneSpots, talk: ZONE_TALK, roam: roam, pickPoint: pickPoint };
+    }
   }
 
   function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
 
-  /* 캐릭터가 걷는 줄: 탭바 바로 위 여백 (본문 글자를 가리지 않는 자리) */
-  function laneY() {
-    var bottom = window.innerHeight;
+  /* 캐릭터가 돌아다닐 수 있는 화면 범위 (머리말과 탭바는 비켜 갑니다) */
+  function bounds() {
+    var vh = window.innerHeight, top = 74, bottom = vh - 46;
     var bar = document.querySelector('.tabbar');
-    if (bar) { bottom = Math.min(bottom, bar.getBoundingClientRect().top); }
-    return Math.max(140, bottom - 46);
+    if (bar) {
+      var br = bar.getBoundingClientRect();
+      if (br.top > 0 && br.top < vh) { bottom = Math.min(bottom, br.top - 42); }
+    }
+    var hero = document.querySelector('.hero');
+    if (hero) {
+      var hr = hero.getBoundingClientRect();
+      if (hr.bottom > 40) { top = Math.max(top, hr.bottom + 16); }
+    }
+    if (bottom - top < 180) { top = Math.max(56, bottom - 220); }
+    return { top: top, bottom: bottom };
+  }
+
+  /* 지금 화면에 보이는 구역 칸들 */
+  function zoneSpots() {
+    var now = Date.now();
+    if (roam.zones.length && now - roam.zoneAt < 700) { return roam.zones; }
+    var b = bounds(), vw = window.innerWidth, out = [];
+    ZONES.forEach(function (z) {
+      var els = document.querySelectorAll(z[0]);
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i];
+        if (el.closest('#jtStage, #jtPaws')) { continue; }
+        var r = el.getBoundingClientRect();
+        if (r.width < 40 || r.height < 24) { continue; }
+        var t = Math.max(b.top, r.top + 6), bt = Math.min(b.bottom, r.bottom - 6);
+        var l = Math.max(12, r.left), rt = Math.min(vw - 50, r.right);
+        if (bt - t < 24 || rt - l < 30) { continue; }
+        out.push({ key: z[1], l: l, t: t, r: rt, b: bt, area: (rt - l) * (bt - t) });
+      }
+    });
+    roam.zones = out;
+    roam.zoneAt = now;
+    return out;
+  }
+
+  /* 그 자리가 어느 구역 안인지 (가장 작은 구역을 고릅니다) */
+  function keyAt(px, py) {
+    var spots = zoneSpots(), best = '', area = 1e12;
+    for (var i = 0; i < spots.length; i++) {
+      var s = spots[i];
+      if (px >= s.l && px <= s.r && py >= s.t && py <= s.b && s.area < area) {
+        best = s.key; area = s.area;
+      }
+    }
+    return best;
+  }
+
+  function collectRects(sel, pad, out) {
+    var vh = window.innerHeight, els = document.querySelectorAll(sel);
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (el.closest && el.closest('#jtStage, #jtPaws, #jjupIntro, #jiAfterglow')) { continue; }
+      var r = el.getBoundingClientRect();
+      if (r.width < 2 || r.height < 2 || r.bottom < -8 || r.top > vh + 8) { continue; }
+      out.push({ l: r.left - pad, t: r.top - pad, r: r.right + pad, b: r.bottom + pad });
+    }
+  }
+
+  /* 버튼과 입력칸, 글자 자리를 다시 재어 둡니다 (조금씩만 새로 잽니다) */
+  function refreshAvoid(force) {
+    var now = Date.now();
+    if (!force && now - roam.avoid.at < 1600) { return; }
+    var hard = [], soft = [];
+    collectRects(HARD_SEL, 8, hard);
+    collectRects(SOFT_SEL, 2, soft);
+    roam.avoid = { at: now, hard: hard, soft: soft };
+  }
+
+  function hitBox(x, y, w, h, rects) {
+    for (var i = 0; i < rects.length; i++) {
+      var r = rects[i];
+      if (x + w > r.l && x < r.r && y + h > r.t && y < r.b) { return r; }
+    }
+    return null;
+  }
+
+  /* 글자를 얼마나 덮는지 (0이면 글자를 안 가립니다) */
+  function softCost(x, y) {
+    var w = 38, h = 38, sum = 0, rects = roam.avoid.soft;
+    for (var i = 0; i < rects.length; i++) {
+      var r = rects[i];
+      var ox = Math.min(x + w, r.r) - Math.max(x, r.l);
+      var oy = Math.min(y + h, r.b) - Math.max(y, r.t);
+      if (ox > 0 && oy > 0) { sum += ox * oy; }
+    }
+    return sum / (w * h);
+  }
+
+  function nearCost(s, x, y) {
+    var c = 0;
+    sprites.forEach(function (o) {
+      if (o === s || o.el.style.display === 'none') { return; }
+      var d = Math.sqrt(Math.pow(o.x - x, 2) + Math.pow(o.y - y, 2));
+      if (d < 84) { c += (84 - d) / 42; }
+    });
+    return c;
+  }
+
+  /* 다음에 걸어갈 자리: 화면 위아래 세 구간을 고루 돌고, 구역 위아래 빈 자리도 봅니다 */
+  function pickPoint(s) {
+    refreshAvoid();
+    var b = bounds(), vw = window.innerWidth;
+    var spots = zoneSpots();
+    var best = null, bestCost = 1e9;
+    /* 때때로 화면을 세 동강 내어 위, 중간, 아래를 골고루 걷습니다 */
+    var free = Math.random() < 0.4;
+    var bandT = b.top, bandB = b.bottom;
+    if (free) {
+      var third = (b.bottom - b.top) / 3;
+      var k = (Math.random() * 3) | 0;
+      bandT = b.top + third * k;
+      bandB = b.top + third * (k + 1);
+    }
+    for (var i = 0; i < 30; i++) {
+      var z, branch;
+      if (!free && spots.length && Math.random() < 0.75) {
+        z = spots[(Math.random() * spots.length) | 0];
+        branch = Math.random();
+        if (branch < 0.3) { z = { key: z.key, l: z.l, r: z.r, t: z.t - 42, b: z.t - 8 }; }        // 구역 바로 위
+        else if (branch < 0.55) { z = { key: z.key, l: z.l, r: z.r, t: z.b + 8, b: z.b + 42 }; }  // 구역 바로 아래
+      } else {
+        z = { key: '', l: 14, r: vw - 52, t: bandT, b: bandB };
+      }
+      var px = clamp(z.l + Math.random() * Math.max(1, z.r - z.l), 12, vw - 52);
+      var py = clamp(z.t + Math.random() * Math.max(1, z.b - z.t), b.top, b.bottom);
+      if (hitBox(px, py, 38, 40, roam.avoid.hard)) { continue; }
+      var cost = softCost(px, py) + nearCost(s, px, py);
+      /* 가까운 자리만 맴돌지 않고 화면 위아래를 고루 걷도록 멀리 가는 쪽을 살짝 미룹니다 */
+      if (s && Math.abs(py - s.y) < 110 && Math.abs(px - s.x) < 150) { cost += 0.18; }
+      if (cost < bestCost) { bestCost = cost; best = { x: px, y: py }; }
+      if (cost < 0.03) { break; }
+      /* 빈 구간을 고른 때는 글자와 조금 겹쳐도 그 구간에서 자리를 잡습니다 */
+      if (free && cost < 0.5) { break; }
+    }
+    if (!best) { best = { x: 14 + Math.random() * (vw - 66), y: b.bottom - 4 }; }
+    return best;
   }
 
   function step() {
     if (!hidden) {
-      var vw = window.innerWidth;
-      var y0 = laneY();
+      var now = Date.now();
+      roam.fr++;
+      refreshAvoid();
       sprites.forEach(function (s) {
-        if (!(s.hold && Date.now() < s.hold)) {
-          s.ty = y0 + s.lane * 7 + Math.sin(Date.now() / 900 + s.lane) * 2;
-        }
-        if (s.wait > 0) {
-          s.wait -= 16;
-        } else {
-          var dx = s.tx - s.x, dy = s.ty - s.y;
-          var d = Math.sqrt(dx * dx + dy * dy);
-          if (d < 4) {
-            s.wait = 700 + Math.random() * 1500;
-            for (var tryN = 0; tryN < 6; tryN++) {
-              s.tx = clamp(86 + Math.random() * (vw - 150), 86, vw - 62);
-              var far = sprites.every(function (o) { return o === s || Math.abs(o.x - s.tx) > 74; });
-              if (far) { break; }
-            }
-            if (s.tx < s.x - 2) { s.flip = -1; } else if (s.tx > s.x + 2) { s.flip = 1; }
+        if (s.el.style.display === 'none') { return; }
+        var held = s.hold && now < s.hold;
+        if (!held) {
+          if (s.wait > 0) {
+            s.wait -= 16;
+            s.zone = keyAt(s.x + 19, s.y + 34);
           } else {
-            var sp = (s.hold && Date.now() < s.hold) ? 3.4 : 0.75;   // 바통 터치 때는 빠르게
-            s.x += (dx / d) * Math.min(sp, d);
-            s.y += (dy / d) * Math.min(sp, d);
+            var dx = s.tx - s.x, dy = s.ty - s.y;
+            var d = Math.sqrt(dx * dx + dy * dy);
+            if (d < 5) {
+              s.wait = 900 + Math.random() * 1800;
+              s.zone = keyAt(s.x + 19, s.y + 34) || s.zone;
+              var p = pickPoint(s);
+              s.tx = p.x; s.ty = p.y;
+              if (s.tx < s.x - 2) { s.flip = -1; } else if (s.tx > s.x + 2) { s.flip = 1; }
+            } else {
+              var sp = 1.15;
+              s.x += (dx / d) * Math.min(sp, d);
+              s.y += (dy / d) * Math.min(sp, d);
+              s.zone = keyAt(s.x + 19, s.y + 34) || '';
+            }
           }
         }
-        s.el.style.transform = 'translate3d(' + s.x.toFixed(1) + 'px,' + s.y.toFixed(1) + 'px,0)';
-        s.imgEl.style.transform = 'scaleX(' + s.flip + ')';
+        var bob = (s.wait > 0 || held) ? 0 : Math.sin(now / 900 + s.lane) * 2;
+        s.el.style.transform = 'translate3d(' + s.x.toFixed(1) + 'px,' + (s.y + bob).toFixed(1) + 'px,0)';
+        if (s.flip !== s.drawnFlip) {
+          s.drawnFlip = s.flip;
+          s.imgEl.style.transform = 'scaleX(' + s.flip + ')';
+        }
+        /* 버튼이나 입력칸 위를 지날 때는 살짝 비쳐 보이게 합니다 (가끔만 검사) */
+        if ((roam.fr % 4) === 0) {
+          var over = hitBox(s.x, s.y + bob, 36, 38, roam.avoid.hard);
+          var op = over ? '0.45' : '';
+          if (op !== s.op) { s.op = op; s.el.style.opacity = op; }
+        }
       });
     }
     requestAnimationFrame(step);
   }
 
-  var talkIdx = 0;
   function cycleTalk(delay) {
     setTimeout(function () {
-      if (hidden || quiet || guide.on || document.querySelector('.jt-point--tip')) { cycleTalk(2600); return; }
-      if (busy) { cycleTalk(1200); return; }
-      var pool = TALK[activeTab] || TALK.order;
-      var msg = pool[talkIdx % pool.length];
-      talkIdx++;
-      showTalk(msg);
-      cycleTalk(5200);
+      if (hidden || quiet || guide.on || busy) { cycleTalk(1800); return; }
+      if (document.querySelector('.jt-point--tip') || document.querySelector('.jt-point--land')) {
+        cycleTalk(2400); return;
+      }
+      var vis = sprites.filter(function (s) {
+        return s.el.style.display !== 'none' && !s.el.classList.contains('jt-running');
+      });
+      if (!vis.length) { cycleTalk(2600); return; }
+      var s = vis[(Math.random() * vis.length) | 0];
+      /* 글자를 많이 덮는 자리에 서 있을 때는 잠깐 쉬고 나중에 말합니다 */
+      if (softCost(s.x, s.y) > 0.8) { cycleTalk(2400); return; }
+      var pool = linesFor(s);
+      if (!pool || !pool.length) { cycleTalk(2800); return; }
+      s.ti = (s.ti || 0) + 1;
+      var msg = pool[s.ti % pool.length];
+      bubbleFor(s, msg.t || msg.text, msg.k || msg.kind || 'happy', 3200);
+      cycleTalk(6800);
     }, delay);
+  }
+
+  /* 지금 서 있는 자리의 대사를 먼저 꺼내고, 없으면 탭 대사로 넘어갑니다 */
+  function linesFor(s) {
+    var z = s.zone && ZONE_TALK[s.zone];
+    if (z && z[s.char] && z[s.char].length) { return z[s.char]; }
+    var pool = TALK[activeTab] || TALK.order;
+    return pool.filter(function (m) { return m.char === s.char; });
+  }
+
+  /* 말풍선이 화면 밖으로 잘리지 않게 좌우를 안쪽으로 밀어 넣습니다 */
+  function clampBubIn(s) {
+    var vw = window.innerWidth;
+    s.bub.style.marginLeft = '0px';
+    var br = s.bub.getBoundingClientRect();
+    if (!br.width) { return; }
+    var dx = 0;
+    if (br.right > vw - 10) { dx = (vw - 10) - br.right; }
+    if (br.left + dx < 10) { dx = 10 - br.left; }
+    s.bub.style.marginLeft = dx.toFixed(1) + 'px';
   }
 
   function bubbleFor(s, text, kind, ms) {
@@ -248,20 +559,12 @@
     s.imgEl.src = BASE + s.char + '-' + kind + '.png';
     s.bub.textContent = text;
     s.el.classList.add('show', 'walk');
-    var vw = window.innerWidth;
-    s.bub.style.marginLeft = '0px';
-    var br = s.bub.getBoundingClientRect();
-    var dx = 0;
-    if (br.right > vw - 8) { dx = (vw - 8) - br.right; }
-    if (br.left + dx < 8) { dx = 8 - br.left; }
-    s.bub.style.marginLeft = dx + 'px';
+    /* 말풍선이 떠 있는 동안은 잠깐 서 있어 끝이 잘리지 않게 합니다 */
+    s.hold = Date.now() + (ms || 3800) + 80;
+    s.el.classList.toggle('jt-below', s.y < bounds().top + 6);
+    clampBubIn(s);
     clearTimeout(s._t);
     s._t = setTimeout(function () { s.el.classList.remove('show'); }, ms || 3800);
-  }
-
-  function showTalk(msg) {
-    sprites.forEach(function (s) { s.el.classList.toggle('show', s.char === msg.char); });
-    bubbleFor(sprites.filter(function (v) { return v.char === msg.char; })[0], msg.text, msg.kind, 3800);
   }
 
   /* 담당이 바뀔 때: 팔이 짧아 하이파이브 대신 머리 콩! 하고 "바통 터치!" */
@@ -288,7 +591,8 @@
     });
     var vw = window.innerWidth;
     var meetX = clamp(vw / 2, 112, vw - 112);
-    var y = laneY() - 44;
+    var bd = bounds();
+    var y = clamp(out.y || (bd.bottom - 40), bd.top + 6, bd.bottom - 6);
     busy = true;
     quiet = true;
     out.hold = Date.now() + 1600;
@@ -350,7 +654,7 @@
       sprites.forEach(function (s) {
         var is = nextCast.indexOf(s.char) > -1;
         s.el.style.display = is ? '' : 'none';
-        if (is) { s.wait = 0; s.ty = laneY(); }
+        if (is) { s.wait = 0; s.ty = clamp(s.y, bounds().top, bounds().bottom); }
       });
       busy = false;
       return;
@@ -396,7 +700,13 @@
     sprites.forEach(function (s) {
       var is = next.indexOf(s.char) > -1;
       s.el.style.display = is ? '' : 'none';
-      if (is) { s.y = laneY(); s.el.style.transform = 'translate3d(' + s.x + 'px,' + s.y + 'px,0)'; }
+      if (is) {
+        var bd = bounds();
+        s.y = clamp(s.y, bd.top, bd.bottom);
+        s.tx = s.x; s.ty = s.y;
+        s.zone = keyAt(s.x + 19, s.y + 34);
+        s.el.style.transform = 'translate3d(' + s.x + 'px,' + s.y + 'px,0)';
+      }
     });
   }
 
@@ -936,7 +1246,6 @@
           var next = document.body.getAttribute('data-tab') || 'order';
           if (next !== activeTab) { batonPass(activeTab, next); }
           activeTab = next;
-          talkIdx = 0;
           if (next === 'order') {
             var c = stepChar(wizStep());
             orderChar = c; CAST.order = [c]; LEAD.order = c; TALK.order = ORDER_TALK[c];
@@ -955,6 +1264,28 @@
       var el = document.getElementById(id);
       if (el) { el.addEventListener('click', function () { setTimeout(guideStep1, 1100); }); }
     });
+
+    // 화면을 돌리거나 창 크기가 바뀌면 캐릭터가 화면 밖으로 나가지 않게 다시 잡습니다
+    window.addEventListener('resize', function () {
+      var b = bounds();
+      sprites.forEach(function (s) {
+        s.x = clamp(s.x, 12, window.innerWidth - 52);
+        s.y = clamp(s.y, b.top, b.bottom);
+        s.tx = s.x; s.ty = s.y;
+        if (s.el.classList.contains('show')) { clampBubIn(s); }
+      });
+    });
+    // 스크롤하면 지금 보이는 쪽으로 금방 옮겨 갑니다
+    window.addEventListener('scroll', function () {
+      var now = Date.now();
+      if (now - roam.scrollAt < 500) { return; }
+      roam.scrollAt = now;
+      roam.zones = [];
+      sprites.forEach(function (s) {
+        if (s.hold && Date.now() < s.hold) { return; }
+        if (s.wait > 900) { s.wait = 300; }
+      });
+    }, { passive: true });
   }
 
   function guideStep1() {

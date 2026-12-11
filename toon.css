@@ -176,7 +176,7 @@
 #jtStage {
   position: fixed; inset: 0; z-index: 38;
   pointer-events: none;      /* ★ 뒤쪽 버튼이 그대로 눌리도록 */
-  overflow: hidden; contain: layout style;
+  overflow: hidden; contain: strict;
 }
 #jtStage, #jtStage * { pointer-events: none !important; }
 .jt-sprite { position: absolute; width: 38px; transform: translate3d(0, 0, 0); will-change: transform; }
@@ -202,7 +202,18 @@
   transform: rotate(45deg);
 }
 .jt-sprite.show .jt-bub { opacity: 1; transform: translate(-50%, 0); }
-.jt-sprite.walk img { animation: jt-hop 1.1s ease-in-out infinite; }
+.jt-sprite.walk img { animation: jt-sprite-hop 1.1s ease-in-out infinite; }
+/* 걷는 동안의 작은 들썩임: 위치(transform)와 따로 움직여 부드럽게 */
+@keyframes jt-sprite-hop { 0%, 100% { translate: 0 0; } 50% { translate: 0 -3px; } }
+/* 버튼이나 입력칸 위를 지날 때는 살짝 비쳐 보입니다 */
+.jt-sprite { transition: opacity .3s ease; }
+/* 화면 위쪽에 섰을 때는 말풍선을 발밑으로 내립니다 */
+.jt-sprite.jt-below .jt-bub { bottom: auto; top: calc(100% + 8px); }
+.jt-sprite.jt-below .jt-bub::after {
+  bottom: auto; top: -5px; width: 9px; height: 9px; margin-left: -4.5px;
+  background: #fff; border: 0; border-left: 1.5px solid #F3B9C8; border-top: 1.5px solid #F3B9C8;
+  transform: rotate(45deg);
+}
 
 /* ---------- 뒤로 가기 ---------- */
 .jt-back {
@@ -322,6 +333,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .jt-fig .jt-walk, .jt-sprite.walk img, .jt-orderline .jt-avatar img, .jt-ring { animation: none !important; }
+  .jt-sprite { transition: none !important; }
 }
 
 /* ---------- 캐릭터 탭(쩌쩌비네) ---------- */
