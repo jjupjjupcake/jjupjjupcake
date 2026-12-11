@@ -215,6 +215,12 @@
   transform: rotate(45deg);
 }
 
+/* 짚은 자리로 따라가서 그 자리를 설명할 때는 설명이 길어 조금 넓게 씁니다 */
+.jt-sprite.jt-follow .jt-bub {
+  max-width: 232px; padding: 9px 11px; font-size: 12.5px; line-height: 1.44;
+  box-shadow: 0 6px 16px rgba(198, 40, 40, .16);
+}
+
 /* ---------- 뒤로 가기 ---------- */
 .jt-back {
   position: fixed; left: 10px; bottom: calc(76px + env(safe-area-inset-bottom));

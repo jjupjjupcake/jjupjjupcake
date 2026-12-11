@@ -286,6 +286,213 @@
     ['#panel-menu .card', 'menu']
   ];
 
+  /* ---------------------------------- 짚거나 누른 자리에 맞춰 하는 설명 */
+  /* 화면을 짚으면 그 자리로 총총 걸어가서 그 항목에 맞는 말을 합니다.
+     앞쪽에 둔 항목이 먼저 걸리고, 목록에 없는 자리는 아래 ZONE_DETAIL 구역 설명으로 넘어갑니다.
+     가운뎃점과 우는 얼굴 글자는 쓰지 않습니다. */
+  var TOUCH_TALK = [
+    /* 첫 화면 */
+    { sel: '#hlXmas', kind: 'warn', nav: 1750, after: '#wiz .wstep.on .wtitle',
+      say: '크리스마스 예약이에요! 12월 24일이랑 25일 픽업은 일찍 마감되니 날짜부터 서둘러 주세요!' },
+    { sel: '#hlOrder', kind: 'happy', nav: 1750, after: '#wiz .wstep.on .wtitle',
+      say: '케이크 주문서예요! 사진, 케이크 종류, 크기와 맛, 픽업 시간, 문구 다섯 가지만 고르면 끝나요!' },
+    { sel: '#hlPhoto', kind: 'happy', nav: 1750, after: '#panel-design .panel-title',
+      say: '갖고 계신 사진을 올리면 케이크 위에 어떻게 올지 먼저 그려 볼 수 있어요!' },
+    { sel: '#hlDesigns, #hlMore', kind: 'happy', nav: 1750, after: '#galleryFolders',
+      say: '지금까지 만든 케이크를 종류별로 모아 놨어요! 마음에 드는 사진을 찾아 두세요!' },
+    { sel: '#hlFaq', kind: 'happy', nav: 1750, after: '#faqSearch',
+      say: '픽업, 보관, 주문 방법처럼 자주 물어보신 건 여기서 바로 찾을 수 있어요!' },
+    { sel: '#hlPhotos a', kind: 'happy', nav: 1200, after: '#galleryFolders',
+      say: '요즘 만든 케이크들이에요! 사진을 누르면 그 디자인만 모아 보여 드려요!' },
+    { sel: '#hlReplayIntro', kind: 'happy',
+      say: '오프닝 리본을 다시 보고 싶을 때 눌러 주세요!' },
+    { sel: '.hl-lang summary', kind: 'happy',
+      say: '다른 언어로도 볼 수 있어요! 필요한 언어를 골라 주세요!' },
+    { sel: '.hl-info p', kind: 'happy', say: function (el) {
+      var b = el.querySelector('b');
+      var k = b ? (b.textContent || '') : '';
+      if (k.indexOf('상담') > -1) { return '상담은 카카오톡 채널로 매일 오전 10시부터 밤 8시까지 해요!'; }
+      if (k.indexOf('픽업') > -1) { return '24시간 비대면 무인 픽업이라 새벽에도 꺼내 갈 수 있어요! 최소 이틀 전에 예약해 주세요!'; }
+      if (k.indexOf('매장') > -1) { return '매장은 대구 달서구 두류동 밤골길 8, 1층이에요! 길찾기를 누르면 지도가 열려요!'; }
+      return '카카오톡이 없으시면 네이버 톡톡으로도 상담할 수 있어요!';
+    } },
+
+    /* 아래 탭 */
+    { sel: '.tabbar .tab', kind: 'happy', nav: 1750, after: '.panel.is-active .panel-title', say: function (el) {
+      var k = el.getAttribute('data-tab');
+      if (k === 'design') { return '내 사진을 올려 케이크에 어떻게 올지 미리 보는 곳이에요!'; }
+      if (k === 'faq') { return '궁금한 점은 여기서 검색하거나 분류로 찾아보세요!'; }
+      if (k === 'menu') { return '대표 메뉴와 시작 금액, 매장 안내가 한 번에 있어요!'; }
+      if (k === 'gallery') { return '지난 케이크를 종류별로 모아 봤어요! 폴더를 눌러 보세요!'; }
+      if (k === 'play') { return '우리 가족 소개와 무인 픽업 만화가 있어요!'; }
+      return '주문서 쓰기예요! 사진부터 고르면 예상 금액이 바로 나와요!';
+    } },
+
+    /* 주문서 1단계: 사진 고르기 */
+    { sel: '#wCats button', kind: 'happy',
+      say: '디자인 종류를 누르면 그 종류 사진만 모아 보여 드려요!' },
+    { sel: '#wGrid [data-wdesign]', kind: 'happy',
+      say: '이 사진으로 시작할게요! 사진을 정해야 다음으로 넘어갈 수 있어요!' },
+    { sel: '#wPick, #wFile', kind: 'happy',
+      say: '올리신 사진은 사진 링크로 바뀌어 주문서에 들어가요! 2MB까지 올라가요!' },
+    { sel: '#wPickedChg', kind: 'happy',
+      say: '다른 사진으로 바꾸고 싶을 때 누르세요!' },
+
+    /* 주문서 2단계: 케이크 종류 */
+    { sel: '.wkind', kind: 'happy', say: function (el) {
+      var k = el.getAttribute('data-wkind');
+      if (k === 'photo') { return '보내주신 사진을 그대로 인쇄하는 포토케이크예요! 1호 55,000원부터고 미니도 있어요!'; }
+      if (k === 'flame') { return '불이 타면 사진이 나타나는 케이크예요! 1호 65,000원부터고 미니는 없어요!'; }
+      if (k === 'letter') { return '크림으로 글씨와 그림을 직접 그리는 케이크예요! 1호 50,000원부터예요!'; }
+      if (k === 'xmas') { return '12월에만 파는 크리스마스 라인업 다섯 가지예요! 46,000원부터예요!'; }
+      if (k === 'ice') { return '무설탕 얼음과 소주를 담은 케이크예요! 85,000원부터고 환갑이나 칠순에 많이 찾아요!'; }
+      return '마음에 드는 케이크 종류를 골라 주세요!';
+    } },
+
+    /* 주문서 3단계: 크기와 맛, 불꽃 포토 */
+    { sel: '#wSizes button', kind: 'happy',
+      say: '사이즈는 미니 1~2인, 1호 2~4인, 2호 5~7인, 3호 8~10인에 맞춰 고르시면 돼요!' },
+    { sel: '#wSheetChips button', kind: 'happy',
+      say: '시트 맛은 바닐라와 초코 두 가지예요! 초코는 3,000원이 더해져요!' },
+    { sel: '#wFill button', kind: 'happy',
+      say: '필링은 크림 속에 들어가는 맛이에요! 생딸기를 고르면 10,000원이 더해지고 다른 필링은 꺼져요!' },
+    { sel: '#wStrawLookChips button', kind: 'happy',
+      say: '딸기가 겉으로 보이게 하면 투명 띠지를 둘러서 옆면 디자인은 넣을 수 없어요!' },
+    { sel: '#wPaperChips button', kind: 'happy',
+      say: '윗면에 얹는 타는 종이예요! 민무늬는 그대로, 손글씨나 달력은 1,000원이 더해져요!' },
+    { sel: '#wFlameText', kind: 'happy',
+      say: '타는 종이 위 글씨는 얇은 펜으로 직접 써 드려요! 두꺼운 글씨나 사진 인쇄는 어려워요!' },
+    { sel: '#wFlameDate', kind: 'happy',
+      say: '달력에 표시할 날짜예요! 12월 25일이면 12월 25일을 고르시면 돼요!' },
+    { sel: '#wFrontChips button', kind: 'happy',
+      say: '앞면에 사진을 한 장 더 넣고 싶을 때만 고르세요! 3,000원이 더해져요!' },
+    { sel: '#wFrontCoverChips button', kind: 'happy',
+      say: '앞면 사진도 타는 종이로 덮으면 불이 탄 뒤에 사진이 나타나요! 1,000원이 더해져요!' },
+    { sel: '#wTopperChips button', kind: 'happy',
+      say: '불이 다 탄 뒤 앞면에 세우는 토퍼예요! 메리 크리스마스는 매장에서 준비해 드려요!' },
+    { sel: '#wPlateMsgField, #wPlateMsg', kind: 'happy',
+      say: '바닥판 문구예요! 비워 두면 윗면 문구를 그대로 써 드려요!' },
+    { sel: '#wPlate', kind: 'happy',
+      say: '더 큰 판으로 바꾸면 글자를 두 줄로 더 많이 넣을 수 있어요! 1,000원이 더해져요!' },
+    { sel: '[data-deco]', kind: 'happy', say: function (el) {
+      var k = el.getAttribute('data-deco');
+      if (k === 'daisy') { return '데이지는 송이당 500원이에요! 원하는 송이 수를 적어 주세요!'; }
+      if (k === 'rose') { return '장미는 송이당 1,000원이에요! 원하는 송이 수를 적어 주세요!'; }
+      if (k === 'parts') { return '파츠는 개당 1,000원부터예요! 크기와 무게에 따라 상담에서 금액이 정해져요!'; }
+      return '리본은 개당 1,000원이에요! 원하는 개수를 적어 주세요!';
+    } },
+    { sel: '#wBody, #wColor', kind: 'happy',
+      say: '바탕색과 테두리 색이에요! 두 색까지는 기본이고 세 가지부터 1컬러당 1,000원이 더해져요!' },
+
+    /* 주문서 4단계: 픽업 날짜와 시간 */
+    { sel: '#wQuick button', kind: 'happy',
+      say: '빠른 선택이에요! 급행은 전날 10,000원, 당일 30,000원이 더해져요!' },
+    { sel: '#wDate', kind: 'happy',
+      say: '픽업 날짜예요! 최소 이틀 전 예약이 원칙이에요!' },
+    { sel: '#wTime', kind: 'happy',
+      say: '픽업 시간은 30분 단위로 00시부터 23시 30분까지 고를 수 있어요!' },
+
+    /* 주문서 5단계: 문구와 연락처 */
+    { sel: '#wPhraseTabs button', kind: 'happy',
+      say: '상황을 누르면 그 자리에 맞는 문구를 골라 드려요!' },
+    { sel: '#wPhrases button', kind: 'happy',
+      say: '문구를 누르면 케이크 문구 칸에 바로 들어가요!' },
+    { sel: '#wMsg', kind: 'happy',
+      say: '케이크에 넣을 문구예요! 1호는 17자까지 들어가고 하트도 한 글자로 세요!' },
+    { sel: '[data-wcandle]', kind: 'happy',
+      say: '초는 미리 사 두셔야 해요! 무인매장이라 현장 구매와 당일 구매는 안 돼요!' },
+    { sel: '#wCandleNo', kind: 'happy',
+      say: '초 번호를 적어 주세요! 초 목록은 네이버 블로그에서 볼 수 있어요!' },
+    { sel: '#wName', kind: 'happy',
+      say: '성함은 픽업 안내에 쓰여요! 두 글자 이상 적어 주세요!' },
+    { sel: '#wPhone', kind: 'happy',
+      say: '연락처예요! 숫자만 적으시면 하이픈은 자동으로 지워져요!' },
+    { sel: '#wExtra', kind: 'happy',
+      say: '크림 색이나 꽃 개수처럼 세세한 요청은 여기에 적어 주세요!' },
+
+    /* 주문서 6단계와 아래 단추 */
+    { sel: '#wNext, #wPrev', kind: 'happy', nav: 1300, after: '#wiz .wstep.on .wtitle',
+      say: '단계를 옮겼어요! 고른 내용은 그대로 남아 있어요!' },
+    { sel: '#wCopyStep', kind: 'happy',
+      say: '1단계예요! 주문서 글자를 복사한 뒤 카톡방에 붙여넣어 주세요!' },
+    { sel: '#wOpenKakao', kind: 'happy',
+      say: '2단계예요! 열린 카톡방에 복사한 주문서를 붙여넣어 주세요!' },
+    { sel: '#wReset', kind: 'warn',
+      say: '처음부터 다시 쓰고 싶을 때만 누르세요! 지금 쓴 내용은 지워져요!' },
+
+    /* 메뉴와 가격 */
+    { sel: '.menu-item summary', kind: 'happy', say: function (el) {
+      var b = el.querySelector('.menu-row-t b');
+      var em = el.querySelector('.menu-row-t em');
+      var n = b ? (b.textContent || '').trim() : '';
+      var p = em ? (em.textContent || '').trim() : '';
+      if (!n) { return '메뉴를 누르면 자세한 설명이 펼쳐져요!'; }
+      return n + '는 ' + (p || '상담에서 정해져요') + '! 눌러서 자세히 볼 수 있어요!';
+    } },
+    { sel: '.menu-pick', kind: 'happy',
+      say: '이 메뉴로 주문서를 시작할게요! 사진은 카톡으로 따로 보내 주세요!' },
+    { sel: '#strawReview', kind: 'happy',
+      say: '생딸기 케이크 실제 사진이에요! 크림이 꽉 차서 맛있어요!' },
+    { sel: '.size-table', kind: 'happy',
+      say: '사이즈와 시작 금액이에요! 1호는 2~4인, 2호는 5~7인에 맞아요!' },
+    { sel: '#classVisit', kind: 'happy',
+      say: '어린이집이나 유치원 출강도 해요! 견적은 카카오톡으로 상담해 주세요!' },
+    { sel: '.photo-strip', kind: 'happy',
+      say: '지금 만들고 있는 케이크 사진이에요!' },
+
+    /* 궁금한 점 */
+    { sel: '#faqCats button', kind: 'happy',
+      say: '분류를 누르면 그 종류 질문만 모아 보여 드려요!' },
+    { sel: '#faqSearch', kind: 'happy',
+      say: '찾는 말을 넣으면 바로 답을 찾아 드려요!' },
+    { sel: '#faqCard summary', kind: 'happy',
+      say: '질문을 누르면 답이 펼쳐져요!' },
+
+    /* 디자인 모아보기 */
+    { sel: '#galleryFolders button', kind: 'happy',
+      say: '폴더를 누르면 그 디자인만 모아 보여 드려요!' },
+    { sel: '#galleryView figure, #galleryView img', kind: 'happy',
+      say: '사진을 누르면 크게 볼 수 있어요!' },
+
+    /* 브랜드 이야기와 쩌쩌비네 */
+    { sel: '#brandStory', kind: 'happy',
+      say: '케이크보다 오래 남는 마음으로 만든다는 이야기예요!' },
+    { sel: '.jt-me', kind: 'happy', say: function (el) {
+      var b = el.querySelector('.jt-me-top b');
+      var n = b ? (b.textContent || '').trim() : '';
+      if (n === '바쏘아') { return '내 이름은 쩝쩝박사케이크의 박사에서 나왔어! 포장은 내가 예쁘게 해 줄게!'; }
+      if (n === '체리본') { return '나는 체리랑 매장 왕리본이 합쳐져서 태어났어! 인사는 내가 제일 잘해!'; }
+      return '나는 JJUP 체리를 쓰고 있는 쩌쩌비야! 케이크는 내가 제일 잘 알아!';
+    } },
+    { sel: '.jt-card:not(.jt-meet)', kind: 'happy',
+      say: '무인 픽업 방법을 만화로 그렸어요! 새벽에도 문 앞 비번으로 꺼내 갈 수 있어요!' },
+    { sel: '.jt-notice', kind: 'warn',
+      say: '우리 로고와 캐릭터는 상표랑 저작권으로 지켜지고 있어요!' }
+  ];
+
+  /* 목록에 없는 자리를 짚었을 때 그 구역에 맞춰 하는 말 */
+  var ZONE_DETAIL = {
+    hero: '여기는 쩝쩝박사케이크 첫 화면이에요! 원하는 곳을 눌러 보세요!',
+    xmas: '크리스마스 라인업이에요! 12월 24일과 25일 픽업은 일찍 마감돼요!',
+    order: '주문서는 다섯 가지만 고르면 끝나요! 사진부터 골라 보세요!',
+    photo: '갖고 계신 사진으로 케이크 위에 어떻게 올지 먼저 볼 수 있어요!',
+    photos: '요즘 만든 케이크 사진이에요! 누르면 그 디자인으로 주문서가 열려요!',
+    links: '디자인 모아보기와 궁금한 점으로 바로 갈 수 있어요!',
+    info: '상담과 픽업, 매장 위치를 한 번에 볼 수 있어요!',
+    step: '지금 단계에서 고르는 대로 예상 금액이 바로 바뀌어요!',
+    menu: '대표 메뉴와 시작 금액이에요! 눌러서 자세히 볼 수 있어요!',
+    review: '생딸기 케이크 실제 사진과 후기예요!',
+    visit: '어린이집이나 기관 출강 안내예요! 견적은 카톡으로 상담해 주세요!',
+    brand: '쩝쩝박사케이크가 케이크를 만드는 이야기예요!',
+    faq: '자주 물어보신 질문을 모았어요! 검색해서 찾아보세요!',
+    search: '찾는 말을 넣으면 바로 답을 찾아 드려요!',
+    gallery: '지난 케이크를 종류별로 모았어요! 폴더를 눌러 보세요!',
+    design: '내 사진으로 케이크를 미리 그려 보는 곳이에요!',
+    meet: '케이크를 만드는 우리 가족 소개예요!',
+    webtoon: '무인 픽업 방법을 만화로 그렸어요!',
+    notice: '우리 로고와 캐릭터는 상표랑 저작권으로 지켜지고 있어요!'
+  };
+
   var roam = { zones: [], zoneAt: 0, avoid: { at: 0, hard: [], soft: [] }, scrollAt: 0, frames: 0, fr: 0 };
   var HARD_SEL = 'a,button,input,textarea,select,summary,[role="button"],.tab,.jt-point,.jt-ring,.jt-shout,.jt-back,.jt-nap,.hl-line';
   var SOFT_SEL = 'p,h1,h2,h3,h4,li,.hl-line,.wtitle,.panel-title,.jt-title,.jt-say,.jt-me-line';
@@ -406,7 +613,11 @@
 
   /* 글자를 얼마나 덮는지 (0이면 글자를 안 가립니다) */
   function softCost(x, y) {
-    var w = 38, h = 38, sum = 0, rects = roam.avoid.soft;
+    return softCostIn(x, y, 38, 38);
+  }
+
+  function softCostIn(x, y, w, h) {
+    var sum = 0, rects = roam.avoid.soft;
     for (var i = 0; i < rects.length; i++) {
       var r = rects[i];
       var ox = Math.min(x + w, r.r) - Math.max(x, r.l);
@@ -478,7 +689,32 @@
       sprites.forEach(function (s) {
         if (s.el.style.display === 'none') { return; }
         var held = s.hold && now < s.hold;
-        if (!held) {
+        var chasing = s.followUntil && now < s.followUntil;
+        if (chasing) {
+          /* 짚은 자리로는 걸음이 조금 빠릅니다 (총총) */
+          var fdx = s.tx - s.x, fdy = s.ty - s.y;
+          var fd = Math.sqrt(fdx * fdx + fdy * fdy);
+          if (fd < 4) {
+            s.zone = keyAt(s.x + 19, s.y + 34) || s.zone;
+            if (s.followText && !s.followShown) {
+              s.followShown = true;
+              bubbleFor(s, s.followText.text, s.followText.kind, s.followText.ms);
+            }
+          } else {
+            var fsp = 2.6;
+            s.x += (fdx / fd) * Math.min(fsp, fd);
+            s.y += (fdy / fd) * Math.min(fsp, fd);
+            s.zone = keyAt(s.x + 19, s.y + 34) || '';
+          }
+        } else if (s.followUntil) {
+          /* 설명이 끝나면 다시 홈페이지 산책으로 돌아갑니다 */
+          s.followUntil = 0;
+          s.followText = null;
+          s.followShown = false;
+          s.wait = 300;
+          s.el.classList.remove('jt-follow');
+          follow.on = false;
+        } else if (!held) {
           if (s.wait > 0) {
             s.wait -= 16;
             s.zone = keyAt(s.x + 19, s.y + 34);
@@ -508,7 +744,7 @@
         /* 버튼이나 입력칸 위를 지날 때는 살짝 비쳐 보이게 합니다 (가끔만 검사) */
         if ((roam.fr % 4) === 0) {
           var over = hitBox(s.x, s.y + bob, 36, 38, roam.avoid.hard);
-          var op = over ? '0.45' : '';
+          var op = (over && !s.followUntil) ? '0.45' : '';
           if (op !== s.op) { s.op = op; s.el.style.opacity = op; }
         }
       });
@@ -523,6 +759,7 @@
         cycleTalk(2400); return;
       }
       var vis = sprites.filter(function (s) {
+        if (s.followUntil) { return false; }
         var still = s.wait > 0 || (Math.abs(s.tx - s.x) < 6 && Math.abs(s.ty - s.y) < 6);
         return s.el.style.display !== 'none' && !s.el.classList.contains('jt-running') && still;
       });
@@ -566,10 +803,295 @@
     s.el.classList.add('show', 'walk');
     /* 말풍선이 떠 있는 동안은 잠깐 서 있어 끝이 잘리지 않게 합니다 */
     s.hold = Date.now() + (ms || 3800) + 80;
-    s.el.classList.toggle('jt-below', s.y < bounds().top + 6);
-    clampBubIn(s);
+    /* 따라가서 말할 때는 자리 잡기에 맞춰 말풍선을 위나 아래로 둡니다 */
+    if (s.followUntil) {
+      s.el.classList.toggle('jt-below', !!s.followBelow);
+      clampBubIn(s);
+      var fbr = s.bub.getBoundingClientRect();
+      if (s.followBelow && fbr.bottom > window.innerHeight - 6) {
+        s.el.classList.remove('jt-below');
+        clampBubIn(s);
+      } else if (!s.followBelow && fbr.top < 4) {
+        s.el.classList.add('jt-below');
+        clampBubIn(s);
+      }
+    } else {
+      s.el.classList.toggle('jt-below', s.y < bounds().top + 6);
+      clampBubIn(s);
+      /* 화면 위쪽이라 말풍선이 잘리면 발밑으로 내리고, 아래도 모자라면 다시 위로 올립니다 */
+      var br = s.bub.getBoundingClientRect();
+      if (br.top < 6 && !s.el.classList.contains('jt-below')) {
+        s.el.classList.add('jt-below');
+        clampBubIn(s);
+      } else if (s.el.classList.contains('jt-below') && br.bottom > window.innerHeight - 6) {
+        s.el.classList.remove('jt-below');
+        clampBubIn(s);
+      }
+    }
     clearTimeout(s._t);
     s._t = setTimeout(function () { s.el.classList.remove('show'); }, ms || 3800);
+  }
+
+  /* ------------------------------ ⑦ 짚은 자리로 총총 따라가서 그 자리 설명하기 */
+  /* 캐릭터는 뒤쪽 버튼을 가리지 않고(pointer-events: none), 짚은 자리바로 옆이나
+     위아래 빈 자리에 섭니다. 설명이 끝난 뒤 6~8초가 지나면 다시 산책을 시작합니다. */
+  var follow = { on: false, until: 0, scrollY: 0, sprite: null, seq: 0 };
+
+  function leadSprite() {
+    var vis = sprites.filter(function (s) {
+      return s.el.style.display !== 'none' && !s.el.classList.contains('jt-running');
+    });
+    if (!vis.length) { return null; }
+    var want = LEAD[activeTab] || 'jjeo';
+    for (var i = 0; i < vis.length; i++) {
+      if (vis[i].char === want) { return vis[i]; }
+    }
+    return vis[0];
+  }
+
+  function stopFollow() {
+    follow.on = false;
+    sprites.forEach(function (s) {
+      s.followUntil = 0;
+      s.followText = null;
+      s.followShown = false;
+      if (s.el.classList.contains('jt-follow')) { s.el.classList.remove('jt-follow'); }
+    });
+  }
+
+  function sayOf(entry, target) {
+    if (!entry) { return ''; }
+    var t = entry.say;
+    if (typeof t === 'function') {
+      try { return t(target) || ''; } catch (e) { return ''; }
+    }
+    return t || '';
+  }
+
+  /* 짚은 요소에 가장 가까운 설명 항목을 찾습니다 */
+  function touchEntry(el) {
+    for (var i = 0; i < TOUCH_TALK.length; i++) {
+      var t = el.closest(TOUCH_TALK[i].sel);
+      if (t) { return { entry: TOUCH_TALK[i], target: t }; }
+    }
+    return null;
+  }
+
+  /* 짚은 자리 옆, 위, 아래 중에서 짚은 항목과 버튼, 글자를 가장 덜 가리는 자리 */
+  function followSpotFor(el, px, py) {
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var b = bounds();
+    var top = Math.max(b.top - 24, 6);
+    var bottom = Math.min(b.bottom + 14, vh - 62);
+    if (bottom - top < 70) { bottom = Math.min(vh - 62, top + 70); }
+    var r = el && el.getBoundingClientRect ? el.getBoundingClientRect() : null;
+    var bw = Math.min(232, vw - 20), bh = 76;
+    var cands = [];
+    function add(x, y, below) { cands.push({ x: x, y: y, below: !!below }); }
+    if (r && r.width > 4 && r.height > 4) {
+      var cx = clamp(r.left + r.width / 2 - 19, 10, vw - 48);
+      var midY = clamp(py - 30, top, bottom);
+      /* 단추 줄 안의 한칸이면 줄 바깥 오른쪽이나 왼쪽 빈 자리를 먼저 봅니다 */
+      var pr = (el.parentNode && el.parentNode.getBoundingClientRect) ? el.parentNode.getBoundingClientRect() : null;
+      if (pr && pr.width > r.width + 10 && pr.width < vw - 6) {
+        add(clamp(pr.right + 8, 10, vw - 48), midY, false);
+        add(clamp(pr.left - 46, 10, vw - 48), midY, false);
+      }
+      /* 작은 단추는 단추 아래나 위에 서서 말풍선을 단추 바깥으로 뺀니다 */
+      if (r.width < 170) {
+        add(cx, r.bottom + 12, true);
+        add(cx, r.top - 50, false);
+      }
+      add(clamp(r.right + 12, 10, vw - 48), midY, false);
+      add(clamp(r.left - 50, 10, vw - 48), midY, false);
+      add(cx, r.top - 50, false);
+      add(cx, r.bottom + 12, true);
+    }
+    add(px + 16, clamp(py - 32, top, bottom), false);
+    add(px - 54, clamp(py - 32, top, bottom), false);
+    add(clamp(px - 19, 10, vw - 48), clamp(py - 54, top, bottom), false);
+    add(clamp(px - 19, 10, vw - 48), clamp(py + 16, top, bottom), true);
+    refreshAvoid();
+    var best = null, bestCost = 1e9, scored = [];
+    for (var i = 0; i < cands.length; i++) {
+      var c = cands[i];
+      var x = clamp(c.x, 10, vw - 48);
+      var y = clamp(c.y, top, bottom);
+      var cost = i * 0.04;
+      /* 캐릭터가 짚은 항목을 덮으면 크게 감점 */
+      if (r && x + 38 > r.left && x < r.right && y + 38 > r.top && y < r.bottom) { cost += 4; }
+      if (hitBox(x + 4, y + 4, 30, 32, roam.avoid.hard)) { cost += 2; }
+      /* 말풍선 자리가 짚은 항목이나 다른 단추를 덮으면 감점 */
+      var bl = x + 19 - bw / 2, br2 = bl + bw;
+      if (br2 > vw - 10) { var d1 = br2 - (vw - 10); bl -= d1; br2 -= d1; }
+      if (bl < 10) { var d2 = 10 - bl; bl += d2; br2 += d2; }
+      var bt = c.below ? y + 38 + 8 : y - bh - 8;
+      var bb = c.below ? y + 38 + 8 + bh : y - 6;
+      if (r && br2 > r.left - 4 && bl < r.right + 4 && bb > r.top - 4 && bt < r.bottom + 4) { cost += 2.5; }
+      if (hitBox(bl, bt, bw, bh, roam.avoid.hard)) { cost += 0.9; }
+      cost += softCost(x, y) * 0.4;
+      /* 말풍선이 큰 제목이나 설명 글자를 덮으면 살짝 감점 (덜 가리는 쪽으로) */
+      cost += softCostIn(bl, bt, bw, bh) * 0.7;
+      scored.push({ x: Math.round(x), y: Math.round(y), below: c.below, cost: Math.round(cost * 100) / 100 });
+      if (cost < bestCost) { bestCost = cost; best = { x: x, y: y, below: c.below }; }
+      if (cost < 0.06) { break; }
+    }
+    follow.lastSpots = scored;
+    return best || { x: clamp(px - 19, 10, vw - 48), y: clamp(py - 30, top, bottom), below: false };
+  }
+
+  /* 짚은 자리로 담당 캐릭터를 보내고, 도착하면 그 자리 설명을 말하게 합니다 */
+  function followTo(entry, target, px, py, sayEl) {
+    var s = leadSprite();
+    if (!s) { return null; }
+    var text = sayOf(entry, sayEl || target);
+    if (!text) { return null; }
+    var spot = followSpotFor(target, px, py);
+    var now = Date.now();
+    follow.seq++;
+    s.followUntil = now + 7800;
+    s.followText = { text: text, kind: (entry && entry.kind) || 'happy', ms: 6000 };
+    s.followShown = false;
+    s.followBelow = !!spot.below;
+    s.wait = 0;
+    s.hold = 0;
+    s.tx = spot.x; s.ty = spot.y;
+    s.el.style.opacity = '';
+    if (s.tx < s.x - 2) { s.flip = -1; } else if (s.tx > s.x + 2) { s.flip = 1; }
+    s.el.classList.remove('show');
+    s.el.classList.add('jt-follow');
+    follow.on = true;
+    follow.until = s.followUntil;
+    follow.scrollY = window.pageYOffset;
+    follow.sprite = s;
+    return s;
+  }
+
+  /* 짚은 자리가 목록에 없으면 그 자리가 속한 구역 설명으로 대신합니다 */
+  function zoneDetailAt(el, px, py) {
+    var key = keyAt(px, py);
+    if (key && ZONE_DETAIL[key]) { return ZONE_DETAIL[key]; }
+    for (var i = 0; i < ZONES.length; i++) {
+      var zs = document.querySelectorAll(ZONES[i][0]);
+      for (var j = 0; j < zs.length; j++) {
+        if (zs[j] === el || zs[j].contains(el)) { return ZONE_DETAIL[ZONES[i][1]] || ''; }
+      }
+    }
+    return '';
+  }
+
+  function handleTap(px, py, el) {
+    if (hidden || !sprites.length || !el || !el.closest) { return; }
+    if (el.closest('#jtStage, #jtPaws, #jtNap, .jt-back, .jt-point, .jt-ring, .jt-shout, .jt-hearts, .jt-burst, #jjupIntro, #jiAfterglow')) { return; }
+    if (guide.on || busy || introVisible()) { return; }
+    /* 자동으로 뜬 안내가 있으면 지우고, 사용자가 짚은 자리 설명을 보여 줍니다 */
+    if (document.querySelector('.jt-point--tip, .jt-point--land')) {
+      hideLandingGuide();
+      clearPoint();
+    }
+    var hit = touchEntry(el);
+    if (hit && hit.entry.nav) {
+      var entry = hit.entry, target = hit.target;
+      follow.seq++;
+      var seq = follow.seq;
+      setTimeout(function () {
+        if (seq !== follow.seq) { return; }
+        if (hidden || guide.on || busy || introVisible()) { return; }
+        if (document.querySelector('.jt-point--tip, .jt-point--land')) { return; }
+        var after = entry.after ? document.querySelector(entry.after) : null;
+        var r = after ? after.getBoundingClientRect() : null;
+        if (r && r.width > 20 && r.height > 8) {
+          followTo(entry, after, Math.min(r.left + r.width / 2, window.innerWidth - 60), r.top + Math.min(r.height, 24), target);
+        } else if (target.isConnected) {
+          var q = target.getBoundingClientRect();
+          followTo(entry, target, q.left + q.width / 2, q.top + q.height / 2, target);
+        }
+      }, entry.delay || 1750);
+      return;
+    }
+    if (hit) { followTo(hit.entry, hit.target, px, py); return; }
+    var text = zoneDetailAt(el, px, py) || '여기를 짚어 보셨네요! 모르는 건 카카오톡 채널로 물어보셔도 돼요!';
+    followTo({ say: text, kind: 'happy' }, el.closest('section, .card, .wcard') || el, px, py);
+  }
+
+  /* 짚기, 누르기, 손가락 올리기를 모두 받습니다 (스크롤 제스처는 짚기로 보지 않음) */
+  function bindTapWatch() {
+    if (bindTapWatch.done) { return; }
+    bindTapWatch.done = true;
+    var t = { x: 0, y: 0, at: 0, moved: false, el: null, handled: 0, pointer: false };
+
+    function point(e) {
+      if (e.touches && e.touches.length) { return { x: e.touches[0].clientX, y: e.touches[0].clientY }; }
+      if (e.changedTouches && e.changedTouches.length) { return { x: e.changedTouches[0].clientX, y: e.changedTouches[0].clientY }; }
+      return { x: e.clientX || 0, y: e.clientY || 0 };
+    }
+
+    function down(e) {
+      if (e.pointerType) { t.pointer = true; }
+      if (e.touches && e.touches.length > 1) { t.moved = true; return; }
+      var p = point(e);
+      t.x = p.x; t.y = p.y; t.at = Date.now(); t.moved = false; t.el = e.target;
+      if (e.pointerType === 'mouse') {
+        if (e.button === 0) { t.handled = Date.now(); handleTap(p.x, p.y, e.target); }
+        return;
+      }
+      if (e.pointerType == null && !e.touches) { t.pointer = false; }
+    }
+
+    function move(e) {
+      if (!t.at) { return; }
+      if (e.pointerType === 'mouse') { return; }
+      var p = point(e);
+      if (Math.abs(p.x - t.x) > 12 || Math.abs(p.y - t.y) > 12) { t.moved = true; }
+    }
+
+    function up(e) {
+      if (!t.at) { return; }
+      var quick = Date.now() - t.at < 900;
+      var moved = t.moved;
+      t.at = 0;
+      if (e.pointerType === 'mouse') { return; }
+      if (!quick || moved) { return; }
+      var p = point(e);
+      t.handled = Date.now();
+      handleTap(p.x, p.y, e.target || t.el);
+    }
+
+    function click(e) {
+      if (t.pointer) { return; }
+      if (Date.now() - t.handled < 700) { return; }
+      var p = point(e);
+      t.handled = Date.now();
+      handleTap(p.x, p.y, e.target);
+    }
+
+    function focus(e) {
+      var el = e.target;
+      if (!el || !el.tagName) { return; }
+      var tag = el.tagName.toLowerCase();
+      if (tag !== 'input' && tag !== 'textarea' && tag !== 'select') { return; }
+      if (Date.now() - t.handled < 900) { return; }
+      var r = el.getBoundingClientRect();
+      if (!r.height) { return; }
+      t.handled = Date.now();
+      handleTap(r.left + Math.min(r.width - 12, Math.max(24, r.width / 2)), r.top + r.height / 2, el);
+    }
+
+    document.addEventListener('pointerdown', down, { passive: true, capture: true });
+    document.addEventListener('pointermove', move, { passive: true, capture: true });
+    document.addEventListener('pointerup', up, { passive: true, capture: true });
+    document.addEventListener('pointercancel', function () { t.moved = true; t.at = 0; }, { passive: true, capture: true });
+    document.addEventListener('touchmove', move, { passive: true, capture: true });
+    document.addEventListener('click', click, { passive: true, capture: true });
+    document.addEventListener('focusin', focus, true);
+
+    /* 검수용: 주소에 touchtest=1을 붙였을 때만 열리는 작은 창 */
+    if (/[?&]touchtest=1(\b|&|$)/.test(location.search)) {
+      window.__jtTouch = {
+        talk: TOUCH_TALK, zoneTalk: ZONE_DETAIL, handleTap: handleTap,
+        lead: leadSprite, follow: follow, state: t, spot: followSpotFor, sprites: sprites
+      };
+    }
   }
 
   /* 담당이 바뀔 때: 팔이 짧아 하이파이브 대신 머리 콩! 하고 "바통 터치!" */
@@ -638,6 +1160,7 @@
   }
 
   function batonPass(prevTab, nextTab) {
+    stopFollow();
     var prevCast = CAST[prevTab] || ['jjeo'];
     var nextCast = CAST[nextTab] || ['jjeo'];
     var prevLead = LEAD[prevTab] || 'jjeo';
@@ -877,6 +1400,7 @@
     var b = document.getElementById('wOpenKakao');
     if (!a || !b) { return; }
     if (guide.on) { return; }
+    stopFollow();
     guide.on = true;
     quiet = true;
     guide.idx = 0;
@@ -995,6 +1519,7 @@
     b.textContent = '😴';
     b.addEventListener('click', function () {
       hidden = true;
+      stopFollow();
       sprites.forEach(function (s) { s.el.classList.remove('show'); });
       // 버튼 이름 그대로 캐릭터를 잠깐 화면에서 감춥니다 (돌아다니는 캐릭터는 stage 안에 있음)
       if (stage) { stage.style.display = 'none'; }
@@ -1058,6 +1583,7 @@
 
   function pointAt(el, char, kind, text, opt) {
     clearPoint();
+    stopFollow();
     if (!el) { return; }
     var b = el.getBoundingClientRect();
     if (b.bottom < 70 || b.top > window.innerHeight - 80) { return; }
@@ -1135,6 +1661,7 @@
     var r = btn.getBoundingClientRect();
     if (r.bottom < 90 || r.top > window.innerHeight - 90) { return; }
     hideLandingGuide();
+    stopFollow();
     sprites.forEach(function (s) { s.el.classList.remove('show'); });
     var p = makePointer('jjeo', 'happy',
       '가격이랑 일정은 <b>주문서에서 1분</b>이면 바로 나와요!<br>먼저 쓰고 카톡 주세요!', 'above');
@@ -1236,6 +1763,7 @@
     if (!document.getElementById('jtStage')) { buildStage(); syncCast(document.body.getAttribute('data-tab') || 'order'); }
     if (!document.getElementById('jtNap')) { buildNap(); }
     if (!document.querySelector('.jt-back')) { buildBack(); }
+    bindTapWatch();
     watchWizard();
     watchLanding();
 
@@ -1276,13 +1804,20 @@
       sprites.forEach(function (s) {
         s.x = clamp(s.x, 12, window.innerWidth - 52);
         s.y = clamp(s.y, b.top, b.bottom);
-        s.tx = s.x; s.ty = s.y;
+        if (s.followUntil) {
+          s.tx = clamp(s.tx, 10, window.innerWidth - 52);
+          s.ty = clamp(s.ty, b.top, b.bottom);
+        } else {
+          s.tx = s.x; s.ty = s.y;
+        }
         if (s.el.classList.contains('show')) { clampBubIn(s); }
       });
     });
     // 스크롤하면 지금 보이는 쪽으로 금방 옮겨 갑니다
     window.addEventListener('scroll', function () {
       var now = Date.now();
+      /* 짚은 자리를 설명하는 중에 화면을 크게 내리면 따라가기를 멈춥니다 */
+      if (follow.on && Math.abs(window.pageYOffset - follow.scrollY) > 60) { stopFollow(); }
       if (now - roam.scrollAt < 500) { return; }
       roam.scrollAt = now;
       roam.zones = [];
