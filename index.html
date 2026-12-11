@@ -1539,13 +1539,6 @@ html.jjup-boot.jjup-intro-done>body>.app{visibility:visible;animation:none;}
   display:flex;align-items:center;justify-content:center;
 }
 .ji-logo{display:block;width:min(74vw,340px);height:auto;}
-/* 오프닝이 걷힌 뒤 첫 화면 위에서 금빛 망울이 한 바퀴 돌며 퍼져 나가는 여운 */
-.ji-afterglow{
-  position:fixed;inset:0;z-index:2147482000;pointer-events:none;overflow:hidden;
-  display:none;
-}
-.ji-afterglow canvas{display:block;width:100%;height:100%;pointer-events:none;}
-
 .ji-skip{
   position:absolute;z-index:3;
   right:calc(14px + env(safe-area-inset-right));
@@ -2335,13 +2328,11 @@ body{background:#F7E2EB;color:#33101A;}
   </div>
   <button type="button" class="ji-skip">건너뛰기</button>
 </div>
-<div class="ji-afterglow" id="jiAfterglow" aria-hidden="true"><canvas></canvas></div>
 <script>
 /* 첫 인트로: 매장 간판 리본 오프닝 (v6, .ai 원본)
    연핑크 화면 한가운데에 간판과 같은 리본이 있고 위아래로 빨간 세로 리본 줄이 이어져요.
    줄과 리본이 스르르 풀려 나가면 공식 로고가 흰 빛 위에 그대로 나타나고, 그 뒤로도 샴페인 골드 윤슬이 계속 빛나요.
-   2.5초 뒤 저절로 넘어가고, 첫 화면이 드러난 뒤 0.95초 동안 금빛 망울이 화면을 따라 한 바퀴 돌며 퍼져 나가 사라져요.
-   오프닝과 첫 화면 여운을 합쳐 3.45초에 모두 끝나요.
+   로고까지 3.5초 동안 보여 준 뒤 저절로 첫 화면으로 넘어가요.
    화면을 누르면 바로 넘어가요. 들어올 때마다 보여 주되, 언어를 바꾸거나
    움직임 줄이기를 켠 분, 주문 링크로 바로 들어온 때는 건너뛰어요.
    다시 보려면 주소 끝에 ?intro=1 을 붙이거나, 첫 화면 맨 아래 '오프닝 다시 보기'를 눌러 주세요.
@@ -2354,13 +2345,11 @@ body{background:#F7E2EB;color:#33101A;}
   var forced = /[?&]intro=1(\b|&|$)/.test(qs) || location.hash === '#intro';
   var frozen = /[?&]intro=freeze(\b|&|$)/.test(qs);
   var lasting = /[?&]intro=hold(\b|&|$)/.test(qs);
-  /* 오프닝과 첫 화면 금빛 여운을 합쳐 3.45초에 깔끔하게 끝나도록 길이만 줄였어요.
-     움직임 순서와 색은 그대로이고, 아래에 적힌 동작 시각은 원래 3.4초 시안(BASE)을 기준으로
-     적어 둔 뒤 새 길이에 맞춰 같은 비율로 당겨서 틀어요. */
-  var BASE = 3400;              /* 원래 시안의 오프닝 길이(ms). 아래 동작 시각은 모두 이 기준이에요. */
-  var TOTAL = 2500;             /* 오프닝이 다 걷히기까지 */
-  var AFTER = 950;              /* 첫 화면 위 금빛 여운 길이. 2500 + 950 = 3450ms 에 모두 끝나요. */
-  var FADE_AT = 2960;           /* 로고를 보여 준 뒤 오프닝이 서서히 걷히기 시작하는 시각(기준) */
+  /* 오프닝만 정확히 3.5초가 되게 길이를 맞췄어요. 움직임 순서와 색은 그대로이고,
+     아래에 적힌 동작 시각(ms)이 이 길이에 그대로 쓰여요. */
+  var BASE = 3500;              /* 오프닝 길이(ms). 아래 동작 시각은 모두 이 기준이에요. */
+  var TOTAL = 3500;             /* 오프닝이 다 걷히기까지 3.5초 */
+  var FADE_AT = 3040;           /* 로고를 보여 준 뒤 오프닝이 서서히 걷히기 시작하는 시각(기준) */
   var freezeT = null;
   if (frozen) {
     var m = qs.match(/[?&]t=(\d+)/);
@@ -2499,140 +2488,6 @@ body{background:#F7E2EB;color:#33101A;}
     }
   }
 
-  /* ---------- 첫 화면 위 윤슬 여운 ----------
-     오프닝이 걷힌 직후 0.95초 동안, 금빛 망울이 동그랗게 한 바퀴 돌면서 화면 밖으로 부드럽게 퍼져 나가 사라져요.
-     첫 화면의 버튼과 카드는 그대로 누를 수 있게 pointer-events 는 모두 꺼 둡니다. */
-  var agEl = document.getElementById('jiAfterglow');
-  var agCv = agEl ? agEl.querySelector('canvas') : null;
-  var agCtx = (agCv && agCv.getContext) ? agCv.getContext('2d') : null;
-  var ag = [], agW = 0, agH = 0, agRaf = 0;
-
-  var AG_GOLD = ['255,246,222', '247,226,183', '232,204,155'];
-
-  function seedAfter(){
-    if (!agCtx) { return; }
-    var W = window.innerWidth || 390, H = window.innerHeight || 844;
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    agW = W; agH = H;
-    agCv.width = Math.round(W * dpr);
-    agCv.height = Math.round(H * dpr);
-    try { agCtx.setTransform(dpr, 0, 0, dpr, 0, 0); } catch (e) { agCtx.scale(dpr, dpr); }
-    var n = Math.round(W * H / 2600);
-    if (n < 110) { n = 110; }
-    if (n > 190) { n = 190; }
-    var seed = 20261212;
-    function R(){ seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
-    ag = [];
-    for (var i = 0; i < n; i++) {
-      var big = R() < 0.28;
-      ag.push({
-        ang: R() * Math.PI * 2,               /* 동그란 띠 위의 시작 각도 */
-        band: 0.86 + R() * 0.34,              /* 띠 두께 (1 = 기준 원) */
-        r: big ? (2.4 + R() * 1.6) : (1.3 + R() * 1.2),
-        tone: R() < 0.34 ? 0 : (R() < 0.72 ? 1 : 2),
-        tw: 1.4 + R() * 2.4,
-        ph: R() * Math.PI * 2,
-        peak: 0.68 + R() * 0.32,
-        trail: R() * 0.6                     /* 조금 늦게 출발하는 편차 */
-      });
-    }
-  }
-
-  function drawAfter(p){
-    if (!agCtx || !agW) { return; }
-    var W = agW, H = agH, cx = W * 0.5, cy = H * 0.46;
-    var S = Math.min(W, H);
-    agCtx.clearRect(0, 0, W, H);
-    if (p <= 0) { return; }
-    /* 처음 10% 동안 차오르고, 55%부터 서서히 옅어지며 사라져요 */
-    var rise = Math.min(1, p / 0.1);
-    var out = p <= 0.55 ? 1 : Math.pow(Math.max(0, 1 - (p - 0.55) / 0.45), 1.25);
-    var fade = rise * out;
-    if (fade <= 0) { return; }
-    /* 한 바퀴: 처음엔 천천히 돌기 시작해 끝까지 360도 */
-    var spin = (1 - Math.pow(1 - p, 1.9)) * Math.PI * 2;
-    /* 퍼져 나가는 폭은 뒤쪽에 몰아, 중반까지는 동그란 띠가 또렷하게 보여요 */
-    var grow = Math.pow(p, 2.0);
-    var rBase = S * 0.17 + S * 0.62 * grow;      /* 66px → 310px (390px 폭 기준) */
-
-    /* 금빛이 한 바퀴 도는 궤적: 옅은 금빛 호가 망울보다 반 박자 앞서 돌아요 */
-    for (var t = 0; t < 3; t++) {
-      var rad = rBase * (0.92 + t * 0.09);
-      var a0 = spin - t * 0.22;
-      var len = Math.PI * (0.34 + 0.10 * t);
-      agCtx.strokeStyle = 'rgba(' + GOLD_MID + ',' + (0.26 * fade).toFixed(3) + ')';
-      agCtx.lineWidth = t === 0 ? 6 : (t === 1 ? 4 : 2.2);
-      agCtx.lineCap = 'round';
-      agCtx.beginPath();
-      agCtx.arc(cx, cy, rad, a0, a0 + len);
-      agCtx.stroke();
-      agCtx.strokeStyle = 'rgba(255,249,235,' + (0.22 * fade).toFixed(3) + ')';
-      agCtx.lineWidth = t === 0 ? 2.4 : 1.4;
-      agCtx.beginPath();
-      agCtx.arc(cx, cy, rad, a0 + len * 0.25, a0 + len * 0.85);
-      agCtx.stroke();
-    }
-
-    for (var i = 0; i < ag.length; i++) {
-      var q = ag[i];
-      var pp = Math.max(0, Math.min(1, (p - q.trail * 0.12) / (1 - q.trail * 0.12)));
-      var ang = q.ang + spin * (0.94 + q.band * 0.08);
-      var rad2 = rBase * q.band;
-      var x = cx + Math.cos(ang) * rad2;
-      var y = cy + Math.sin(ang) * rad2 * 0.94;
-      if (x < -24 || x > W + 24 || y < -24 || y > H + 24) { continue; }
-      var tw = Math.sin(pp * q.tw * 7.0 + q.ph);
-      var spark = tw > 0 ? tw * tw * tw : 0;
-      var a = q.peak * fade * (0.5 + 0.5 * spark);
-      if (a <= 0.012) { continue; }
-      var rgb = AG_GOLD[q.tone];
-      var hr = q.r * (4.0 + 2.4 * spark);
-      var gr = agCtx.createRadialGradient(x, y, 0, x, y, hr);
-      gr.addColorStop(0, 'rgba(' + GOLD_MID + ',' + (a * 0.55).toFixed(3) + ')');
-      gr.addColorStop(0.45, 'rgba(' + GOLD_MID + ',' + (a * 0.17).toFixed(3) + ')');
-      gr.addColorStop(1, 'rgba(' + GOLD_MID + ',0)');
-      agCtx.fillStyle = gr;
-      agCtx.beginPath(); agCtx.arc(x, y, hr, 0, Math.PI * 2); agCtx.fill();
-      agCtx.fillStyle = 'rgba(' + rgb + ',' + a.toFixed(3) + ')';
-      agCtx.beginPath(); agCtx.arc(x, y, q.r, 0, Math.PI * 2); agCtx.fill();
-      if (spark > 0.5) {
-        agCtx.fillStyle = 'rgba(' + GOLD_CORE + ',' + Math.min(1, a * 1.08).toFixed(3) + ')';
-        agCtx.beginPath(); agCtx.arc(x, y, q.r * 0.5, 0, Math.PI * 2); agCtx.fill();
-      }
-      if (spark > 0.84) {
-        var L = q.r * 2.8;
-        agCtx.strokeStyle = 'rgba(' + GOLD_MID + ',' + (a * 0.9).toFixed(3) + ')';
-        agCtx.lineWidth = 0.9;
-        agCtx.beginPath();
-        agCtx.moveTo(x - L, y); agCtx.lineTo(x + L, y);
-        agCtx.moveTo(x, y - L * 0.75); agCtx.lineTo(x, y + L * 0.75);
-        agCtx.stroke();
-      }
-    }
-  }
-
-  function stopAfter(){
-    if (agRaf) { cancelAnimationFrame(agRaf); agRaf = 0; }
-    if (agCtx && agW) { try { agCtx.clearRect(0, 0, agW, agH); } catch (e) {} }
-    if (agEl) { agEl.style.display = 'none'; }
-  }
-
-  function startAfter(){
-    if (!agCtx || !agEl) { return; }
-    stopAfter();
-    seedAfter();
-    agEl.style.display = 'block';
-    var t0 = 0;
-    function tick(now){
-      if (!t0) { t0 = now; }
-      var p = Math.min(1, (now - t0) / AFTER);
-      drawAfter(p);
-      if (p < 1) { agRaf = requestAnimationFrame(tick); }
-      else { stopAfter(); }
-    }
-    agRaf = requestAnimationFrame(tick);
-  }
-
   var A = [];
   function f(ms){ return ms / BASE; }
   function K(sel, frames){
@@ -2704,12 +2559,14 @@ body{background:#F7E2EB;color:#33101A;}
     drawShimmer(t);
   }
 
-  function tick(now){
-    if (!started) { started = now; }
-    var t = now - started;
+  function tick(){
+    /* 첫 프레임 시각이 본문 파싱에 밀려 늦게 잡히면 오프닝이 그만큼 짧아져서,
+       실제로 도는 시각을 기준으로 3.5초를 세요. */
+    if (!started) { started = performance.now(); }
+    var t = performance.now() - started;
     render(t);
     /* 마지막 한 박자(FADE_AT 뒤)는 오프닝이 서서히 걷히는 구간이에요. 이때 메인 화면을 미리 그려 두어야
-       오프닝이 다 걷힌 순간 첫 화면이 빈 화면 없이 바로 이어지고, 금빛 여운도 첫 화면 위에서 돕니다.
+       오프닝이 다 걷힌 순간 첫 화면이 빈 화면 없이 바로 이어집니다.
        아직 오프닝이 화면을 완전히 덮고 있어서 로고가 먼저 비치는 일은 없습니다. */
     if (!reveal && t >= TOTAL * FADE_AT / BASE) { reveal = true; html.classList.add('jjup-intro-done'); }
     if (t < TOTAL) { raf = requestAnimationFrame(tick); }
@@ -2720,7 +2577,6 @@ body{background:#F7E2EB;color:#33101A;}
     if (done) { return; }
     done = true;
     if (raf) { cancelAnimationFrame(raf); raf = 0; }
-    startAfter();          /* 첫 화면이 드러나기 직전에 금빛 여운을 켜요 */
     hide();
   }
 
@@ -2728,7 +2584,6 @@ body{background:#F7E2EB;color:#33101A;}
     if (done) { return; }
     done = true;
     if (raf) { cancelAnimationFrame(raf); raf = 0; }
-    stopAfter();
     try { fadeA.cancel(); } catch (e) {}
     try { el.animate([{opacity:1}, {opacity:0}], {duration:180, fill:'forwards'}); } catch (e) {}
     setTimeout(hide, 190);
@@ -2737,7 +2592,6 @@ body{background:#F7E2EB;color:#33101A;}
   function play(){
     if (!el) { return; }
     done = false; started = 0; raf = 0; reveal = false;
-    stopAfter();
     el.style.display = ''; el.removeAttribute('aria-hidden');
     el.style.opacity = '';
     /* 스크립트가 도는 동안에는 CSS 안전장치가 끼어들지 않게 꺼요 */
@@ -2756,19 +2610,11 @@ body{background:#F7E2EB;color:#33101A;}
     raf = requestAnimationFrame(tick);
   }
 
-  /* 시안 캡처용: afterAt(p) 는 첫 화면 윤슬 여운을 p(0~1) 위치에서 멈춰 그려요 */
-  function afterAt(p){
-    if (!agCtx) { return; }
-    seedAfter();
-    agEl.style.display = 'block';
-    drawAfter(Math.max(0, Math.min(1, p)));
-  }
-  window.__jjupIntro = { play: play, skip: skip, frame: render, after: afterAt, afterOff: stopAfter };
+  window.__jjupIntro = { play: play, skip: skip, frame: render };
 
   window.addEventListener('resize', function(){
     seedShimmer();
     if (!done) { drawShimmer(lastT); }
-    if (agEl && agEl.style.display === 'block') { seedAfter(); }
   });
 
   if (frozen) {
