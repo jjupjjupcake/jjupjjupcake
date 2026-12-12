@@ -4296,7 +4296,7 @@ body{background:#F7E2EB;color:#33101A;}
           </div>
         </details>
 
-        <details class="menu-item">
+        <details class="menu-item" data-visit-jump="1">
           <summary>
             <span class="menu-thumb menu-thumb-emoji" aria-hidden="true">🧑‍🍳</span>
             <span class="menu-row-t"><b>어린이집, 기관 출강</b><em>견적 상담</em></span>
@@ -14211,6 +14211,14 @@ body{background:#F7E2EB;color:#33101A;}
     if (e.stopPropagation) { e.stopPropagation(); }
     showTeacherIntro();
   }, true);
+
+  /* 메뉴와 가격 목록에서 '어린이집, 기관 출강'을 누르면 그 자리에서 설명을 열어 두고,
+     아래 대표 강사 소개와 출강 이력까지 한 번에 내려가 펼친 모습으로 보여 줍니다. */
+  var jumpItem = document.querySelector('[data-visit-jump]');
+  var jumpSum = jumpItem ? jumpItem.querySelector('summary') : null;
+  if (jumpSum) {
+    jumpSum.addEventListener('click', function(){ showTeacherIntro(); });
+  }
   if (printBtn && root) {
     printBtn.addEventListener('click', function(){
       if (preparePrint()) { window.print(); setTimeout(clearPrint, 600); }
