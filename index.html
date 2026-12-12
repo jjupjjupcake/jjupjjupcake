@@ -585,6 +585,11 @@ input[type="number"]{max-width:130px;}
 .info-list.visit-info .v{display:block;}
 
 /* ---------- 출강 강사 이력 클릭 보기 (시안 2026-12-08) ---------- */
+#classVisit.visit-flash{animation:visitFlash 1.3s ease-in-out 2;}
+@keyframes visitFlash{
+  0%,100%{box-shadow:0 0 0 0 rgba(226,70,90,0);}
+  45%{box-shadow:0 0 0 6px rgba(226,70,90,.20);}
+}
 .visit-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none;}
 .visit-chips li{font-size:11.5px;font-weight:800;color:#8A4351;background:#FDF3F8;border:1px solid var(--pink-line);border-radius:999px;padding:4px 9px;line-height:1.35;word-break:keep-all;}
 .visit-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:10px 0 4px;padding:13px 14px;background:#FDF3F8;border:1px solid var(--pink-deep);border-radius:13px;font-family:inherit;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent;}
@@ -3102,6 +3107,7 @@ body{background:#F7E2EB;color:#33101A;}
         <span>픽업 날짜</span>
         <input type="date" class="winput" id="wDate">
       </label>
+      <p class="wnight" id="wDateRule" hidden></p>
       <p class="whint" id="wDateHint">달력에서 픽업 날짜를 골라 주세요. 최소 이틀 전 예약이 원칙이에요.</p>
 
       <label class="wfield">
@@ -3109,6 +3115,7 @@ body{background:#F7E2EB;color:#33101A;}
         <select class="winput" id="wTime"></select>
       </label>
       <p class="whint">00:00 자정부터 23:30까지 30분 단위로 고를 수 있어요. 픽업존 비밀번호는 카카오톡으로 안내해 드려요.</p>
+      <p class="wpayrule"><b>입금 안내</b> 주문서 전송 후 3시간 이내(단, 밤 8시 상담 마감 전까지) 입금해 주셔야 제작이 진행됩니다. 밤 8시 이후에 내일 급행으로 넣으신 주문은 다음 날 오전 10시 상담 오픈 뒤에 입금해 주세요.</p>
     </div>
 
     <div class="wamt" data-wamt hidden></div>
@@ -3202,6 +3209,16 @@ body{background:#F7E2EB;color:#33101A;}
   .wbtns .b.step2{background:#EDE7E9;color:#9C8F93;border:2px solid #EDE7E9;box-shadow:none;cursor:not-allowed;}
   .wbtns .b.step2.on{background:#D91E36;color:#fff;border:2px solid #D91E36;box-shadow:0 8px 18px rgba(217,30,54,.3);cursor:pointer;}
   .wbtns .b.step2.on:hover{background:#C0142C;}
+  /* 밤 8시 이후와 오전 10시 전 날짜 안내, 입금 안내 */
+  .wnight{margin:8px 0 2px;padding:11px 12px;border-radius:13px;background:#FFF1F3;border:1.5px solid #F3A6B4;color:#B3122B;font-size:13px;font-weight:800;line-height:1.5;}
+  .wnight b{color:#A00018;}
+  .wpayrule{margin:12px 0 0;padding:11px 12px;border-radius:13px;background:#FFF8F2;border:1px solid #F3DCC6;color:#6D4A2A;font-size:12.5px;font-weight:700;line-height:1.55;}
+  .wpayrule b{display:block;margin-bottom:3px;color:#A05F14;font-size:12px;font-weight:900;}
+  .cal-day .cbd{white-space:nowrap;}
+  .cal-day.night .cbd{font-size:8.5px;letter-spacing:-.05em;}
+  .cal-day.morning .cbd{max-width:100%;font-size:8px;letter-spacing:-.04em;white-space:normal;line-height:1.05;text-align:center;}
+  #wQuick button:disabled{opacity:.62;}
+  #wQuick button small{white-space:nowrap;}
   </style>
 
   <section class="wstep" data-wstep="6">
@@ -3245,9 +3262,10 @@ body{background:#F7E2EB;color:#33101A;}
       <p class="whint">주문서 글만 복사돼요. 사진은 카카오톡 채팅방에서 + 버튼으로 함께 보내주셔야 해요.</p>
     </div>
 
-    <div class="wcard">
-      <div class="wcard-head"><b>예약 안내</b></div>
-      <p class="whint" style="margin-top:0">1:1 상담 후 주문서 전달 완료 시 금액과 결제 방법을 안내드려요. 입금 후 입금자명 확인과 <b>예약완료 카톡</b>을 받으셔야 예약이 완료돼요. 주문서 작성 후 3시간 안에 입금하지 않으면 자동으로 취소돼요.</p>
+    <div class="wcard" id="wPayCard">
+      <div class="wcard-head"><b>입금 안내</b><em>밤 8시 마감</em></div>
+      <p class="wpayrule">주문서 전송 후 3시간 이내(단, 밤 8시 상담 마감 전까지) 입금해 주셔야 제작이 진행됩니다. 밤 8시 이후에 내일 급행으로 넣으신 주문은 다음 날 오전 10시 상담 오픈 뒤에 입금해 주세요.</p>
+      <p class="whint">1:1 상담 후 주문서 전달 완료 시 금액과 결제 방법을 안내드려요. 3시간 안에 입금하지 않으면 자동으로 취소되고, 입금 후 입금자명 확인과 <b>예약완료 카톡</b>을 받으셔야 예약이 완료돼요.</p>
     </div>
   </section>
 
@@ -4374,6 +4392,7 @@ body{background:#F7E2EB;color:#33101A;}
             <li>미술실기교사 2급</li>
             <li>아동요리지도사 1급</li>
             <li>푸드아트심리상담사</li>
+            <li>바리스타 1급</li>
           </ul>
         </div>
 
@@ -4943,6 +4962,7 @@ body{background:#F7E2EB;color:#33101A;}
   var NOTICE_RUSH = '전날(10,000원 추가) 및 당일(30,000원 추가) 급행 주문은 일반 포토 케이크와 불꽃 포토 케이크만 가능하며, 그 외 케이크는 최소 이틀 전 예약만 가능합니다.';
   var NOTICE_TODAY = '당일 급행 주문(30,000원 추가)은 일반 포토 케이크와 불꽃 포토 케이크만 가능해요.';
   var NOTICE_PREV = '전날 급행 주문(10,000원 추가)은 일반 포토 케이크와 불꽃 포토 케이크만 가능해요.';
+  var NOTICE_NEXT_RUSH = '내일 픽업 급행 주문(30,000원 추가)은 일반 포토 케이크와 불꽃 포토 케이크만 가능해요.';
   var PLATE_ADD = 1000;
   var PAPER_ADD = 1000;
   var NOTICE_BOOK = '1:1 상담 후 주문서 전달완료 시 금액 및 결제 방법 안내드립니다. 입금 후 입금자명 확인 + 예약완료 카톡을 받으셔야 예약 완료입니다.';
@@ -4972,7 +4992,21 @@ body{background:#F7E2EB;color:#33101A;}
   var TIME_HINT_DEFAULT = '24시간 비대면 무인 픽업이라 원하는 시간에 받으실 수 있어요. 30분 단위로 골라 주세요. 픽업존 비밀번호는 카카오톡 채널로 개별 안내드려요.';
 
   function isClosedDate(v){ return !!(v && SCHED.closed.indexOf(v) >= 0); }
-  function nowMin(){ var d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
+  /* 상담 시간은 매일 오전 10시부터 밤 8시까지예요. 밤 8시 이후와 오전 10시 전
+     주문 기준도 이 두 시각에 맞춰 판단합니다. */
+  var OPEN_MIN = 10 * 60;
+  var CLOSE_MIN = 20 * 60;
+  /* 확인용: 주소에 now=20:30 처럼 붙이면 그 시각으로 계산해 봅니다 (일반 방문에는 영향 없음) */
+  var NOW_MIN_FIX = (function(){
+    var m = /[?&]now=(\d{1,2}):(\d{2})/.exec(location.search);
+    if (!m) { return null; }
+    var v = Number(m[1]) * 60 + Number(m[2]);
+    return (v >= 0 && v < 1440) ? v : null;
+  })();
+  function nowMin(){
+    if (NOW_MIN_FIX !== null) { return NOW_MIN_FIX; }
+    var d = new Date(); return d.getHours() * 60 + d.getMinutes();
+  }
 
   /* 오늘 픽업이 가능한 가장 이른 시간 (지금 + 4시간, 30분 단위로 올림). 자정을 넘으면 빈 값 */
   function earliestTodayTime(){
@@ -4994,9 +5028,39 @@ body{background:#F7E2EB;color:#33101A;}
 
   function dateInfo(v){
     var off = dayDiff(v);
-    var info = { v:v, off:off, closed:isClosedDate(v), past:off < 0, allowed:false, rush:0, label:'' };
-    if (info.closed) { info.label = '마감'; return info; }
+    var info = { v:v, off:off, closed:isClosedDate(v), past:off < 0, allowed:false, rush:0, label:'', short:'', why:'' };
+    if (info.closed) { info.label = '마감'; info.short = '마감'; return info; }
     if (info.past) { return info; }
+    var now = nowMin();
+
+    /* 밤 8시 상담 마감 뒤: 오늘 당일은 마감이고, 내일은 전날 픽업이 아니라
+       급행(30,000원 추가)으로 고를 수 있어요. 모레부터는 추가금이 없어요. */
+    if (now >= CLOSE_MIN && off === 0) {
+      info.label = '마감';
+      info.short = '마감';
+      info.night = true;
+      info.why = '지금은 밤 8시 이후라 오늘 당일 픽업은 마감이에요. 내일 급행(+30,000원)부터 고를 수 있어요.';
+      return info;
+    }
+
+    if (now >= CLOSE_MIN && off === 1) {
+      if (kindLead() > 0) { info.label = '불가'; return info; }
+      info.allowed = true;
+      info.rush = 30000;
+      info.label = '급행';
+      return info;
+    }
+
+    /* 오전 10시 상담 오픈 전에는 오늘 픽업이 열리지 않아요.
+       자정을 넘긴 시각에 오늘 날짜가 열려 3만원 당일 추가금이 붙는 일을 막습니다. */
+    if (now < OPEN_MIN && off === 0) {
+      info.label = '오전 10시 오픈 후 가능';
+      info.short = '10시 오픈';
+      info.morning = true;
+      info.why = '지금은 오전 10시 전이라 오늘 당일 픽업은 오전 10시 상담 오픈 후에 열려요. 내일 급행(+10,000원)은 지금도 고를 수 있어요.';
+      return info;
+    }
+
     var lead = kindLead();
     if (lead === 0) {
       if (off === 0) {
@@ -5063,17 +5127,22 @@ body{background:#F7E2EB;color:#33101A;}
       var dow = (startCol + d - 1) % 7;
       var cls = 'cal-day' + (dow === 0 ? ' sun' : '') + (dow === 6 ? ' sat' : '');
       if (info.closed) { cls += ' closed'; }
-      else if (!info.allowed) { cls += ' off'; }
+      else if (!info.allowed) {
+        cls += ' off';
+        if (info.night) { cls += ' night'; }
+        if (info.morning) { cls += ' morning'; }
+      }
       else if (info.rush) { cls += ' rush'; }
       if (state.date === v) { cls += ' is-sel'; }
       var badge = '';
       if (info.closed) { badge = '<span class="cbd">마감</span>'; }
-      else if (!info.allowed) { badge = info.past ? '' : '<span class="cbd">불가</span>'; }
+      else if (!info.allowed) { badge = info.past ? '' : '<span class="cbd">' + (info.short || '불가') + '</span>'; }
       else if (info.rush) { badge = '<span class="cbd">급행</span>'; }
       var aria = (CAL.m + 1) + '월 ' + d + '일 ' +
-        (info.closed ? '예약 마감' : (info.past ? '지난 날' : (!info.allowed ? '고를 수 없어요' : (info.rush ? '급행으로 가능' : '가능'))));
+        (info.closed ? '예약 마감' : (info.past ? '지난 날' : (!info.allowed ? (info.label || '고를 수 없어요') : (info.rush ? '급행으로 가능' : '가능'))));
       html += '<button type="button" class="' + cls + '" data-caldate="' + v + '"' +
         (info.allowed ? '' : ' disabled') + ' aria-label="' + aria + '"' +
+        (info.why ? ' title="' + info.why + '"' : '') +
         (state.date === v ? ' aria-current="date"' : '') + '>' +
         '<span class="cd">' + d + '</span>' + badge + '</button>';
     }
@@ -5090,7 +5159,7 @@ body{background:#F7E2EB;color:#33101A;}
       var dd = parseISO(v);
       var sub = (dd.getMonth() + 1) + '/' + dd.getDate();
       if (info.closed) { sub += ' ' + T('마감'); }
-      else if (!info.allowed) { sub += ' ' + T('불가'); }
+      else if (!info.allowed) { sub += ' ' + (info.short || T('불가')); }
       else if (info.rush) { sub += ' ' + T('급행'); }
       chips[i].className = 'chip has-sub';
       chips[i].innerHTML = names[off] + '<span class="cs">' + sub + '</span>';
@@ -5708,10 +5777,18 @@ body{background:#F7E2EB;color:#33101A;}
   }
 
   /* ---------------- 계산 ---------------- */
+  /* 급행 추가금 이름: 당일 / 내일 밤 급행 / 전날 */
+  function rushName(off, rush){
+    if (off === 0) { return '당일 픽업 추가금'; }
+    if (off === 1 && rush === 30000) { return '내일 픽업 급행 추가금'; }
+    if (off === 1) { return '전날 픽업 추가금'; }
+    return '급행 추가금';
+  }
+
   function calc(){
     var k = KINDS[state.kind];
     var r = {lines:[], amount:null, blocked:false, blockMsg:'', quote:false, mini:false,
-             quoteSize:false, rush:0, dayOff:null, kind:k, perPerson:0, strawAdd:0,
+             quoteSize:false, rush:0, rushName:'', dayOff:null, kind:k, perPerson:0, strawAdd:0,
              items:[], open:[]};
     if (state.date) { r.dayOff = dayDiff(state.date); }
     /* 사장님이 마감한 날, 지난 날, 오늘 이미 지난 시간은 주문서를 만들지 않아요 */
@@ -5731,8 +5808,10 @@ body{background:#F7E2EB;color:#33101A;}
         }
       }
     }
+    /* 밤 8시 상담 마감 뒤에는 전날 픽업이 아니라 급행이라 30,000원이 붙어요 */
     if (r.dayOff === 0) { r.rush = 30000; }
-    else if (r.dayOff === 1) { r.rush = 10000; }
+    else if (r.dayOff === 1) { r.rush = (nowMin() >= CLOSE_MIN) ? 30000 : 10000; }
+    r.rushName = rushName(r.dayOff, r.rush);
     /* 종류를 아직 고르지 않았으면 금액을 만들지 않아요 */
     if (!state.sheetMode) { r.needKind = true; return r; }
 
@@ -5761,7 +5840,7 @@ body{background:#F7E2EB;color:#33101A;}
       if (r.rush) {
         if (xi.kind === 'flame') {
           xp += r.rush;
-          r.lines.push({l: r.rush === 30000 ? '당일 픽업 추가금' : '전날 픽업 추가금', v:'+ ' + won(r.rush) + '원'});
+          r.lines.push({l: rushName(r.dayOff, r.rush), v:'+ ' + won(r.rush) + '원'});
         } else if (r.dayOff !== null && r.dayOff < 2 && !r.blocked) {
           r.blocked = true;
           r.blockMsg = (r.dayOff === 0 ? NOTICE_TODAY : NOTICE_PREV) + ' 그래서 이 라인업은 이 날짜에 주문서를 받을 수 없어요.';
@@ -5816,7 +5895,7 @@ body{background:#F7E2EB;color:#33101A;}
         for (var qi = 0; qi < qlist.length; qi++) { qnames.push(qlist[qi].n + ' ' + qlist[qi].q + qlist[qi].unitName); }
         r.lines.push({l:'추가 꾸미기', v: qnames.join(', ') + ' (상담에서 확정)'});
       }
-      if (r.rush) { r.lines.push({l: r.rush === 30000 ? '당일 픽업 추가금' : '전날 픽업 추가금', v:'+ ' + won(r.rush) + '원'}); }
+      if (r.rush) { r.lines.push({l: rushName(r.dayOff, r.rush), v:'+ ' + won(r.rush) + '원'}); }
       return r;
     }
 
@@ -5866,7 +5945,7 @@ body{background:#F7E2EB;color:#33101A;}
       addItem('더 큰 케이크 판 (' + size.up.label + ')', PLATE_ADD);
     }
     if (r.rush) {
-      addItem(r.rush === 30000 ? '당일 픽업 추가금' : '전날 픽업 추가금', r.rush);
+      addItem(rushName(r.dayOff, r.rush), r.rush);
     }
     if (r.strawAdd) {
       addItem('생딸기 변경', r.strawAdd);
@@ -6235,7 +6314,7 @@ body{background:#F7E2EB;color:#33101A;}
           NOTICE_TODAY + ' 당일은 기존 고객님 케이크를 먼저 만들어야 해서 디자인 사진을 보여주셔야 가능 여부를 확인할 수 있어요.';
         dcls = 'hint warn';
       } else if (off === 1) {
-        dh.innerHTML = '<b>' + korDate(state.date) + '</b> 전날 픽업이에요. ' + NOTICE_PREV;
+        dh.innerHTML = '<b>' + korDate(state.date) + '</b> ' + (c.rush === 30000 ? '내일 픽업 급행이에요. ' + NOTICE_NEXT_RUSH : '전날 픽업이에요. ' + NOTICE_PREV);
         dcls = 'hint warn';
       } else if (off === 2) {
         dh.innerHTML = '<b>' + korDate(state.date) + '</b> 최소 이틀 전 조건에 맞아요.';
@@ -6305,7 +6384,9 @@ body{background:#F7E2EB;color:#33101A;}
       if (c.mini) {
         note = '미니는 35,000원부터예요. 들어가는 디자인이 적어서, 사진을 확인한 뒤 가능 여부와 금액을 함께 안내드려요.';
       } else if (c.rush === 30000) {
-        note = '당일 주문이라 매장에 없는 시간이 많아요. 가능 여부를 꼭 확인해 주세요. 금액에는 당일 추가 30,000원이 포함되어 있어요.';
+        note = (c.dayOff === 0)
+          ? '당일 주문이라 매장에 없는 시간이 많아요. 가능 여부를 꼭 확인해 주세요. 금액에는 당일 추가 30,000원이 포함되어 있어요.'
+          : '내일 픽업 급행 주문이라 금액에 급행 추가 30,000원이 포함되어 있어요. 일반 포토 케이크와 불꽃 포토 케이크만 가능하고, 가능 여부를 꼭 확인해 주세요.';
       } else if (c.fixed) {
         note = '라인업에 정해진 가격이에요. 초와 추가 디자인은 상담에서 안내드려요.';
       } else {
@@ -6379,7 +6460,9 @@ body{background:#F7E2EB;color:#33101A;}
         ed.innerHTML = '<b>' + when + '</b><span>당일 픽업이라 급행 추가금 30,000원이 붙어요. 일반 포토 케이크와 불꽃 포토 케이크만 가능하고 최소 4시간이 필요해요.</span>';
       } else if (c.dayOff === 1) {
         ed.className = 'est-date warn';
-        ed.innerHTML = '<b>' + when + '</b><span>전날 픽업이라 급행 추가금 10,000원이 붙어요. 일반 포토 케이크와 불꽃 포토 케이크만 가능해요.</span>';
+        ed.innerHTML = c.rush === 30000
+          ? '<b>' + when + '</b><span>내일 픽업 급행이라 추가금 30,000원이 붙어요. 일반 포토 케이크와 불꽃 포토 케이크만 가능해요.</span>'
+          : '<b>' + when + '</b><span>전날 픽업이라 급행 추가금 10,000원이 붙어요. 일반 포토 케이크와 불꽃 포토 케이크만 가능해요.</span>';
       } else {
         ed.className = 'est-date ok';
         ed.innerHTML = '<b>' + when + '</b><span>최소 이틀 전 조건에 맞아서 급행 추가금이 없어요.</span>';
@@ -6484,7 +6567,9 @@ body{background:#F7E2EB;color:#33101A;}
              (state.date ? korDateKo(state.date) : '미정') + ' ' + (state.time ? state.time : '시간 미정'));
     if (state.date) {
       var gd = dayDiff(state.date);
-      out.push('   - 급행: ' + (gd === 0 ? '당일 픽업 추가금 30,000원' : (gd === 1 ? '전날 픽업 추가금 10,000원' : '추가금 없음')));
+      out.push('   - 급행: ' + (gd === 0 ? '당일 픽업 추가금 30,000원'
+        : (gd === 1 ? (c.rush === 30000 ? '내일 픽업 급행 추가금 30,000원' : '전날 픽업 추가금 10,000원')
+        : '추가금 없음')));
     }
     if (k.cake) {
       if (state.sheetMode === 'xmas') {
@@ -7347,7 +7432,10 @@ body{background:#F7E2EB;color:#33101A;}
       if (!info.allowed) {
         toast(info.closed
           ? '이 날은 예약이 마감됐어요. 다른 날짜를 골라 주세요.'
-          : (info.past ? '지난 날짜는 고를 수 없어요.' : '이 날은 준비 시간이 모자라서 고를 수 없어요. 다른 날짜를 골라 주세요.'));
+          : (info.past ? '지난 날짜는 고를 수 없어요.'
+            : (info.night || info.morning
+              ? (info.label + '. ' + (info.why || ''))
+              : '이 날은 준비 시간이 모자라서 고를 수 없어요. 다른 날짜를 골라 주세요.')));
         return;
       }
       var d = parseISO(v);
@@ -13261,12 +13349,37 @@ body{background:#F7E2EB;color:#33101A;}
       var names = ['오늘','내일','모레'], html = '';
       for (var i = 0; i < 3; i++) {
         var v = addDays(i), info = API.dateInfo(v);
-        var sub = shortDate(v) + (info && info.rush ? ' 급행' : (info && !info.allowed ? ' 불가' : ''));
-        html += '<button type="button" data-wquick="' + v + '" aria-pressed="' + (S.date === v ? 'true' : 'false') + '">' + names[i] + '<small>' + sub + '</small></button>';
+        var sub = (info && (info.night || info.morning))
+          ? (info.short || '불가')
+          : (shortDate(v) + (info && info.rush ? ' 급행' : (info && !info.allowed ? ' ' + (info.short || '불가') : '')));
+        var locked = !(info && info.allowed);
+        html += '<button type="button" data-wquick="' + v + '"' + (locked ? ' disabled' : '') +
+          ' aria-pressed="' + (S.date === v ? 'true' : 'false') + '"' +
+          (info && info.why ? ' title="' + info.why + '"' : '') + '>' + names[i] +
+          '<small>' + sub + '</small></button>';
       }
       q.innerHTML = html;
     }
     updateDateHint();
+    updateDateRule();
+  }
+  /* 밤 8시 이후와 오전 10시 전에는 무엇이 막히는지 날짜 칸 위에 알려 줍니다 */
+  function updateDateRule(){
+    var el = $('wDateRule');
+    if (!el) { return; }
+    /* 이 화면은 다른 블록에서 돌아가서 시각을 여기서 한 번 더 읽습니다 */
+    var now = (function(){
+      var m = /[?&]now=(\d{1,2}):(\d{2})/.exec(location.search);
+      if (m) { var v = Number(m[1]) * 60 + Number(m[2]); if (v >= 0 && v < 1440) { return v; } }
+      var d = new Date(); return d.getHours() * 60 + d.getMinutes();
+    })(), html = '';
+    if (now >= 20 * 60) {
+      html = '지금은 <b>밤 8시 이후</b>라 오늘 당일 픽업은 마감이고, <b>내일 급행(+30,000원)</b>부터 고를 수 있어요.';
+    } else if (now < 10 * 60) {
+      html = '지금은 <b>오전 10시 전</b>이라 오늘 당일 픽업은 오전 10시 상담 오픈 후에 열리고, <b>내일 급행(+10,000원)</b>부터 고를 수 있어요.';
+    }
+    el.hidden = !html;
+    el.innerHTML = html;
   }
   function updateDateHint(){
     var el = $('wDateHint');
@@ -13285,11 +13398,21 @@ body{background:#F7E2EB;color:#33101A;}
     if (r && r.blocked) { el.className = 'whint warn'; el.innerHTML = esc(r.blockMsg); return; }
     if (info && !info.allowed) {
       el.className = 'whint warn';
+      if (info.night || info.morning) {
+        el.innerHTML = '<b>' + korDate(S.date) + '</b>은 ' + (info.label || '지금 고를 수 없어요') + '. ' + (info.why || '다른 날짜를 골라 주세요.');
+        return;
+      }
       el.innerHTML = '이 종류는 <b>' + korDate(S.date) + '</b>에 주문할 수 없어요. 최소 이틀 전 날짜로 골라 주세요.';
       return;
     }
     if (off === 0) { el.className = 'whint warn'; el.innerHTML = '<b>' + korDate(S.date) + '</b>은 당일 픽업이에요. 30,000원이 추가되고 일반 포토케이크와 불꽃 포토케이크만 가능해요.'; return; }
-    if (off === 1) { el.className = 'whint warn'; el.innerHTML = '<b>' + korDate(S.date) + '</b>은 전날 픽업이에요. 10,000원이 추가되고 일반 포토케이크와 불꽃 포토케이크만 가능해요.'; return; }
+    if (off === 1) {
+      el.className = 'whint warn';
+      el.innerHTML = (r && r.rush === 30000)
+        ? '<b>' + korDate(S.date) + '</b>은 내일 픽업 급행이에요. 30,000원이 추가되고 일반 포토케이크와 불꽃 포토케이크만 가능해요.'
+        : '<b>' + korDate(S.date) + '</b>은 전날 픽업이에요. 10,000원이 추가되고 일반 포토케이크와 불꽃 포토케이크만 가능해요.';
+      return;
+    }
     el.className = 'whint ok';
     el.innerHTML = '<b>' + korDate(S.date) + '</b> 픽업으로 적어 두었어요.' + (S.time ? ' ' + S.time + '에 받으실 수 있어요.' : ' 시간을 골라 주세요.');
   }
@@ -14051,6 +14174,43 @@ body{background:#F7E2EB;color:#33101A;}
     return true;
   }
   window.__visitPreparePrint = preparePrint;
+
+  /* 기관 출강 버튼을 누르면 다른 탭에 접혀 있던 대표 강사 소개와 자격, 전공과 수상,
+     출강 경력을 바로 펼친 상태로 보여 줍니다. 이미 펼쳐져 보이면 원래 하던 일을 그대로 둡니다. */
+  function showTeacherIntro(){
+    var card = document.getElementById('classVisit');
+    if (!card) { return; }
+    var tab = document.querySelector('.tab[data-tab="menu"]');
+    if (tab && document.body.getAttribute('data-tab') !== 'menu') { tab.click(); }
+    function scrollToCard(smooth){
+      var y = card.getBoundingClientRect().top + window.pageYOffset - 58;
+      if (smooth) { window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); }
+      else { window.scrollTo(0, Math.max(0, y)); }
+    }
+    setTimeout(function(){
+      setOpen(true);
+      scrollToCard(true);
+      card.classList.remove('visit-flash');
+      void card.offsetWidth;
+      card.classList.add('visit-flash');
+      setTimeout(function(){ card.classList.remove('visit-flash'); }, 2800);
+    }, 170);
+    /* 사진이 늦게 들어와 자리가 밀리면 다시 맞춥니다 */
+    setTimeout(function(){ scrollToCard(false); }, 520);
+    setTimeout(function(){ scrollToCard(false); }, 1100);
+  }
+  document.addEventListener('click', function(e){
+    var t = (e.target && e.target.closest) ? e.target.closest('[data-sheetkind="out"], [data-pick="out"]') : null;
+    if (!t) { return; }
+    var card = document.getElementById('classVisit');
+    if (!card) { return; }
+    var r = card.getBoundingClientRect();
+    var seen = !panel.hidden && r.bottom > 140 && r.top < window.innerHeight - 140;
+    if (seen) { return; }
+    if (e.preventDefault) { e.preventDefault(); }
+    if (e.stopPropagation) { e.stopPropagation(); }
+    showTeacherIntro();
+  }, true);
   if (printBtn && root) {
     printBtn.addEventListener('click', function(){
       if (preparePrint()) { window.print(); setTimeout(clearPrint, 600); }

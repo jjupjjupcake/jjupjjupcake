@@ -15,8 +15,9 @@
   var NAME = { jjeo: '쩌쩌비', mom: '바쏘아', cherry: '체리본' };
   var KAKAO = 'http://pf.kakao.com/_hxfYxjb/chat';
 
+  /* 표정별로 눈과 입을 다시 그리지 않습니다. 사장님이 준 원본 얼굴 그대로 씁니다. */
   function img(char, kind, cls) {
-    return '<img src="' + BASE + char + '-' + kind + '.png" alt="' + NAME[char] + '" class="' + (cls || '') + '">';
+    return '<img src="' + BASE + char + '-orig.png" alt="' + NAME[char] + '" class="' + (cls || '') + '">';
   }
 
   /* ------------------------------------------------ ① 무인 픽업 4컷 웹툰 */
@@ -497,35 +498,24 @@
   var HARD_SEL = 'a,button,input,textarea,select,summary,[role="button"],.tab,.jt-point,.jt-ring,.jt-shout,.jt-back,.jt-nap,.hl-line';
   var SOFT_SEL = 'p,h1,h2,h3,h4,li,.hl-line,.wtitle,.panel-title,.jt-title,.jt-say,.jt-me-line';
 
+    /* 캐릭터는 화면에 미리 서 있지 않습니다.
+     손님이 버튼이나 항목을 누를 때만 그 옆에 잠깐 나타납니다. */
   function buildStage() {
     stage = document.createElement('div');
     stage.id = 'jtStage';
     stage.setAttribute('aria-hidden', 'true');
     document.body.appendChild(stage);
-    var b = bounds();
-    var vw = window.innerWidth;
     ['jjeo', 'mom', 'cherry'].forEach(function (c, i) {
       var el = document.createElement('div');
       el.className = 'jt-sprite';
-      el.innerHTML = '<img src="' + BASE + c + '-happy.png" alt="">' +
-        '<div class="jt-bub"></div>';
+      el.innerHTML = '<img src="' + BASE + c + '-orig.png" alt="">' + '<div class="jt-bub"></div>';
       stage.appendChild(el);
-      var x0 = clamp(24 + i * (vw - 120) / 3, 14, vw - 52);
-      var y0 = clamp(b.top + 30 + i * 46, b.top, b.bottom);
-      var s = {
+      sprites.push({
         el: el, imgEl: el.querySelector('img'), bub: el.querySelector('.jt-bub'),
-        char: c, x: x0, y: y0, tx: x0, ty: y0, wait: 500 * i, flip: 1, lane: i,
-        zone: '', ti: 0
-      };
-      s.el.style.display = 'none';
-      sprites.push(s);
+        char: c, x: 0, y: 0, tx: 0, ty: 0, wait: 0, flip: 1, lane: i, zone: '', ti: 0
+      });
+      el.style.display = 'none';
     });
-    requestAnimationFrame(step);
-    cycleTalk(1400);
-    /* 검수용: 주소에 roamtest=1을 붙였을 때만 열리는 작은 창 */
-    if (/[?&]roamtest=1(\b|&|$)/.test(location.search)) {
-      window.__jtRoam = { sprites: sprites, bubbleFor: bubbleFor, bounds: bounds, zoneSpots: zoneSpots, talk: ZONE_TALK, roam: roam, pickPoint: pickPoint };
-    }
   }
 
   function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
@@ -613,7 +603,7 @@
 
   /* 글자를 얼마나 덮는지 (0이면 글자를 안 가립니다) */
   function softCost(x, y) {
-    return softCostIn(x, y, 38, 38);
+    return softCostIn(x, y, 48, 48);
   }
 
   function softCostIn(x, y, w, h) {
@@ -627,162 +617,19 @@
     return sum / (w * h);
   }
 
-  function nearCost(s, x, y) {
-    var c = 0;
-    sprites.forEach(function (o) {
-      if (o === s || o.el.style.display === 'none') { return; }
-      var d = Math.sqrt(Math.pow(o.x - x, 2) + Math.pow(o.y - y, 2));
-      if (d < 84) { c += (84 - d) / 42; }
-    });
-    return c;
-  }
+    function nearCost() { return 0; }
 
   /* 다음에 걸어갈 자리: 화면 위아래 세 구간을 고루 돌고, 구역 위아래 빈 자리도 봅니다 */
-  function pickPoint(s) {
-    refreshAvoid();
-    var b = bounds(), vw = window.innerWidth;
-    var spots = zoneSpots();
-    var best = null, bestCost = 1e9;
-    /* 때때로 화면을 세 동강 내어 위, 중간, 아래를 골고루 걷습니다 */
-    var free = Math.random() < 0.4;
-    var bandT = b.top, bandB = b.bottom;
-    if (free) {
-      var third = (b.bottom - b.top) / 3;
-      var k = (Math.random() * 3) | 0;
-      bandT = b.top + third * k;
-      bandB = b.top + third * (k + 1);
-    }
-    for (var i = 0; i < 30; i++) {
-      var z, branch;
-      if (!free && spots.length && Math.random() < 0.75) {
-        z = spots[(Math.random() * spots.length) | 0];
-        branch = Math.random();
-        if (branch < 0.3) { z = { key: z.key, l: z.l, r: z.r, t: z.t - 42, b: z.t - 8 }; }        // 구역 바로 위
-        else if (branch < 0.55) { z = { key: z.key, l: z.l, r: z.r, t: z.b + 8, b: z.b + 42 }; }  // 구역 바로 아래
-      } else {
-        z = { key: '', l: 14, r: vw - 52, t: bandT, b: bandB };
-      }
-      var px = clamp(z.l + Math.random() * Math.max(1, z.r - z.l), 12, vw - 52);
-      var py = clamp(z.t + Math.random() * Math.max(1, z.b - z.t), b.top, b.bottom);
-      if (hitBox(px, py, 38, 40, roam.avoid.hard)) { continue; }
-      var cost = softCost(px, py) + nearCost(s, px, py);
-      /* 가까운 자리만 맴돌지 않고 화면 위아래를 고루 걷도록 멀리 가는 쪽을 살짝 미룹니다 */
-      if (s && Math.abs(py - s.y) < 110 && Math.abs(px - s.x) < 150) { cost += 0.18; }
-      if (free) {
-        /* 빈 구간을 고른 때는 그 구간 안에서 가장 덜 가리는 자리로 정합니다 */
-        if (cost < 1.2) { best = { x: px, y: py }; break; }
-        if (cost < bestCost) { bestCost = cost; best = { x: px, y: py }; }
-        continue;
-      }
-      if (cost < bestCost) { bestCost = cost; best = { x: px, y: py }; }
-      if (cost < 0.03) { break; }
-    }
-    if (!best) { best = { x: 14 + Math.random() * (vw - 66), y: b.bottom - 4 }; }
-    return best;
-  }
+    function pickPoint() { return null; }
 
-  function step() {
-    if (!hidden) {
-      var now = Date.now();
-      roam.fr++;
-      refreshAvoid();
-      sprites.forEach(function (s) {
-        if (s.el.style.display === 'none') { return; }
-        var held = s.hold && now < s.hold;
-        var chasing = s.followUntil && now < s.followUntil;
-        if (chasing) {
-          /* 짚은 자리로는 걸음이 조금 빠릅니다 (총총) */
-          var fdx = s.tx - s.x, fdy = s.ty - s.y;
-          var fd = Math.sqrt(fdx * fdx + fdy * fdy);
-          if (fd < 4) {
-            s.zone = keyAt(s.x + 19, s.y + 34) || s.zone;
-            if (s.followText && !s.followShown) {
-              s.followShown = true;
-              bubbleFor(s, s.followText.text, s.followText.kind, s.followText.ms);
-            }
-          } else {
-            var fsp = 2.6;
-            s.x += (fdx / fd) * Math.min(fsp, fd);
-            s.y += (fdy / fd) * Math.min(fsp, fd);
-            s.zone = keyAt(s.x + 19, s.y + 34) || '';
-          }
-        } else if (s.followUntil) {
-          /* 설명이 끝나면 다시 홈페이지 산책으로 돌아갑니다 */
-          s.followUntil = 0;
-          s.followText = null;
-          s.followShown = false;
-          s.wait = 300;
-          s.el.classList.remove('jt-follow');
-          follow.on = false;
-        } else if (!held) {
-          if (s.wait > 0) {
-            s.wait -= 16;
-            s.zone = keyAt(s.x + 19, s.y + 34);
-          } else {
-            var dx = s.tx - s.x, dy = s.ty - s.y;
-            var d = Math.sqrt(dx * dx + dy * dy);
-            if (d < 5) {
-              s.wait = 900 + Math.random() * 1800;
-              s.zone = keyAt(s.x + 19, s.y + 34) || s.zone;
-              var p = pickPoint(s);
-              s.tx = p.x; s.ty = p.y;
-              if (s.tx < s.x - 2) { s.flip = -1; } else if (s.tx > s.x + 2) { s.flip = 1; }
-            } else {
-              var sp = 1.15;
-              s.x += (dx / d) * Math.min(sp, d);
-              s.y += (dy / d) * Math.min(sp, d);
-              s.zone = keyAt(s.x + 19, s.y + 34) || '';
-            }
-          }
-        }
-        var bob = (s.wait > 0 || held) ? 0 : Math.sin(now / 900 + s.lane) * 2;
-        s.el.style.transform = 'translate3d(' + s.x.toFixed(1) + 'px,' + (s.y + bob).toFixed(1) + 'px,0)';
-        if (s.flip !== s.drawnFlip) {
-          s.drawnFlip = s.flip;
-          s.imgEl.style.transform = 'scaleX(' + s.flip + ')';
-        }
-        /* 버튼이나 입력칸 위를 지날 때는 살짝 비쳐 보이게 합니다 (가끔만 검사) */
-        if ((roam.fr % 4) === 0) {
-          var over = hitBox(s.x, s.y + bob, 36, 38, roam.avoid.hard);
-          var op = (over && !s.followUntil) ? '0.45' : '';
-          if (op !== s.op) { s.op = op; s.el.style.opacity = op; }
-        }
-      });
-    }
-    requestAnimationFrame(step);
-  }
+    /* 화면을 스스로 걸어다니지 않습니다. 자리 이동은 followTo 가 한 번에 정합니다. */
+  function step() { return; }
 
-  function cycleTalk(delay) {
-    setTimeout(function () {
-      if (hidden || quiet || guide.on || busy) { cycleTalk(1800); return; }
-      if (document.querySelector('.jt-point--tip') || document.querySelector('.jt-point--land')) {
-        cycleTalk(2400); return;
-      }
-      var vis = sprites.filter(function (s) {
-        if (s.followUntil) { return false; }
-        var still = s.wait > 0 || (Math.abs(s.tx - s.x) < 6 && Math.abs(s.ty - s.y) < 6);
-        return s.el.style.display !== 'none' && !s.el.classList.contains('jt-running') && still;
-      });
-      if (!vis.length) { cycleTalk(1400); return; }
-      var s = vis[(Math.random() * vis.length) | 0];
-      /* 버튼이나 입력칸 위에 서 있을 때는 말하지 않고 지나갑니다 */
-      if (hitBox(s.x, s.y, 36, 38, roam.avoid.hard)) { cycleTalk(1600); return; }
-      var pool = linesFor(s);
-      if (!pool || !pool.length) { cycleTalk(2800); return; }
-      s.ti = (s.ti || 0) + 1;
-      var msg = pool[s.ti % pool.length];
-      bubbleFor(s, msg.t || msg.text, msg.k || msg.kind || 'happy', 3200);
-      cycleTalk(6800);
-    }, delay);
-  }
+    /* 무작위로 떠들던 말풍선은 쓰지 않습니다. */
+  function cycleTalk() { return; }
 
   /* 지금 서 있는 자리의 대사를 먼저 꺼내고, 없으면 탭 대사로 넘어갑니다 */
-  function linesFor(s) {
-    var z = s.zone && ZONE_TALK[s.zone];
-    if (z && z[s.char] && z[s.char].length) { return z[s.char]; }
-    var pool = TALK[activeTab] || TALK.order;
-    return pool.filter(function (m) { return m.char === s.char; });
-  }
+    function linesFor() { return []; }
 
   /* 말풍선이 화면 밖으로 잘리지 않게 좌우를 안쪽으로 밀어 넣습니다 */
   function clampBubIn(s) {
@@ -798,7 +645,6 @@
 
   function bubbleFor(s, text, kind, ms) {
     if (!s) { return; }
-    s.imgEl.src = BASE + s.char + '-' + kind + '.png';
     s.bub.textContent = text;
     s.el.classList.add('show', 'walk');
     /* 말풍선이 떠 있는 동안은 잠깐 서 있어 끝이 잘리지 않게 합니다 */
@@ -836,28 +682,31 @@
   /* 캐릭터는 뒤쪽 버튼을 가리지 않고(pointer-events: none), 짚은 자리바로 옆이나
      위아래 빈 자리에 섭니다. 설명이 끝난 뒤 6~8초가 지나면 다시 산책을 시작합니다. */
   var follow = { on: false, until: 0, scrollY: 0, sprite: null, seq: 0 };
+  var TAP_MS = 7000;
+  var tapTimer = 0;
 
+    function spriteOf(char) {
+    for (var i = 0; i < sprites.length; i++) { if (sprites[i].char === char) { return sprites[i]; } }
+    return null;
+  }
+
+  /* 지금 탭의 담당 캐릭터 한 명만 씁니다 (화면에 미리 서 있지 않음) */
   function leadSprite() {
-    var vis = sprites.filter(function (s) {
-      return s.el.style.display !== 'none' && !s.el.classList.contains('jt-running');
-    });
-    if (!vis.length) { return null; }
     var want = LEAD[activeTab] || 'jjeo';
-    for (var i = 0; i < vis.length; i++) {
-      if (vis[i].char === want) { return vis[i]; }
-    }
-    return vis[0];
+    return spriteOf(want) || spriteOf('jjeo') || sprites[0] || null;
   }
 
-  function stopFollow() {
+    /* 설명이 끝나면 캐릭터와 말풍선을 함께 감춥니다. */
+  function hideTap() {
     follow.on = false;
+    clearTimeout(tapTimer);
     sprites.forEach(function (s) {
-      s.followUntil = 0;
-      s.followText = null;
-      s.followShown = false;
-      if (s.el.classList.contains('jt-follow')) { s.el.classList.remove('jt-follow'); }
+      s.el.classList.remove('show', 'jt-appear', 'jt-follow');
+      s.el.style.display = 'none';
     });
+    follow.sprite = null;
   }
+  function stopFollow() { hideTap(); }
 
   function sayOf(entry, target) {
     if (!entry) { return ''; }
@@ -885,86 +734,113 @@
     var bottom = Math.min(b.bottom + 14, vh - 62);
     if (bottom - top < 70) { bottom = Math.min(vh - 62, top + 70); }
     var r = el && el.getBoundingClientRect ? el.getBoundingClientRect() : null;
-    var bw = Math.min(232, vw - 20), bh = 76;
+    var bw = Math.min(210, vw - 20), bh = 76;
+    var SW = 48, mid = SW / 2;
     var cands = [];
     function add(x, y, below) { cands.push({ x: x, y: y, below: !!below }); }
     if (r && r.width > 4 && r.height > 4) {
-      var cx = clamp(r.left + r.width / 2 - 19, 10, vw - 48);
+      var cx = clamp(r.left + r.width / 2 - mid, 10, vw - SW - 8);
       var midY = clamp(py - 30, top, bottom);
       /* 단추 줄 안의 한칸이면 줄 바깥 오른쪽이나 왼쪽 빈 자리를 먼저 봅니다 */
       var pr = (el.parentNode && el.parentNode.getBoundingClientRect) ? el.parentNode.getBoundingClientRect() : null;
       if (pr && pr.width > r.width + 10 && pr.width < vw - 6) {
-        add(clamp(pr.right + 8, 10, vw - 48), midY, false);
-        add(clamp(pr.left - 46, 10, vw - 48), midY, false);
+        add(clamp(pr.right + 6, 10, vw - SW - 8), midY, false);
+        add(clamp(pr.left - SW - 6, 10, vw - SW - 8), midY, false);
+      }
+      /* 폭이 넓은 칸은 칸 안쪽 오른끝이나 왼끝에 서서 항목을 덜 가립니다 */
+      if (r.width > vw * 0.7) {
+        add(clamp(r.right - SW - 10, 10, vw - SW - 8), clamp(r.top + 10, top, bottom), false);
+        add(clamp(r.right - SW - 10, 10, vw - SW - 8), clamp(r.bottom - SW - 10, top, bottom), true);
       }
       /* 작은 단추는 단추 아래나 위에 서서 말풍선을 단추 바깥으로 뺀니다 */
       if (r.width < 170) {
-        add(cx, r.bottom + 12, true);
-        add(cx, r.top - 50, false);
+        add(cx, r.bottom + 10, true);
+        add(cx, r.top - SW - 8, false);
       }
-      add(clamp(r.right + 12, 10, vw - 48), midY, false);
-      add(clamp(r.left - 50, 10, vw - 48), midY, false);
-      add(cx, r.top - 50, false);
-      add(cx, r.bottom + 12, true);
+      add(clamp(r.right + 10, 10, vw - SW - 8), midY, false);
+      add(clamp(r.left - SW - 10, 10, vw - SW - 8), midY, false);
+      add(cx, r.top - SW - 8, false);
+      add(cx, r.bottom + 10, true);
     }
     add(px + 16, clamp(py - 32, top, bottom), false);
-    add(px - 54, clamp(py - 32, top, bottom), false);
-    add(clamp(px - 19, 10, vw - 48), clamp(py - 54, top, bottom), false);
-    add(clamp(px - 19, 10, vw - 48), clamp(py + 16, top, bottom), true);
+    add(px - SW - 16, clamp(py - 32, top, bottom), false);
+    add(clamp(px - mid, 10, vw - SW - 8), clamp(py - SW - 16, top, bottom), false);
+    add(clamp(px - mid, 10, vw - SW - 8), clamp(py + 16, top, bottom), true);
     refreshAvoid();
     var best = null, bestCost = 1e9, scored = [];
     for (var i = 0; i < cands.length; i++) {
       var c = cands[i];
-      var x = clamp(c.x, 10, vw - 48);
+      var x = clamp(c.x, 10, vw - SW - 8);
       var y = clamp(c.y, top, bottom);
-      var cost = i * 0.04;
-      /* 캐릭터가 짚은 항목을 덮으면 크게 감점 */
-      if (r && x + 38 > r.left && x < r.right && y + 38 > r.top && y < r.bottom) { cost += 4; }
-      if (hitBox(x + 4, y + 4, 30, 32, roam.avoid.hard)) { cost += 2; }
-      /* 말풍선 자리가 짚은 항목이나 다른 단추를 덮으면 감점 */
-      var bl = x + 19 - bw / 2, br2 = bl + bw;
+      var cost = i * 0.05;
+      /* 캐릭터가 짚은 항목의 글자 쪽을 덮으면 크게 감점, 오른끝 빈 자리면 조금만 */
+      if (r && x + SW > r.left - 2 && x < r.right + 2 && y + SW > r.top - 2 && y < r.bottom + 2) {
+        var rightZone = (x > r.left + r.width * 0.6) && (y > r.top + r.height * 0.35);
+        cost += rightZone ? 0.5 : 6;
+        if (rightZone) { cost -= 0.6; }
+      }
+      if (hitBox(x + 4, y + 4, SW - 8, SW - 6, roam.avoid.hard)) { cost += 2.2; }
+      /* 말풍선이 짚은 항목을 덮으면 감점, 다른 단추를 덮으면 더 크게 감점 */
+      var bl = x + mid - bw / 2, br2 = bl + bw;
       if (br2 > vw - 10) { var d1 = br2 - (vw - 10); bl -= d1; br2 -= d1; }
       if (bl < 10) { var d2 = 10 - bl; bl += d2; br2 += d2; }
-      var bt = c.below ? y + 38 + 8 : y - bh - 8;
-      var bb = c.below ? y + 38 + 8 + bh : y - 6;
-      if (r && br2 > r.left - 4 && bl < r.right + 4 && bb > r.top - 4 && bt < r.bottom + 4) { cost += 2.5; }
-      if (hitBox(bl, bt, bw, bh, roam.avoid.hard)) { cost += 0.9; }
-      cost += softCost(x, y) * 0.4;
+      var bt = c.below ? y + SW + 6 : y - bh - 6;
+      var bb = c.below ? y + SW + 6 + bh : y - 6;
+      if (r && br2 > r.left - 4 && bl < r.right + 4 && bb > r.top - 4 && bt < r.bottom + 4) { cost += 2.2; }
+      if (hitBox(bl, bt, bw, bh, roam.avoid.hard)) { cost += 1.7; }
+      cost += softCostIn(x, y, SW, SW) * 0.4;
       /* 말풍선이 큰 제목이나 설명 글자를 덮으면 살짝 감점 (덜 가리는 쪽으로) */
-      cost += softCostIn(bl, bt, bw, bh) * 0.7;
+      cost += softCostIn(bl, bt, bw, bh) * 0.5;
       scored.push({ x: Math.round(x), y: Math.round(y), below: c.below, cost: Math.round(cost * 100) / 100 });
       if (cost < bestCost) { bestCost = cost; best = { x: x, y: y, below: c.below }; }
       if (cost < 0.06) { break; }
     }
     follow.lastSpots = scored;
-    return best || { x: clamp(px - 19, 10, vw - 48), y: clamp(py - 30, top, bottom), below: false };
+    return best || { x: clamp(px - mid, 10, vw - SW - 8), y: clamp(py - 30, top, bottom), below: false };
   }
 
   /* 짚은 자리로 담당 캐릭터를 보내고, 도착하면 그 자리 설명을 말하게 합니다 */
+    /* 손님이 누른 항목 옆에 담당 캐릭터가 잠깐 나타나 그 항목을 설명합니다.
+     버튼은 가리지 않고(pointer-events: none), 설명이 끝나면 사라집니다. */
   function followTo(entry, target, px, py, sayEl) {
     var s = leadSprite();
     if (!s) { return null; }
     var text = sayOf(entry, sayEl || target);
     if (!text) { return null; }
     var spot = followSpotFor(target, px, py);
-    var now = Date.now();
-    follow.seq++;
-    s.followUntil = now + 7800;
-    s.followText = { text: text, kind: (entry && entry.kind) || 'happy', ms: 6000 };
-    s.followShown = false;
+    hideTap();
+    s.el.style.display = '';
+    s.x = spot.x; s.y = spot.y; s.tx = spot.x; s.ty = spot.y;
+    s.flip = (spot.x + 19) < (window.innerWidth / 2) ? 1 : -1;
+    s.imgEl.style.transform = 'scaleX(' + s.flip + ')';
+    s.el.style.transform = 'translate3d(' + spot.x.toFixed(1) + 'px,' + spot.y.toFixed(1) + 'px,0)';
+    s.el.classList.add('jt-follow', 'jt-appear');
+    s.el.classList.toggle('jt-below', !!spot.below);
     s.followBelow = !!spot.below;
-    s.wait = 0;
-    s.hold = 0;
-    s.tx = spot.x; s.ty = spot.y;
-    s.el.style.opacity = '';
-    if (s.tx < s.x - 2) { s.flip = -1; } else if (s.tx > s.x + 2) { s.flip = 1; }
-    s.el.classList.remove('show');
-    s.el.classList.add('jt-follow');
+    tapBubble(s, text);
     follow.on = true;
-    follow.until = s.followUntil;
-    follow.scrollY = window.pageYOffset;
     follow.sprite = s;
+    follow.until = Date.now() + TAP_MS + 600;
+    follow.scrollY = window.pageYOffset;
+    tapTimer = setTimeout(hideTap, TAP_MS + 600);
     return s;
+  }
+
+  /* 말풍선이 화면 밖으로 잘리지 않게 합니다 */
+  function tapBubble(s, text, ms) {
+    s.bub.textContent = text;
+    s.el.classList.add('show');
+    clampBubIn(s);
+    var r = s.bub.getBoundingClientRect();
+    if (!s.el.classList.contains('jt-below') && r.top < 8) {
+      s.el.classList.add('jt-below');
+      clampBubIn(s);
+    } else if (s.el.classList.contains('jt-below') && r.bottom > window.innerHeight - 10) {
+      s.el.classList.remove('jt-below');
+      clampBubIn(s);
+    }
+    clearTimeout(s._t);
+    s._t = setTimeout(function () { s.el.classList.remove('show'); }, ms || TAP_MS);
   }
 
   /* 짚은 자리가 목록에 없으면 그 자리가 속한 구역 설명으로 대신합니다 */
@@ -1162,43 +1038,11 @@
     return true;
   }
 
+    /* 탭을 옮기면 담당만 바꾸고, 캐릭터는 손님이 누를 때 나타납니다. */
   function batonPass(prevTab, nextTab) {
-    stopFollow();
-    var prevCast = CAST[prevTab] || ['jjeo'];
-    var nextCast = CAST[nextTab] || ['jjeo'];
-    var prevLead = LEAD[prevTab] || 'jjeo';
-    var nextLead = LEAD[nextTab] || 'jjeo';
-
-    // 새 담당이 아닌 캐릭터는 조용히 들어감
-    var out = sprites.filter(function (s) {
-      return prevCast.indexOf(s.char) > -1 && nextCast.indexOf(s.char) === -1;
-    })[0];
-    var inc = sprites.filter(function (s) { return s.char === nextLead; })[0];
-
-    sprites.forEach(function (s) {
-      var is = nextCast.indexOf(s.char) > -1;
-      if (!is && s !== out) { s.el.style.display = 'none'; s.el.classList.remove('show'); }
-    });
-
-    // 1) 같은 담당이 이어서 맡는 창이면 교대 없이 그대로
-    if (!inc || prevTab === '' || prevLead === nextLead || !out) {
-      sprites.forEach(function (s) {
-        var is = nextCast.indexOf(s.char) > -1;
-        s.el.style.display = is ? '' : 'none';
-        if (is) { s.wait = 0; s.ty = clamp(s.y, bounds().top, bounds().bottom); }
-      });
-      busy = false;
-      return;
-    }
-
-    // 2) 담당이 바뀌면: 머리 콩! 하고 바통 터치
-    var done = doHandover(out.char, inc.char, '안녕! 내가 ' + TABNAME[nextTab] + ' 도와줄게!');
-    if (!done) {
-      sprites.forEach(function (s) {
-        s.el.style.display = nextCast.indexOf(s.char) > -1 ? '' : 'none';
-      });
-      busy = false;
-    }
+    hideTap();
+    busy = false;
+    quiet = false;
   }
 
   /* 머리 부딪힐 때 뿅뿅뿅 하트 3개 */
@@ -1226,19 +1070,131 @@
   }
 
   /* 처음 설치할 때 담당만 보이게 */
-  function syncCast(nextTab) {
-    var next = CAST[nextTab] || ['jjeo'];
+    function syncCast() {
     sprites.forEach(function (s) {
-      var is = next.indexOf(s.char) > -1;
-      s.el.style.display = is ? '' : 'none';
-      if (is) {
-        var bd = bounds();
-        s.y = clamp(s.y, bd.top, bd.bottom);
-        s.tx = s.x; s.ty = s.y;
-        s.zone = keyAt(s.x + 19, s.y + 34);
-        s.el.style.transform = 'translate3d(' + s.x + 'px,' + s.y + 'px,0)';
-      }
+      s.el.style.display = 'none';
+      s.el.classList.remove('show');
     });
+  }
+
+  /* -------------------- 6단계 완료 축하: 세 캐릭터가 화면 여기저기서 궁뎅이 하트 뿅뿅 */
+  /* 고정 박스는 없앴습니다. 주문서 화면은 그대로 보이고, 캐릭터와 말풍선만 떠 있습니다. */
+  var FETE_TEXT = '대단해요! 여기서 끝이 아니에요! 이제 얼른 복사하고 카톡방에 붙여넣기 해서 보내 주세요!';
+  var FETE_COLORS = ['#F0577A', '#FFC1D2', '#FFD86B', '#9BD7A6', '#8FC7F0', '#F7A8C4', '#FFFFFF'];
+  var HEART_COLORS = ['#E8365F', '#FF5C86', '#F0577A', '#FF8FA9'];
+  /* 왼쪽 위, 오른쪽 위, 아래쪽. 세 캐릭터 모두 원본 얼굴 그대로입니다. */
+  var FETE_PARTY = [
+    { k: 'jjeo', alt: '쩌쩌비', cls: 'jtf-p1' },
+    { k: 'mom', alt: '바쏘아', cls: 'jtf-p2' },
+    { k: 'cherry', alt: '체리본', cls: 'jtf-p3' }
+  ];
+  var fete = { on: false, stage: null, timer: 0, beat: 0, bubbleTimer: 0 };
+  var feteStep = 0;   /* 같은 6단계에서 두 번 띄우지 않습니다 */
+
+  function finishCelebration() {
+    if (!fete.on) { return; }
+    fete.on = false;
+    clearTimeout(fete.timer);
+    clearTimeout(fete.bubbleTimer);
+    clearInterval(fete.beat);
+    fete.timer = 0; fete.beat = 0; fete.bubbleTimer = 0;
+    var el = fete.stage;
+    fete.stage = null;
+    if (!el) { return; }
+    el.classList.add('jtf-out');
+    setTimeout(function () { if (el.parentNode) { el.parentNode.removeChild(el); } }, 380);
+  }
+
+  /* 궁뎅이에서 하트가 뿅뿅 뿜어져 나옵니다. 캐릭터마다 따로, 0.36초마다 한 번씩 */
+  function buttHearts(stage) {
+    var bodies = [].slice.call(stage.querySelectorAll('.jtf-body'));
+    if (!bodies.length) { return; }
+
+    function puff(body) {
+      var butt = body.querySelector('.jtf-butt');
+      if (!butt) { return; }
+      var n = 3 + ((Math.random() * 3) | 0);
+      for (var i = 0; i < n; i++) {
+        var h = document.createElement('i');
+        h.className = 'jtf-h';
+        h.textContent = '♥';
+        var side = (Math.random() < .5 ? -1 : 1);
+        h.style.setProperty('--dx', (side * (12 + Math.random() * 18)).toFixed(0) + 'px');
+        h.style.setProperty('--dy', (-(2 + Math.random() * 20)).toFixed(0) + 'px');
+        h.style.setProperty('--rt', ((Math.random() * 44) - 22).toFixed(0) + 'deg');
+        h.style.setProperty('--sc', (0.9 + Math.random() * 0.45).toFixed(2));
+        h.style.color = HEART_COLORS[(Math.random() * HEART_COLORS.length) | 0];
+        h.style.fontSize = (8 + Math.random() * 5).toFixed(0) + 'px';
+        h.style.animationDelay = (Math.random() * 0.16).toFixed(2) + 's';
+        butt.appendChild(h);
+        (function (node) {
+          setTimeout(function () { if (node.parentNode) { node.parentNode.removeChild(node); } }, 1500);
+        })(h);
+      }
+    }
+
+    bodies.forEach(puff);
+    if (reducedMotion()) { return; }
+    fete.beat = setInterval(function () { bodies.forEach(puff); }, 300);
+  }
+
+  function throwConfetti() {
+    if (reducedMotion()) { return; }
+    var layer = document.createElement('div');
+    layer.className = 'jtf-conf';
+    layer.setAttribute('aria-hidden', 'true');
+    var html = '';
+    for (var i = 0; i < 20; i++) {
+      var left = (Math.random() * 100).toFixed(1);
+      var delay = (Math.random() * 1.7).toFixed(2);
+      var dur = (2.3 + Math.random() * 1.7).toFixed(2);
+      var color = FETE_COLORS[(Math.random() * FETE_COLORS.length) | 0];
+      var w = (3 + Math.random() * 3).toFixed(0);
+      var h = (5 + Math.random() * 4).toFixed(0);
+      var rot = Math.round(Math.random() * 360);
+      html += '<i style="left:' + left + '%;width:' + w + 'px;height:' + h + 'px;background:' + color +
+        ';animation-delay:' + delay + 's;animation-duration:' + dur + 's;--jt-rot:' + rot + 'deg"></i>';
+    }
+    layer.innerHTML = html;
+    document.body.appendChild(layer);
+    setTimeout(function () { if (layer.parentNode) { layer.parentNode.removeChild(layer); } }, 5600);
+  }
+
+  /* 주문서 6단계에 닿으면 세 캐릭터가 화면 여기저기서 툭 튀어나와 엉덩이를 흔들며 하트를 뿅뿅 뿜습니다. */
+  function celebrate() {
+    var step6 = document.querySelector('#wiz [data-wstep="6"]');
+    if (!step6 || fete.on) { return; }
+    hideTap();
+    clearPoint();
+    var old = document.querySelector('.jt-fete');   /* 예전 고정 박스가 남아 있으면 지웁니다 */
+    if (old && old.parentNode) { old.parentNode.removeChild(old); }
+
+    var st = document.createElement('div');
+    st.className = 'jtf-stage';
+    st.innerHTML = FETE_PARTY.map(function (p) {
+      return '<div class="jtf-party ' + p.cls + '"><div class="jtf-body">' +
+        '<img src="' + BASE + p.k + '-orig.png" alt="' + p.alt + '">' +
+        '<span class="jtf-butt"></span>' +
+        '</div></div>';
+    }).join('') +
+      '<p class="jtf-bubble" role="status">' +
+        '<b class="jtf-kicker">짝짝짝! 주문서 완성!</b>' +
+        '<span class="jtf-msg">' + FETE_TEXT + '</span>' +
+      '</p>';
+    document.body.appendChild(st);
+    fete.on = true;
+    fete.stage = st;
+    throwConfetti();
+    buttHearts(st);
+    /* 말풍선은 5초만 보여 주고 부드럽게 사라집니다. 캐릭터와 궁뎅이 하트는 그대로 15초입니다. */
+    clearTimeout(fete.bubbleTimer);
+    fete.bubbleTimer = setTimeout(function () {
+      var b = fete.stage && fete.stage.querySelector('.jtf-bubble');
+      if (!b) { return; }
+      b.classList.add('jtf-bubble-out');
+      setTimeout(function () { if (b.parentNode) { b.parentNode.removeChild(b); } }, 700);
+    }, 5000);
+    fete.timer = setTimeout(finishCelebration, 15000);
   }
 
   /* -------------------------------------- 주문서 6단계 담당 (1~2 / 3~4 / 5~6) */
@@ -1258,20 +1214,24 @@
     return 'cherry';
   }
 
-  function maybeOrderCast() {
+    function maybeOrderCast() {
     if (busy || document.body.getAttribute('data-tab') !== 'order') { return; }
     var n = wizStep();
+    if (n === 6) {
+      showCopyGuide();
+      if (feteStep !== 6) { celebrate(); }
+    } else {
+      hideCopyGuide();
+      finishCelebration();
+    }
+    feteStep = n;
+
     var c = stepChar(n);
-
-    if (n === 6) { showCopyGuide(); } else { hideCopyGuide(); }
-
     if (c === orderChar) { return; }
-    var prev = orderChar;
     orderChar = c;
     CAST.order = [c];
     LEAD.order = c;
     TALK.order = ORDER_TALK[c];
-    if (sprites.length) { doHandover(prev, c, '이제 내가 도와줄게!'); }
   }
 
   function watchWizard() {
@@ -1657,34 +1617,7 @@
     clearPaws();
   }
 
-  function showLandingGuide() {
-    if (!landingVisible() || guide.on || hidden) { return; }
-    var btn = document.getElementById('hlOrder');
-    if (!btn) { return; }
-    var r = btn.getBoundingClientRect();
-    if (r.bottom < 90 || r.top > window.innerHeight - 90) { return; }
-    hideLandingGuide();
-    stopFollow();
-    sprites.forEach(function (s) { s.el.classList.remove('show'); });
-    var p = makePointer('jjeo', 'happy',
-      '가격이랑 일정은 <b>주문서에서 1분</b>이면 바로 나와요!<br>먼저 쓰고 카톡 주세요!', 'above');
-    p.classList.add('jt-point--land');
-    // 캐릭터는 주문서 버튼 오른쪽 끝에 서서 말풍선으로 그 버튼을 알려 줍니다
-    var left = clamp(r.right - 50, 8, window.innerWidth - 56);
-    p.style.left = left + 'px';
-    p.style.top = (r.top + r.height / 2 - 25) + 'px';
-    land.el = p;
-    layoutLandingBubble();
-    runIn(p);
-    land.count++;
-    clearTimeout(land.timer);
-    land.timer = setTimeout(function () {
-      hideLandingGuide();
-      if (land.count < 3 && landingVisible()) {
-        setTimeout(showLandingGuide, 14000);
-      }
-    }, 9000);
-  }
+    function showLandingGuide() { return; }
 
   /* 말풍선은 버튼 글자를 가리지 않게 '버튼 목록 바로 위 빈 자리'에 오른쪽 정렬로 놓습니다.
      위로는 제목 글자에, 아래로는 버튼 카드 윗변에만 닿고, 글자에는 닿지 않습니다. */
@@ -1778,6 +1711,7 @@
         if (play) { play.classList.remove('is-active'); }
         hideCopyGuide();
         clearPoint();
+        finishCelebration();
         setTimeout(function () {
           var next = document.body.getAttribute('data-tab') || 'order';
           if (next !== activeTab) { batonPass(activeTab, next); }
@@ -1786,20 +1720,10 @@
             var c = stepChar(wizStep());
             orderChar = c; CAST.order = [c]; LEAD.order = c; TALK.order = ORDER_TALK[c];
           }
-          if (next === 'faq') { setTimeout(faqGuide, 1900); }
-          if (next === 'order' && landingVisible()) { setTimeout(showLandingGuide, 1200); }
         }, 80);
       });
     });
 
-    // 주문서 1단계 안내는 한 번만
-    setTimeout(function () {
-      if (wizStep() === 1) { guideStep1(); }
-    }, 2600);
-    ['hlOrder', 'hlXmas'].forEach(function (id) {
-      var el = document.getElementById(id);
-      if (el) { el.addEventListener('click', function () { setTimeout(guideStep1, 1100); }); }
-    });
 
     // 화면을 돌리거나 창 크기가 바뀌면 캐릭터가 화면 밖으로 나가지 않게 다시 잡습니다
     window.addEventListener('resize', function () {
@@ -1831,38 +1755,9 @@
     }, { passive: true });
   }
 
-  function guideStep1() {
-    if (wizStep() !== 1) { return; }
-    var tile = document.querySelector('#wiz .wstep.on [data-wdesign]');
-    var grid = document.getElementById('wGrid');
-    var target = tile || grid;
-    if (!target) { return; }
-    var b = target.getBoundingClientRect();
-    /* 캐릭터는 첫 디자인 사진 오른쪽 웃자락에 서고, 말풍선은 캐릭터 발밑 사진 위로 내려
-       칩 줄이나 사진 설명 글자를 가리지 않습니다. */
-    pointAt(target, 'jjeo', 'happy', '여기서 케이크 사진부터 골라 보세요!', {
-      left: clamp(b.right - 62, 8, window.innerWidth - 62),
-      top: b.top + 6
-    });
-    var tip = document.querySelector('.jt-point--tip');
-    if (tip) { tip.classList.add('jt-below'); }
-  }
+    function guideStep1() { return; }
 
-  function faqGuide() {
-    if (document.body.getAttribute('data-tab') !== 'faq') { return; }
-    var box = document.getElementById('faqSearch');
-    if (!box) { return; }
-    var b = box.getBoundingClientRect();
-    /* 캐릭터는 검색창 오른끝 빈 자리에 서고, 말풍선은 제목 오른쪽 빈 자리에 놓습니다.
-       (제목과 설명 글자를 한 글자도 가리지 않습니다) */
-    var title = document.querySelector('#panel-faq .panel-title');
-    var t = title ? title.getBoundingClientRect() : null;
-    pointAt(box, 'cherry', 'happy', '궁금한 건 여기서 검색해 보세요!', {
-      left: clamp(b.right - 46, 8, window.innerWidth - 62),
-      top: b.top - 12,
-      bub: t ? { top: t.top - 4, right: t.right, w: 170, fit: 34 } : null
-    });
-  }
+    function faqGuide() { return; }
 
   /* 주문서 6단계: 복사 버튼 바로 위에 체리본 한마디 */
   function buildOrderLine() {
