@@ -1,5 +1,11 @@
-/* 쩝쩝박사케이크 방문 기록 (오늘/전체 방문자, 유입 경로)
-   개인정보 없이 익명 방문자 번호와 유입 경로만 기록합니다. */
+/* 쩝쩝박사케이크 방문 기록 + 고객 동선 기록
+   개인정보 없이 익명 방문자 번호, 유입 경로, 화면 이동만 기록합니다.
+   - 첫 방문 1건: path '/'  (admin.html의 오늘/전체 방문자, 유입 경로 통계용)
+   - 하단 탭: /tab/주문서쓰기, /tab/사진넣어보기, /tab/궁금한점, /tab/메뉴와가격, /tab/디자인모아보기
+   - 주문서 단계: /step/1 ~ /step/6
+   - 전환 버튼: /action/주문서복사, /action/주문서카톡보내기, /action/카톡문의, /action/네이버톡톡,
+                /action/사진미리보기업로드, /action/기관출강
+   방문자 수(visitor_stats)는 vid를 세므로, 같은 vid로 여러 줄을 보내도 방문자 수는 늘지 않습니다. */
 (function () {
   'use strict';
 
@@ -69,23 +75,26 @@
     return String(v).slice(0, 40);
   }
 
+  /* 들어온 경로는 한 번만 정하고, 페이지 안에서 움직여도 그대로 씁니다 */
+  var SOURCE = null;
   function sourceOf() {
+    if (SOURCE !== null) return SOURCE;
     var q, utm = '';
     try { q = new URLSearchParams(location.search); } catch (e) { q = null; }
     if (q) utm = q.get('utm_source') || q.get('utm_medium') || '';
     var s = fromUtm(utm);
-    if (s) return s;
+    if (s) return (SOURCE = s);
     var ref = document.referrer || '';
-    if (ref && ref.indexOf(location.origin) === 0) return '직접';   /* 같은 사이트 안 이동 */
+    if (ref && ref.indexOf(location.origin) === 0) return (SOURCE = '직접');   /* 같은 사이트 안 이동 */
     var h = hostOf(ref);
-    if (h) return fromHost(h) || '기타';
-    return '직접';
+    if (h) return (SOURCE = fromHost(h) || '기타');
+    return (SOURCE = '직접');
   }
 
-  function send() {
+  function post(path) {
     var body = {
       source: sourceOf(),
-      path: String(location.pathname || '/').slice(0, 200),
+      path: String(path || '/').slice(0, 200),
       ref: hostOf(document.referrer).slice(0, 120) || null,
       vid: visitorId()
     };
@@ -105,9 +114,139 @@
     } catch (e) {}
   }
 
+  /* 첫 방문 기록 (오늘/전체 방문자와 유입 경로, 페이지뷰) */
+  function send() {
+    post(String(location.pathname || '/').slice(0, 200));
+  }
+
+  /* ---------------- 고객 동선 기록 ---------------- */
+  /* 1초 안에 같은 곳을 여러 번 누른 것은 한 번만 셉니다 */
+  var lastPath = '';
+  var lastAt = 0;
+  function track(path) {
+    if (!path) return;
+    var now = Date.now();
+    if (path === lastPath && now - lastAt < 1000) return;
+    lastPath = path;
+    lastAt = now;
+    post(path);
+  }
+
+  function closest(el, sel) {
+    if (!el || el.nodeType !== 1) return null;
+    if (el.closest) return el.closest(sel);
+    while (el && el.nodeType === 1) {
+      if (el.matches && el.matches(sel)) return el;
+      el = el.parentNode;
+    }
+    return null;
+  }
+
+  /* 하단 탭의 data-tab 값과 화면에 보이는 이름을 짝지었습니다 (index.html 기준) */
+  var TAB_NAME = {
+    order: '주문서쓰기',
+    design: '사진넣어보기',
+    faq: '궁금한점',
+    menu: '메뉴와가격',
+    gallery: '디자인모아보기'
+  };
+
+  /* 클릭 위임: 탭, 복사, 카톡, 출강 */
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || t.nodeType !== 1) return;
+    var el;
+
+    /* 하단 탭 */
+    el = closest(t, '.tabbar .tab[data-tab]');
+    if (el) {
+      if (el.getAttribute('aria-selected') === 'true') return;   /* 이미 보고 있는 탭은 이동이 아니에요 */
+      var key = el.getAttribute('data-tab');
+      track(TAB_NAME[key] ? '/tab/' + TAB_NAME[key] : '');
+      return;
+    }
+
+    /* 6단계: 주문서 글자 복사 */
+    if (closest(t, '#wCopyStep')) { track('/action/주문서복사'); return; }
+
+    /* 6단계: 카톡 열어서 보내기 */
+    if (closest(t, '#wOpenKakao')) { track('/action/주문서카톡보내기'); return; }
+
+    /* 카카오톡 채널 문의 (떠 있는 채팅 버튼, 각 안내의 카톡 버튼 포함) */
+    if (closest(t, 'a[href*="pf.kakao.com"], .chat-mini, .btn-kakao, #photoGuideKakao, #saveKakao')) {
+      track('/action/카톡문의');
+      return;
+    }
+
+    /* 네이버 톡톡 문의 */
+    if (closest(t, 'a[href*="talk.naver.com"]')) { track('/action/네이버톡톡'); return; }
+
+    /* 어린이집, 기관 출강 */
+    if (closest(t, '[data-pick="out"], [data-sheetkind="out"]')) { track('/action/기관출강'); return; }
+  }, true);
+
+  /* 사진 올리기: 사진을 실제로 고른 순간에만 셉니다 */
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (!t || t.tagName !== 'INPUT' || t.type !== 'file') return;
+    if (!t.files || !t.files[0]) return;
+    track('/action/사진미리보기업로드');
+  }, true);
+
+  /* ---------------- 화면 이동 감지 ---------------- */
+  function stepNow() {
+    var num = document.getElementById('wNum');
+    var m = num ? String(num.textContent || '').match(/(\d+)\s*\/\s*(\d+)/) : null;
+    return m ? Number(m[1]) : 0;
+  }
+
+  function watch() {
+    var body = document.body;
+    var num = document.getElementById('wNum');
+    if (!body || !num || !window.MutationObserver) return;
+
+    var step = stepNow();                                            /* 지금 화면의 단계, 보통 1 */
+    var tab = body.getAttribute('data-tab') || 'order';              /* 첫 화면의 기본 탭은 주문서예요 */
+    var landing = body.classList.contains('home-landing');
+
+    /* 주문서 단계: 단계 표시(1 / 6)가 바뀌면 그 단계로 이동한 것으로 봅니다.
+       다음·이전 버튼은 물론 폰 뒤로 가기와 이어 쓰기까지 함께 잡힙니다. */
+    new MutationObserver(function () {
+      var n = stepNow();
+      if (!n || n === step) return;
+      step = n;
+      track('/step/' + n);
+    }).observe(num, { childList: true, characterData: true, subtree: true });
+
+    /* 탭과 첫 화면: 하단 탭 말고 첫 화면의 바로가기(디자인 구경하기, 궁금한 점 등)로도 화면이 바뀝니다 */
+    new MutationObserver(function () {
+      var t = body.getAttribute('data-tab') || '';
+      if (t && t !== tab) {
+        tab = t;
+        track(TAB_NAME[t] ? '/tab/' + TAB_NAME[t] : '');
+      }
+      var isLanding = body.classList.contains('home-landing');
+      if (isLanding === landing) return;
+      landing = isLanding;
+      if (isLanding) return;
+      /* 첫 화면을 떠나 주문서로 들어온 경우에만 1단계로 셉니다.
+         사진 넣어보기·궁금한 점 바로가기는 위 탭 기록으로 남아요. */
+      setTimeout(function () {
+        if (document.body.classList.contains('home-landing')) return;
+        if (document.body.getAttribute('data-tab') !== 'order') return;
+        var n = stepNow();
+        if (n) track('/step/' + n);
+      }, 120);
+    }).observe(body, { attributes: true, attributeFilter: ['data-tab', 'class'] });
+  }
+
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () { setTimeout(send, 400); });
+    document.addEventListener('DOMContentLoaded', function () {
+      setTimeout(send, 400);
+      watch();
+    });
   } else {
     setTimeout(send, 400);
+    watch();
   }
 })();
