@@ -408,12 +408,13 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
 .scpicked b{color:var(--red);}
 
 /* ---------- 관리 탭 ---------- */
-.atabs{position:sticky;top:56px;z-index:19;display:grid;grid-template-columns:repeat(6,1fr);gap:3px;
-  padding:7px 9px 8px;background:rgba(255,245,247,.97);border-bottom:1px solid var(--pink-line);
+.atabs{position:sticky;top:56px;z-index:19;display:grid;grid-template-columns:repeat(7,1fr);gap:3px;
+  padding:7px 8px 8px;background:rgba(255,245,247,.97);border-bottom:1px solid var(--pink-line);
   backdrop-filter:saturate(160%) blur(8px);}
-.atab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:7px 1px 6px;
+.atab{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;padding:7px 1px 6px;
   border:1px solid transparent;border-radius:12px;background:transparent;color:#8A5B65;
-  font-size:10.5px;font-weight:900;letter-spacing:-.04em;line-height:1.2;white-space:nowrap;cursor:pointer;}
+  font-size:9.5px;font-weight:900;letter-spacing:-.05em;line-height:1.2;white-space:normal;text-align:center;
+  word-break:keep-all;cursor:pointer;}
 .atab .ai{font-size:15px;line-height:1;}
 .atab.is-on{background:#fff;border-color:var(--pink-deep);color:var(--red);box-shadow:0 4px 12px rgba(198,40,40,.12);}
 .pane{padding-bottom:8px;}
@@ -480,6 +481,128 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
   font-size:11.5px;font-weight:900;text-decoration:none;line-height:1.3;text-align:center;}
 .vlink span{font-size:9.5px;font-weight:800;color:var(--muted);}
 
+/* ---------- 체험단 관리 (v3 심플: 눈에 보이는 것만 남김) ---------- */
+.thd{display:flex;align-items:center;gap:8px;margin:0 0 2px;}
+.thd h2{flex:1;min-width:0;margin:0;}
+.tadd{flex:0 0 auto;border:1px solid var(--pink-line);background:#FFF2F5;color:#A94A50;font-size:11.5px;font-weight:900;
+  border-radius:999px;padding:7px 11px;cursor:pointer;font-family:inherit;white-space:nowrap;line-height:1.2;}
+.tadd:active{background:#FBE3EA;}
+.tstat{font-size:11px;font-weight:700;color:var(--muted);line-height:1.5;margin:0 0 9px;}
+.tstat b{font-weight:900;color:#7A4B54;}
+.tstat b.hot{color:#B0232A;}
+.tfilters{display:flex;gap:3px;margin:0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.tfilters[hidden]{display:none;}
+.tfilters::-webkit-scrollbar{display:none;}
+.tchip{flex:0 0 auto;border:0;background:#F7EDF0;color:#7A5B62;font-size:11px;font-weight:900;
+  padding:6px 8px;border-radius:999px;cursor:pointer;font-family:inherit;line-height:1.2;white-space:nowrap;}
+.tchip[aria-pressed="true"]{background:var(--pink);color:var(--red);}
+.tlist{margin:8px 0 0;}
+.trow{display:flex;align-items:flex-start;gap:8px;width:100%;text-align:left;background:#fff;border:1px solid var(--pink-line);
+  border-radius:13px;padding:11px 12px;margin:0 0 7px;cursor:pointer;font-family:inherit;}
+.trow:active{background:#FFF7F9;}
+.trow .tinfo{flex:1;min-width:0;}
+.trow .tnm{display:flex;align-items:baseline;gap:5px;min-width:0;}
+.trow .tname{font-size:14px;font-weight:900;color:#3A2B2E;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.trow .tnick{font-size:11px;font-weight:700;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;}
+.trow .tline{display:block;margin:5px 0 0;font-size:11.5px;font-weight:700;color:#6E5A5F;line-height:1.4;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.trow .t3{display:block;margin:3px 0 0;font-size:10.5px;font-weight:800;color:#8A6512;line-height:1.4;}
+.trow .t3 .miss{color:#B04246;}
+.trow .t3 .sep{color:#D3BFC4;font-weight:700;}
+.trow .tright{flex:0 0 auto;display:flex;align-items:flex-start;}
+.gtag{display:inline-flex;align-items:center;flex:0 0 auto;font-size:10px;font-weight:900;padding:3px 8px;border-radius:999px;
+  border:1px solid transparent;white-space:nowrap;}
+.gtag.again{background:#EFF8F1;border-color:#CFE6D4;color:#2C6B39;}
+.gtag.normal{background:#F3EEF0;border-color:#E3D6DA;color:#6E5A5F;}
+.gtag.ban{background:#FDECEC;border-color:#F3C9C9;color:#B0232A;}
+.gtag.new{background:#FBF6F7;border-color:#EEDFE3;color:#9C868C;}
+/* 상세: 기본 정보 몇 줄, 6개월 제한 한 줄 */
+.tlim{display:block;margin:7px 0 11px;font-size:11px;font-weight:800;color:#8A6512;line-height:1.5;}
+.tlim.open{color:#2C6B39;}
+.tlim b{font-weight:900;}
+.tlim .d{font-weight:900;}
+.tdl{display:block;margin:0 0 10px;}
+.tdl>div{display:flex;align-items:baseline;gap:8px;padding:2px 0;min-width:0;}
+.tdl span{flex:0 0 44px;font-size:10.5px;font-weight:800;color:var(--muted);}
+.tdl b{flex:1;min-width:0;font-size:12.5px;font-weight:900;color:#3A2B2E;word-break:keep-all;}
+.tdl b a{color:#2C4B8A;text-decoration:none;}
+.tdl b a[href^="tel:"]{color:#B04246;text-decoration:underline;}
+.tnote{display:block;margin:0 0 10px;padding:10px 0 0;border-top:1px solid #F4E5E9;}
+.tnote p{margin:0 0 7px;font-size:12px;font-weight:700;color:#5D4449;line-height:1.6;white-space:pre-wrap;word-break:keep-all;}
+.tnote p:last-child{margin-bottom:0;}
+.tnote p b{display:block;margin:0 0 1px;font-size:10.5px;font-weight:900;color:#A97D88;}
+.tnote p span{display:block;font-size:12px;font-weight:700;color:#5D4449;line-height:1.6;}
+.tacts{display:flex;align-items:center;gap:10px;margin:2px 0 4px;}
+.tacts .btn{flex:0 0 auto;width:auto;margin:0;padding:7px 13px;min-height:36px;border-radius:10px;font-size:11.5px;}
+.tdel{border:0;background:none;color:#B04246;font-size:11.5px;font-weight:900;text-decoration:underline;
+  padding:4px 2px;margin-left:auto;cursor:pointer;font-family:inherit;line-height:1.3;}
+.gsel{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:0 0 12px;}
+.gsel button{min-height:42px;border:1px solid var(--pink-line);background:#fff;color:#7A4B54;font-size:11px;font-weight:900;
+  border-radius:10px;cursor:pointer;font-family:inherit;line-height:1.2;padding:4px 2px;}
+.gsel button[aria-pressed="true"]{background:var(--pink);border-color:var(--pink-deep);color:var(--red);}
+.gsel button[data-grade="again"][aria-pressed="true"]{background:#EFF8F1;border-color:#CFE6D4;color:#2C6B39;}
+.gsel button[data-grade="ban"][aria-pressed="true"]{background:#FDECEC;border-color:#F3C9C9;color:#B0232A;}
+/* 방문 이력: 테두리 없이 구분선만 */
+.tsect{display:flex;align-items:center;gap:8px;margin:6px 0 0;padding-top:12px;border-top:1px solid #F4E5E9;}
+.tsect>span{flex:1;min-width:0;font-size:12.5px;font-weight:900;color:#4A2E34;word-break:keep-all;}
+.tsect>span b{color:#B0232A;font-weight:900;}
+.tsect .taddv{flex:0 0 auto;border:1px solid var(--pink-line);background:#fff;color:#A94A50;font-size:11px;font-weight:900;
+  border-radius:999px;padding:6px 10px;cursor:pointer;font-family:inherit;line-height:1.2;white-space:nowrap;}
+.tvisit{padding:11px 0 2px;border-top:1px solid #F4E5E9;margin:0;}
+.tvisits .tvisit:first-child{border-top:0;padding-top:8px;}
+.tvh{display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+.tvround{font-size:11px;font-weight:900;color:#8A2B33;}
+.tsrc{font-size:11px;font-weight:800;color:#8A5B65;}
+.tdate{font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap;}
+.tsoon{font-size:10.5px;font-weight:900;color:#8A6512;}
+.tvacts{display:flex;gap:2px;margin-left:auto;}
+.tvacts button{border:0;background:none;color:#A97D88;font-size:10.5px;font-weight:900;
+  padding:3px 5px;cursor:pointer;font-family:inherit;line-height:1.2;white-space:nowrap;text-decoration:underline;}
+.tvmenu{display:block;margin:6px 0 0;font-size:12.5px;font-weight:900;color:#3A2B2E;word-break:keep-all;}
+.tlinks{display:flex;flex-wrap:wrap;gap:4px 10px;margin:6px 0 0;}
+.tlinks a{font-size:11px;font-weight:800;color:#2C4B8A;text-decoration:none;border-bottom:1px solid #CFDCF2;
+  padding-bottom:1px;white-space:nowrap;}
+.tlinks span.none{font-size:11px;font-weight:700;color:#B0A0A4;}
+.tvmemo{margin:6px 0 0;font-size:11.5px;font-weight:700;color:#5D4449;line-height:1.5;white-space:pre-wrap;word-break:keep-all;}
+.tnone{font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.55;margin:0 0 8px;}
+.tfsec{border-top:1px solid #F6E7EB;margin:4px 0 0;padding-top:11px;}
+.tfsec[hidden]{display:none;}
+.tseclbl{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;font-size:12px;font-weight:900;color:#8A2B33;margin:0 0 9px;}
+.tseclbl span{font-size:10px;font-weight:800;color:var(--muted);}
+/* 보기 전환: 사람별 목록 / 리뷰 모아보기 */
+.tview{display:flex;gap:2px;margin:9px 0 0;padding:2px;background:#F7EDF0;border-radius:999px;}
+.tviewb{flex:1;border:0;background:none;color:#7A5B62;font-size:11.5px;font-weight:900;
+  padding:6px 8px;border-radius:999px;cursor:pointer;font-family:inherit;line-height:1.2;white-space:nowrap;}
+.tviewb[aria-pressed="true"]{background:#fff;color:var(--red);box-shadow:0 1px 2px rgba(120,70,80,.14);}
+.tviewb:active{background:#FBE3EA;}
+.tview + .tstat{margin-top:8px;}
+/* 리뷰 모아보기: 한 줄에 한 링크 */
+.hrow{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--pink-line);
+  border-radius:12px;padding:8px 10px;margin:0 0 6px;}
+.hinfo{flex:1;min-width:0;display:block;cursor:pointer;}
+.hline1{display:flex;align-items:baseline;gap:5px;min-width:0;}
+.hname{flex:0 1 auto;min-width:0;font-size:13px;font-weight:900;color:#3A2B2E;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.hround{flex:0 0 auto;font-size:10px;font-weight:900;color:#A97D88;}
+.hmeta{display:block;margin:2px 0 0;font-size:10.5px;font-weight:700;color:#6E5A5F;line-height:1.35;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.hmeta .soon{color:#8A6512;font-weight:900;}
+.hlinks{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:3px;justify-content:flex-end;max-width:46%;}
+.hlink{display:inline-flex;align-items:center;gap:1px;height:25px;padding:0 7px;border:1px solid #CFDCF2;background:#F4F7FD;
+  color:#2C4B8A;font-size:10px;font-weight:900;border-radius:7px;text-decoration:none;line-height:1;white-space:nowrap;}
+.hlink:active{background:#E6EEFB;}
+.hlink .ar{font-size:9px;color:#7A93C4;font-weight:900;margin-left:2px;}
+/* 폼 안 링크 입력: 붙여 넣기만 하는 아주 작은 4행 */
+.tlinkbox{margin:0 0 12px;padding:9px 0 0;border-top:1px solid #F6E7EB;}
+.tlinkhd{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;font-size:11.5px;font-weight:900;color:#8A2B33;margin:0 0 5px;}
+.tlinkhd span{font-size:9.5px;font-weight:800;color:var(--muted);}
+.tlinkrow{display:flex;align-items:center;gap:7px;margin:0 0 3px;}
+.tlinkrow:last-child{margin-bottom:0;}
+.tlinkrow label{flex:0 0 44px;font-size:10px;font-weight:900;color:#7A4B54;line-height:1.2;margin:0;}
+.tlinkrow input{flex:1;min-width:0;height:26px;padding:1px 7px;font-family:inherit;font-size:11px;color:var(--ink);
+  background:#fff;border:1px solid var(--pink-line);border-radius:7px;line-height:1.2;}
+.tlinkrow input::placeholder{color:#C9B9BE;font-size:10px;}
+.tlinkrow input:focus{outline:none;border-color:var(--pink-deep);box-shadow:0 0 0 2px rgba(252,228,236,.95);}
+
 </style>
 </head>
 <body>
@@ -539,6 +662,7 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
     <nav class="atabs" id="atabs" role="tablist" aria-label="관리 메뉴">
       <button type="button" class="atab is-on" data-pane="pickup" role="tab" aria-selected="true"><span class="ai" aria-hidden="true">📅</span>픽업 일정</button>
       <button type="button" class="atab" data-pane="sales" role="tab" aria-selected="false"><span class="ai" aria-hidden="true">💰</span>주문/매출</button>
+      <button type="button" class="atab" data-pane="tester" role="tab" aria-selected="false"><span class="ai" aria-hidden="true">🎁</span>체험단 관리</button>
       <button type="button" class="atab" data-pane="photos" role="tab" aria-selected="false"><span class="ai" aria-hidden="true">🖼️</span>사진 관리</button>
       <button type="button" class="atab" data-pane="sched" role="tab" aria-selected="false"><span class="ai" aria-hidden="true">🗓️</span>예약 마감</button>
       <button type="button" class="atab" data-pane="stock" role="tab" aria-selected="false"><span class="ai" aria-hidden="true">📦</span>재료/레시피</button>
@@ -816,6 +940,28 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
     </section>
     </div>
 
+    <div class="pane" data-pane="tester" hidden>
+    <section class="card" id="testerCard">
+      <div class="thd">
+        <h2>체험단 관리</h2>
+        <button type="button" class="tadd" id="testerAdd">+ 체험단 추가</button>
+      </div>
+      <p class="sub">누가 몇 번째로 왔는지, 다시 부를 사람인지 적어 둬요. 적은 내용은 암호문으로만 올라가요.</p>
+
+      <div class="tview" id="testerView" role="group" aria-label="보기 방식">
+        <button type="button" class="tviewb" data-tview="people" aria-pressed="true">사람별 목록</button>
+        <button type="button" class="tviewb" data-tview="hub" aria-pressed="false">리뷰 모아보기</button>
+      </div>
+
+      <div class="tstat" id="testerStat"></div>
+      <div class="tfilters" id="testerFilters"></div>
+      <div class="tfilters" id="testerHubFilters" hidden></div>
+
+      <div class="tlist" id="testerList"></div>
+      <div class="emptyhint" id="testerEmpty" hidden>아직 적어 둔 체험단이 없어요.<br>위의 체험단 추가로 한 사람씩 적어 보세요.</div>
+    </section>
+    </div>
+
     <div class="pane" data-pane="stock" hidden>
     <!-- 재료 원가 -->
     <section class="card" id="ingCard">
@@ -993,6 +1139,144 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
 
       <button type="button" class="btn primary" id="soSave">저장하기</button>
       <button type="button" class="btn outline" id="soDelete" hidden style="border-color:#B04246;color:#B04246">이 주문 지우기</button>
+    </div>
+  </div>
+
+  <div class="sheet" id="ttSheet" hidden>
+    <div class="sheet-box">
+      <div class="sheet-head">
+        <span style="flex:1;min-width:0">
+          <b id="ttName">체험단</b>
+          <span id="ttSub">방문 기록</span>
+        </span>
+        <span class="gtag normal" id="ttGrade">보통</span>
+        <button type="button" class="sheet-x" id="ttClose" aria-label="닫기">✕</button>
+      </div>
+
+      <div class="tlim" id="ttLimit" hidden></div>
+
+      <div class="tdl" id="ttFacts"></div>
+
+      <div class="tnote">
+        <p><b>글 쓴 스타일</b><span id="ttStyle"></span></p>
+        <p><b>특이사항 메모</b><span id="ttMemo"></span></p>
+      </div>
+
+      <div class="tacts">
+        <button type="button" class="btn ghost sm" id="ttEdit">기본 정보 수정</button>
+        <button type="button" class="tdel" id="ttDelete">이 체험단 지우기</button>
+      </div>
+
+      <div class="tsect">
+        <span>방문 및 리뷰 이력 <b id="ttVisitsN">(0회)</b></span>
+        <button type="button" class="taddv" id="ttAddVisit">+ 다음 회차 추가</button>
+      </div>
+      <div class="tvisits" id="ttVisits"></div>
+    </div>
+  </div>
+
+  <div class="sheet" id="tfSheet" hidden>
+    <div class="sheet-box">
+      <div class="sheet-head">
+        <span style="flex:1">
+          <b id="tfTitle">체험단 추가</b>
+          <span id="tfSub">사람 정보와 1회차 방문을 함께 적어 두면 다음 회차는 상세에서 이어 쌓을 수 있어요.</span>
+        </span>
+        <button type="button" class="sheet-x" id="tfClose" aria-label="닫기">✕</button>
+      </div>
+
+      <div class="row2">
+        <div class="field"><label for="tfName">이름</label><input type="text" class="input" id="tfName" maxlength="20" placeholder="예: 박경미"></div>
+        <div class="field"><label for="tfNick">닉네임 (카톡 이름)</label><input type="text" class="input" id="tfNick" maxlength="24" placeholder="예: 달달한감성"></div>
+      </div>
+
+      <div class="field">
+        <label for="tfPhone">연락처</label>
+        <input type="tel" class="input" id="tfPhone" maxlength="20" inputmode="tel" placeholder="예: 010-1234-5678">
+      </div>
+
+      <div class="field">
+        <label>등급</label>
+        <div class="gsel" id="tfGrades">
+          <button type="button" class="gbtn" data-grade="again" aria-pressed="false">또 부르고<br>싶음</button>
+          <button type="button" class="gbtn" data-grade="normal" aria-pressed="false">보통</button>
+          <button type="button" class="gbtn" data-grade="ban" aria-pressed="false">재선정<br>금지</button>
+          <button type="button" class="gbtn" data-grade="new" aria-pressed="false">미정</button>
+        </div>
+        <p class="hint" style="margin:-6px 0 12px">재선정 금지는 진상이나 불만이 컸던 사람에게 붙여 두면 다음 모집에서 바로 보여요.</p>
+      </div>
+
+      <div class="field">
+        <label for="tfStyle">글 쓴 스타일</label>
+        <textarea class="input" id="tfStyle" maxlength="300" placeholder="예: 사진 넉넉히, 단면까지. 문장 차분하고 릴스도 올림"></textarea>
+      </div>
+      <div class="field">
+        <label for="tfMemo">특이사항 메모</label>
+        <textarea class="input" id="tfMemo" maxlength="400" placeholder="예: 픽업 시간 변경 요청, 링크 늦게 보냄, 재방문 의사 있음"></textarea>
+      </div>
+
+      <div class="tfsec" id="tfVisitSec">
+        <div class="tseclbl">1회차 방문 <span>회차마다 메뉴와 링크를 따로 남겨요</span></div>
+        <div class="row2">
+          <div class="field"><label for="tfSource">유입 경로</label><select class="input" id="tfSource"></select></div>
+          <div class="field"><label for="tfDate">방문 날짜</label><input type="date" class="input" id="tfDate"></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="tfTime">시간</label><input type="time" class="input" id="tfTime"></div>
+          <div class="field"><label for="tfMenu">체험 메뉴</label><input type="text" class="input" id="tfMenu" maxlength="40" placeholder="예: 미니 딸기케이크"></div>
+        </div>
+        <div class="tlinkbox">
+          <div class="tlinkhd">올린 글 링크 <span>주소만 붙여 넣으면 돼요</span></div>
+          <div class="tlinkrow"><label for="tfBlog">블로그</label><input type="url" class="tinylink" id="tfBlog" maxlength="300" inputmode="url" autocomplete="off" placeholder="https://"></div>
+          <div class="tlinkrow"><label for="tfInsta">인스타</label><input type="url" class="tinylink" id="tfInsta" maxlength="300" inputmode="url" autocomplete="off" placeholder="https://"></div>
+          <div class="tlinkrow"><label for="tfMap">카카오맵</label><input type="url" class="tinylink" id="tfMap" maxlength="300" inputmode="url" autocomplete="off" placeholder="https://"></div>
+          <div class="tlinkrow"><label for="tfClip">클립</label><input type="url" class="tinylink" id="tfClip" maxlength="300" inputmode="url" autocomplete="off" placeholder="https://"></div>
+        </div>
+        <div class="field">
+          <label for="tfVisitMemo">회차 메모</label>
+          <textarea class="input" id="tfVisitMemo" maxlength="400" placeholder="예: 링크 네 개 모두 받음, 픽업 30분 늦음"></textarea>
+        </div>
+      </div>
+
+      <button type="button" class="btn primary" id="tfSave">저장하기</button>
+      <button type="button" class="btn outline" id="tfDelete" hidden style="border-color:#B04246;color:#B04246">이 체험단 지우기</button>
+    </div>
+  </div>
+
+  <div class="sheet" id="tvSheet" hidden>
+    <div class="sheet-box">
+      <div class="sheet-head">
+        <span style="flex:1;min-width:0">
+          <b id="tvTitle">방문 추가</b>
+          <span id="tvSub">이번 회차의 메뉴와 글 링크를 적어 두세요.</span>
+        </span>
+        <button type="button" class="sheet-x" id="tvClose" aria-label="닫기">✕</button>
+      </div>
+
+      <div class="row2">
+        <div class="field"><label for="tvSource">유입 경로</label><select class="input" id="tvSource"></select></div>
+        <div class="field"><label for="tvDate">방문 날짜</label><input type="date" class="input" id="tvDate"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="tvTime">시간</label><input type="time" class="input" id="tvTime"></div>
+        <div class="field"><label for="tvMenu">체험 메뉴</label><input type="text" class="input" id="tvMenu" maxlength="40" placeholder="예: 와인잔 케이크"></div>
+      </div>
+
+      <div class="tlinkbox">
+        <div class="tlinkhd">올린 글 링크 <span>주소만 붙여 넣으면 돼요</span></div>
+        <div class="tlinkrow"><label for="tvBlog">블로그</label><input type="url" class="tinylink" id="tvBlog" maxlength="300" inputmode="url" autocomplete="off" placeholder="https://"></div>
+        <div class="tlinkrow"><label for="tvInsta">인스타</label><input type="url" class="tinylink" id="tvInsta" maxlength="300" inputmode="url" autocomplete="off" placeholder="https://"></div>
+        <div class="tlinkrow"><label for="tvMap">카카오맵</label><input type="url" class="tinylink" id="tvMap" maxlength="300" inputmode="url" autocomplete="off" placeholder="https://"></div>
+        <div class="tlinkrow"><label for="tvClip">클립</label><input type="url" class="tinylink" id="tvClip" maxlength="300" inputmode="url" autocomplete="off" placeholder="https://"></div>
+      </div>
+
+      <div class="field">
+        <label for="tvMemo">회차 메모</label>
+        <textarea class="input" id="tvMemo" maxlength="400" placeholder="예: 이번에는 링크 두 개만 보냄, 픽업 시간 지킴"></textarea>
+      </div>
+
+      <button type="button" class="btn primary" id="tvSave">저장하기</button>
+      <button type="button" class="btn outline" id="tvDelete" hidden style="border-color:#B04246;color:#B04246">이 회차 지우기</button>
     </div>
   </div>
 
@@ -3170,6 +3454,95 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
     };
   }
 
+  /* 체험단 기록. 사람 한 명이 여러 회차 방문할 수 있어 visits 배열에 회차를 쌓아요.
+     예전처럼 한 건에 방문 정보가 들어 있던 기록도 1회차로 바꿔 읽어요. */
+  var T_SOURCES = [
+    { id: 'band', name: '밴드' },
+    { id: 'reviewnote', name: '리뷰노트' },
+    { id: 'insta', name: '인스타' },
+    { id: 'naver', name: '네이버' },
+    { id: 'kakao', name: '카카오맵' },
+    { id: 'ref', name: '지인 소개' },
+    { id: 'etc', name: '기타' }
+  ];
+  var T_GRADES = [
+    { id: 'again', name: '또 부르고 싶음' },
+    { id: 'normal', name: '보통' },
+    { id: 'ban', name: '재선정 금지' },
+    { id: 'new', name: '미정' }
+  ];
+  function tSrcOf(id){
+    for (var i = 0; i < T_SOURCES.length; i++) { if (T_SOURCES[i].id === id) { return T_SOURCES[i]; } }
+    return T_SOURCES[T_SOURCES.length - 1];
+  }
+  function tGradeOf(id){
+    for (var i = 0; i < T_GRADES.length; i++) { if (T_GRADES[i].id === id) { return T_GRADES[i]; } }
+    return T_GRADES[3];
+  }
+  function normUrl(v){ return String(v == null ? '' : v).trim().slice(0, 300); }
+  function visitAtParts(v){
+    var s = String(v == null ? '' : v);
+    var m = s.match(/^(\d{4}-\d{2}-\d{2})(?:[T ](\d{2}:\d{2}))?/);
+    return { date: (m && isDateStr(m[1])) ? m[1] : '', time: (m && m[2]) ? m[2] : '' };
+  }
+  function normVisit(o, order){
+    o = o || {};
+    var lk = (o.links && typeof o.links === 'object') ? o.links : {};
+    var at = visitAtParts(o.visitedAt);
+    if (!at.date && isDateStr(o.date)) {
+      at.date = String(o.date);
+      at.time = /^\d{2}:\d{2}$/.test(String(o.time || '')) ? String(o.time) : '';
+    }
+    if (!at.date) { at.date = todayISO(); }
+    return {
+      visitId: slimId(o.visitId || o.id || makeId('v')),
+      round: Math.max(1, Math.min(99, parseInt(o.round, 10) || (order + 1))),
+      channel: tSrcOf(String(o.channel || o.source || 'etc')).id,
+      visitedAt: at.date + (at.time ? 'T' + at.time : ''),
+      menu: String(o.menu == null ? '' : o.menu).slice(0, 40),
+      links: {
+        blog: normUrl(lk.blog),
+        insta: normUrl(lk.insta),
+        kakaomap: normUrl(lk.kakaomap || lk.map),
+        clip: normUrl(lk.clip)
+      },
+      visitMemo: String(o.visitMemo == null ? '' : o.visitMemo).slice(0, 400)
+    };
+  }
+  function normTester(o){
+    o = o || {};
+    var i, visits = [];
+    var raw = (Object.prototype.toString.call(o.visits) === '[object Array]') ? o.visits : null;
+    if (raw) {
+      for (i = 0; i < raw.length && visits.length < 60; i++) { visits.push(normVisit(raw[i], visits.length)); }
+    } else {
+      visits.push(normVisit(o, 0));   /* 예전 한 건짜리 형태는 1회차로 */
+    }
+    visits.sort(function(a, b){
+      if (a.visitedAt !== b.visitedAt) { return a.visitedAt < b.visitedAt ? -1 : 1; }
+      return a.visitId < b.visitId ? -1 : (a.visitId > b.visitId ? 1 : 0);
+    });
+    var seen = {};
+    for (i = 0; i < visits.length; i++) {
+      visits[i].round = i + 1;
+      if (seen[visits[i].visitId]) { visits[i].visitId = slimId(makeId('v')); }
+      seen[visits[i].visitId] = 1;
+    }
+    return {
+      id: slimId(o.id) || slimId(makeId('t')),
+      name: String(o.name == null ? '' : o.name).slice(0, 20),
+      nickname: String(o.nickname == null ? (o.nick == null ? '' : o.nick) : o.nickname).slice(0, 24),
+      phone: String(o.phone == null ? '' : o.phone).slice(0, 20),
+      grade: tGradeOf(String(o.grade || 'new')).id,
+      style: String(o.style == null ? '' : o.style).slice(0, 300),
+      memo: String(o.memo == null ? '' : o.memo).slice(0, 400),
+      visits: visits,
+      deleted: !!o.deleted,
+      createdAt: o.createdAt || null,
+      updatedAt: o.updatedAt || null
+    };
+  }
+
   function normIngredient(o){
     o = o || {};
     var hist = [];
@@ -3231,7 +3604,7 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
 
   function normVault(j){
     j = (j && typeof j === 'object') ? j : {};
-    var out = { schema: 1, updatedAt: j.updatedAt || null, orders: [], deleted: [], ingredients: [], recipes: [], notices: [], meta: { shop: '쩝쩝박사케이크', pickupPw: '', contact: '' } };
+    var out = { schema: 1, updatedAt: j.updatedAt || null, orders: [], testers: [], deleted: [], ingredients: [], recipes: [], notices: [], meta: { shop: '쩝쩝박사케이크', pickupPw: '', contact: '' } };
     var i;
     if (Object.prototype.toString.call(j.deleted) === '[object Array]') {
       for (i = 0; i < j.deleted.length && out.deleted.length < 600; i++) {
@@ -3254,6 +3627,9 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
     if (Object.prototype.toString.call(j.recipes) === '[object Array]') {
       for (i = 0; i < j.recipes.length; i++) { push(out.recipes, normRecipe(j.recipes[i])); }
     }
+    if (Object.prototype.toString.call(j.testers) === '[object Array]') {
+      for (i = 0; i < j.testers.length && out.testers.length < 400; i++) { push(out.testers, normTester(j.testers[i])); }
+    }
     if (Object.prototype.toString.call(j.notices) === '[object Array]') {
       for (i = 0; i < j.notices.length && out.notices.length < 80; i++) {
         var nt = j.notices[i] || {};
@@ -3273,7 +3649,9 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
   function loadVault(){
     if (!vKey) {
       vt = normVault(null);
+      seedPreviewTesters();
       renderSales();
+      renderTesters();
       renderIngredients();
       renderRecipes();
       return;
@@ -3293,13 +3671,17 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
     }
     got.then(function(v){
       vt = normVault(v);
+      seedPreviewTesters();
       renderSales();
+      renderTesters();
       renderIngredients();
       renderRecipes();
       ntAdoptVault();
     }).catch(function(e){
       vt = normVault(null);
+      seedPreviewTesters();
       renderSales();
+      renderTesters();
       renderIngredients();
       renderRecipes();
       toast('장부를 못 열었어요: ' + (e && e.message ? e.message : '알 수 없는 오류'));
@@ -3324,10 +3706,12 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
     mergeList(vt.orders, remote.orders);
     mergeList(vt.ingredients, remote.ingredients);
     mergeList(vt.recipes, remote.recipes);
+    mergeList(vt.testers, remote.testers || []);
     var keep = function(list){ return list.filter(function(x){ return vt.deleted.indexOf(x.id) === -1; }); };
     vt.orders = keep(vt.orders);
     vt.ingredients = keep(vt.ingredients);
     vt.recipes = keep(vt.recipes);
+    vt.testers = keep(vt.testers);
   }
 
   function saveVault(message, retried){
@@ -3804,6 +4188,816 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
       vtBusy = false;
       $('soDelete').disabled = false;
       $('soSave').disabled = false;
+    });
+  }
+
+  /* ---------------- 체험단 관리 ---------------- */
+  var PREVIEW = (function(){
+    try {
+      var local = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
+      return local && /[?&]sample=1(&|$)/.test(location.search);
+    } catch (e) { return false; }
+  })();
+  var testerFilter = 'all';
+  var testerView = 'people';  /* people | hub */
+  var hubChannel = 'all';     /* all | blog | insta | kakaomap | clip */
+  var HUB_CHANNELS = [['all', '전체'], ['blog', '블로그'], ['insta', '인스타'], ['kakaomap', '카카오맵'], ['clip', '클립']];
+  var testerEditing = null;   /* 상세를 열어 둔 사람 id */
+  var visitEditing = null;    /* 고치는 중인 회차 id */
+  var testerGrade = 'new';
+  var testerBusy = false;
+
+  /* ---- 방문일과 6개월 재선정 제한 ---- */
+  function addMonths(ds, n){
+    var p = String(ds || '').split('-');
+    if (p.length !== 3) { return ''; }
+    var y = parseInt(p[0], 10), m = parseInt(p[1], 10) - 1 + n, d = parseInt(p[2], 10);
+    var ny = y + Math.floor(m / 12), nm = ((m % 12) + 12) % 12;
+    var last = new Date(ny, nm + 1, 0).getDate();
+    return ny + '-' + pad2(nm + 1) + '-' + pad2(Math.min(d, last));
+  }
+  function dateShort(ds){
+    if (!isDateStr(ds)) { return ''; }
+    var y = parseInt(ds.slice(0, 4), 10), m = parseInt(ds.slice(5, 7), 10), d = parseInt(ds.slice(8, 10), 10);
+    return (y === parseInt(todayISO().slice(0, 4), 10) ? '' : y + '년 ') + m + '월 ' + d + '일';
+  }
+  function tVisitsOf(t){ return (t && t.visits) || []; }
+  function vDateOf(v){ return visitAtParts(v && v.visitedAt).date || todayISO(); }
+  function vTimeOf(v){ return visitAtParts(v && v.visitedAt).time; }
+  function visitLabel(v){
+    var p = visitAtParts(v && v.visitedAt);
+    if (!p.date) { return '날짜 없음'; }
+    return dayLabel(p.date) + (p.time ? ' ' + p.time : '');
+  }
+  function vLinks(v){
+    var lk = (v && v.links) || {};
+    return { blog: lk.blog || '', insta: lk.insta || '', kakaomap: lk.kakaomap || '', clip: lk.clip || '' };
+  }
+  function vLinkCount(v){
+    var lk = vLinks(v), n = 0;
+    if (lk.blog) { n++; } if (lk.insta) { n++; } if (lk.kakaomap) { n++; } if (lk.clip) { n++; }
+    return n;
+  }
+  function vPast(v){
+    var p = visitAtParts(v && v.visitedAt), td = todayISO();
+    if (!p.date) { return false; }
+    if (p.date < td) { return true; }
+    if (p.date > td) { return false; }
+    if (!p.time) { return false; }
+    var d = new Date();
+    return p.time <= (pad2(d.getHours()) + ':' + pad2(d.getMinutes()));
+  }
+  function tLatest(t){
+    var vs = tVisitsOf(t), best = null, i;
+    for (i = 0; i < vs.length; i++) { if (!best || vDateOf(vs[i]) >= vDateOf(best)) { best = vs[i]; } }
+    return best;
+  }
+  function tLastDone(t){
+    var vs = tVisitsOf(t), best = null, i;
+    for (i = 0; i < vs.length; i++) {
+      if (vPast(vs[i]) && (!best || vDateOf(vs[i]) >= vDateOf(best))) { best = vs[i]; }
+    }
+    return best;
+  }
+  function tNext(t){
+    var vs = tVisitsOf(t), best = null, i;
+    for (i = 0; i < vs.length; i++) {
+      if (!vPast(vs[i]) && (!best || vDateOf(vs[i]) < vDateOf(best))) { best = vs[i]; }
+    }
+    return best;
+  }
+  /* 최근에 다녀온 날에서 6개월이 지나야 다시 부를 수 있어요. 12월 8일 방문이면 6월 8일부터 가능. */
+  function tReopen(t){
+    var last = tLastDone(t);
+    if (!last) { return { state: 'none', from: '', last: '' }; }
+    var from = addMonths(vDateOf(last), 6);
+    return { state: (todayISO() >= from) ? 'open' : 'wait', from: from, last: vDateOf(last) };
+  }
+
+  /* 미리보기용 샘플. sample=1로 열었을 때만 화면에 채워지고 저장되지 않아요.
+     박경미 님의 2회차(12월 20일)는 여러 회차가 쌓이는 모습을 보여 주려고 넣은 시연용 예시예요. */
+  function sampleTesterRecords(){
+    var now = new Date().toISOString();
+    var mk = function(o){
+      var r = normTester(o);
+      r.createdAt = now; r.updatedAt = now;
+      return r;
+    };
+    return [
+      mk({ id: 'ts01', name: '박경미', nickname: '박경미', phone: '010-****-2451', grade: 'again',
+        style: '사진 넉넉히, 케이크 단면까지. 문장 차분하고 이모지 적음.',
+        memo: '링크를 늘 빠르게 보냄. 2회차는 리뷰노트로 다시 신청해서 12-20 13:00 픽업 예약. 2회차는 시안 시연용 예시예요.',
+        visits: [
+          { visitId: 'v01a', channel: 'band', visitedAt: '2026-12-08T14:30', menu: '미니 딸기케이크',
+            links: { blog: 'https://m.blog.naver.com/arte_repair/224509191983', insta: 'https://www.instagram.com/reel/DgsFsZ2SP8S/',
+              kakaomap: 'https://kko.to/RaeX0l6Z9n', clip: 'https://m.blog.naver.com/arte_repair/clip/17135149' },
+            visitMemo: '12-08 23:52 링크 네 개 모두 보냄. 답이 빠르고 예의 바름.' },
+          { visitId: 'v01b', channel: 'reviewnote', visitedAt: '2026-12-20T13:00', menu: '와인잔 케이크',
+            links: { blog: 'https://m.blog.naver.com/arte_repair/224530000001', insta: 'https://www.instagram.com/reel/DgsDemo2nd/',
+              kakaomap: '', clip: '' },
+            visitMemo: '리뷰노트 2차 체험으로 다시 신청. 12-20 13:00 픽업 예약, 링크는 방문 뒤 받기로. (시연용 예시)' }
+        ] }),
+      mk({ id: 'ts02', name: '표영정', nickname: '달달한감성', phone: '010-****-8837', grade: 'again',
+        style: '접사 사진 위주, 가게 분위기 설명 좋음. 릴스도 올림.',
+        memo: '카톡 답이 빠르고 픽업 시간도 정확히 지킴.',
+        visits: [{ visitId: 'v02a', channel: 'band', visitedAt: '2026-12-09T13:00', menu: '미니 딸기케이크',
+          links: { blog: 'https://m.blog.naver.com/vydua/224510176915', insta: '', kakaomap: 'https://kko.to/X7OLFyRC-D',
+            clip: 'https://m.blog.naver.com/vydua/clip/17146963' },
+          visitMemo: '12-09 18:32 링크 보냄. 픽업 시간 정확.' }] }),
+      mk({ id: 'ts03', name: '정지은', nickname: '지으닝', phone: '010-****-5510', grade: 'normal',
+        style: '사진 수는 적지만 글은 길게 씀.',
+        memo: '12-11 블로그 링크를 카톡으로 받았고 주소는 카톡에 있음.',
+        visits: [{ visitId: 'v03a', channel: 'band', visitedAt: '2026-12-08T15:00', menu: '미니 딸기케이크',
+          links: { blog: '', insta: '', kakaomap: '', clip: '' },
+          visitMemo: '픽업 14:30에서 15:00으로 변경. 링크는 아직 저장 안 함.' }] }),
+      mk({ id: 'ts04', name: '김영미', nickname: '먀', phone: '010-****-3319', grade: 'again',
+        style: '사진 20장 이상, 아이와 함께 찍은 사진 많음. 얼굴은 모자이크해서 올림.',
+        memo: '카카오리뷰와 릴스도 올린다고 답함.',
+        visits: [{ visitId: 'v04a', channel: 'band', visitedAt: '2026-12-10T13:30', menu: '미니 딸기케이크',
+          links: { blog: 'https://m.blog.naver.com/kym820715/224513377956', insta: '', kakaomap: '', clip: '' },
+          visitMemo: '12-13 13:09 블로그 제출.' }] }),
+      mk({ id: 'ts05', name: '김주동', nickname: '동동동', phone: '010-****-7742', grade: 'again',
+        style: '아직 글 전.',
+        memo: '말투가 밝고 고마움을 잘 표현함.',
+        visits: [{ visitId: 'v05a', channel: 'band', visitedAt: '2026-12-10T13:00', menu: '미니 딸기케이크',
+          links: { blog: '', insta: '', kakaomap: '', clip: '' },
+          visitMemo: '12-12 20:46 오늘까지 링크를 보내겠다고 함.' }] }),
+      mk({ id: 'ts06', name: '주지영', nickname: '유니사랑해', phone: '010-****-0058', grade: 'ban',
+        style: '카카오맵 별점 5.0, 인스타와 블로그까지 올림.',
+        memo: '저번 체험 때부터 불만이 많고 말이 거침. 재선정 금지.',
+        visits: [{ visitId: 'v06a', channel: 'band', visitedAt: '2026-12-09T18:00', menu: '미니 딸기케이크',
+          links: { blog: 'https://m.blog.naver.com/chune-chune/224514015036', insta: 'https://www.instagram.com/share/BAaczng7J_',
+            kakaomap: 'https://kko.to/Ul7qLKqMv_', clip: '' },
+          visitMemo: '실수로 선정한 건이라 마감 뒤 차단을 예약해 둠.' }] }),
+      mk({ id: 'ts07', name: '이예슬', nickname: '.', phone: '010-****-6620', grade: 'normal',
+        style: '아직 글 전.',
+        memo: '픽업 뒤 카톡방을 나가서 밴드나 문자로 연락해야 함.',
+        visits: [{ visitId: 'v07a', channel: 'band', visitedAt: '2026-12-09T17:40', menu: '미니 딸기케이크',
+          links: { blog: '', insta: '', kakaomap: '', clip: '' },
+          visitMemo: '픽업 14:30에서 17:40으로 변경.' }] }),
+      mk({ id: 'ts08', name: '대구고구마양', nickname: '🥰', phone: '010-****-9184', grade: 'normal',
+        style: '아직 글 전.',
+        memo: '12-12 20:39 마감 안내를 보냈고 답이 없음. 리뷰 마감 12-13.',
+        visits: [{ visitId: 'v08a', channel: 'band', visitedAt: '2026-12-09T17:00', menu: '미니 딸기케이크',
+          links: { blog: '', insta: '', kakaomap: '', clip: '' }, visitMemo: '마감 안내를 보냈고 답이 없음.' }] }),
+      mk({ id: 'ts09', name: '한라산', nickname: '한', phone: '010-5153-6563', grade: 'new',
+        style: '아직 글 전.',
+        memo: '리뷰노트 점수 99.5 프리미어. 12-10 신청, 리뷰 마감 12-19.',
+        visits: [{ visitId: 'v09a', channel: 'reviewnote', visitedAt: '2026-12-13T19:00', menu: '1호 불꽃포토',
+          links: { blog: '', insta: '', kakaomap: '', clip: '' },
+          visitMemo: '픽업 안내와 사진을 12-12 23:55에 보냈고 아직 안 읽음.' }] }),
+      mk({ id: 'ts10', name: '김다희', nickname: '김다희', phone: '010-****-4402', grade: 'new',
+        style: '아직 글 전.',
+        memo: '리뷰노트 점수 94.2 고급, 일방문 396. 리뷰 노트 안내로 진행 중.',
+        visits: [{ visitId: 'v10a', channel: 'reviewnote', visitedAt: '2026-12-13T18:00', menu: '와인잔 케이크',
+          links: { blog: '', insta: '', kakaomap: '', clip: '' }, visitMemo: '12-13 18:00 네이버 예약.' }] }),
+      mk({ id: 'ts11', name: '박재현', nickname: '박재현', phone: '010-****-1207', grade: 'new',
+        style: '아직 글 전.',
+        memo: '리뷰노트 점수 93.2 중급, 일방문 696. 마지막 카톡은 짧은 인사.',
+        visits: [{ visitId: 'v11a', channel: 'reviewnote', visitedAt: '2026-12-13T10:00', menu: '1호 불꽃포토',
+          links: { blog: '', insta: '', kakaomap: '', clip: '' }, visitMemo: '12-13 10:00 예약.' }] }),
+      mk({ id: 'ts12', name: '강민주', nickname: '강민주_MZu', phone: '010-****-7781', grade: 'normal',
+        style: '아직 글 전.',
+        memo: '틱톡, 유튜브, 당근, 클립에 올리겠다고만 했고 링크는 아직 없음.',
+        visits: [{ visitId: 'v12a', channel: 'reviewnote', visitedAt: '2026-12-08T13:30', menu: '1호 불꽃포토',
+          links: { blog: '', insta: '', kakaomap: '', clip: '' }, visitMemo: '12-08 13:30 픽업 완료.' }] }),
+      mk({ id: 'ts13', name: '이재선', nickname: '이재선', phone: '010-****-6650', grade: 'normal',
+        style: '아직 글 전.',
+        memo: '리뷰노트 점수 93.8 고급, 일방문 234.',
+        visits: [{ visitId: 'v13a', channel: 'reviewnote', visitedAt: '2026-12-12T12:00', menu: '와인잔 케이크',
+          links: { blog: '', insta: '', kakaomap: '', clip: '' }, visitMemo: '12-12 12:00 네이버 예약으로 픽업.' }] }),
+      mk({ id: 'ts14', name: '이나래', nickname: '나래별', phone: '010-****-3092', grade: 'again',
+        style: '아이 눈높이로 사진 많이 찍음. 글은 담백하게 씀.',
+        memo: '5월 방문 뒤 6개월이 지나 다시 불러도 되는 분. 아이와 함께 왔고 아주 만족했음.',
+        visits: [{ visitId: 'v14a', channel: 'reviewnote', visitedAt: '2026-05-30T15:00', menu: '1호 불꽃포토',
+          links: { blog: 'https://m.blog.naver.com/narae_star/223900000001', insta: 'https://www.instagram.com/reel/DgsDemoOld/',
+            kakaomap: '', clip: '' },
+          visitMemo: '링크 두 개 보냄. 6개월이 지나 11월 30일부터 재선정 가능.' }] }),
+      mk({ id: 'ts15', name: '서지현', nickname: '서지현', phone: '010-****-7719', grade: 'again',
+        style: '릴스 짧게 두 개, 사진은 밝게. 문장이 꼼꼼함.',
+        memo: '두 번 모두 링크를 제때 보냄. 마지막 방문 6월 5일이라 12월 5일부터 다시 가능.',
+        visits: [
+          { visitId: 'v15a', channel: 'insta', visitedAt: '2026-01-20T16:00', menu: '1호 산타 케이크',
+            links: { blog: 'https://m.blog.naver.com/seo_j/223700000001', insta: 'https://www.instagram.com/reel/DgsDemoA/',
+              kakaomap: 'https://kko.to/DemoOld1', clip: '' },
+            visitMemo: '1회차. 사진 밝고 좋았음.' },
+          { visitId: 'v15b', channel: 'band', visitedAt: '2026-06-05T13:00', menu: '미니 딸기케이크',
+            links: { blog: 'https://m.blog.naver.com/seo_j/224100000002', insta: 'https://www.instagram.com/reel/DgsDemoB/',
+              kakaomap: '', clip: '' },
+            visitMemo: '2회차. 링크 두 개 보냄. 12월 5일부터 다시 부를 수 있음.' }
+        ] })
+    ];
+  }
+  function seedPreviewTesters(){
+    if (!PREVIEW || !vt) { return; }
+    if (vt.testers && vt.testers.length) { return; }
+    vt.testers = sampleTesterRecords();
+  }
+
+  function testerById(id){
+    if (!vt) { return null; }
+    for (var i = 0; i < vt.testers.length; i++) { if (vt.testers[i].id === id) { return vt.testers[i]; } }
+    return null;
+  }
+  function tVisitById(t, vid){
+    var vs = tVisitsOf(t);
+    for (var i = 0; i < vs.length; i++) { if (vs[i].visitId === vid) { return vs[i]; } }
+    return null;
+  }
+  function tPersist(msg){
+    if (token) { return saveVault(msg); }
+    if (PREVIEW) { return Promise.resolve(); }
+    return Promise.reject(new Error('GitHub 연결이 필요해요'));
+  }
+
+  function renderTesters(){
+    var card = $('testerCard');
+    if (!card || !vt) { return; }
+    var i, vb = $('testerView').getElementsByTagName('button');
+    for (i = 0; i < vb.length; i++) {
+      vb[i].setAttribute('aria-pressed', vb[i].getAttribute('data-tview') === testerView ? 'true' : 'false');
+    }
+    $('testerFilters').hidden = testerView !== 'people';
+    $('testerHubFilters').hidden = testerView !== 'hub';
+    if (testerView === 'hub') { renderHub(); return; }
+    var list = vt.testers || [];
+    var counts = { all: list.length, again: 0, normal: 0, ban: 0, new: 0, open: 0, wait: 0 };
+    var miss = 0, i, t, r, done;
+    for (i = 0; i < list.length; i++) {
+      t = list[i];
+      if (counts[t.grade] != null) { counts[t.grade] += 1; }
+      r = tReopen(t);
+      if (r.state === 'open') { counts.open += 1; }
+      if (r.state === 'wait') { counts.wait += 1; }
+      done = tLastDone(t);
+      if (done && !vLinkCount(done)) { miss += 1; }
+    }
+
+    $('testerStat').innerHTML =
+      '전체 <b>' + list.length + '명</b> / 재선정 가능 <b>' + counts.open + '명</b> / 글 미제출 <b class="' +
+      (miss ? 'hot' : '') + '">' + miss + '명</b>';
+
+    /* 자주 쓰는 것만 네 개. 6개월 제한과 등급 나머지는 목록에서 바로 보여요. */
+    var CHIP_DEFS = [['all', '전체'], ['again', '또 부르고 싶음'], ['ban', '재선정 금지'], ['open', '재선정 가능']];
+    var chips = '', c;
+    for (i = 0; i < CHIP_DEFS.length; i++) {
+      c = CHIP_DEFS[i];
+      chips += '<button type="button" class="tchip" data-tgrade="' + c[0] + '" aria-pressed="' +
+        (testerFilter === c[0]) + '">' + c[1] + '</button>';
+    }
+    $('testerFilters').innerHTML = chips;
+
+    var shown = [];
+    for (i = 0; i < list.length; i++) {
+      t = list[i];
+      var pass = true;
+      if (testerFilter === 'open') { pass = tReopen(t).state === 'open'; }
+      else if (testerFilter === 'wait') { pass = tReopen(t).state === 'wait'; }
+      else if (testerFilter !== 'all') { pass = t.grade === testerFilter; }
+      if (pass) { shown.push(t); }
+    }
+    shown.sort(function(a, b){
+      var av = tLatest(a), bv = tLatest(b);
+      var ad = av ? vDateOf(av) : '', bd = bv ? vDateOf(bv) : '';
+      if (ad !== bd) { return ad < bd ? 1 : -1; }
+      var at = av ? vTimeOf(av) : '', bt = bv ? vTimeOf(bv) : '';
+      if (at !== bt) { return at < bt ? 1 : -1; }
+      return a.name < b.name ? -1 : (a.name > b.name ? 1 : 0);
+    });
+
+    var box = $('testerList');
+    box.innerHTML = '';
+    for (i = 0; i < shown.length; i++) { box.appendChild(testerRow(shown[i])); }
+    $('testerEmpty').hidden = shown.length > 0;
+    $('testerEmpty').innerHTML = list.length
+      ? '이 조건에 해당하는 체험단이 없어요.<br>위의 전체를 누르면 모두 보여요.'
+      : '아직 적어 둔 체험단이 없어요.<br>위의 체험단 추가로 한 사람씩 적어 보세요.';
+  }
+
+  function setTesterView(v){
+    testerView = (v === 'hub') ? 'hub' : 'people';
+    renderTesters();
+  }
+  function setHubChannel(c){
+    for (var i = 0; i < HUB_CHANNELS.length; i++) {
+      if (HUB_CHANNELS[i][0] === c) { hubChannel = c; break; }
+    }
+    renderTesters();
+  }
+
+  /* 리뷰 모아보기: 회차마다 있는 링크만 채널별로 모으고, 최근 방문일 순으로 보여 줍니다.
+    아직 오지 않은 예약은 맨 아래에 예정 표시로 붙입니다. */
+  function hubRows(channel){
+    var list = vt.testers || [], out = [], i, j, t, vs, v, lk, has;
+    for (i = 0; i < list.length; i++) {
+      t = list[i]; vs = tVisitsOf(t);
+      for (j = 0; j < vs.length; j++) {
+        v = vs[j]; lk = vLinks(v);
+        has = channel === 'all' ? !!(lk.blog || lk.insta || lk.kakaomap || lk.clip) : !!lk[channel];
+        if (has) { out.push({ t: t, v: v }); }
+      }
+    }
+    out.sort(function(a, b){
+      var af = !vPast(a.v), bf = !vPast(b.v);
+      if (af !== bf) { return af ? 1 : -1; }
+      var ad = vDateOf(a.v), bd = vDateOf(b.v);
+      if (ad !== bd) { return af ? (ad < bd ? -1 : 1) : (ad < bd ? 1 : -1); }
+      var at = vTimeOf(a.v), bt = vTimeOf(b.v);
+      if (at !== bt) { return at < bt ? 1 : -1; }
+      if (a.t.name !== b.t.name) { return a.t.name < b.t.name ? -1 : 1; }
+      return b.v.round - a.v.round;
+    });
+    return out;
+  }
+
+  function hubRow(t, v){
+    var d = document.createElement('div');
+    d.className = 'hrow';
+    var lk = vLinks(v), future = !vPast(v);
+    var html = '<span class="hinfo" data-tester="' + esc(t.id) + '" role="button" tabindex="0">' +
+      '<span class="hline1"><span class="hname">' + esc(t.name || '이름 없음') + '</span>' +
+      '<span class="hround">' + v.round + '회차</span></span>' +
+      '<span class="hmeta">' + esc(dateShort(vDateOf(v))) +
+      (future ? ' <span class="soon">예정</span>' : '') + ' / ' + esc(v.menu || '메뉴 미기록') + '</span></span>';
+    html += '<span class="hlinks">';
+    var order = [['blog', '블로그'], ['insta', '인스타'], ['kakaomap', '카카오맵'], ['clip', '클립']];
+    for (var i = 0; i < order.length; i++) {
+      if (!lk[order[i][0]] || (hubChannel !== 'all' && hubChannel !== order[i][0])) { continue; }
+      html += '<a class="hlink" href="' + esc(lk[order[i][0]]) + '" target="_blank" rel="noopener">' +
+        order[i][1] + (hubChannel === 'all' ? '' : ' 열기') + '<span class="ar" aria-hidden="true">↗</span></a>';
+    }
+    html += '</span>';
+    d.innerHTML = html;
+    return d;
+  }
+
+  function renderHub(){
+    var list = vt.testers || [], counts = {}, cpeople = {}, i, j, c, t, vs, v, lk;
+    for (i = 0; i < HUB_CHANNELS.length; i++) { counts[HUB_CHANNELS[i][0]] = 0; cpeople[HUB_CHANNELS[i][0]] = {}; }
+    for (i = 0; i < list.length; i++) {
+      t = list[i]; vs = tVisitsOf(t);
+      for (j = 0; j < vs.length; j++) {
+        v = vs[j]; lk = vLinks(v);
+        for (c = 1; c < HUB_CHANNELS.length; c++) {
+          var key = HUB_CHANNELS[c][0];
+          if (lk[key]) { counts[key] += 1; cpeople[key][t.id] = 1; counts.all += 1; cpeople.all[t.id] = 1; }
+        }
+      }
+    }
+
+    var chips = '';
+    for (i = 0; i < HUB_CHANNELS.length; i++) {
+      chips += '<button type="button" class="tchip" data-hub="' + HUB_CHANNELS[i][0] + '" aria-pressed="' +
+        (hubChannel === HUB_CHANNELS[i][0]) + '">' + HUB_CHANNELS[i][1] + '</button>';
+    }
+    $('testerHubFilters').innerHTML = chips;
+
+    var labelName = '전체';
+    for (i = 0; i < HUB_CHANNELS.length; i++) { if (HUB_CHANNELS[i][0] === hubChannel) { labelName = HUB_CHANNELS[i][1]; break; } }
+    var ppl = 0;
+    for (i in cpeople[hubChannel]) { if (Object.prototype.hasOwnProperty.call(cpeople[hubChannel], i)) { ppl += 1; } }
+    $('testerStat').innerHTML = labelName + ' 링크 <b>' + counts[hubChannel] + '개</b> / <b>' + ppl + '명</b>';
+
+    var rows = hubRows(hubChannel);
+    var box = $('testerList');
+    box.innerHTML = '';
+    for (i = 0; i < rows.length; i++) { box.appendChild(hubRow(rows[i].t, rows[i].v)); }
+    var empty = $('testerEmpty');
+    empty.hidden = rows.length > 0;
+    empty.innerHTML = rows.length ? '' : (hubChannel === 'all'
+      ? '아직 모아 둔 리뷰 링크가 없어요.<br>회차에 글 주소를 넣으면 채널별로 여기 모여요.'
+      : '이 채널로 받은 링크가 아직 없어요.<br>전체를 누르면 다른 채널 링크가 보여요.');
+  }
+
+  function testerRow(t){
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'trow';
+    btn.setAttribute('data-tester', t.id);
+
+    var vs = tVisitsOf(t), done = tLastDone(t), next = tNext(t), r = tReopen(t);
+    var head = done || next;
+
+    var html = '<span class="tinfo">';
+    html += '<span class="tnm"><span class="tname">' + esc(t.name || '이름 없음') + '</span>';
+    if (t.nickname && t.nickname !== t.name) { html += '<span class="tnick">(' + esc(t.nickname) + ')</span>'; }
+    html += '</span>';
+
+    /* 둘째 줄: 날짜 / 메뉴 / 몇 회째인지. 배지 없이 글자만 */
+    if (head) {
+      html += '<span class="tline">' + esc(dateShort(vDateOf(head))) + (done ? '' : ' 예정') + ' / ' +
+        esc(head.menu || '메뉴 미기록') + ' / ' + vs.length + '회</span>';
+    } else {
+      html += '<span class="tline">아직 방문 기록이 없어요</span>';
+    }
+
+    /* 셋째 줄: 해당될 때만. 글 미제출 / 6개월 제한 날짜 */
+    var notes = [];
+    if (done && !vLinkCount(done)) { notes.push('<span class="miss">글 미제출</span>'); }
+    if (r.state === 'wait') { notes.push(esc(dateShort(r.from)) + '부터 재선정 가능'); }
+    if (notes.length) { html += '<span class="t3">' + notes.join('<span class="sep"> / </span>') + '</span>'; }
+    html += '</span>';
+
+    /* 등급 배지는 하나만. 미정은 비워 둬요. */
+    html += '<span class="tright">' + (t.grade === 'new' ? '' :
+      '<span class="gtag ' + t.grade + '">' + esc(tGradeOf(t.grade).name) + '</span>') + '</span>';
+    btn.innerHTML = html;
+    return btn;
+  }
+
+  function visitBlock(v){
+    var d = document.createElement('div');
+    var future = !vPast(v);
+    d.className = 'tvisit' + (future ? ' next' : '');
+    var lk = vLinks(v);
+    var items = [['blog', '블로그', lk.blog], ['insta', '인스타', lk.insta], ['kakaomap', '카카오맵', lk.kakaomap], ['clip', '클립', lk.clip]];
+    var html = '<div class="tvh">';
+    html += '<span class="tvround">' + v.round + '회차</span>';
+    html += '<span class="tsrc">' + esc(tSrcOf(v.channel).name) + '</span>';
+    html += '<span class="tdate">' + esc(visitLabel(v)) + '</span>';
+    if (future) { html += '<span class="tsoon">방문 예정</span>'; }
+    html += '<span class="tvacts">' +
+      '<button type="button" data-vact="edit" data-visit="' + esc(v.visitId) + '">수정</button>' +
+      '<button type="button" data-vact="del" data-visit="' + esc(v.visitId) + '">삭제</button>' +
+      '</span>';
+    html += '</div>';
+    html += '<div class="tvmenu">' + esc(v.menu || '메뉴 미기록') + '</div>';
+    var l = '', n = 0, i;
+    for (i = 0; i < items.length; i++) {
+      if (items[i][2]) { l += '<a href="' + esc(items[i][2]) + '" target="_blank" rel="noopener">' + items[i][1] + '</a>'; n++; }
+    }
+    html += '<div class="tlinks">' + (n ? l : '<span class="none">올린 글 없음</span>') + '</div>';
+    if (v.visitMemo) { html += '<p class="tvmemo">' + esc(v.visitMemo) + '</p>'; }
+    d.innerHTML = html;
+    return d;
+  }
+
+  function openTesterDetail(id){
+    var t = testerById(id);
+    if (!t) { return; }
+    testerEditing = id;
+    var vs = tVisitsOf(t), done = tLastDone(t), next = tNext(t), r = tReopen(t);
+
+    $('ttName').textContent = t.name || '이름 없음';
+    var sub = vs.length + '회 방문';
+    if (done) { sub += ' / 최근 ' + visitLabel(done); }
+    else if (next) { sub += ' / 다음 ' + visitLabel(next) + ' 예정'; }
+    $('ttSub').textContent = sub;
+    $('ttGrade').className = 'gtag ' + t.grade;
+    $('ttGrade').textContent = tGradeOf(t.grade).name;
+
+    var lim = $('ttLimit');
+    lim.hidden = false;
+    if (r.state === 'wait') {
+      lim.className = 'tlim';
+      lim.innerHTML = '6개월 제한: <b>' + esc(dateShort(r.from)) + '</b>부터 다시 부를 수 있어요';
+    } else if (r.state === 'open') {
+      lim.className = 'tlim open';
+      lim.innerHTML = '재선정 가능: ' + esc(dateShort(r.from)) + '부터 다시 불러도 돼요';
+    } else {
+      lim.className = 'tlim';
+      lim.innerHTML = '아직 다녀간 기록이 없어요. 첫 방문을 남기면 그날부터 6개월 제한이 시작돼요.';
+    }
+
+    var phone = t.phone ? '<a href="tel:' + esc(t.phone.replace(/[^0-9+]/g, '')) + '">' + esc(t.phone) + '</a>' : '적어 둔 연락처가 없어요';
+    $('ttFacts').innerHTML =
+      '<div><span>닉네임</span><b>' + esc(t.nickname || '없음') + '</b></div>' +
+      '<div><span>연락처</span><b>' + phone + '</b></div>';
+
+    $('ttStyle').textContent = t.style || '적어 둔 스타일이 없어요.';
+    $('ttMemo').textContent = t.memo || '적어 둔 메모가 없어요.';
+
+    $('ttVisitsN').textContent = '(' + vs.length + '회)';
+    var box = $('ttVisits');
+    box.innerHTML = '';
+    if (!vs.length) {
+      box.innerHTML = '<p class="tnone">아직 방문 기록이 없어요. 위의 다음 회차 추가로 1회차를 남겨 보세요.</p>';
+    } else {
+      for (var i = vs.length - 1; i >= 0; i--) { box.appendChild(visitBlock(vs[i])); }
+    }
+
+    $('tfSheet').hidden = true;
+    $('tvSheet').hidden = true;
+    $('ttSheet').hidden = false;
+    $('ttSheet').querySelector('.sheet-box').scrollTop = 0;
+  }
+  function closeTesterDetail(){ $('ttSheet').hidden = true; }
+
+  function fillSourceSelect(){
+    var html = '', i;
+    for (i = 0; i < T_SOURCES.length; i++) {
+      html += '<option value="' + T_SOURCES[i].id + '">' + esc(T_SOURCES[i].name) + '</option>';
+    }
+    $('tfSource').innerHTML = html;
+    $('tvSource').innerHTML = html;
+  }
+  function setTesterGrade(g){
+    testerGrade = tGradeOf(g).id;
+    var btns = $('tfGrades').getElementsByTagName('button');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute('data-grade') === testerGrade;
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
+  function openTesterForm(id){
+    if (!vt) { return; }
+    testerEditing = id || null;
+    visitEditing = null;
+    fillSourceSelect();
+    var t = id ? testerById(id) : null;
+    if (t) {
+      $('tfTitle').textContent = '기본 정보 수정';
+      $('tfSub').textContent = '이름, 닉네임, 등급, 스타일과 전체 메모를 고쳐요. 회차 기록은 상세 화면에서 회차마다 고칠 수 있어요.';
+      $('tfName').value = t.name || '';
+      $('tfNick').value = t.nickname || '';
+      $('tfPhone').value = t.phone || '';
+      $('tfStyle').value = t.style || '';
+      $('tfMemo').value = t.memo || '';
+      setTesterGrade(t.grade);
+      $('tfVisitSec').hidden = true;
+      $('tfDelete').hidden = false;
+      $('tfSave').textContent = '기본 정보 저장하기';
+    } else {
+      $('tfTitle').textContent = '체험단 추가';
+      $('tfSub').textContent = '사람 정보와 1회차 방문을 함께 적어 두면 다음 회차는 상세에서 이어 쌓을 수 있어요.';
+      $('tfName').value = '';
+      $('tfNick').value = '';
+      $('tfPhone').value = '';
+      $('tfStyle').value = '';
+      $('tfMemo').value = '';
+      setTesterGrade('new');
+      $('tfSource').value = 'band';
+      $('tfDate').value = todayISO();
+      $('tfTime').value = '';
+      $('tfMenu').value = '';
+      $('tfBlog').value = '';
+      $('tfInsta').value = '';
+      $('tfMap').value = '';
+      $('tfClip').value = '';
+      $('tfVisitMemo').value = '';
+      $('tfVisitSec').hidden = false;
+      $('tfDelete').hidden = true;
+      $('tfSave').textContent = '저장하기';
+    }
+    $('ttSheet').hidden = true;
+    $('tvSheet').hidden = true;
+    $('tfSheet').hidden = false;
+    $('tfSheet').querySelector('.sheet-box').scrollTop = 0;
+  }
+  function closeTesterForm(){ $('tfSheet').hidden = true; testerEditing = null; }
+
+  function openVisitForm(pid, vid){
+    var t = testerById(pid);
+    if (!t) { return; }
+    testerEditing = pid;
+    visitEditing = vid || null;
+    fillSourceSelect();
+    var v = vid ? tVisitById(t, vid) : null;
+    if (v) {
+      $('tvTitle').textContent = v.round + '회차 방문 수정';
+      $('tvSub').textContent = (t.name || '') + ' 님의 ' + v.round + '회차 기록을 고쳐요.';
+      $('tvSource').value = v.channel;
+      $('tvDate').value = vDateOf(v);
+      $('tvTime').value = vTimeOf(v);
+      $('tvMenu').value = v.menu || '';
+      var lk = vLinks(v);
+      $('tvBlog').value = lk.blog;
+      $('tvInsta').value = lk.insta;
+      $('tvMap').value = lk.kakaomap;
+      $('tvClip').value = lk.clip;
+      $('tvMemo').value = v.visitMemo || '';
+      $('tvDelete').hidden = false;
+      $('tvSave').textContent = '수정 내용 저장하기';
+    } else {
+      var nextRound = tVisitsOf(t).length + 1;
+      var prev = tLatest(t);
+      $('tvTitle').textContent = nextRound + '회차 방문 추가';
+      $('tvSub').textContent = (t.name || '') + ' 님의 ' + nextRound + '회차 메뉴와 글 링크를 적어 두세요.';
+      $('tvSource').value = prev ? prev.channel : 'band';
+      $('tvDate').value = todayISO();
+      $('tvTime').value = '';
+      $('tvMenu').value = '';
+      $('tvBlog').value = '';
+      $('tvInsta').value = '';
+      $('tvMap').value = '';
+      $('tvClip').value = '';
+      $('tvMemo').value = '';
+      $('tvDelete').hidden = true;
+      $('tvSave').textContent = '저장하기';
+    }
+    $('ttSheet').hidden = true;
+    $('tfSheet').hidden = true;
+    $('tvSheet').hidden = false;
+    $('tvSheet').querySelector('.sheet-box').scrollTop = 0;
+  }
+  function closeVisitForm(){
+    $('tvSheet').hidden = true;
+    visitEditing = null;
+    if (testerEditing) { openTesterDetail(testerEditing); }
+  }
+
+  function readVisitFields(prefix){
+    var date = $(prefix + 'Date').value;
+    if (!isDateStr(date)) { toast('방문 날짜를 골라 주세요.'); return null; }
+    var time = $(prefix + 'Time').value;
+    if (time && !/^\d{2}:\d{2}$/.test(time)) { toast('시간을 다시 골라 주세요.'); return null; }
+    var urls = [$(prefix + 'Blog').value.trim(), $(prefix + 'Insta').value.trim(),
+      $(prefix + 'Map').value.trim(), $(prefix + 'Clip').value.trim()];
+    for (var k = 0; k < urls.length; k++) {
+      if (urls[k] && !/^https?:\/\//i.test(urls[k])) { toast('링크는 https:// 로 시작하게 적어 주세요.'); return null; }
+    }
+    return {
+      channel: $(prefix + 'Source').value || 'etc',
+      visitedAt: date + (time ? 'T' + time : ''),
+      menu: $(prefix + 'Menu').value.trim(),
+      links: { blog: urls[0], insta: urls[1], kakaomap: urls[2], clip: urls[3] }
+    };
+  }
+
+  function saveTesterForm(){
+    if (!vt || testerBusy) { return; }
+    var name = $('tfName').value.trim().slice(0, 20);
+    if (!name) { toast('이름을 적어 주세요.'); $('tfName').focus(); return; }
+    if (!token && !PREVIEW) { toast('먼저 맨 아래 GitHub 연결 설정에서 열쇠를 연결해 주세요.'); return; }
+
+    var now = new Date().toISOString();
+    var id = testerEditing;
+    var t = null, backup = null, msg = '';
+
+    if (id) {
+      t = testerById(id);
+      if (!t) { toast('이 체험단을 찾지 못했어요.'); return; }
+      backup = JSON.parse(JSON.stringify(t));
+      t.name = name;
+      t.nickname = $('tfNick').value.trim().slice(0, 24);
+      t.phone = $('tfPhone').value.trim().slice(0, 20);
+      t.grade = testerGrade;
+      t.style = $('tfStyle').value.trim().slice(0, 300);
+      t.memo = $('tfMemo').value.trim().slice(0, 400);
+      t.updatedAt = now;
+      msg = '체험단 수정: ' + name;
+    } else {
+      var vis = readVisitFields('tf');
+      if (!vis) { return; }
+      vis.visitMemo = $('tfVisitMemo').value.trim();
+      t = normTester({
+        id: makeId('t'),
+        name: name,
+        nickname: $('tfNick').value.trim().slice(0, 24),
+        phone: $('tfPhone').value.trim().slice(0, 20),
+        grade: testerGrade,
+        style: $('tfStyle').value.trim().slice(0, 300),
+        memo: $('tfMemo').value.trim().slice(0, 400),
+        visits: [vis],
+        createdAt: now,
+        updatedAt: now
+      });
+      id = t.id;
+      if (token && vt.deleted.indexOf(id) !== -1) {
+        vt.deleted = vt.deleted.filter(function(x){ return x !== id; });
+      }
+      vt.testers.push(t);
+      msg = '체험단 추가: ' + name + ' ' + vis.visitedAt.slice(0, 10);
+    }
+
+    testerBusy = true;
+    var wasEdit = !!backup;
+    $('tfSave').disabled = true;
+    $('tfSave').textContent = '저장하는 중...';
+    tPersist(msg).then(function(){
+      renderTesters();
+      toast(PREVIEW && !token ? '미리보기라 이 화면에만 저장했어요.' : '저장했어요. 체험단 목록에 바로 반영했어요.');
+      $('tfSheet').hidden = true;
+      openTesterDetail(id);
+    }).catch(function(e){
+      if (backup) {
+        var idx = vt.testers.indexOf(t);
+        if (idx !== -1) { vt.testers[idx] = backup; }
+      } else {
+        vt.testers = vt.testers.filter(function(x){ return x.id !== id; });
+      }
+      renderTesters();
+      toast('저장하지 못했어요: ' + e.message);
+    }).then(function(){
+      testerBusy = false;
+      $('tfSave').disabled = false;
+      $('tfSave').textContent = wasEdit ? '기본 정보 저장하기' : '저장하기';
+    });
+  }
+
+  function saveVisitForm(){
+    if (!vt || testerBusy) { return; }
+    var t = testerById(testerEditing);
+    if (!t) { toast('체험단을 찾지 못했어요.'); return; }
+    var vis = readVisitFields('tv');
+    if (!vis) { return; }
+    vis.visitMemo = $('tvMemo').value.trim();
+    if (!token && !PREVIEW) { toast('먼저 맨 아래 GitHub 연결 설정에서 열쇠를 연결해 주세요.'); return; }
+
+    var now = new Date().toISOString();
+    var backup = JSON.parse(JSON.stringify(t));
+    var idx = vt.testers.indexOf(t);
+    var msg;
+    if (visitEditing) {
+      var ex = tVisitById(t, visitEditing);
+      if (!ex) { toast('이 회차를 찾지 못했어요.'); return; }
+      vis.visitId = visitEditing;
+      for (var key in vis) { if (Object.prototype.hasOwnProperty.call(vis, key)) { ex[key] = vis[key]; } }
+      msg = '체험단 회차 수정: ' + (t.name || '') + ' ' + ex.round + '회차';
+    } else {
+      vis.visitId = makeId('v');
+      t.visits.push(normVisit(vis, t.visits.length));
+      msg = '체험단 회차 추가: ' + (t.name || '') + ' ' + vis.visitedAt.slice(0, 10) + ' ' + (vis.menu || '');
+    }
+    t.updatedAt = now;
+    var clean = normTester(t);
+    clean.createdAt = backup.createdAt;
+    clean.updatedAt = now;
+    vt.testers[idx] = clean;
+
+    testerBusy = true;
+    $('tvSave').disabled = true;
+    $('tvSave').textContent = '저장하는 중...';
+    tPersist(msg).then(function(){
+      renderTesters();
+      toast(PREVIEW && !token ? '미리보기라 이 화면에만 저장했어요.' : '저장했어요.');
+      $('tvSheet').hidden = true;
+      visitEditing = null;
+      openTesterDetail(clean.id);
+    }).catch(function(e){
+      vt.testers[idx] = normTester(backup);
+      renderTesters();
+      toast('저장하지 못했어요: ' + e.message);
+    }).then(function(){
+      testerBusy = false;
+      $('tvSave').disabled = false;
+      $('tvSave').textContent = visitEditing ? '수정 내용 저장하기' : '저장하기';
+    });
+  }
+
+  function deleteVisit(pid, vid){
+    if (!vt || testerBusy) { return; }
+    var t = testerById(pid);
+    var v = t ? tVisitById(t, vid) : null;
+    if (!v) { return; }
+    if (!confirm(v.round + '회차 방문 기록을 지울까요? 이 회차의 링크와 메모도 함께 지워져요.')) { return; }
+    if (!token && !PREVIEW) { toast('먼저 맨 아래 GitHub 연결 설정에서 열쇠를 연결해 주세요.'); return; }
+
+    var backup = JSON.parse(JSON.stringify(t));
+    var idx = vt.testers.indexOf(t);
+    t.visits = t.visits.filter(function(x){ return x.visitId !== vid; });
+    t.updatedAt = new Date().toISOString();
+    var clean = normTester(t);
+    clean.createdAt = backup.createdAt;
+    clean.updatedAt = t.updatedAt;
+    vt.testers[idx] = clean;
+    renderTesters();
+
+    testerBusy = true;
+    tPersist('체험단 회차 삭제: ' + (t.name || '') + ' ' + v.round + '회차').then(function(){
+      toast('회차를 지웠어요.');
+      openTesterDetail(clean.id);
+    }).catch(function(e){
+      vt.testers[idx] = normTester(backup);
+      renderTesters();
+      openTesterDetail(clean.id);
+      toast('지우지 못했어요: ' + e.message);
+    }).then(function(){
+      testerBusy = false;
+    });
+  }
+
+  function deleteTester(id){
+    if (!vt || testerBusy) { return; }
+    var t = testerById(id);
+    if (!t) { return; }
+    var n = tVisitsOf(t).length;
+    if (!confirm('이 체험단 기록을 지울까요? ' + n + '회차 방문 기록과 글 링크, 메모도 함께 지워져요.')) { return; }
+    if (!token && !PREVIEW) { toast('먼저 맨 아래 GitHub 연결 설정에서 열쇠를 연결해 주세요.'); return; }
+
+    vt.testers = vt.testers.filter(function(x){ return x.id !== id; });
+    if (vt.deleted.indexOf(id) === -1) { vt.deleted.push(id); }
+    if (vt.deleted.length > 600) { vt.deleted = vt.deleted.slice(-600); }
+
+    testerBusy = true;
+    $('ttDelete').disabled = true;
+    $('tfDelete').disabled = true;
+    renderTesters();
+
+    tPersist('체험단 삭제: ' + (t.name || '')).then(function(){
+      toast('지웠어요. 체험단 목록에서도 빠졌어요.');
+      closeTesterDetail();
+      closeTesterForm();
+    }).catch(function(e){
+      vt.testers.push(t);
+      vt.deleted = vt.deleted.filter(function(x){ return x !== id; });
+      renderTesters();
+      toast('지우지 못했어요: ' + e.message);
+    }).then(function(){
+      testerBusy = false;
+      $('ttDelete').disabled = false;
+      $('tfDelete').disabled = false;
     });
   }
 
@@ -5272,6 +6466,58 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
       if (this.value) { $('noticePreview').src = this.value; $('noticePreview').hidden = false; }
       else { $('noticePreview').hidden = true; }
     });
+
+    $('testerAdd').addEventListener('click', function(){ openTesterForm(null); });
+    $('testerView').addEventListener('click', function(e){
+      var t = e.target;
+      while (t && t !== this && !(t.getAttribute && t.getAttribute('data-tview'))) { t = t.parentNode; }
+      if (t && t.getAttribute && t.getAttribute('data-tview')) { setTesterView(t.getAttribute('data-tview')); }
+    });
+    $('testerHubFilters').addEventListener('click', function(e){
+      var t = e.target;
+      while (t && t !== this && !(t.getAttribute && t.getAttribute('data-hub'))) { t = t.parentNode; }
+      if (t && t.getAttribute && t.getAttribute('data-hub')) { setHubChannel(t.getAttribute('data-hub')); }
+    });
+    $('testerFilters').addEventListener('click', function(e){
+      var t = e.target;
+      while (t && t !== this && !(t.getAttribute && t.getAttribute('data-tgrade'))) { t = t.parentNode; }
+      if (t && t.getAttribute && t.getAttribute('data-tgrade')) {
+        testerFilter = t.getAttribute('data-tgrade');
+        renderTesters();
+      }
+    });
+    $('testerList').addEventListener('click', function(e){
+      var t = e.target;
+      while (t && t !== this && !(t.getAttribute && t.getAttribute('data-tester'))) { t = t.parentNode; }
+      if (t && t.getAttribute && t.getAttribute('data-tester')) { openTesterDetail(t.getAttribute('data-tester')); }
+    });
+    $('ttClose').addEventListener('click', closeTesterDetail);
+    $('ttEdit').addEventListener('click', function(){ if (testerEditing) { openTesterForm(testerEditing); } });
+    $('ttDelete').addEventListener('click', function(){ if (testerEditing) { deleteTester(testerEditing); } });
+    $('ttAddVisit').addEventListener('click', function(){ if (testerEditing) { openVisitForm(testerEditing, null); } });
+    $('ttVisits').addEventListener('click', function(e){
+      var b = e.target;
+      while (b && b !== this && !(b.getAttribute && b.getAttribute('data-vact'))) { b = b.parentNode; }
+      if (!b || b === this || !b.getAttribute || !b.getAttribute('data-vact')) { return; }
+      var vid = b.getAttribute('data-visit');
+      if (!testerEditing || !vid) { return; }
+      if (b.getAttribute('data-vact') === 'edit') { openVisitForm(testerEditing, vid); }
+      else { deleteVisit(testerEditing, vid); }
+    });
+    $('tfClose').addEventListener('click', closeTesterForm);
+    $('tfSave').addEventListener('click', saveTesterForm);
+    $('tfDelete').addEventListener('click', function(){ if (testerEditing) { deleteTester(testerEditing); } });
+    $('tfGrades').addEventListener('click', function(e){
+      var t = e.target;
+      while (t && t !== this && !(t.getAttribute && t.getAttribute('data-grade'))) { t = t.parentNode; }
+      if (t && t.getAttribute && t.getAttribute('data-grade')) { setTesterGrade(t.getAttribute('data-grade')); }
+    });
+    $('ttSheet').addEventListener('click', function(e){ if (e.target === this) { closeTesterDetail(); } });
+    $('tfSheet').addEventListener('click', function(e){ if (e.target === this) { closeTesterForm(); } });
+    $('tvClose').addEventListener('click', closeVisitForm);
+    $('tvSave').addEventListener('click', saveVisitForm);
+    $('tvDelete').addEventListener('click', function(){ if (testerEditing && visitEditing) { deleteVisit(testerEditing, visitEditing); } });
+    $('tvSheet').addEventListener('click', function(e){ if (e.target === this) { closeVisitForm(); } });
   }
 
   /* 검증용 (화면에는 영향 없음) */
@@ -5305,6 +6551,27 @@ select.input{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns
     openSalesForm: openSalesForm,
     openIngredientForm: openIngredientForm,
     openRecipeForm: openRecipeForm,
+    openTesterDetail: openTesterDetail,
+    openTesterForm: openTesterForm,
+    openVisitForm: openVisitForm,
+    closeTesterForm: closeTesterForm,
+    closeVisitForm: closeVisitForm,
+    saveTesterForm: saveTesterForm,
+    saveVisitForm: saveVisitForm,
+    deleteVisit: deleteVisit,
+    deleteTester: deleteTester,
+    setTesterGrade: setTesterGrade,
+    setTesterFilter: function(f){ testerFilter = f; renderTesters(); },
+    setTesterView: setTesterView,
+    setHubChannel: setHubChannel,
+    addMonths: addMonths,
+    reopen: function(o){ return tReopen(normTester(o)); },
+    testerState: function(){
+      var vs = 0;
+      if (vt) { for (var i = 0; i < vt.testers.length; i++) { vs += (vt.testers[i].visits || []).length; } }
+      return { filter: testerFilter, view: testerView, hub: hubChannel, editing: testerEditing, visitEditing: visitEditing, grade: testerGrade, busy: testerBusy,
+        count: vt ? vt.testers.length : 0, visits: vs, preview: PREVIEW };
+    },
     reloadVault: loadVault,
     setToken: function(v){ token = v; $('tokenInput').value = v; },
     setup: function(){ return { open: setupOpen, state: $('setupState').textContent, tip: !$('setupTip').hidden }; },
