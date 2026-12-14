@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-14T12:59:36.821Z",
+  "version": "2026-12-14T12:59:41.841Z",
   "site": "https://jjupjjupcake.github.io/jjupjjupcake/",
   "notice": {
     "enabled": false,
@@ -3815,6 +3815,12 @@
       "id": "dmxna4wf80wv",
       "cat": "flame",
       "src": "images/portfolio/dmxna4wf80wv.jpg",
+      "desc": ""
+    },
+    {
+      "id": "dmxna5051op1",
+      "cat": "flame",
+      "src": "images/portfolio/dmxna5051op1.jpg",
       "desc": ""
     }
   ],
