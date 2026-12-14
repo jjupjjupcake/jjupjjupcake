@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-14T06:09:07.616Z",
+  "version": "2026-12-14T06:09:11.504Z",
   "site": "https://jjupjjupcake.github.io/jjupjjupcake/",
   "notice": {
     "enabled": false,
@@ -2288,6 +2288,12 @@
       "id": "dmxmvh0sx9rd",
       "cat": "ice",
       "src": "images/portfolio/dmxmvh0sx9rd.jpg",
+      "desc": ""
+    },
+    {
+      "id": "dmxmvh3t3j60",
+      "cat": "ice",
+      "src": "images/portfolio/dmxmvh3t3j60.jpg",
       "desc": ""
     }
   ],
