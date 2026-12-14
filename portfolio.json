@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-14T12:34:58.248Z",
+  "version": "2026-12-14T12:35:09.224Z",
   "site": "https://jjupjjupcake.github.io/jjupjjupcake/",
   "notice": {
     "enabled": false,
@@ -2944,6 +2944,13 @@
       "cat": "flower",
       "src": "images/portfolio/dmxn997eala5.jpg",
       "desc": ""
+    },
+    {
+      "id": "dmxn99b6wac5",
+      "cat": "flower",
+      "src": "videos/portfolio/dmxn99b6wac5.mp4",
+      "desc": "",
+      "type": "video"
     }
   ],
   "classPhotos": []
